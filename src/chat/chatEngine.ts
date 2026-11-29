@@ -7,6 +7,7 @@ import type {
 import { contradictsWardrobe, getWardrobe } from '../domain/wardrobe.ts';
 import type { QuirkKind } from '../heroine/LiveHeroine.ts';
 import { DARE_LINES, HER_DARE_CHAT } from '../domain/dares.ts';
+import { WISH_CLIP_TITLES, WISH_LINES } from '../domain/chatPressure.ts';
 
 export interface ChatMessage {
   id: string;
@@ -1201,6 +1202,52 @@ export function createDareMessage(
     color: viewer.color,
     badge: viewer.badge,
     text: streamDay === 5 && kind === 'done' ? `${text} (и это в купальнике, чат) :Nosebleed:` : text,
+  };
+}
+
+/**
+ * The room spending its pressure on her: the ask, and then what the chat thinks of her answer.
+ *
+ * Same shape as `createDareMessage` on purpose — one voice pool, one badge system, one place to look
+ * when the copy has to change. The ask is the chat talking over itself, so it reuses the room's own
+ * message format rather than the system highlight: this is not an announcement, it is a crowd.
+ */
+export function createWishMessage(
+  kind: 'ask' | 'performs' | 'shy' | 'refuses' | 'clip',
+  seed = seqCounter,
+  streamDay = 1,
+  ask?: string,
+): ChatMessage {
+  const viewer = VIEWER_NICKS[(seed * 13 + 5) % VIEWER_NICKS.length]!;
+  if (kind === 'ask') {
+    return {
+      id: nextMsgId(),
+      author: viewer.name,
+      color: viewer.color,
+      badge: viewer.badge,
+      text: ask ?? WISH_LINES.performs[0],
+    };
+  }
+  if (kind === 'clip') {
+    const base = WISH_CLIP_TITLES[Math.abs(seed) % WISH_CLIP_TITLES.length]!;
+    // Day 5 gets the same joke the dare payouts get: the outfit is the punchline.
+    const title = streamDay === 5 ? `${base} (и это в купальнике, чат)` : base;
+    return {
+      id: nextMsgId(),
+      author: 'StreamBot',
+      color: '#c084fc',
+      badge: 'MOD',
+      text: title,
+      isSystemHighlight: true,
+    };
+  }
+  const pool = WISH_LINES[kind];
+  return {
+    id: nextMsgId(),
+    author: viewer.name,
+    color: viewer.color,
+    badge: viewer.badge,
+    text: pool[Math.abs(seed) % pool.length]!,
   };
 }
 

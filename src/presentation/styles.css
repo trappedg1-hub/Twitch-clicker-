@@ -122,6 +122,110 @@ body,
   }
 }
 
+/* The room's pressure: one line above the chat, three bands, no numbers. The player should read it
+   the way they read a crowd's mood, not the way they read a progress bar. */
+.chat-pressure {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  padding: 0 2px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9a6ff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  transition: color 260ms ease;
+}
+
+.chat-pressure[hidden] {
+  display: none;
+}
+
+.chat-pressure-label {
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.chat-pressure-bar {
+  position: relative;
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) inset;
+  overflow: hidden;
+}
+
+.chat-pressure-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #7b5cff, #ff4da6);
+  transition: width 140ms linear, background 300ms ease;
+}
+
+.chat-pressure.warm {
+  color: #ff9ad0;
+}
+
+.chat-pressure.warm .chat-pressure-fill {
+  background: linear-gradient(90deg, #ff4da6, #ff8a3d);
+}
+
+.chat-pressure.hot {
+  color: #ffd54f;
+}
+
+.chat-pressure.hot .chat-pressure-fill {
+  background: linear-gradient(90deg, #ff8a3d, #ffd54f);
+}
+
+.chat-pressure.hot .chat-pressure-label {
+  animation: chat-pressure-pulse 900ms ease-in-out infinite;
+}
+
+@keyframes chat-pressure-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A wish is not a dare: nobody is asking the player to do anything, the room is asking *her*. The
+   chip is amber, not pink, and it breathes faster than her own dare — this one has a clock and the
+   answer is not the player's. */
+.chat-dare.wish {
+  border-color: rgba(255, 176, 77, 0.5);
+  border-left-color: #ffb04d;
+  background: linear-gradient(160deg, rgba(52, 32, 12, 0.94), rgba(24, 16, 10, 0.92));
+  animation: chat-dare-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1), chat-dare-wish 2100ms ease-in-out infinite;
+}
+
+.chat-dare.wish .chat-dare-kicker {
+  color: #ffc46b;
+  text-shadow: 0 0 10px rgba(255, 176, 77, 0.5);
+}
+
+.chat-dare.wish .chat-dare-fill {
+  background: linear-gradient(90deg, #ff8a3d, #ffd54f);
+}
+
+@keyframes chat-dare-wish {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 rgba(255, 176, 77, 0);
+  }
+  50% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 176, 77, 0.26);
+  }
+}
+
 .chat-dare.urgent {
   border-color: rgba(255, 213, 79, 0.6);
   border-left-color: #ffd54f;
@@ -482,16 +586,19 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 26%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 26%, #000 100%);
 }
 
+/* The fade belongs to the feed, not the column: the pressure meter sits above it and has to stay
+   legible. It was on the overlay until the meter arrived, and a meter under a transparent-to-black
+   mask is a meter that disappears exactly when it starts to matter. */
 .obs-chat-feed {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 6px;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 26%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 26%, #000 100%);
 }
 
 .chat-msg {
@@ -2884,6 +2991,14 @@ body.drawer-open .obs-chat-overlay {
 
 @media (prefers-reduced-motion: reduce) {
   .finale-open-cta {
+    animation: none;
+  }
+
+  /* The meter and the wish chip still *change*, they just stop breathing at the player. Pressure is
+     information; a pulse is decoration. */
+  .chat-pressure.hot .chat-pressure-label,
+  .chat-dare.wish,
+  .chat-dare.from-her {
     animation: none;
   }
 }

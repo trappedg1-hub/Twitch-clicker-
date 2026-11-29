@@ -10,6 +10,7 @@ import {
   createUpgradeChatMessage,
   createViralClipChatMessage,
   createDareMessage,
+  createWishMessage,
   createSelfQuirkMessage,
   type QuirkLineKind,
   createZoneBurstMessage,
@@ -84,6 +85,24 @@ import {
   type DareState,
 } from '../domain/dares.ts';
 import {
+  WISHES,
+  WISH_WINDOW_MS,
+  initialPressure,
+  nextAskGapMs,
+  nextCarry,
+  nextResistance,
+  pickWish,
+  pressureDecay,
+  pressureLevel,
+  pressureReady,
+  pressureTap,
+  resolveWish,
+  wishPayoff,
+  type PressureState,
+  type WishKind,
+  type WishOutcome,
+} from '../domain/chatPressure.ts';
+import {
   dayFinaleSubs,
   getSubGoalStagesForDay,
   isDay3Unlocked,
@@ -150,6 +169,24 @@ declare global {
       setDareStreak: (n: number) => number;
       startDare: (kind: string, origin?: string) => boolean;
       dareOriginDebug: () => 'chat' | 'her';
+      pressureDebug: () => {
+        value: number;
+        carry: number;
+        resistance: number;
+        level: string;
+        wish: { kind: string; outcome: string; windowMs: number } | null;
+        last: { kind: string; outcome: string; paid: number; at: number } | null;
+        asked: number;
+        performed: number;
+        shy: number;
+        refused: number;
+        clips: number;
+        nextAskInMs: number;
+      };
+      stokePressure: (value: number) => number;
+      setBoldness: (value: number) => number;
+      setResistance: (value: number) => number;
+      askWishNow: () => boolean;
       herAfterglowDebug: () => number;
       attentionDebug: () => { hoverMs: number; picks: number; last: string | null; reason: string; error?: string };
       gazeAimDebug: () => { x: number; y: number } | null;
@@ -589,6 +626,130 @@ export async function bootstrapApp(): Promise<void> {
     }
   };
 
+  // --- chat pressure: the room works itself up, then spends it on her ---------------------------
+  //
+  // The dare above is a task the chat hands the player. This is the other half of a live room: the
+  // chat piling on until it asks *her* for something, and her answer depending on how bold she is
+  // and how much of her guard the room has already worn down. See `src/domain/chatPressure.ts` for
+  // the rules; this is only the wiring.
+  let pressure: PressureState = initialPressure(computeStats(state).boldness);
+  let wish: { kind: WishKind; startedMs: number; outcome: WishOutcome } | null = null;
+  let lastWishKind: WishKind | null = null;
+  let wishSeq = 0;
+  let nextPressureAskAtMs = performance.now() + 22000;
+  let lastWishOutcome: { kind: WishKind; outcome: WishOutcome; paid: number; at: number } | null = null;
+  /** QA reads this: the DOM evicts chat rows, so the count of answers is the only honest record. */
+  // The chat DOM evicts rows, so what actually landed is counted here instead of read back.
+  const wishSummary = { asked: 0, performed: 0, shy: 0, refused: 0, clips: 0 };
+
+  const wishLabel = (): string => 'она думает…';
+
+  const askWish = (nowMs: number): void => {
+    if (wish || dare) return;
+    wishSeq += 1;
+    const stats = computeStats(state);
+    const kind = pickWish(lastWishKind, stats.boldness, state.streamDay, Math.random);
+    lastWishKind = kind;
+    // The answer is decided now and revealed at the end of the window: the bar is suspense, not
+    // input. What the *player* controls is how often this moment arrives.
+    const outcome = resolveWish({
+      boldness: stats.boldness,
+      resistance: pressure.resistance,
+      day: state.streamDay,
+      random: Math.random,
+    });
+    const def = WISHES[kind];
+    wish = { kind, startedMs: nowMs, outcome };
+    wishSummary.asked += 1;
+    // The room spent what it had.
+    pressure = { ...pressure, value: 0 };
+    ui.setPressure(0, 'quiet');
+    ui.showDare(def.hint, wishLabel(), '', false, 'wish');
+    ui.updateDare(0, WISH_WINDOW_MS, wishLabel());
+    sfx.dareAsk();
+    stage.playLiveReaction('turn');
+    stage.playLiveTalk(1300);
+    ui.showSpeech(DARE_HEARD[Math.floor(Math.random() * DARE_HEARD.length)]!, 1300);
+    if (!announceMuted) {
+      ui.pushChatMessage(createWishMessage('ask', wishSeq + state.totalTaps, state.streamDay, def.ask));
+    }
+  };
+
+  const settleWish = (nowMs: number): void => {
+    if (!wish) return;
+    const { kind, outcome } = wish;
+    const def = WISHES[kind];
+    const payoff = wishPayoff(outcome, state.streamDay);
+    lastWishOutcome = { kind, outcome, paid: payoff.balance, at: nowMs };
+    pressure = {
+      value: 0,
+      carry: nextCarry(pressure.carry, outcome),
+      resistance: nextResistance(pressure.resistance, outcome),
+    };
+    wish = null;
+    nextPressureAskAtMs = nowMs + nextAskGapMs(outcome);
+    ui.hideDare(outcome === 'performs' ? 'Сделала' : outcome === 'shy' ? 'Почти' : 'Отказ');
+
+    if (outcome === 'performs') {
+      wishSummary.performed += 1;
+      state = {
+        ...state,
+        balance: state.balance + payoff.balance,
+        totalEarned: state.totalEarned + payoff.balance,
+        hype: Math.min(100, state.hype + payoff.hype),
+      };
+      // The wish names a beat the plates actually carry — `tests/chatPressure.test.ts` keeps a new
+      // wish from asking for one that no rig has.
+      stage.playLiveReaction(def.beat);
+      stage.rig.triggerEmotion('tease', 2400);
+      stage.playLiveTalk(1800);
+      ui.showSpeech(def.perform, 2800);
+      sfx.dareServed();
+      stage.playLiveMilestone();
+      announce(`♥ ЧАТ ДОЖАЛ: +${payoff.balance} ₽`, true, state.totalTaps);
+      if (!announceMuted) {
+        ui.pushChatMessage(createWishMessage('performs', state.totalTaps + wishSeq, state.streamDay));
+        // The clip is the point of the whole loop, so it gets its own beat half a second later.
+        window.setTimeout(() => {
+          if (announceMuted) return;
+          wishSummary.clips += 1;
+          ui.pushChatMessage(createWishMessage('clip', state.totalTaps + wishSeq, state.streamDay));
+        }, 520);
+      }
+      syncAll();
+      return;
+    }
+
+    state = { ...state, hype: Math.min(100, state.hype + payoff.hype) };
+    if (outcome === 'shy') {
+      wishSummary.shy += 1;
+      state = {
+        ...state,
+        balance: state.balance + payoff.balance,
+        totalEarned: state.totalEarned + payoff.balance,
+      };
+      stage.playLiveReaction('shy_tuck');
+      stage.rig.triggerEmotion('fluster', 2400);
+      stage.playLiveTalk(1600);
+      ui.showSpeech(def.shy, 2600);
+      sfx.quirk();
+      announce(`ЧАТ ПОЧТИ ДОЖАЛ: +${payoff.balance} ₽`, false, state.totalTaps);
+    } else {
+      // A no is content: she stays firm, the chat mocks the room, and the next fill is faster.
+      wishSummary.refused += 1;
+      stage.playLiveReaction('shake');
+      stage.rig.triggerEmotion('shy', 2000);
+      ui.showSpeech(def.refuse, 2600);
+      sfx.dareMissed();
+    }
+    if (!announceMuted) {
+      ui.pushChatMessage(
+        createWishMessage(outcome === 'shy' ? 'shy' : 'refuses', state.totalTaps + wishSeq, state.streamDay),
+      );
+    }
+    syncAll();
+  };
+
   let lastDareOutcome: { kind: string; won: boolean; reward: number; at: number; origin?: DareOrigin } | null =
     null;
   /** How many afterglow lines the chat actually got — QA reads this, the DOM evicts rows. */
@@ -679,6 +840,12 @@ export async function bootstrapApp(): Promise<void> {
       if (dare.status === 'done') settleDare(performance.now(), true);
       else if (dare.status === 'expired') settleDare(performance.now(), false);
       else if (dare !== before) ui.updateDare(dareProgressRatio(dare), dareRemainingMs(dare, performance.now()), dareLabel(dare));
+    }
+    // The room feeds on every tap, not only on the ones a dare counted. A full meter is spent on
+    // the spot: the ask has to feel like the answer to *this* tap, not to a poll that found it.
+    pressure = pressureTap(pressure, state.hype / 100);
+    if (pressureReady(pressure) && !wish && !dare && performance.now() >= nextPressureAskAtMs) {
+      askWish(performance.now());
     }
     // Sound first, before any of the bookkeeping: the click has to land on the frame the player
     // clicked, and everything below this line can allocate.
@@ -1163,6 +1330,23 @@ export async function bootstrapApp(): Promise<void> {
       serveDare(nowPerf);
     }
 
+    // --- the room's pressure: her answer clock, then the meter --------------------------------
+    if (wish) {
+      const elapsedWish = nowPerf - wish.startedMs;
+      if (elapsedWish >= WISH_WINDOW_MS) {
+        settleWish(nowPerf);
+      } else {
+        ui.updateDare(elapsedWish / WISH_WINDOW_MS, WISH_WINDOW_MS - elapsedWish, wishLabel());
+      }
+    } else {
+      pressure = pressureDecay(pressure, elapsed);
+      ui.setPressure(pressure.value, pressureLevel(pressure));
+      // The chat does not interrupt a dare or a celebration with an ask of its own.
+      const quietMoment =
+        !dare && !isQa && nowPerf >= nextPressureAskAtMs && nowPerf - lastCelebrationMs > 5000;
+      if (quietMoment && pressureReady(pressure)) askWish(nowPerf);
+    }
+
     // Nobody tapped for ~11s -> she notices the silence. Otherwise she still reacts to the live
     // numbers every ~19s: how close the next Sub Goal is, the hype bar, the mic tier, the crowd.
     const idleFor = nowPerf - lastPlayerInteractionMs;
@@ -1566,6 +1750,45 @@ export async function bootstrapApp(): Promise<void> {
         return true;
       },
       dareOriginDebug: () => dareOrigin,
+      pressureDebug: () => ({
+        value: Number(pressure.value.toFixed(3)),
+        carry: Number(pressure.carry.toFixed(3)),
+        resistance: Number(pressure.resistance.toFixed(3)),
+        level: pressureLevel(pressure),
+        wish: wish ? { kind: wish.kind, outcome: wish.outcome, windowMs: WISH_WINDOW_MS } : null,
+        last: lastWishOutcome,
+        asked: wishSummary.asked,
+        performed: wishSummary.performed,
+        shy: wishSummary.shy,
+        refused: wishSummary.refused,
+        clips: wishSummary.clips,
+        nextAskInMs: Math.max(0, Math.round(nextPressureAskAtMs - performance.now())),
+      }),
+      // QA cannot tap thirty times through a real pointer and then wait four seconds for a verdict
+      // in every scenario, so the meter and her guard are both writable from the outside.
+      stokePressure: (value: number) => {
+        const v = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
+        pressure = { ...pressure, value: v };
+        ui.setPressure(v, pressureLevel(pressure));
+        return pressure.value;
+      },
+      // The wish loop is decided by boldness, which normally takes a whole evening of tapping to
+      // move. QA needs to stand in the middle of that arc without playing it.
+      setBoldness: (value: number) => {
+        const v = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+        state = { ...state, boldness: v };
+        stage.rig.setBoldness(computeStats(state).boldness);
+        return computeStats(state).boldness;
+      },
+      setResistance: (value: number) => {
+        const v = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : 0;
+        pressure = { ...pressure, resistance: v };
+        return pressure.resistance;
+      },
+      askWishNow: () => {
+        askWish(performance.now());
+        return wish !== null;
+      },
       herAfterglowDebug: () => herAfterglowPushes,
       attentionDebug: () => stage.attentionDebug,
       gazeAimDebug: () => stage.gazeAimDebug,

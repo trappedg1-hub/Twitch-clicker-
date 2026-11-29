@@ -158,6 +158,14 @@
 
         <!-- Borderless Airy OBS Transparent Chat (no boxes, with custom Twitch emotes!) -->
         <aside class="obs-chat-overlay" aria-label="Чат на экране стрима">
+          <!-- How riled the room is. It sits above the feed and outside its fade: a meter that fades
+               out at the top is a meter nobody reads. -->
+          <div id="chat-pressure" class="chat-pressure" hidden aria-hidden="true">
+            <span class="chat-pressure-label">давление</span>
+            <div class="chat-pressure-bar">
+              <div id="chat-pressure-fill" class="chat-pressure-fill"></div>
+            </div>
+          </div>
           <div id="chat-messages" class="obs-chat-feed"></div>
         </aside>
 

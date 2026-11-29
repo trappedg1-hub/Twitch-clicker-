@@ -90,6 +90,12 @@ export class UiController {
 
   private readonly dareStreakEl = document.getElementById('chat-dare-streak');
   private readonly dareKickerEl = document.querySelector<HTMLElement>('.chat-dare-kicker');
+  // The room's mood, above the chat feed. Optional like the dare chip: an older build of the markup
+  // simply has no meter and nothing throws.
+  private readonly pressureEl = document.getElementById('chat-pressure') as HTMLElement | null;
+  private readonly pressureFillEl = document.getElementById('chat-pressure-fill') as HTMLElement | null;
+  /** Last written ratio, so the frame loop does not touch the DOM sixty times a second for nothing. */
+  private lastPressurePct = -1;
   /** Wall clock until which ordinary speech lines are ignored (a payout or a milestone is up). */
   private speechLockUntil = 0;
   private readonly speechSubEl = document.getElementById('speech-subtitle')!;
@@ -775,14 +781,56 @@ export class UiController {
     }
   }
 
-  /** A dare just arrived from the chat. */
-  public showDare(hint: string, label: string, streakLabel = '', fromHer = false): void {
+  /**
+   * The chat's pressure, 0..1, as a line above the feed.
+   *
+   * Hidden below two percent instead of sitting there empty: an always-on meter with nothing in it
+   * teaches the player to ignore the place where the interesting thing will appear.
+   */
+  public setPressure(ratio: number, level: 'quiet' | 'warm' | 'hot'): void {
+    if (!this.pressureEl) return;
+    const clamped = Number.isFinite(ratio) ? Math.max(0, Math.min(0.999, ratio)) : 0;
+    if (clamped < 0.02) {
+      if (!this.pressureEl.hidden) {
+        this.pressureEl.hidden = true;
+        this.lastPressurePct = -1;
+      }
+      return;
+    }
+    if (this.pressureEl.hidden) this.pressureEl.hidden = false;
+    this.pressureEl.classList.toggle('warm', level === 'warm');
+    this.pressureEl.classList.toggle('hot', level === 'hot');
+    const pct = Math.round(clamped * 100);
+    if (pct !== this.lastPressurePct) {
+      this.lastPressurePct = pct;
+      if (this.pressureFillEl) this.pressureFillEl.style.width = `${pct}%`;
+    }
+  }
+
+  /**
+   * A dare just arrived from the chat — or the room spent its pressure on a wish.
+   *
+   * The two share one chip because they share one slot and one clock: a second panel over the
+   * heroine's face would cost more than it explains. What changes is the kicker, the colour and who
+   * is being asked, which is exactly what the player needs to know.
+   */
+  public showDare(
+    hint: string,
+    label: string,
+    streakLabel = '',
+    fromHer = false,
+    mode: 'dare' | 'wish' = 'dare',
+  ): void {
     if (!this.dareEl) return;
+    this.dareEl.classList.toggle('wish', mode === 'wish');
     // Who is asking changes the whole chip. The chat's dare is pink and public; hers is warmer,
     // quieter and addressed to one person, and the kicker is the only thing that has to change for
     // the player to feel the difference.
-    this.dareEl.classList.toggle('from-her', fromHer);
-    if (this.dareKickerEl) this.dareKickerEl.textContent = fromHer ? 'МИЯ ПРОСИТ' : 'ЧАТ ПРОСИТ';
+    this.dareEl.classList.toggle('from-her', fromHer && mode === 'dare');
+    if (this.dareKickerEl) {
+      this.dareKickerEl.textContent =
+        mode === 'wish' ? 'ЧАТ ДАВИТ' : fromHer ? 'МИЯ ПРОСИТ' : 'ЧАТ ПРОСИТ';
+    }
     // The streak is the reason to say yes to the second dare, so it belongs on the chip and not
     // only in the payout line the player reads after the fact.
     if (this.dareStreakEl) {
