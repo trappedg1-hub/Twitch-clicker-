@@ -54,6 +54,74 @@ export const CAMERA = {
   milestonePunch: 0.0090,
 } as const;
 
+/**
+ * A *sustained* push: the operator leaning in, holding, and coming back.
+ *
+ * The punch above is an impulse — it starts at its loudest and is gone in a second, which is right
+ * for a tap or a donation: those are things that *happen* to the frame. A close-up is not a hit, it
+ * is a decision: someone in the room decided the moment deserves a tighter frame, held it while the
+ * moment lasted, and then let go. An impulse cannot say that, because its shape is the same at the
+ * start and the end.
+ *
+ * So this is an envelope with three parts. Attack, so the push is a lean rather than a cut; hold, so
+ * the frame is allowed to *stay* on the thing that just happened; release, which is slower than the
+ * attack — a camera operator lets go more carefully than they grab. Nothing here knows about time
+ * except through `emphasisEnvelope`, so the shapes are testable without a renderer.
+ */
+export const CAMERA_EMPHASIS = {
+  /** The close-up when the room gets what it asked for: the widest lean in the game. */
+  closeUp: { depth: 0.016, attack: 0.45, hold: 0.7, release: 1.15 },
+  /**
+   * She half-agreed. The camera starts to lean in and thinks better of it: less than two thirds of
+   * the close-up's depth, no hold at all, and it is over in under a second. The moment nearly
+   * happened, and the frame says so — that is the joke, and it is the reason the full close-up lands
+   * so hard when it does come.
+   */
+  halfAgreed: { depth: 0.01, attack: 0.34, hold: 0, release: 0.45 },
+  /**
+   * The ask itself: a very slow lean across the whole window, released as she answers. Nobody is
+   * close yet, which is exactly the tension the pressure loop is spending three seconds on.
+   */
+  asking: { depth: 0.007, attack: 2.5, hold: 0.2, release: 0.55 },
+} as const;
+
+export interface EmphasisShape {
+  /** Fraction of the fitted scale, same units as `CameraPose.zoom`. */
+  depth: number;
+  attack: number;
+  hold: number;
+  release: number;
+}
+
+const smoothstep = (t: number): number => {
+  const c = clamp(t, 0, 1);
+  return c * c * (3 - 2 * c);
+};
+
+/** Total length of the lean, in seconds. */
+export function emphasisDuration(shape: EmphasisShape): number {
+  const a = Math.max(0, Number.isFinite(shape.attack) ? shape.attack : 0);
+  const h = Math.max(0, Number.isFinite(shape.hold) ? shape.hold : 0);
+  const r = Math.max(0, Number.isFinite(shape.release) ? shape.release : 0);
+  return a + h + r;
+}
+
+/**
+ * The lean's value, 0..1, at `ageSec` after it started. Never negative, never above one, and zero
+ * outside its own life — a stale emphasis must not be able to pin the frame in a close-up.
+ */
+export function emphasisEnvelope(ageSec: number, shape: EmphasisShape): number {
+  const total = emphasisDuration(shape);
+  if (!(total > 0) || !Number.isFinite(ageSec) || ageSec <= 0 || ageSec >= total) return 0;
+  const attack = Math.max(0, shape.attack);
+  const hold = Math.max(0, shape.hold);
+  if (ageSec < attack) return smoothstep(attack > 0 ? ageSec / attack : 1);
+  if (ageSec < attack + hold) return 1;
+  const releaseAt = attack + hold;
+  const release = Math.max(0.0001, shape.release);
+  return 1 - smoothstep((ageSec - releaseAt) / release);
+}
+
 export interface CameraPose {
   /** Virtual pixels, added to the fitted position. */
   x: number;

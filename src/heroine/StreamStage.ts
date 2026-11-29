@@ -29,7 +29,16 @@ import { BlushLayer } from './blushLayer.ts';
 import { HEAT } from './blush.ts';
 import { aimFromPointer, holdAtCamera } from './gaze.ts';
 import { askChatGlance, chatGlanceActive, CHAT_GLANCE_MS, IDLE_CHAT_GLANCE, type ChatGlanceState } from './chatGlance.ts';
-import { CAMERA, cameraPose, punchAdd, punchDecay, type CameraPose } from './camera.ts';
+import {
+  CAMERA,
+  cameraPose,
+  emphasisDuration,
+  emphasisEnvelope,
+  punchAdd,
+  punchDecay,
+  type CameraPose,
+  type EmphasisShape,
+} from './camera.ts';
 
 /** Where the chat column is, in the gaze module's normalised space: right, a little below level. */
 const CHAT_AIM = { x: 0.62, y: 0.18 } as const;
@@ -108,6 +117,9 @@ export class StreamStage {
    */
   private camT = 0;
   private camPunch = 0;
+  /** The running lean (a close-up), and how much of it is on the frame right now. */
+  private camEmphasis: { shape: EmphasisShape; t0: number } | null = null;
+  private camEmphasisValue = 0;
   private camPose: CameraPose = { x: 0, y: 0, zoom: 0 };
   private camViewW = 0;
   private camViewH = 0;
@@ -122,9 +134,18 @@ export class StreamStage {
 
   public async mount(hostEl: HTMLElement): Promise<void> {
     this.app = new Application();
-    // Read once: a player who asked for reduced motion gets a still frame, not a slower drift.
+    // A player who asked for reduced motion gets a still frame, not a slower drift — and gets it the
+    // moment they ask, including mid-stream when the OS setting flips. It used to be read once at
+    // mount, which meant the promise was only kept for whoever had it on *before* opening the tab.
     try {
-      this.reducedMotion = typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const query = typeof window !== 'undefined' ? window.matchMedia?.('(prefers-reduced-motion: reduce)') : null;
+      this.reducedMotion = !!query?.matches;
+      query?.addEventListener?.('change', (event) => {
+        this.reducedMotion = event.matches;
+        // A frame that was started mid-lean must not stay leaned: the pose is recomputed next frame
+        // from whatever the setting says now.
+        if (event.matches) this.camEmphasisValue = 0;
+      });
     } catch {
       this.reducedMotion = false;
     }
@@ -1023,7 +1044,9 @@ export class StreamStage {
     const w = this.camViewW;
     const h = this.camViewH;
     if (w <= 0 || h <= 0) return;
-    const pose = cameraPose(this.camT, this.camPunch, this.reducedMotion);
+    // The lean joins the punch in the same channel, and the pose clamps the sum: the cap on how far
+    // the frame may ever be pushed is the one rule both a hit and a close-up obey.
+    const pose = cameraPose(this.camT, this.camPunch + this.camEmphasisValue, this.reducedMotion);
     this.camPose = pose;
     const scale = this.fitScaleFor(w, h) * (1 + pose.zoom);
     const drawerShift = this.drawerOpen && w > 820 ? -42 : 0;
@@ -1058,9 +1081,53 @@ export class StreamStage {
     this.camPunch = punchAdd(this.camPunch, amount);
   }
 
+  /**
+   * The other kind of camera move: a real lean in, held, then released.
+   *
+   * One at a time. A second emphasis replaces the first rather than stacking, because two operators
+   * pushing one tripod is how a frame ends up in the wrong place — and the values are all small, so
+   * a replacement reads as a change of mind, not a jump.
+   */
+  public emphasiseCamera(shape: EmphasisShape): void {
+    // Wall clock, not the stage's own `camT`: the lean is a beat in the scene, and a scene beat that
+    // stretches on a slow phone is a different shot. `camT` is a smoothed frame sum and is clamped
+    // per frame (a stalled tab must not teleport the drift); 2.3 seconds of close-up must be 2.3
+    // seconds of close-up on a sixty-frame phone and on a seven-frame one alike.
+    this.camEmphasis = { shape, t0: performance.now() };
+    this.camEmphasisValue = 0;
+  }
+
+  /** How much of the current lean is on the frame right now, in zoom units. */
+  public get cameraEmphasisValue(): number {
+    return this.camEmphasisValue;
+  }
+
   /** QA: where the camera is right now, and how much of the push is still ringing. */
-  public getCameraDebug(): { x: number; y: number; zoom: number; punch: number; t: number; reduced: boolean } {
-    return { x: this.camPose.x, y: this.camPose.y, zoom: this.camPose.zoom, punch: this.camPunch, t: this.camT, reduced: this.reducedMotion };
+  public getCameraDebug(): {
+    x: number;
+    y: number;
+    zoom: number;
+    punch: number;
+    emphasis: number;
+    t: number;
+    reduced: boolean;
+  } {
+    // Computed fresh rather than read back from the last frame: on a device slow enough to drop the
+    // whole 2.3-second lean between two frames, a frame-latched value would report zero for a shot
+    // the player did see — and QA has to be able to tell those two cases apart.
+    const emphasis = this.camEmphasis
+      ? this.camEmphasis.shape.depth *
+        emphasisEnvelope((performance.now() - this.camEmphasis.t0) / 1000, this.camEmphasis.shape)
+      : 0;
+    return {
+      x: this.camPose.x,
+      y: this.camPose.y,
+      zoom: this.camPose.zoom,
+      punch: this.camPunch,
+      emphasis,
+      t: this.camT,
+      reduced: this.reducedMotion,
+    };
   }
 
   public spawnTapBurst(
@@ -1178,6 +1245,19 @@ export class StreamStage {
     // and never accumulates.
     this.camT += dt;
     this.camPunch = punchDecay(this.camPunch, dt);
+    // The lean, if one is running. It is a function of its own age, so a stalled tab cannot leave
+    // the frame stuck inside it: the next frame recomputes and either finishes it or clears it.
+    if (this.camEmphasis) {
+      const age = (performance.now() - this.camEmphasis.t0) / 1000;
+      if (age >= emphasisDuration(this.camEmphasis.shape)) {
+        this.camEmphasis = null;
+        this.camEmphasisValue = 0;
+      } else {
+        this.camEmphasisValue = this.camEmphasis.shape.depth * emphasisEnvelope(age, this.camEmphasis.shape);
+      }
+    } else if (this.camEmphasisValue !== 0) {
+      this.camEmphasisValue = 0;
+    }
     this.applyCamera();
     const nowMs = performance.now();
     // Blush: the one hot channel the rigged plates were missing, driven by the numbers the game

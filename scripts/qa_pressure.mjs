@@ -120,16 +120,38 @@ if (!asked.hidden) {
 } else {
   problems.push('a full meter did not turn into an ask');
 }
-await page.screenshot({ path: `${SHOTS}/ask.png` });
 
-// 3. The window ends in an answer.
-await page.waitForTimeout(3600);
-const performed = await page.evaluate(() => ({
-  debug: window.__qaScene.pressureDebug(),
-  balance: window.__qaScene.getState().balance,
-  speech: document.getElementById('speech-text')?.textContent ?? '',
-  chip: document.getElementById('chat-dare')?.hidden,
-}));
+// The answer is a clock away, so it is sampled rather than waited for: the close-up is 2.3 seconds
+// and a single read after the fact would catch the frame back at rest and prove nothing. Sampling
+// starts here, not after a screenshot — a screenshot of this stage takes seconds on a software
+// renderer, which is longer than the whole beat.
+const performed = await page.evaluate(async () => {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let peakEmphasis = 0;
+  // 45 x 100 ms covers the 3.4 s window and the lean that follows it.
+  for (let i = 0; i < 45; i += 1) {
+    peakEmphasis = Math.max(peakEmphasis, window.__qaScene.cameraDebug().emphasis);
+    await sleep(100);
+  }
+  const settled = await (async () => {
+    await sleep(1600);
+    return window.__qaScene.cameraDebug();
+  })();
+  return {
+    debug: window.__qaScene.pressureDebug(),
+    balance: window.__qaScene.getState().balance,
+    speech: document.getElementById('speech-text')?.textContent ?? '',
+    chip: document.getElementById('chat-dare')?.hidden,
+    peakEmphasis,
+    cam: settled,
+    heat: window.__sfx.debugState().heat,
+    hype: window.__qaScene.getState().hype,
+  };
+});
+// A close-up is 1.6 % of the fitted scale at its peak, and it must actually be reached.
+if (!(performed.peakEmphasis > 0.012)) {
+  problems.push(`the performance got no close-up (peak emphasis ${performed.peakEmphasis.toFixed(4)})`);
+}
 if (performed.debug.last?.outcome !== 'performs') {
   problems.push(`the strong answer was "${performed.debug.last?.outcome}" instead of performs`);
 }
@@ -138,10 +160,19 @@ if (performed.debug.wish !== null) problems.push('the ask never closed');
 if (performed.chip !== true) problems.push('the chip stayed on screen after the answer');
 if (performed.debug.value > 0.05) problems.push(`the room did not spend its pressure (${performed.debug.value})`);
 if (!(performed.balance > bankBefore)) problems.push('a performance paid nothing');
+// And it has to let go: the answer is a moment, not a new framing.
+if (performed.cam.emphasis > 0.0005) {
+  problems.push(`the camera stayed in the close-up (${performed.cam.emphasis.toFixed(4)})`);
+}
+// Heat reaches the room's breath: the mix reads the same hype the HUD does.
+if (Math.abs(performed.heat - performed.hype / 100) > 0.02) {
+  problems.push(`the room is at heat ${performed.heat} while the stream is at ${performed.hype}`);
+}
+await page.screenshot({ path: `${SHOTS}/after.png` });
+
 // The clip is the point of the loop: it lands half a second after the answer. Counted in the app,
 // not read off the DOM — the chat evicts rows, and a row that was pushed and then evicted is still a
 // clip the player saw.
-await page.waitForTimeout(900);
 const clips = (await page.evaluate(() => window.__qaScene.pressureDebug())).clips;
 if (!(clips > 0)) problems.push('a performance did not get its clip line');
 
@@ -165,14 +196,28 @@ if (refused.debug.last?.outcome !== 'refuses') {
 if (refused.speech.trim().length < 10) problems.push('she refused and said nothing');
 if (!(refused.debug.carry > 0)) problems.push('a refusal did not make the room angrier');
 
+// 5. A player who asked for no motion is not leaned at. The lean still *runs* — the game keeps its
+// own clock — but the pose is a still frame, which is a promise rather than a preference.
+await page.emulateMedia({ reducedMotion: 'reduce' });
+await page.evaluate(() => {
+  window.__qaScene.setBoldness(92);
+  window.__qaScene.setResistance(0.02);
+  window.__qaScene.askWishNow();
+});
+await page.waitForTimeout(4200);
+const reduced = await page.evaluate(() => window.__qaScene.cameraDebug());
+if (reduced.reduced !== true) problems.push('reduced motion was not picked up by the camera');
+if (reduced.zoom !== 0 || reduced.x !== 0 || reduced.y !== 0) {
+  problems.push(`the frame moved for a player who asked it not to (${reduced.zoom})`);
+}
+await page.emulateMedia({ reducedMotion: 'no-preference' });
+
 const summary = await readMeter();
 console.log(
   `meter  full → chip "${asked.kicker}" on ${asked.hint ? '…' : 'nothing'}  ` +
     `answers performed ${summary.debug.performed} shy ${summary.debug.shy} refused ${summary.debug.refused} ` +
     `of ${summary.debug.asked}  balance ${bankBefore} → ${performed.balance}`,
 );
-await page.screenshot({ path: `${SHOTS}/after.png` });
-
 await context.close();
 await browser.close();
 

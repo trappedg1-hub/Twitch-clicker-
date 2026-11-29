@@ -6,6 +6,7 @@ import {
   DUCK_DEPTH,
   ROOM_BREATH_PERIOD_SEC,
   breathCycle,
+  breathHeatScale,
   DUCK_RECOVER_MS,
   bedGain,
   breathAt,
@@ -192,4 +193,20 @@ test('the mix stays under the game, which is the only way ambience survives', ()
     assert.ok(mix.bed > mix.breath && mix.breath > mix.hum, `day ${day}: wrong order of parts`);
     assert.ok(mix.creak > mix.bed, 'the creak has to be an event, not more floor');
   }
+});
+
+test('heat reaches the ear through her breath and nothing else', () => {
+  // The room at rest has a budget (the test above). Heat is a multiplier on the one layer that is a
+  // body, so a hot stream is audible as her breathing harder, not as everything getting louder.
+  assert.equal(breathHeatScale(0), 1);
+  assert.equal(breathHeatScale(1), 1.45);
+  assert.ok(breathHeatScale(0.5) > 1 && breathHeatScale(0.5) < 1.45);
+  // Monotone, clamped, and safe with a broken number: an overheating game must not blow the mix.
+  for (const heat of [-1, 0, 0.2, 0.5, 0.8, 1, 4, Number.NaN]) {
+    const scale = breathHeatScale(heat);
+    assert.ok(Number.isFinite(scale) && scale >= 1 && scale <= 1.45, `heat ${heat} → ${scale}`);
+  }
+  // The budget still holds at full heat: a breath peak of a fifth of a tap, not a crowd.
+  const mix = roomMix(1);
+  assert.ok(mix.breath * breathHeatScale(1) < 0.125);
 });

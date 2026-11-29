@@ -17,6 +17,7 @@
 
 import {
   breathCycle,
+  breathHeatScale,
   breathPhase,
   duckGain,
   DUCK_DEPTH,
@@ -64,6 +65,8 @@ export class Sfx {
   private enabled: boolean;
   /** The ambience. Built on the first gesture with the rest of the graph, never before. */
   private room: RoomGraph | null = null;
+  /** 0..1, the stream's hype. Warms the breath and nothing else — see `breathHeatScale`. */
+  private heat = 0;
 
   public constructor() {
     let stored: string | null = null;
@@ -107,6 +110,7 @@ export class Sfx {
     breaths: number;
     duck: number;
     period: number;
+    heat: number;
   } {
     const room = this.roomDebug();
     return {
@@ -119,6 +123,7 @@ export class Sfx {
       breaths: room.breaths,
       duck: room.duck,
       period: room.period,
+      heat: Number(this.heat.toFixed(3)),
     };
   }
 
@@ -197,6 +202,11 @@ export class Sfx {
     } catch {
       return false;
     }
+  }
+
+  /** The stream is getting hot. Only her breath answers, and only by a little. */
+  public setHeat(heat: number): void {
+    this.heat = Number.isFinite(heat) ? Math.max(0, Math.min(1, heat)) : 0;
   }
 
   /** The night gets later; the room gets quieter. Called whenever the day changes. */
@@ -411,7 +421,7 @@ export class Sfx {
     const samples = breathCycle(steps);
     for (let i = 0; i < steps; i += 1) {
       const sample = samples[i]!;
-      curve[i] = sample.level * room.mix.breath;
+      curve[i] = sample.level * room.mix.breath * breathHeatScale(this.heat);
       // Inhale is through the nose: duller. Exhale opens up. 120 Hz of travel is enough to hear it.
       filterCurve[i] = sample.filter;
     }
@@ -626,6 +636,36 @@ export class Sfx {
     const now = ctx.currentTime;
     this.tone(ctx, { at: now, freq: 440, dur: 0.12, gain: 0.09, type: 'sine' });
     this.tone(ctx, { at: now + 0.12, freq: 392, dur: 0.22, gain: 0.075, type: 'sine' });
+  }
+
+  /**
+   * The three seconds in which the room waits for her answer.
+   *
+   * Not a sting — a pulse. Two low thumps about a second apart, felt more than heard, sitting under
+   * her breath: the sound of a room holding still. It is the only cue in the game that means
+   * "something is being decided", and it costs two sine waves.
+   *
+   * Deliberately not a heartbeat sample and not a drum: at 62 Hz with a slow attack it reads as the
+   * room's own pressure, and a player who does not notice it still feels that the window is timed.
+   */
+  public anticipation(ms = 3400): void {
+    const ctx = this.ensure();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const span = Math.max(600, Math.min(6000, ms)) / 1000;
+    const beats = [0, 0.42, 1.05, 1.5].map((t) => Math.min(span - 0.2, t));
+    for (const offset of beats) {
+      if (offset < 0) continue;
+      this.tone(ctx, {
+        at: now + offset,
+        freq: 62,
+        to: 54,
+        dur: 0.26,
+        gain: 0.055,
+        attack: 0.05,
+        type: 'sine',
+      });
+    }
   }
 
   /**

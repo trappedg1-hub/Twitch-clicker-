@@ -117,6 +117,7 @@ import {
 } from '../domain/subGoals.ts';
 import { debugGotoDayStage, debugMaxOutShop, debugSetBars, finaleSubsForDay } from '../domain/debug.ts';
 import { getMicTier } from '../domain/upgrades.ts';
+import { CAMERA_EMPHASIS } from '../heroine/camera.ts';
 import type {
   BottomTabId,
   ChallengeId,
@@ -163,7 +164,15 @@ declare global {
       lastTapDebug: () => { zone: string; beat: string; streak: number; available: number } | null;
       hoverDebug: () => { zone: string | null; since: number };
       blushDebug: () => { level: number; heat: number; at: { x: number; y: number } | null };
-      cameraDebug: () => { x: number; y: number; zoom: number; punch: number; t: number; reduced: boolean };
+      cameraDebug: () => {
+        x: number;
+        y: number;
+        zoom: number;
+        punch: number;
+        emphasis: number;
+        t: number;
+        reduced: boolean;
+      };
       dareDebug: () => { kind: string; status: string; progress: number; target: number } | null;
       lastDareDebug: () => { kind: string; won: boolean; reward: number; at: number } | null;
       setDareStreak: (n: number) => number;
@@ -667,6 +676,10 @@ export async function bootstrapApp(): Promise<void> {
     ui.showDare(def.hint, wishLabel(), '', false, 'wish');
     ui.updateDare(0, WISH_WINDOW_MS, wishLabel());
     sfx.dareAsk();
+    sfx.anticipation(WISH_WINDOW_MS);
+    // The camera leans in for the length of the window and lets go as she answers. It is the only
+    // hint that something is being decided: the chip says what, the frame says *she is thinking*.
+    stage.emphasiseCamera(CAMERA_EMPHASIS.asking);
     stage.playLiveReaction('turn');
     stage.playLiveTalk(1300);
     ui.showSpeech(DARE_HEARD[Math.floor(Math.random() * DARE_HEARD.length)]!, 1300);
@@ -700,6 +713,9 @@ export async function bootstrapApp(): Promise<void> {
       };
       // The wish names a beat the plates actually carry — `tests/chatPressure.test.ts` keeps a new
       // wish from asking for one that no rig has.
+      // The payoff of the whole loop, in the frame: this is the one moment the game is allowed a
+      // proper close-up, and it is why the pressure meter was worth feeding.
+      stage.emphasiseCamera(CAMERA_EMPHASIS.closeUp);
       stage.playLiveReaction(def.beat);
       stage.rig.triggerEmotion('tease', 2400);
       stage.playLiveTalk(1800);
@@ -728,6 +744,8 @@ export async function bootstrapApp(): Promise<void> {
         balance: state.balance + payoff.balance,
         totalEarned: state.totalEarned + payoff.balance,
       };
+      // She almost did it, and so does the camera: a lean that retreats faster than it went in.
+      stage.emphasiseCamera(CAMERA_EMPHASIS.halfAgreed);
       stage.playLiveReaction('shy_tuck');
       stage.rig.triggerEmotion('fluster', 2400);
       stage.playLiveTalk(1600);
@@ -1340,6 +1358,7 @@ export async function bootstrapApp(): Promise<void> {
       }
     } else {
       pressure = pressureDecay(pressure, elapsed);
+      sfx.setHeat(state.hype / 100);
       ui.setPressure(pressure.value, pressureLevel(pressure));
       // The chat does not interrupt a dare or a celebration with an ask of its own.
       const quietMoment =

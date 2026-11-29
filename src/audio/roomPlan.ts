@@ -16,6 +16,19 @@ export { BREATH_PERIOD_SEC, breathPhase };
 export const ROOM_BREATH_PERIOD_SEC = 4;
 
 /**
+ * Heat in the ear.
+ *
+ * The mix above is the room at rest, and it has to stay under the game (that budget is a test). Heat
+ * is a *multiplier on her breath only* — the one layer that is a body rather than a room — so a hot
+ * stream is audible as her breathing harder, not as everything getting louder. At full hype the
+ * breath is 45 % louder, which is still a fifth of a tap and still under the budget.
+ */
+export function breathHeatScale(heat: number): number {
+  const h = Number.isFinite(heat) ? Math.max(0, Math.min(1, heat)) : 0;
+  return 1 + h * 0.45;
+}
+
+/**
  * The room, decided without a speaker.
  *
  * `sfx.ts` can make a click; what it cannot do is make the player believe a person is sitting two
