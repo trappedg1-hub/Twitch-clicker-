@@ -162,5 +162,14 @@ export interface CostumeDefinition {
   readonly flags: Readonly<Partial<Wardrobe>>;
   /** Five rows, stage 0..4. Days whose ladder is shorter alias their last plate in row 4. */
   readonly rows: readonly CostumeRow[];
+  /**
+   * Guaranteed-correct reactions per stage: the lines used when every pool the NPC wanted contradicts the plate.
+   *
+   * They live on the costume and not in the guard because they are WRITING about this outfit, not rules about it —
+   * and because a costume that does not carry them would silently borrow another day's fallback, which is how a
+   * bikini day ends up apologising for a hoodie. `tests/costumeSlots.test.ts` checks every line here against the
+   * plate it is attached to.
+   */
+  readonly safeLines: readonly (readonly string[])[];
   readonly guards: CostumeGuards;
 }

@@ -33,21 +33,37 @@ function unescapeLiteral(raw: string): string {
 }
 
 /**
- * `src/domain/costume/` is skipped on purpose: it holds the guard and the metadata about the outfit — slot labels,
- * vocabulary lists, the reason strings — but no line Miya ever says. Its Cyrillic is a description of a garment,
- * not a sentence about one, and feeding it to the corpus would freeze verdicts about dictionary words.
+ * Exactly one directory is skipped, and only at its top level.
+ *
+ * `src/domain/costume/` holds the ENGINE and the metadata about the outfit — slot labels, vocabulary lists, the
+ * rejection messages — but none of the lines Miya says. Its Cyrillic is a description of a garment, not a sentence
+ * about one, and feeding it to the corpus would freeze verdicts about dictionary words.
+ *
+ * `src/domain/costume/costumes/` is walked, because each file there carries the costume's fallback lines, which are
+ * absolutely copy — the one thing she can always say. Excluding the whole tree was a real gap in the net: it was
+ * found by the test that checks every fallback line against its own plate.
  */
-const SKIP_DIRS = [join(SRC, 'domain', 'costume')];
+const METADATA_DIR = join(SRC, 'domain', 'costume');
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     const full = join(dir, entry.name);
-    if (SKIP_DIRS.includes(full)) continue;
+    if (entry.isDirectory()) {
+      // Only the engine's top level is skipped; its subdirectories (`costumes/`) are copy.
+      if (full === METADATA_DIR) {
+        for (const sub of readdirSync(full, { withFileTypes: true })) {
+          if (sub.isDirectory()) walk(join(full, sub.name), out);
+          else if (sub.name.endsWith('.ts') && sub.name.startsWith('costume')) continue;
+        }
+        continue;
+      }
+      walk(full, out);
+      continue;
+    }
     // `scripts/wardrobe_parity.mjs` drops a copy of an older `wardrobe.ts` next to the current one to compare them;
     // that scratch file must never become part of the corpus it is being compared over.
     if (entry.name.startsWith('_parity_') || entry.name.startsWith('_old_')) continue;
-    if (entry.isDirectory()) walk(full, out);
-    else if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) out.push(full);
+    if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) out.push(full);
   }
   return out;
 }

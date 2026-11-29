@@ -16,7 +16,7 @@ import test from "node:test";
 
 import { COSTUMES, costumeFor } from "../src/domain/costume/costumes.ts";
 import { compileCostume, compileRow, slotsOf } from "../src/domain/costume/compile.ts";
-import { createGuard } from "../src/domain/costume/guard.ts";
+import { contradictsWardrobe, createGuard } from "../src/domain/costume/guard.ts";
 import { COSTUME_SLOTS, SLOT_ORDER } from "../src/domain/costume/slots.ts";
 import type { CostumeDefinition } from "../src/domain/costume/types.ts";
 import { WARDROBES } from "../src/domain/costume/wardrobes.ts";
@@ -91,6 +91,14 @@ const LATEX_COSTUME: CostumeDefinition = {
     { stage: 3, slots: { outer: "off", top: "bodysuit", legwear: "bare", straps: "none", torso: "bare" } },
     { stage: 4, slots: { outer: "off", top: "bodysuit", legwear: "bare", straps: "none", torso: "bare" } },
   ],
+  // A costume carries its own fallback lines; the test below checks each one against the plate it is attached to.
+  safeLines: [
+    ["Латекс блестит, и я делаю вид, что не замечаю, куда вы смотрите~"],
+    ["Латекс блестит, и я делаю вид, что не замечаю, куда вы смотрите~"],
+    ["Латекс блестит, и я делаю вид, что не замечаю, куда вы смотрите~"],
+    ["Латекс блестит, и я делаю вид, что не замечаю, куда вы смотрите~"],
+    ["Латекс блестит, и я делаю вид, что не замечаю, куда вы смотрите~"],
+  ],
   guards: {
     after: [(line) => (/хлопок|вязан|трикотаж/i.test(line) ? "the latex evening has no cotton in it" : null)],
   },
@@ -132,6 +140,22 @@ test('a seventh costume is data: it compiles, it is guarded, and the engine does
   // The rule list is the costume's rules around the shared ones, which is the whole engine contract.
   const rules = withLatex.rulesFor(rows[0]!);
   assert.ok(rules.length > shipped.rulesFor(rows[0]!).length);
+});
+
+test('every costume carries fallback lines, and every fallback line is true for its own plate', () => {
+  // The fallback is the one line the game can always say. If a costume forgets it, the day borrows another day's
+  // apology — a bikini night apologising for a hoodie. If a fallback line contradicts its own plate, the guard would
+  // drop the only line that was supposed to be undroppable.
+  for (const def of COSTUMES) {
+    assert.equal(def.safeLines.length, 5, `${def.key}: five stages of fallback lines`);
+    def.safeLines.forEach((pool, stage) => {
+      assert.ok(pool.length >= 2, `${def.key} stage ${stage}: fewer than two fallback lines`);
+      for (const line of pool) {
+        const w = compileRow(def, def.rows[stage]!);
+        assert.equal(contradictsWardrobe(line, w), null, `${def.key} stage ${stage}: fallback contradicts the plate — «${line}»`);
+      }
+    });
+  }
 });
 
 test('a costume row that names a state nobody declared fails at compile, not on screen', () => {

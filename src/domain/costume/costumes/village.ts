@@ -22,7 +22,7 @@ export const villageRule: CostumeGuard = (line, w): string | null => {
    * the truth of this day, so a negation is never a removal claim.
    */
   const denimNegation =
-    /(ни одной|ни единой|ни одна|ни одного|ноль снят|без единой|ничего не|не снял|не снят|не улетел|не съехал|не сполз|не развяз|не расстег|никак не|не раздев|не просим|не трогаю|не рву|так и сидит|так и стоит|остаёт|остается|держится|не сдвину|никуда не)/i.test(
+    /(ни одной|ни единой|ни одна|ни одного|ноль снят|без единой|ничего не|не снял|не снят|не улетел|не съехал|не сполз|не развяз|не расстег|никак не|не раздев|не просим|не трогаю|не рву|так и сидит|так и стоит|остаёт|остается|держится|не сдвину|никуда не|нечего)/i.test(
       line,
     );
   const denimRemovalClaim =
@@ -155,16 +155,37 @@ export const VILLAGE_COSTUME: CostumeDefinition = {
   //   s2 t147  straps buckled, half a cucumber between her front teeth, ONE flip-flop hanging
   //   s3 t207  straps off again, corn in both hands at her chest, both feet bare and in butter
   //
-  // The strap states below are frozen exactly as they shipped, even though the plate notes above read the other
-  // way round at s1/s2. Changing them now would change which sentences the guard allows on two of the four
-  // frames, and that is a question about the art, not about this refactor: the parity fixture refuses to let it
-  // happen quietly, which is the point of having one.
+  // Mind the offset between stage numbers and plate names: stage 0 is the day's opening card (`t6_start_hq`), so
+  // stage 1 is `t6_s0` and stage 4 is `t6_s3`. The strap states below follow the plates, not the row order — at
+  // stage 1 and stage 4 the straps hang, at stages 2 and 3 they are buckled.
   rows: [
     { stage: 0, slots: { outer: "off", top: "overalls", legwear: "bare", straps: "up", torso: "covered", footwear: "both" } },
     { stage: 1, slots: { outer: "off", top: "overalls", legwear: "bare", straps: "down", torso: "covered", footwear: "both" } },
     { stage: 2, slots: { outer: "off", top: "overalls", legwear: "bare", straps: "up", torso: "covered", footwear: "both" } },
     { stage: 3, slots: { outer: "off", top: "overalls", legwear: "bare", straps: "up", torso: "covered", footwear: "one" } },
     { stage: 4, slots: { outer: "off", top: "overalls", legwear: "bare", straps: "down", torso: "covered", footwear: "none" } },
+  ],
+  safeLines: [
+    [
+      "Огурец и кукуруза уже готовы, чат. Начинаем деревенский эфир~",
+      "Комбинезон застёгнут, шляпа на голове, шлепки на обеих ногах — деревенский дресс-код соблюдён, чат~",
+    ],
+    [
+      "Лямки висят на предплечьях, шляпа съехала на глаз — вот и весь мой деревенский образ, чат~",
+      "Шлепки на обеих ногах, швы натянуты так, что белая строчка читается штрихами. Это мой рабочий вид, чат~",
+    ],
+    [
+      "Огурец держу в обеих руках у самой щеки — лямки застёгнуты, шляпа на месте, и это максимум деревенской смелости, чат~",
+      "Огурец в двух руках у щеки, взгляд у меня деловой. Дальше будет дороже, и это не угроза, а расписание~",
+    ],
+    [
+      "Один шлепок висит на ноге, вторая ступня свободна, огурец во рту. Шестьдесят одна тысяча сабов, и я вела этот счёт, а не вы.",
+      "Лямки застёгнуты, шляпа на голове, огурец я держу так, как вы просили. Смотрите внимательно, чат~",
+    ],
+    [
+      "Финал: обе ступни в масле, початок у меня в двух руках, комбинезон натянут до последней строчки. Ни одной вещи я не сняла, чат~ ★ ♥",
+      "Масло на ногах — это ваша подписка на шестьдесят восемь тысяч, а не авария. Я её честно отработала, теперь смотрите и молча считайте.",
+    ],
   ],
   guards: { after: [villageRule] },
 };
