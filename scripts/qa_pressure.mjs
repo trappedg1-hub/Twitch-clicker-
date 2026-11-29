@@ -128,9 +128,34 @@ if (!asked.hidden) {
 const performed = await page.evaluate(async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let peakEmphasis = 0;
-  // 45 x 100 ms covers the 3.4 s window and the lean that follows it.
-  for (let i = 0; i < 45; i += 1) {
-    peakEmphasis = Math.max(peakEmphasis, window.__qaScene.cameraDebug().emphasis);
+  // Eye contact is sampled on the same clock as the lean: the claim is that during the close-up she
+  // looks at the lens, and a single read after the fact proves nothing about a 2.3 s beat.
+  let lensFrames = 0;
+  let awayFrames = 0;
+  let samples = 0;
+  // The invariant is about one instant, not an average: at the peak of the close-up she is looking at
+  // the lens. The aim is recorded at the sample with the strongest lean, which is frame-rate proof.
+  let peakAim = null;
+  // Sampling is driven by the answer itself, not by a fixed count: on a software renderer a frame can
+  // take longer than the beat it is being sampled for, so the loop follows `performed` and keeps
+  // watching for 2.5 s after it — the length of the close-up — instead of assuming a frame rate.
+  const before = window.__qaScene.pressureDebug().performed;
+  let sinceAnswer = -1;
+  for (let i = 0; i < 120; i += 1) {
+    samples += 1;
+    const frame = window.__qaScene.cameraDebug();
+    const aim = window.__qaScene.gazeAimDebug();
+    if (frame.emphasis >= peakEmphasis) {
+      peakEmphasis = frame.emphasis;
+      peakAim = aim ? { x: aim.x, y: aim.y } : null;
+    }
+    if (aim && Math.abs(aim.x - 0.1) < 0.05 && Math.abs(aim.y + 0.05) < 0.05) lensFrames += 1;
+    if (aim && aim.x < -0.5) awayFrames += 1;
+    if (sinceAnswer < 0 && window.__qaScene.pressureDebug().performed > before) sinceAnswer = 0;
+    if (sinceAnswer >= 0) {
+      sinceAnswer += 1;
+      if (sinceAnswer > 25) break;
+    }
     await sleep(100);
   }
   const settled = await (async () => {
@@ -143,6 +168,10 @@ const performed = await page.evaluate(async () => {
     speech: document.getElementById('speech-text')?.textContent ?? '',
     chip: document.getElementById('chat-dare')?.hidden,
     peakEmphasis,
+    peakAim,
+    samples,
+    lensFrames,
+    awayFrames,
     cam: settled,
     heat: window.__sfx.debugState().heat,
     hype: window.__qaScene.getState().hype,
@@ -151,6 +180,16 @@ const performed = await page.evaluate(async () => {
 // A close-up is 1.6 % of the fitted scale at its peak, and it must actually be reached.
 if (!(performed.peakEmphasis > 0.012)) {
   problems.push(`the performance got no close-up (peak emphasis ${performed.peakEmphasis.toFixed(4)})`);
+}
+// Eye contact, not a zoom on someone watching the cursor: at least a handful of the 45 samples must
+// land on the lens while the close-up is up.
+if (!(performed.peakAim && Math.abs(performed.peakAim.x - 0.1) < 0.06 && Math.abs(performed.peakAim.y + 0.05) < 0.06)) {
+  problems.push(
+    `the close-up peaked without eye contact (aim ${performed.peakAim ? `${performed.peakAim.x},${performed.peakAim.y}` : 'null'})`,
+  );
+}
+if (!(performed.lensFrames >= 2)) {
+  problems.push(`eye contact lasted one sample only (${performed.lensFrames} of ${performed.samples})`);
 }
 if (performed.debug.last?.outcome !== 'performs') {
   problems.push(`the strong answer was "${performed.debug.last?.outcome}" instead of performs`);
@@ -216,7 +255,9 @@ const summary = await readMeter();
 console.log(
   `meter  full → chip "${asked.kicker}" on ${asked.hint ? '…' : 'nothing'}  ` +
     `answers performed ${summary.debug.performed} shy ${summary.debug.shy} refused ${summary.debug.refused} ` +
-    `of ${summary.debug.asked}  balance ${bankBefore} → ${performed.balance}`,
+    `of ${summary.debug.asked}  balance ${bankBefore} → ${performed.balance}  ` +
+    `lens at peak ${performed.peakAim ? `${performed.peakAim.x.toFixed(2)},${performed.peakAim.y.toFixed(2)}` : 'null'} ` +
+    `(${performed.lensFrames}/${performed.samples} samples)`,
 );
 await context.close();
 await browser.close();

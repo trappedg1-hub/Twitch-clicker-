@@ -753,6 +753,8 @@ export class StreamStage {
   private chatGlanceFrames = 0;
   /** What the gaze module was last told to look at, in its own normalised space (for QA). */
   private lastGazeAim: { x: number; y: number } | null = null;
+  /** A gaze the scene insisted on, and until when. Ahead of the pointer, the chat and her blush. */
+  private gazeForce: { point: { x: number; y: number }; until: number } | null = null;
   private lastBeatAt = -1e9;
 
   /** Her own beat fired because of the player's attention, for the chat to react to. */
@@ -1057,6 +1059,20 @@ export class StreamStage {
     );
   }
 
+  /**
+   * Look there, for this long, whatever the pointer is doing.
+   *
+   * The one moment the game needs this is the close-up: a camera that leans in on a woman watching
+   * your cursor is a zoom, and the same lean on a woman looking at the lens is eye contact. It is
+   * also what makes a refusal readable — she looks away from you, not at her mouse.
+   */
+  public forceGaze(point: { x: number; y: number }, ms = 1200): void {
+    this.gazeForce = {
+      point: { x: Number.isFinite(point.x) ? point.x : 0, y: Number.isFinite(point.y) ? point.y : 0 },
+      until: performance.now() + Math.max(0, ms),
+    };
+  }
+
   /** Where her eyes were aimed on the last frame the gaze module ran (null once released). */
   public get gazeAimDebug(): { x: number; y: number } | null {
     return this.lastGazeAim;
@@ -1222,7 +1238,13 @@ export class StreamStage {
     // follows the cursor with a spring, and the parallax below moves the room behind her.
     const glancing = chatGlanceActive(this.chatGlance, performance.now());
     if (glancing) this.chatGlanceFrames += 1;
-    if (this.live.view.visible && (this.pointerSeen || glancing)) {
+    const forced = this.gazeForce && performance.now() < this.gazeForce.until ? this.gazeForce.point : null;
+    if (this.gazeForce && !forced) this.gazeForce = null;
+    if (forced && this.live.view.visible) {
+      // The oldest claim in the scene wins while it lasts: she was told to look, so she looks.
+      this.lastGazeAim = forced;
+      this.live.look(forced.x, forced.y);
+    } else if (this.live.view.visible && (this.pointerSeen || glancing)) {
       // Three claims on where she looks, in this order: the chat (a line just landed), the pointer,
       // and her own blush. The chat wins because it is what a streamer actually does; the blush
       // pulls the aim toward the lens, so the hotter the stream gets the more of the time she is

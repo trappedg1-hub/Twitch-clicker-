@@ -118,6 +118,7 @@ import {
 import { debugGotoDayStage, debugMaxOutShop, debugSetBars, finaleSubsForDay } from '../domain/debug.ts';
 import { getMicTier } from '../domain/upgrades.ts';
 import { CAMERA_EMPHASIS } from '../heroine/camera.ts';
+import { GAZE_AT_LENS, GAZE_AWAY } from '../heroine/gaze.ts';
 import type {
   BottomTabId,
   ChallengeId,
@@ -714,8 +715,11 @@ export async function bootstrapApp(): Promise<void> {
       // The wish names a beat the plates actually carry — `tests/chatPressure.test.ts` keeps a new
       // wish from asking for one that no rig has.
       // The payoff of the whole loop, in the frame: this is the one moment the game is allowed a
-      // proper close-up, and it is why the pressure meter was worth feeding.
+      // proper close-up, and it is why the pressure meter was worth feeding. She looks at the lens
+      // through it — a lean-in on someone watching your cursor is a zoom, the same lean on someone
+      // watching *you* is the moment the whole loop was built for.
       stage.emphasiseCamera(CAMERA_EMPHASIS.closeUp);
+      stage.forceGaze(GAZE_AT_LENS, 2300);
       stage.playLiveReaction(def.beat);
       stage.rig.triggerEmotion('tease', 2400);
       stage.playLiveTalk(1800);
@@ -744,8 +748,10 @@ export async function bootstrapApp(): Promise<void> {
         balance: state.balance + payoff.balance,
         totalEarned: state.totalEarned + payoff.balance,
       };
-      // She almost did it, and so does the camera: a lean that retreats faster than it went in.
+      // She almost did it, and so does the camera: a lean that retreats faster than it went in, and
+      // she looks away while it does.
       stage.emphasiseCamera(CAMERA_EMPHASIS.halfAgreed);
+      stage.forceGaze(GAZE_AWAY, 1400);
       stage.playLiveReaction('shy_tuck');
       stage.rig.triggerEmotion('fluster', 2400);
       stage.playLiveTalk(1600);
@@ -753,8 +759,11 @@ export async function bootstrapApp(): Promise<void> {
       sfx.quirk();
       announce(`ЧАТ ПОЧТИ ДОЖАЛ: +${payoff.balance} ₽`, false, state.totalTaps);
     } else {
-      // A no is content: she stays firm, the chat mocks the room, and the next fill is faster.
+      // A no is content: she stays firm, the chat mocks the room, and the next fill is faster. She
+      // does not look at you while she says it — that is the difference between a refusal and a
+      // tease, and it is one number.
       wishSummary.refused += 1;
+      stage.forceGaze(GAZE_AWAY, 1900);
       stage.playLiveReaction('shake');
       stage.rig.triggerEmotion('shy', 2000);
       ui.showSpeech(def.refuse, 2600);

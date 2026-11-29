@@ -146,6 +146,17 @@ export function aimFromPointer(pointerX: number, pointerY: number): GazePoint {
  */
 export const HEAT_HOLD = { from: 0.42, full: 0.86, targetX: 0.10, targetY: -0.05 } as const;
 
+/**
+ * The two aims the scene can ask for by name.
+ *
+ * `AT_LENS` is the same point `holdAtCamera` drifts toward under heat, kept in sync deliberately: an
+ * eye contact that lands on a different spot depending on how it was summoned reads as two different
+ * people. `AWAY` is a head turned off the lens and slightly down — the shape of "I am not looking at
+ * you right now", which is the whole content of a refusal.
+ */
+export const GAZE_AT_LENS: GazePoint = { x: HEAT_HOLD.targetX, y: HEAT_HOLD.targetY };
+export const GAZE_AWAY: GazePoint = { x: -0.85, y: 0.4 };
+
 export function holdAtCamera(aim: GazePoint, heat: number): GazePoint {
   const h = Number.isFinite(heat) ? clamp(heat, 0, 1) : 0;
   const span = HEAT_HOLD.full - HEAT_HOLD.from;
