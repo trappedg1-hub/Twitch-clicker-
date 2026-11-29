@@ -36,15 +36,22 @@ test('the outfit table itself did not move', () => {
 test('the guard says the same thing about every line of the game it said before', () => {
   const actual = buildWardrobeSnapshot();
   const corpus = buildCorpus();
-  assert.equal(actual.corpus, fixture.corpus, 'the corpus changed size — re-freeze it deliberately');
-  assert.equal(actual.corpusDigest, fixture.corpusDigest, 'the corpus changed content — re-freeze it deliberately');
-  const differences = diffSnapshots(fixture, actual, corpus);
+  const { moved, added, removed } = diffSnapshots(fixture, actual, corpus);
+  // A moved verdict is the regression this fixture exists for. A guard that changed what she may say has to be seen
+  // by a human, not absorbed by a re-freeze.
+  assert.deepEqual(moved, [], `${moved.length} verdicts moved:\n${moved.join('\n')}`);
+  // New copy is not a failure of the guard, it is a line nobody has judged yet. It is still a gate: the fixture is
+  // only a net over what is in it, so "add a sentence, freeze it" is the honest workflow.
   assert.deepEqual(
-    differences,
+    added.slice(0, 10),
     [],
-    `${differences.length} verdicts moved:\n${differences.join('\n')}\n\n` +
-      'If the change is intended, run `npm run wardrobe:snapshot` and re-read the new reasons.',
+    `${added.length} lines are not in the fixture yet — run \`npm run wardrobe:snapshot\` and re-read the diff`,
   );
+  assert.deepEqual(removed, [], `${removed.length} lines the fixture still judges are gone from the code — re-freeze`);
+  // The messages are part of the frozen behaviour, not just the codes: they are what the logs carry when a line is
+  // dropped on stream, and a rule that still rejects the right sentences for a newly invented reason is a rule that
+  // changed. Re-freezing is the way to accept it, deliberately.
+  assert.deepEqual(actual.reasons, fixture.reasons, 'the reasons changed — the verdicts may be the same, the words are not');
 });
 
 test('every wardrobe is actually reachable through the public getter', () => {
@@ -96,7 +103,8 @@ test('the frozen verdicts are the verdicts, on the cases that matter most', () =
     ['6-3', 'огурчик во рту', 'allowed'],
   ];
   for (const [key, line, expected] of cases) {
-    assert.equal(frozenVerdict(fixture, key, at(line)), expected, `${key} «${line}»`);
+    assert.notEqual(at(line), -1);
+    assert.equal(frozenVerdict(fixture, line, key), expected, `${key} «${line}»`);
   }
 });
 

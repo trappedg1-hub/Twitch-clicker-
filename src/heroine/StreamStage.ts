@@ -755,6 +755,19 @@ export class StreamStage {
   private lastGazeAim: { x: number; y: number } | null = null;
   /** A gaze the scene insisted on, and until when. Ahead of the pointer, the chat and her blush. */
   private gazeForce: { point: { x: number; y: number }; until: number } | null = null;
+  /** Where the current camera lean ends, so eye contact can be tied to it instead of to a second guess. */
+  private camEmphasisUntil = 0;
+  /** QA counters: how many frames ran, and how many of them took the forced-gaze branch. */
+  private gazeFrameCount = 0;
+  private gazeForcedFrames = 0;
+  /**
+   * QA: the last frames' wall-clock spacing, in ms.
+   *
+   * A stall is invisible from the inside — the loop resumes and looks fine — but it is exactly what a player sees
+   * as "the moment froze". This ring buffer is the only way a test can tell "she did not look at the lens" from
+   * "there was no frame to look in".
+   */
+  private frameSpacing: number[] = [];
   private lastBeatAt = -1e9;
 
   /** Her own beat fired because of the player's attention, for the chat to react to. */
@@ -1067,10 +1080,29 @@ export class StreamStage {
    * also what makes a refusal readable — she looks away from you, not at her mouse.
    */
   public forceGaze(point: { x: number; y: number }, ms = 1200): void {
+    // Eye contact outlives the number it was given, if the lean it belongs to outlives it. Two clocks that are
+    // supposed to end together and drift apart by a frame or two turn a close-up into a zoom for the last tenth of
+    // a second — which is exactly the flake a sampled browser test kept finding. The lens wins the tie.
     this.gazeForce = {
       point: { x: Number.isFinite(point.x) ? point.x : 0, y: Number.isFinite(point.y) ? point.y : 0 },
-      until: performance.now() + Math.max(0, ms),
+      until: Math.max(performance.now() + Math.max(0, ms), this.camEmphasisUntil),
     };
+  }
+
+  /** QA: frame counters for the gaze block — a stalled loop and a wrong verdict look identical without them. */
+  public get gazeCountersDebug(): { frames: number; forcedFrames: number; spacing: number[] } {
+    return {
+      frames: this.gazeFrameCount,
+      forcedFrames: this.gazeForcedFrames,
+      spacing: [...this.frameSpacing],
+    };
+  }
+
+  /** QA: is a gaze being forced right now, and where. `null` once it has been released. */
+  public get gazeForceDebug(): { x: number; y: number; leftMs: number } | null {
+    if (!this.gazeForce) return null;
+    const leftMs = Math.round(this.gazeForce.until - performance.now());
+    return leftMs > 0 ? { x: this.gazeForce.point.x, y: this.gazeForce.point.y, leftMs } : null;
   }
 
   /** Where her eyes were aimed on the last frame the gaze module ran (null once released). */
@@ -1109,8 +1141,10 @@ export class StreamStage {
     // stretches on a slow phone is a different shot. `camT` is a smoothed frame sum and is clamped
     // per frame (a stalled tab must not teleport the drift); 2.3 seconds of close-up must be 2.3
     // seconds of close-up on a sixty-frame phone and on a seven-frame one alike.
-    this.camEmphasis = { shape, t0: performance.now() };
+    const t0 = performance.now();
+    this.camEmphasis = { shape, t0 };
     this.camEmphasisValue = 0;
+    this.camEmphasisUntil = t0 + emphasisDuration(shape);
   }
 
   /** How much of the current lean is on the frame right now, in zoom units. */
@@ -1118,7 +1152,7 @@ export class StreamStage {
     return this.camEmphasisValue;
   }
 
-  /** QA: where the camera is right now, and how much of the push is still ringing. */
+  /** QA: where the camera is right now, and how much of the push is still ringing. Also the forced gaze. */
   public getCameraDebug(): {
     x: number;
     y: number;
@@ -1226,22 +1260,22 @@ export class StreamStage {
     }
   }
 
-  private frame(dtMs: number): void {
-    const safeDt = Math.min(60, Math.max(0, dtMs));
-    const dt = safeDt / 1000;
-    this.elapsedSec += dt;
-
-    this.rig.update(safeDt);
-    // Guarded inside `LiveHeroine`: the skeleton ticks on the stage's clock, so an exception in it
-    // can never stop the app's ticker (that is exactly how a rig bug becomes a black screen).
-    // Where the player is pointing, every frame, before the skeleton is advanced: the head
-    // follows the cursor with a spring, and the parallax below moves the room behind her.
-    const glancing = chatGlanceActive(this.chatGlance, performance.now());
+  /**
+   * Where she looks this instant — the whole of it, in one call.
+   *
+   * Pulled out of `frame()` so that the decision can be exercised without a renderer: a browser test on a software
+   * GL stack runs at well under one frame a second, and a beat that is judged by sampling frames is a test of the
+   * machine, not of the game. `frame()` calls this every frame; `?qa` calls it on demand.
+   */
+  public applyGaze(now: number): { x: number; y: number } | null {
+    const glancing = chatGlanceActive(this.chatGlance, now);
     if (glancing) this.chatGlanceFrames += 1;
-    const forced = this.gazeForce && performance.now() < this.gazeForce.until ? this.gazeForce.point : null;
+    const forced = this.gazeForce && now < this.gazeForce.until ? this.gazeForce.point : null;
     if (this.gazeForce && !forced) this.gazeForce = null;
+    this.gazeFrameCount += 1;
     if (forced && this.live.view.visible) {
       // The oldest claim in the scene wins while it lasts: she was told to look, so she looks.
+      this.gazeForcedFrames += 1;
       this.lastGazeAim = forced;
       this.live.look(forced.x, forced.y);
     } else if (this.live.view.visible && (this.pointerSeen || glancing)) {
@@ -1263,6 +1297,22 @@ export class StreamStage {
       this.lastGazeAim = null;
       this.live.releaseGaze();
     }
+    return this.lastGazeAim;
+  }
+
+  private frame(dtMs: number): void {
+    this.frameSpacing.push(Math.round(dtMs));
+    if (this.frameSpacing.length > 90) this.frameSpacing.shift();
+    const safeDt = Math.min(60, Math.max(0, dtMs));
+    const dt = safeDt / 1000;
+    this.elapsedSec += dt;
+
+    this.rig.update(safeDt);
+    // Guarded inside `LiveHeroine`: the skeleton ticks on the stage's clock, so an exception in it
+    // can never stop the app's ticker (that is exactly how a rig bug becomes a black screen).
+    // Where the player is pointing, every frame, before the skeleton is advanced: the head
+    // follows the cursor with a spring, and the parallax below moves the room behind her.
+    this.applyGaze(performance.now());
     // The camera first: the drift is a function of time only, so it costs one sine pair per frame
     // and never accumulates.
     this.camT += dt;

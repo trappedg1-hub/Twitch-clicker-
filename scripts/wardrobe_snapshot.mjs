@@ -15,22 +15,25 @@ const corpus = buildCorpus();
 
 if (process.argv.includes('--diff')) {
   const previous = JSON.parse(readFileSync(FIXTURE, 'utf8'));
-  if (previous.corpusDigest !== next.corpusDigest) {
-    console.log(`the corpus itself changed: ${previous.corpus} → ${next.corpus} lines (${previous.corpusDigest} → ${next.corpusDigest})`);
-  }
   if (previous.dataDigest !== next.dataDigest) {
     console.log(`outfit data changed: ${previous.dataDigest} → ${next.dataDigest}`);
   }
-  const differences = diffSnapshots(previous, next, corpus);
-  for (const difference of differences) console.log(difference);
-  if (!differences.length && previous.corpusDigest === next.corpusDigest && previous.dataDigest === next.dataDigest) {
-    console.log('no behavioural difference');
+  const { moved, added, removed } = diffSnapshots(previous, next, corpus);
+  for (const difference of moved) console.log(difference);
+  if (added.length) console.log(`${added.length} new lines nobody has judged yet, e.g. «${added[0]}»`);
+  if (removed.length) console.log(`${removed.length} frozen lines are gone from the code`);
+  const reasonsMoved = previous.reasons.length !== next.reasons.length || previous.reasons.some((r, i) => r !== next.reasons[i]);
+  if (reasonsMoved) {
+    const fresh = next.reasons.filter((r) => !previous.reasons.includes(r));
+    console.log(`the reason table changed (${previous.reasons.length} → ${next.reasons.length}); new:
+  ${fresh.join('\n  ') || '(none — a message was reworded)'}`);
   }
-  process.exit(differences.length ? 1 : 0);
+  const clean = !moved.length && !added.length && !removed.length && !reasonsMoved && previous.dataDigest === next.dataDigest;
+  if (clean) console.log('no behavioural difference');
+  process.exit(moved.length || reasonsMoved ? 1 : 0);
 }
 
 writeFileSync(FIXTURE, `${JSON.stringify(next, null, 0)}\n`);
 console.log(
-  `frozen ${corpus.length} lines × ${Object.keys(next.guard).length} wardrobes, ${next.reasons.length} reasons, ` +
-    `corpus ${next.corpusDigest}, data ${next.dataDigest}`,
+  `frozen ${corpus.length} lines × ${Object.keys(next.guard).length} keys, ${next.reasons.length} reasons, data ${next.dataDigest}`,
 );

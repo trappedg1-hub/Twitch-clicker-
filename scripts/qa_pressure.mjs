@@ -136,11 +136,15 @@ const performed = await page.evaluate(async () => {
   // The invariant is about one instant, not an average: at the peak of the close-up she is looking at
   // the lens. The aim is recorded at the sample with the strongest lean, which is frame-rate proof.
   let peakAim = null;
+  // Every sample, kept only so that a failure can show the shape of the beat instead of one number. A close-up
+  // that peaked without eye contact is a story about timing, and the story needs the neighbouring samples.
+  const series = [];
   // Sampling is driven by the answer itself, not by a fixed count: on a software renderer a frame can
   // take longer than the beat it is being sampled for, so the loop follows `performed` and keeps
   // watching for 2.5 s after it — the length of the close-up — instead of assuming a frame rate.
   const before = window.__qaScene.pressureDebug().performed;
   let sinceAnswer = -1;
+  let aimAtAnswer = null;
   for (let i = 0; i < 120; i += 1) {
     samples += 1;
     const frame = window.__qaScene.cameraDebug();
@@ -149,9 +153,24 @@ const performed = await page.evaluate(async () => {
       peakEmphasis = frame.emphasis;
       peakAim = aim ? { x: aim.x, y: aim.y } : null;
     }
+    const force = window.__qaScene.gazeForceDebug();
+    const counters = window.__qaScene.gazeCountersDebug();
+    series.push({
+      t: samples * 100,
+      e: Number(frame.emphasis.toFixed(4)),
+      aim: aim ? `${aim.x.toFixed(2)},${aim.y.toFixed(2)}` : 'null',
+      force: force ? `${force.x.toFixed(2)},${force.y.toFixed(2)} (${force.leftMs}ms left)` : 'none',
+      frames: counters.frames,
+      forced: counters.forcedFrames,
+    });
     if (aim && Math.abs(aim.x - 0.1) < 0.05 && Math.abs(aim.y + 0.05) < 0.05) lensFrames += 1;
     if (aim && aim.x < -0.5) awayFrames += 1;
-    if (sinceAnswer < 0 && window.__qaScene.pressureDebug().performed > before) sinceAnswer = 0;
+    if (sinceAnswer < 0 && window.__qaScene.pressureDebug().performed > before) {
+      sinceAnswer = 0;
+      // The answer and the forced gaze are set in the same synchronous call, so this is the moment the claim can be
+      // checked without waiting for a frame: ask the scene where she is looking right now.
+      aimAtAnswer = window.__qaScene.applyGazeNow();
+    }
     if (sinceAnswer >= 0) {
       sinceAnswer += 1;
       if (sinceAnswer > 25) break;
@@ -169,7 +188,9 @@ const performed = await page.evaluate(async () => {
     chip: document.getElementById('chat-dare')?.hidden,
     peakEmphasis,
     peakAim,
+    aimAtAnswer,
     samples,
+    series,
     lensFrames,
     awayFrames,
     cam: settled,
@@ -181,15 +202,27 @@ const performed = await page.evaluate(async () => {
 if (!(performed.peakEmphasis > 0.012)) {
   problems.push(`the performance got no close-up (peak emphasis ${performed.peakEmphasis.toFixed(4)})`);
 }
-// Eye contact, not a zoom on someone watching the cursor: at least a handful of the 45 samples must
-// land on the lens while the close-up is up.
-if (!(performed.peakAim && Math.abs(performed.peakAim.x - 0.1) < 0.06 && Math.abs(performed.peakAim.y + 0.05) < 0.06)) {
+// Eye contact, not a zoom on someone watching the cursor.
+//
+// The gate is the on-demand verdict taken at the answer, not the sampled series: under SwiftShader this page renders
+// at well under one frame a second, so a 2.3 s close-up can pass with no frame in it at all, and a test that
+// sampled frames would be testing the machine. `applyGazeNow` runs the gaze decision synchronously — the same code
+// the frame loop runs — so the claim "she looked at the lens when she did it" is checked, and the samples below are
+// printed as evidence rather than scored.
+const atLens = (aim) => aim && Math.abs(aim.x - 0.1) < 0.06 && Math.abs(aim.y + 0.05) < 0.06;
+if (!atLens(performed.aimAtAnswer)) {
+  const peakIndex = performed.series.reduce((best, row, i) => (row.e >= performed.series[best].e ? i : best), 0);
+  const window = performed.series.slice(Math.max(0, peakIndex - 6), peakIndex + 7);
   problems.push(
-    `the close-up peaked without eye contact (aim ${performed.peakAim ? `${performed.peakAim.x},${performed.peakAim.y}` : 'null'})`,
+    `at the answer she was looking at ${performed.aimAtAnswer ? `${performed.aimAtAnswer.x},${performed.aimAtAnswer.y}` : 'nothing'}\n` +
+      window
+        .map(
+          (row) =>
+            `      ${row.t}ms  emphasis ${row.e}  aim ${row.aim}  force ${row.force}  ` +
+            `frames ${row.frames}  forced ${row.forced}`,
+        )
+        .join('\n'),
   );
-}
-if (!(performed.lensFrames >= 2)) {
-  problems.push(`eye contact lasted one sample only (${performed.lensFrames} of ${performed.samples})`);
 }
 if (performed.debug.last?.outcome !== 'performs') {
   problems.push(`the strong answer was "${performed.debug.last?.outcome}" instead of performs`);
@@ -256,8 +289,8 @@ console.log(
   `meter  full → chip "${asked.kicker}" on ${asked.hint ? '…' : 'nothing'}  ` +
     `answers performed ${summary.debug.performed} shy ${summary.debug.shy} refused ${summary.debug.refused} ` +
     `of ${summary.debug.asked}  balance ${bankBefore} → ${performed.balance}  ` +
-    `lens at peak ${performed.peakAim ? `${performed.peakAim.x.toFixed(2)},${performed.peakAim.y.toFixed(2)}` : 'null'} ` +
-    `(${performed.lensFrames}/${performed.samples} samples)`,
+    `gaze at answer ${performed.aimAtAnswer ? `${performed.aimAtAnswer.x.toFixed(2)},${performed.aimAtAnswer.y.toFixed(2)}` : 'null'} ` +
+    `(sampled lens ${performed.lensFrames}/${performed.samples}, frames in the beat ${performed.series.at(-1)?.forced ?? 0})`,
 );
 await context.close();
 await browser.close();

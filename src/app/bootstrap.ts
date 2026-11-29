@@ -200,6 +200,9 @@ declare global {
       herAfterglowDebug: () => number;
       attentionDebug: () => { hoverMs: number; picks: number; last: string | null; reason: string; error?: string };
       gazeAimDebug: () => { x: number; y: number } | null;
+      gazeForceDebug: () => { x: number; y: number; leftMs: number } | null;
+      gazeCountersDebug: () => { frames: number; forcedFrames: number; spacing: number[] };
+      applyGazeNow: () => { x: number; y: number } | null;
       chatGlanceDebug: () => { glances: number; frames: number; totalFrames: number };
       pushChatLine: (text: string) => number;
       glareAtChat: () => { x: number; y: number } | null;
@@ -1820,6 +1823,11 @@ export async function bootstrapApp(): Promise<void> {
       herAfterglowDebug: () => herAfterglowPushes,
       attentionDebug: () => stage.attentionDebug,
       gazeAimDebug: () => stage.gazeAimDebug,
+      gazeForceDebug: () => stage.gazeForceDebug,
+      gazeCountersDebug: () => stage.gazeCountersDebug,
+      // The gaze decision without a renderer: on a software GL stack a frame can take a second, and a beat judged
+      // by sampling frames is a test of the machine. This asks the scene where she is looking *now*.
+      applyGazeNow: () => stage.applyGaze(performance.now()),
       chatGlanceDebug: () => stage.chatGlanceDebug,
       pushChatLine: (text) => {
         ui.pushChatMessage({ id: `qa-${Date.now()}-${Math.random()}`, author: 'qa_viewer', color: '#ff75c3', text });
