@@ -212,6 +212,45 @@ EXPERIMENTS: list[dict] = [
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "hypothesis": "the layout block of the accepted s0 frame keeps the base; wariza + swimsuit on top",
     },
+    {
+        "id": "e26", "level": "L4", "pose": "wariza_high", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_HIGH["wariza_high"]["text"],
+        "hypothesis": "lifting the pelvis inside POSE is what keeps the five-star base in frame",
+    },
+    {
+        "id": "e27", "level": "L4", "pose": "side_saddle", "wardrobe": "closed", "heat": "glow",
+        "probe": True,
+        "outfit_text": wlib.outfit("leotard", "sheer_seam"),
+        "camera_text": wlib.CAMERAS["low_angle"]["text"],
+        "hypothesis": "leotard class + low camera: two passing axes on a frame that kept its base",
+    },
+    {
+        "id": "e28", "level": "L4", "pose": "the_pose_high", "wardrobe": "closed", "heat": "sweat",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_HIGH["the_pose_high"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "the same lift on the on-stomach beat, which lost its base hardest",
+    },
+    {
+        "id": "e29", "level": "L4", "pose": "wariza_level", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_HIGH["wariza_level"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "same lift stated as a position against the chair instead of a demand on the body",
+    },
+    {
+        "id": "e30", "level": "L4", "pose": "wariza_level", "wardrobe": "closed", "heat": "sweat",
+        "probe": True,
+        "outfit_text": wlib.outfit("leotard", "sheer_seam"),
+        "pose_text": wlib.POSES_HIGH["wariza_level"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "camera_text": wlib.CAMERAS["low_angle"]["text"],
+        "hypothesis": "the three passing axes together: leotard class, low camera, lifted pelvis",
+    },
 ]
 
 

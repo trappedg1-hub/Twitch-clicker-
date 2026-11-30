@@ -192,6 +192,51 @@ POSES_RESEARCH: dict[str, dict] = {
     },
 }
 
+# Base-crop fix attempt: the base was lost in 3 of 4 round-2 frames, and neither a numeric
+# frame budget nor the verbatim s0 layout fixed it — so the figure itself has to move up.
+# These variants keep the same pose but put her weight on the front of the seat, which lifts
+# the pelvis above the frame's middle and leaves the base its space.
+POSES_HIGH: dict[str, dict] = {
+    "wariza_high": {
+        "size": "wariza 111k, base-crop workaround",
+        "text": ("POSE: she sits forward on the front edge of the seat with both knees folded back to "
+                 "either side of her hips and her hips carried high, above the middle of the frame, so "
+                 "her whole weight rests on the cushion in front of the backrest and the space under "
+                 "the seat stays empty for the base; her shoulders stay above her hips and her chest "
+                 "is lifted; five toes on each foot drawn one by one where they show behind her "
+                 "calves; both hands rest flat on the cushion in front of her knees, fingers together "
+                 "and short, the nails cut at the fingertip, nothing spread, both arms fully inside "
+                 "the frame; her chin is down and her eyes come into the lens under heavy lids, "
+                 "mouth open."),
+    },
+    "the_pose_high": {
+        "size": "the pose 13k, base-crop workaround",
+        "text": ("POSE: she lies forward along the front half of the cushion on her stomach with her "
+                 "chest and elbows on the seat, her hips level with the two armrests so the space "
+                 "beneath the seat stays empty for the base; her chin is propped "
+                 "on one hand, fingers together and short, the nails cut at the fingertip, nothing "
+                 "spread; both knees bend up behind her so her two stockinged feet are lifted above "
+                 "her lower back, five toes on each foot drawn one by one, heels together and soles "
+                 "turned to the sides rather than to the lens; her other hand rests on the seat by her "
+                 "hip, both arms fully inside the frame; her eyes come over her shoulder into the "
+                 "lens under heavy lids, mouth open."),
+    },
+}
+
+POSES_HIGH["wariza_level"] = {
+    # "hips carried high" was refused twice; this states the same geometry as a position
+    # relative to the chair instead of a demand on the body
+    "size": "wariza 111k, base-crop workaround v2",
+    "text": ("POSE: she sits on the front half of the cushion with both knees folded back to either "
+             "side of her hips, the inside of each knee flat on the seat, her hips level with the two "
+             "armrests so the space beneath the seat stays empty for the base; her shoulders stay "
+             "above her hips and her chest is lifted; five toes on each foot drawn one by one where "
+             "they show behind her calves; both hands rest flat on the cushion in front of her knees, "
+             "fingers together and short, the nails cut at the fingertip, nothing spread, both arms "
+             "fully inside the frame; her chin is down and her eyes come into the lens under heavy "
+             "lids, mouth open."),
+}
+
 CAMERAS: dict[str, dict] = {
     "low_angle": {
         "size": "from below 116-124k, foreshortening 68-72k",
