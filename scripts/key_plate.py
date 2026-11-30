@@ -35,7 +35,9 @@ DESPILL_HEADROOM = 8
 TRAPPED_DOMINANCE = 90
 
 
-def build_matte(img: Image.Image) -> Image.Image:
+def build_matte(
+    img: Image.Image, trapped: int = TRAPPED_DOMINANCE, mesh_alpha: float = 0.0
+) -> Image.Image:
     r, g, b = img.split()
     dominance = ImageChops.subtract(g, ImageChops.lighter(r, b))
     mask = dominance.point(lambda v: 255 if v > GREEN_CANDIDATE else 0)
@@ -51,9 +53,14 @@ def build_matte(img: Image.Image) -> Image.Image:
     # Enclosed pockets: the screen shows through the mesh of the backrest or in
     # the gap between the armrest and the seat, and no border flood reaches it.
     leftover = mask.point(lambda v: 255 if v == 255 else 0)
-    strong = dominance.point(lambda v: 255 if v > TRAPPED_DOMINANCE else 0)
+    strong = dominance.point(lambda v: 255 if v > trapped else 0)
+    enclosed = ImageChops.darker(leftover, strong)
     background = ImageChops.lighter(background, ImageChops.darker(leftover, strong))
     alpha = ImageChops.invert(background)
+    if mesh_alpha > 0:
+        # A mesh backrest drawn over the screen should read as translucent mesh, not as a
+        # hole: the enclosed pockets keep a share of opacity so the lattice survives.
+        alpha = ImageChops.lighter(alpha, enclosed.point(lambda v: round(255 * mesh_alpha) if v else 0))
     return alpha.filter(ImageFilter.GaussianBlur(0.6))
 
 
@@ -93,11 +100,26 @@ def main(argv: list[str]) -> int:
         help="output plate box; the shipped heroine plates stay 1024x1526, the "
         "two-character day 8 scene plate is 1526x1024 landscape",
     )
+    ap.add_argument(
+        "--trapped",
+        type=int,
+        default=TRAPPED_DOMINANCE,
+        help="dominance that punches an enclosed green pocket even when the border "
+        "flood cannot reach it; 90 keeps the day-7 leather intact, ~40 opens a "
+        "mesh backrest that was drawn showing the green screen through it",
+    )
+    ap.add_argument(
+        "--mesh-alpha",
+        type=float,
+        default=0.0,
+        help="opacity kept in enclosed green pockets (the mesh backrest); 0 punches them "
+        "clean through, ~0.45 leaves a translucent lattice",
+    )
     args = ap.parse_args(argv)
 
     img = Image.open(args.source).convert("RGB")
     keyed = despill(img).convert("RGBA")
-    keyed.putalpha(build_matte(img))
+    keyed.putalpha(build_matte(img, args.trapped, args.mesh_alpha))
 
     box_w, box_h = (int(v) for v in args.box.lower().split("x"))
     plate = fit_box(keyed, (box_w, box_h))

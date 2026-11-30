@@ -23,3 +23,6 @@ deliverables/concept/**/*.webp
 
 # Day-7 exploration: rejected frames stay in the workspace, git does not need 120 MB of PNGs.
 deliverables/day7/explore/
+
+# Day-8 exploration: rejected frames and the dropped guest lineup stay local.
+deliverables/day8/explore/
