@@ -63,7 +63,7 @@ def despill(img: Image.Image) -> Image.Image:
     return Image.merge("RGB", (r, ImageChops.darker(g, ceiling), b))
 
 
-def fit_box(img: Image.Image) -> Image.Image:
+def fit_box(img: Image.Image, box: tuple[int, int] = (PLATE_W, PLATE_H)) -> Image.Image:
     """Scale to the plate height, then pad the width with transparent pixels.
 
     Padding rather than cropping keeps the whole figure, both shoes and the chair
@@ -71,12 +71,14 @@ def fit_box(img: Image.Image) -> Image.Image:
     happens in premultiplied alpha so the keyed edge keeps no dark fringe.
     """
     w, h = img.size
-    scale = PLATE_H / h
+    box_w, box_h = box
+    scale = min(box_w / w, box_h / h)
     new_w = max(1, round(w * scale))
-    resized = img.convert("RGBa").resize((new_w, PLATE_H), Image.LANCZOS).convert("RGBA")
+    new_h = max(1, round(h * scale))
+    resized = img.convert("RGBa").resize((new_w, new_h), Image.LANCZOS).convert("RGBA")
 
-    canvas = Image.new("RGBA", (PLATE_W, PLATE_H), (0, 0, 0, 0))
-    canvas.paste(resized, ((PLATE_W - resized.width) // 2, 0), resized)
+    canvas = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
+    canvas.paste(resized, ((box_w - resized.width) // 2, (box_h - resized.height) // 2), resized)
     return canvas
 
 
@@ -85,13 +87,20 @@ def main(argv: list[str]) -> int:
     ap.add_argument("source")
     ap.add_argument("out_webp")
     ap.add_argument("--preview", default=None)
+    ap.add_argument(
+        "--box",
+        default=f"{PLATE_W}x{PLATE_H}",
+        help="output plate box; the shipped heroine plates stay 1024x1526, the "
+        "two-character day 8 scene plate is 1526x1024 landscape",
+    )
     args = ap.parse_args(argv)
 
     img = Image.open(args.source).convert("RGB")
     keyed = despill(img).convert("RGBA")
     keyed.putalpha(build_matte(img))
 
-    plate = fit_box(keyed)
+    box_w, box_h = (int(v) for v in args.box.lower().split("x"))
+    plate = fit_box(keyed, (box_w, box_h))
     plate.save(args.out_webp, "WEBP", quality=92, method=6, exact=True)
 
     if args.preview:
