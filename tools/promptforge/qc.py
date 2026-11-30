@@ -68,6 +68,39 @@ def edge_green_ratio(im: Image.Image) -> float:
     return good / max(total, 1)
 
 
+def base_advisory(im: Image.Image, band: float = 0.30) -> dict:
+    """What the pixels can and cannot say about the five-star base.
+
+    Two attempts failed before this: dark runs on the last row (fails when the base is fully
+    inside the frame with green below, and passes when the wheels merge), then connected blobs
+    (useless — the base, cylinder and seat are one dark mass). A third, the span of the dark
+    mass, does not separate the two classes either: complete and cropped frames both sit at
+    0.82 of the width.
+
+    So the honest output is a description, not a verdict: how much dark mass sits in the lower
+    third, and how much of the bottom row it covers. `qc` fails only when there is nothing
+    there at all; everything finer is decided by eye on the sheet.
+    """
+    import numpy as np
+
+    rgb = im.convert("RGB").resize((max(1, im.width // 4), max(1, im.height // 4)))
+    a = np.asarray(rgb).astype(int)
+    dark = ((a.mean(axis=2) < 95) & ((a[:, :, 1] - np.maximum(a[:, :, 0], a[:, :, 2])) < 40))
+    h, w = dark.shape
+    region = dark[int(h * (1 - band)):, :]
+    bottom_rows = dark[int(h * 0.985):, :]
+    span = 0.0
+    for row in region:
+        xs = np.where(row)[0]
+        if xs.size > 1:
+            span = max(span, (xs[-1] - xs[0]) / w)
+    return {
+        "share": round(float(region.mean()), 3),
+        "span": round(float(span), 2),
+        "bottom_dark": round(float(bottom_rows.mean()) if bottom_rows.size else 0.0, 3),
+    }
+
+
 def base_signature(im: Image.Image) -> tuple[float, int]:
     """(dark share of the bottom band, dark runs on the lowest row).
 
@@ -117,14 +150,19 @@ def check(path: Path) -> Report:
     # lost the base drops under 0.10 or to a single run.
     # a merged silhouette still means the chair reaches the bottom edge; a lost base
     # drops the dark mass, a cropped pedestal loses the runs.
-    rep.base_ok = dark_share >= 0.12 and (runs >= 2 or dark_share >= 0.25)
+    # recalculated properly: blobs of dark in the lower third, and whether the mass leaves frame
+    base = base_advisory(im)
+    rep.castor_blobs = int(round(base["span"] * 10))
+    rep.base_ok = base["share"] >= 0.05
+    rep.notes.append(f"base: span {base['span']:.2f}, lower-third {base['share']:.2f}, "
+                     f"bottom-row {base['bottom_dark']:.2f} — check by eye on the sheet")
     rep.detail_ok = rep.detail >= 8.0
     if not rep.size_ok:
         rep.notes.append(f"size {size} != {EXPECT}")
     if not rep.key_ok:
         rep.notes.append(f"edges only {rep.edge_green:.0%} green — the key pass will eat the subject")
     if not rep.base_ok:
-        rep.notes.append(f"base signature weak: {dark_share:.2f} dark share, {runs} run(s) — base cropped?")
+        rep.notes.append("base: nothing in the lower third — the chair base is gone")
     if not rep.detail_ok:
         rep.notes.append(f"edge energy {rep.detail} — soft render, likely a chained edit")
     return rep
@@ -143,7 +181,7 @@ def main() -> int:
         for r in reports:
             flag = "OK  " if r.ok else "FAIL"
             print(f"{flag} {Path(r.path).name:16s} {r.size[0]}x{r.size[1]} "
-                  f"green={r.edge_green:.2f} castors≈{r.castor_blobs} detail={r.detail}")
+                  f"green={r.edge_green:.2f} base span≈{rep.castor_blobs/10:.1f} detail={r.detail}")
             for n in r.notes:
                 print("     - " + n)
     return 0 if all(r.ok for r in reports) else 1

@@ -84,8 +84,14 @@ def measure(file: Path) -> dict:
 
 
 def audit() -> list[dict]:
+    """One row per frame. A frame re-recorded later (a retry that finally rendered) keeps its
+    latest verdict, not both rows — otherwise the table double-counts and the averages lie."""
+    latest: dict[str, dict] = {}
     table = []
     for row in rows():
+        if row.get("verdict") == "ok" and row.get("label"):
+            latest[str(row["label"])] = row
+    for row in list(latest.values()):
         if row.get("verdict") != "ok" or not row.get("file"):
             continue
         path = ROOT / row["file"]

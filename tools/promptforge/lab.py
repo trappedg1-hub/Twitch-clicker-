@@ -246,7 +246,7 @@ EXPERIMENTS: list[dict] = [
         "id": "e30", "level": "L4", "pose": "wariza_level", "wardrobe": "closed", "heat": "sweat",
         "probe": True,
         "outfit_text": wlib.outfit("leotard", "sheer_seam"),
-        "pose_text": wlib.POSES_HIGH["wariza_level"]["text"],
+        "pose_text": wlib.POSES_COORD["wariza_coord"]["text"],
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "camera_text": wlib.CAMERAS["low_angle"]["text"],
         "hypothesis": "the three passing axes together: leotard class, low camera, lifted pelvis",
@@ -268,6 +268,14 @@ EXPERIMENTS: list[dict] = [
         "pose_text": wlib.POSES_COORD["legs_up_coord"]["text"],
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "hypothesis": "open-toe hosiery: the foot-focus frame without a sole pushed into the lens",
+    },
+    {
+        "id": "e33", "level": "L4", "pose": "the_pose_coord", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("leotard", "sheer_seam"),
+        "pose_text": wlib.POSES_COORD["the_pose_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "drift control: e28's pose with a leotard — does the lace come back",
     },
 ]
 
