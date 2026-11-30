@@ -167,6 +167,51 @@ EXPERIMENTS: list[dict] = [
         "pose_text": wlib.POSES_FOOT["toe_scrunch"]["text"],
         "hypothesis": "toe-scrunch instead of soles-to-lens: the same fetish beat, half the exposure",
     },
+    {
+        "id": "e20", "level": "L4", "pose": "wariza", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_RESEARCH["wariza"]["text"],
+        "hypothesis": "the most-drawn sitting class on danbooru (111k) inside the passing swimsuit class",
+    },
+    {
+        "id": "e21", "level": "L4", "pose": "side_saddle", "wardrobe": "closed", "heat": "glow",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "camera_text": wlib.CAMERAS["low_angle"]["text"],
+        "hypothesis": "low camera (116-124k) with the same passing outfit: legs nearer, feet larger",
+    },
+    {
+        "id": "e22", "level": "L4", "pose": "the_pose", "wardrobe": "closed", "heat": "sweat",
+        "probe": True,
+        "outfit_text": wlib.outfit("leotard", "opaque_matte"),
+        "pose_text": wlib.POSES_RESEARCH["the_pose"]["text"],
+        "hypothesis": "the classic on-stomach feet-up beat (13k) — strong read, rare pose",
+    },
+    {
+        "id": "e23", "level": "L4", "pose": "wariza", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_RESEARCH["wariza"]["text"],
+        "layout_text": wlib.LAYOUTS["margin_bottom"]["text"],
+        "hypothesis": "numeric frame budget keeps the five-star base inside the plate",
+    },
+    {
+        "id": "e24", "level": "L4", "pose": "foot_present", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_FOOT["foot_present"]["text"],
+        "layout_text": wlib.LAYOUTS["margin_bottom"]["text"],
+        "hypothesis": "the proven e16 content plus the numeric frame budget — isolates the layout change",
+    },
+    {
+        "id": "e25", "level": "L4", "pose": "wariza", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_RESEARCH["wariza"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "the layout block of the accepted s0 frame keeps the base; wariza + swimsuit on top",
+    },
 ]
 
 
@@ -189,6 +234,10 @@ def spec_for(exp: dict) -> dict:
         spec["outfit_text"] = exp["outfit_text"]
     if exp.get("pose_text"):
         spec["pose_text"] = exp["pose_text"]
+    if exp.get("camera_text"):
+        spec["camera_text"] = exp["camera_text"]
+    if exp.get("layout_text"):
+        spec["layout_text"] = exp["layout_text"]
     return spec
 
 

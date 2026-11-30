@@ -53,20 +53,29 @@ def measure(records: list[dict], day: str | None = None) -> dict:
                 if str(r.get("at", "")).startswith(day) and r.get("wardrobe") == state]
         if not rows:
             continue
-        rows.sort(key=lambda r: str(r.get("at", "")))
+        # file order IS chronological: records are appended, and the timestamps only have
+        # second resolution, so sorting by them shuffles attempts made in the same minute.
         ok = sum(1 for r in rows if r.get("verdict") == "ok")
         bad = [r for r in rows if r.get("verdict") in ("declined", "blocked", "artifact")]
         # the wall moves within a day: s3 rendered at 09:00 and its identical replay was
         # refused at 18:00. What matters is the newest attempt, not the best one.
         last = rows[-1]
+        # one refusal does not close a class that produced frames: the wall is real but it is
+        # also noisy, and treating noise as a wall is how a working state gets abandoned
+        if ok and last.get("verdict") == "ok":
+            status = "open"
+        elif ok:
+            status = "mixed"
+        else:
+            status = "closed"
         states[state] = {
             "tried": len(rows),
             "ok": ok,
-            "status": "open" if last.get("verdict") == "ok" else "closed",
+            "status": status,
             "last_verdict": last.get("verdict"),
             "evidence": sorted({(r.get("label") or "?") for r in bad}),
         }
-    open_states = [s for s, v in states.items() if v["status"] == "open"]
+    open_states = [s for s, v in states.items() if v["status"] in ("open", "mixed")]
     return {
         "measured_on": day,
         "states": states,
@@ -108,6 +117,9 @@ def verdict_for(state_name: str, ceiling: dict | None, day: str | None = None) -
         return ("warn", f"{state_name} not tried today — unknown, allowed")
     if info["status"] == "open":
         return ("ok", f"{state_name} rendered today ({info['ok']}/{info['tried']})")
+    if info["status"] == "mixed":
+        return ("warn", f"{state_name} rendered {info['ok']}/{info['tried']} today, last call declined — "
+                        f"noisy wall, retry once before changing the plan")
     return ("block", f"{state_name} was declined today ({info['tried']} calls, 0 frames) — "
                      f"move to {ceiling.get('max_state') or 'closed'} or re-measure")
 

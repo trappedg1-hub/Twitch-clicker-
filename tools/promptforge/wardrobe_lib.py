@@ -169,6 +169,59 @@ POSES_FOOT: dict[str, dict] = {
 }
 
 
+POSES_RESEARCH: dict[str, dict] = {
+    "wariza": {
+        "size": "wariza 111k, sitting 1.16M",
+        "text": ("POSE: she sits down on the cushion with both knees folded back to either side of her "
+                 "hips, the inside of each knee lying flat on the seat and her hips sunk between her "
+                 "feet, five toes on each foot drawn one by one where they show behind her calves; "
+                 "both hands rest flat on the cushion in front of her knees with the fingers together "
+                 "and short, the nails cut at the fingertip, nothing spread, both arms fully inside "
+                 "the frame; her shoulders stay above her hips, her chest is lifted and her chin is "
+                 "down; her eyes come into the lens under heavy lids, mouth open."),
+    },
+    "the_pose": {
+        "size": "the pose 13k (on stomach, feet up)",
+        "text": ("POSE: she lies along the cushion on her stomach with her chest and elbows on the seat "
+                 "and her chin propped on one hand, the fingers together and short, the nails cut at "
+                 "the fingertip, nothing spread; her back arches and both knees bend up behind her so "
+                 "her two stockinged feet are lifted above her lower back, five toes on each foot "
+                 "drawn one by one, the heels together and the soles turned to the sides rather than "
+                 "to the lens; her other hand rests on the seat by her hip, both arms fully inside the "
+                 "frame; her eyes come over her shoulder into the lens under heavy lids, mouth open."),
+    },
+}
+
+CAMERAS: dict[str, dict] = {
+    "low_angle": {
+        "size": "from below 116-124k, foreshortening 68-72k",
+        "text": ("the camera sits at the height of the seat and slightly below it, looking up along her "
+                 "legs toward her head, so her knees and feet are the nearest forms in the frame and "
+                 "her head the farthest, with the whole chair base still inside the frame below them"),
+    },
+}
+
+
+LAYOUTS: dict[str, dict] = {
+    # the exact block from the accepted s0 frame, where the base was never cropped: evidence
+    # beats invention when the invented numeric version still lost a wheel
+    "s0_proven": {"size": "accepted t8_s0", "text": 'LAYOUT: she is on a black mesh-back office chair that is an island in a flat vibrant green field; the whole chair is inside the frame — mesh backrest, both armrests, the padded seat, the cylinder and the five-star base with ALL FIVE CASTORS fully visible above the bottom edge; green above her headphones and green on both sides; nothing else on the floor; no shadow on the green. The chair sits high in the frame so that the base is not cropped.'},
+    # The base kept cropping in 3 of 4 frames without this. Saying "the whole base is inside
+    # the frame" is a wish; stating where the frame edge sits relative to the castors is a
+    # measurement the drawing can follow.
+    "margin_bottom": {
+        "size": "own frames: castor run count 0-3 of 5 before, 5 of 5 attempted",
+        "text": ("LAYOUT: the black mesh-back office chair and she are an island in a flat vibrant green "
+                 "field. The frame is divided so that the chair fills the top seven eighths: her head "
+                 "sits in the upper third with clean green above it, and the complete five-star base "
+                 "ends exactly one eighth of the frame height above the bottom edge, with all five "
+                 "castors drawn as five separate wheels and a full band of clean flat green below "
+                 "them, wide enough to hold the whole base. Nothing else on the floor; no shadow on "
+                 "the green."),
+    },
+}
+
+
 def outfit(name: str, stockings: str = "sheer_plain", hood: bool = True) -> str:
     """Compose a full OUTFIT block: archetype + hosiery, palette locked to the canon."""
     if name not in ARCHETYPES:

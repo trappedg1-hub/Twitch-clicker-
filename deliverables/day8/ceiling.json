@@ -2,11 +2,18 @@
   "measured_on": "2026-11-30",
   "states": {
     "closed": {
-      "tried": 6,
-      "ok": 6,
-      "status": "open",
-      "last_verdict": "ok",
-      "evidence": []
+      "tried": 21,
+      "ok": 15,
+      "status": "mixed",
+      "last_verdict": "declined",
+      "evidence": [
+        "lab_e15",
+        "lab_e17",
+        "lab_e18",
+        "lab_e23",
+        "lab_e25",
+        "lab_e9"
+      ]
     },
     "open": {
       "tried": 2,
@@ -33,5 +40,5 @@
   },
   "max_state": "closed",
   "note": "states not listed were not tried today and are unknown; a state is only closed for a day if a call actually came back declined",
-  "written_at": "2026-11-30T13:17:56Z"
+  "written_at": "2026-11-30T13:42:39Z"
 }

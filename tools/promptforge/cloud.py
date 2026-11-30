@@ -104,6 +104,12 @@ def spec_prompt(spec: dict, compact: bool = False) -> str:
         base = base.replace(blocks.POSES["stretch"]["text"], pose_text)
     if pose_text and pose in blocks.POSES:
         base = base.replace(blocks.POSES[pose]["text"], pose_text)
+    layout_text = spec.get("layout_text")
+    if layout_text:
+        base = base.replace(blocks.LAYOUT, layout_text)
+    camera_text = spec.get("camera_text")
+    if camera_text:
+        base = base.replace(blocks.BACKGROUND, "CAMERA: " + camera_text + "\n\n" + blocks.BACKGROUND)
     outfit_text = spec.get("outfit_text")
     if outfit_text and wardrobe in blocks.WARDROBE:
         # an unproven outfit state lives in the spec, never in blocks.py, until a frame

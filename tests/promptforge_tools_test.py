@@ -89,7 +89,9 @@ class CeilingTests(unittest.TestCase):
         day = ceiling.measure(self.records(), day="2026-11-30")
         self.assertEqual(day["states"]["closed"]["status"], "open")
         self.assertEqual(day["states"]["open"]["status"], "closed")
-        self.assertEqual(day["max_state"], "closed")
+        # ring rendered in the morning and was refused in the evening: mixed, not closed
+        self.assertEqual(day["states"]["ring"]["status"], "mixed")
+        self.assertEqual(day["max_state"], "ring")
         morning = ceiling.measure(self.records(), day="2026-11-29")
         self.assertNotIn("closed", morning["states"])
 
@@ -100,17 +102,28 @@ class CeilingTests(unittest.TestCase):
         self.assertEqual(level, "warn")
         self.assertIn("unknown", why)
 
+    def test_success_then_refusal_is_mixed_not_closed(self):
+        measured = ceiling.measure([
+            {"at": "2026-11-30T18:00:00Z", "wardrobe": "closed", "verdict": "ok", "label": "e20"},
+            {"at": "2026-11-30T18:01:00Z", "wardrobe": "closed", "verdict": "declined", "label": "e25"},
+        ], day="2026-11-30")
+        self.assertEqual(measured["states"]["closed"]["status"], "mixed")
+        level, why = ceiling.verdict_for("closed", measured, day="2026-11-30")
+        self.assertEqual(level, "warn")
+        self.assertIn("noisy", why)
+
     def test_shut_state_blocks_and_stale_ceiling_does_not(self):
         measured = ceiling.measure(self.records(), day="2026-11-30")
-        self.assertEqual(ceiling.verdict_for("ring", measured, day="2026-11-30")[0], "block")
-        self.assertEqual(ceiling.verdict_for("ring", measured, day="2026-12-01")[0], "warn")
+        self.assertEqual(ceiling.verdict_for("open", measured, day="2026-11-30")[0], "block")
+        self.assertEqual(ceiling.verdict_for("ring", measured, day="2026-11-30")[0], "warn")
+        self.assertEqual(ceiling.verdict_for("open", measured, day="2026-12-01")[0], "warn")
 
     def test_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "ceiling.json"
             state = ceiling.save(ceiling.measure(self.records(), day="2026-11-30"), path)
             self.assertIn("written_at", state)
-            self.assertEqual(ceiling.load(path)["max_state"], "closed")
+            self.assertEqual(ceiling.load(path)["max_state"], "ring")
 
 
 class AttemptsTests(unittest.TestCase):
