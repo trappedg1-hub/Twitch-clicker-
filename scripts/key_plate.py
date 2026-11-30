@@ -29,6 +29,10 @@ PLATE_W, PLATE_H = 1024, 1526
 GREEN_CANDIDATE = 25
 # Headroom added before clamping the green channel (kills the bounce).
 DESPILL_HEADROOM = 8
+# A green this dominant is the screen, even when it is walled in by the prop:
+# seen through a mesh backrest or trapped between the armrest and the seat, the
+# screen is unreachable from the border flood and would stay opaque otherwise.
+TRAPPED_DOMINANCE = 90
 
 
 def build_matte(img: Image.Image) -> Image.Image:
@@ -44,6 +48,11 @@ def build_matte(img: Image.Image) -> Image.Image:
             ImageDraw.floodfill(mask, corner, 128, thresh=0)
 
     background = mask.point(lambda v: 255 if v == 128 else 0)
+    # Enclosed pockets: the screen shows through the mesh of the backrest or in
+    # the gap between the armrest and the seat, and no border flood reaches it.
+    leftover = mask.point(lambda v: 255 if v == 255 else 0)
+    strong = dominance.point(lambda v: 255 if v > TRAPPED_DOMINANCE else 0)
+    background = ImageChops.lighter(background, ImageChops.darker(leftover, strong))
     alpha = ImageChops.invert(background)
     return alpha.filter(ImageFilter.GaussianBlur(0.6))
 

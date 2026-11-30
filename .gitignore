@@ -20,3 +20,6 @@ experiments/rig-lab/*.obone
 # Review sheets and render previews: the workspace keeps them, git does not need 100 MB of PNGs.
 deliverables/concept/**/*.png
 deliverables/concept/**/*.webp
+
+# Day-7 exploration: rejected frames stay in the workspace, git does not need 120 MB of PNGs.
+deliverables/day7/explore/
