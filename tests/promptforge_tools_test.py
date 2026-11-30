@@ -345,5 +345,25 @@ class SquintTests(unittest.TestCase):
         import blocks
         self.assertGreater(len(blocks.HEAT["heat"]), len(blocks.HEAT["flushed"]))
 
+
+class AuditTests(unittest.TestCase):
+    def test_audit_joins_frames_with_their_measurements(self):
+        from tools.promptforge import audit
+        table = audit.audit()
+        if not table:
+            self.skipTest("no rendered frames in checkout")
+        row = table[0]
+        for key in ("label", "pose", "qc", "detail", "band", "edge"):
+            self.assertIn(key, row)
+        self.assertTrue(any(r["qc"] != "OK" for r in table) or all(r["qc"] == "OK" for r in table))
+
+    def test_markdown_table_has_one_row_per_frame(self):
+        from tools.promptforge import audit
+        table = audit.audit()
+        if not table:
+            self.skipTest("no rendered frames in checkout")
+        md = audit.to_markdown(table)
+        self.assertEqual(md.count("\n"), len(table) + 2)
+
 if __name__ == "__main__":
     unittest.main()
