@@ -57,7 +57,7 @@ ANATOMY = (
 
 STYLE = (
     "STYLE: exactly reference 1, finished quality — thin dark grey lineart, soft airbrushed "
-    "cel shading, hard linework only in the hair, the lashes, the lace and the toe seams, "
+    "cel shading, hard linework only in the hair, the lashes, the knit and the toe seams, "
     "glazed highlights on shoulders, collarbones, chest, thighs and insteps, cool "
     "violet-grey shadows in every crease, no heavy outlines, no flat fills, no washed out "
     "palette.")

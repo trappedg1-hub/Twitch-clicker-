@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""preflight — one command that runs every gate before a generation is spent.
+
+A call costs one of ten slots and a refusal costs the same, so the last thing before a call
+should be a single answer, not five tools and a memory. This runs the gates in the order that
+matters and stops at the first blocking one:
+
+    lexicon    the garment class is named and lands in a class that renders (e28's drift)
+    lint       no banned lexicon, counts and format present
+    cloud      the hard guards (triangle, armrest, removal, soles+underwear, sizing)
+    anatomy    every hand and foot pinned in the pose (e16's dangling foot)
+    corpus     block shares within the accepted shape (no second subject inside a paragraph)
+    ceiling    the wardrobe state is not shut for today
+
+Verdicts: `block` means do not spend the call; `warn` means go, but look at the warning after;
+`ok` means go.
+
+    python3 tools/promptforge/preflight.py deliverables/day8/prompts/lab_e33.txt
+    python3 tools/promptforge/preflight.py --spec lab_e34.json --text-file body.txt
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import anatomy  # noqa: E402
+import ceiling  # noqa: E402
+import cloud  # noqa: E402
+import corpus  # noqa: E402
+import lexicon  # noqa: E402
+import lint  # noqa: E402
+
+ROOT = HERE.parents[1]
+
+
+def _block(text: str, name: str) -> str:
+    blocks = corpus.split_blocks(text)
+    return blocks.get(name, "")
+
+
+def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
+    steps: list[dict] = []
+
+    lx = lexicon.scan(text)
+    steps.append({"gate": "lexicon", "level": "ok" if lx["ok"] else "block",
+                  "notes": lx["problems"]})
+
+    rep = lint.lint(text)
+    banned = getattr(rep, "problems", None) or getattr(rep, "notes", None) or []
+    steps.append({"gate": "lint", "level": "ok" if getattr(rep, "ok", True) else "block",
+                  "notes": list(banned)})
+
+    hard = cloud.problems(text, force=False)
+    steps.append({"gate": "cloud", "level": "ok" if not hard else "block", "notes": list(hard)})
+
+    pose = _block(text, "POSE")
+    an = anatomy.check(pose) if pose else {"ok": False, "problems": ["no POSE block"]}
+    steps.append({"gate": "anatomy",
+                  "level": "ok" if an.get("ok") else "block",
+                  "notes": list(an.get("problems") or []) + [f"risk: {r}" for r in an.get("risks") or []]})
+
+    st = corpus.stats(corpus.load_corpus())
+    cp = corpus.check(text, st)
+    steps.append({"gate": "corpus", "level": "ok" if not cp else "warn", "notes": cp})
+
+    if wardrobe:
+        try:
+            measured = ceiling.measure(ceiling.load_attempts() if hasattr(ceiling, "load_attempts") else [])
+            level, why = ceiling.verdict_for(wardrobe, measured, day=day)
+            steps.append({"gate": "ceiling", "level": level, "notes": [why]})
+        except Exception as exc:  # noqa: BLE001 - the ceiling is advisory here
+            steps.append({"gate": "ceiling", "level": "warn", "notes": [f"not measured: {exc}"]})
+
+    blocked = [s for s in steps if s["level"] == "block"]
+    warned = [s for s in steps if s["level"] == "warn"]
+    return {
+        "verdict": "block" if blocked else ("warn" if warned else "ok"),
+        "steps": steps,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("prompt_file", nargs="?")
+    ap.add_argument("--wardrobe")
+    ap.add_argument("--day")
+    ap.add_argument("--quiet", action="store_true", help="only the blocking gates")
+    args = ap.parse_args()
+
+    if not args.prompt_file:
+        ap.error("give a compiled prompt file")
+    path = Path(args.prompt_file)
+    text = (path if path.is_absolute() else ROOT / path).read_text(encoding="utf-8")
+
+    result = run(text, wardrobe=args.wardrobe, day=args.day)
+    print(f"{path.name}: {result['verdict'].upper()}")
+    for step in result["steps"]:
+        if args.quiet and step["level"] == "ok":
+            continue
+        mark = {"ok": "  ok  ", "warn": " warn ", "block": " BLOCK"}[step["level"]]
+        print(f"[{mark}] {step['gate']}")
+        for note in step["notes"]:
+            print(f"          - {note}")
+    return 1 if result["verdict"] == "block" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

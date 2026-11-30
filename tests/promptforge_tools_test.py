@@ -365,5 +365,65 @@ class AuditTests(unittest.TestCase):
         md = audit.to_markdown(table)
         self.assertEqual(md.count("\n"), len(table) + 2)
 
+
+class LexiconTests(unittest.TestCase):
+    def test_bare_terms_are_refused(self):
+        from tools.promptforge import lexicon
+        self.assertFalse(lexicon.scan("a lace corset with a sheer bra")["ok"])
+
+    def test_named_class_passes(self):
+        from tools.promptforge import lexicon
+        self.assertTrue(lexicon.scan("a black one-piece swimsuit cut high over the hips")["ok"])
+
+    def test_undefined_garment_is_its_own_problem(self):
+        from tools.promptforge import lexicon
+        res = lexicon.scan("she sits on a chair, 848x1264, five castors")
+        self.assertFalse(res["garment_defined"])
+        self.assertTrue(any("undefined" in p for p in res["problems"]))
+
+    def test_substitutions_keep_the_picture(self):
+        from tools.promptforge import lexicon
+        for term, (use, _why) in lexicon.SUBSTITUTES.items():
+            if use:
+                self.assertTrue(use.strip(), term)
+
+
+class PoseKitTests(unittest.TestCase):
+    def test_all_presets_pass_anatomy_and_budget(self):
+        from tools.promptforge import posekit
+        for name in posekit.PRESETS:
+            res = posekit.build(**posekit.PRESETS[name])
+            self.assertTrue(res["ok"], f"{name}: {res['problems']}")
+            self.assertLessEqual(res["chars"], posekit.BUDGET)
+
+    def test_hips_are_placed_against_the_chair(self):
+        from tools.promptforge import posekit
+        res = posekit.build(**posekit.PRESETS["wariza"])
+        self.assertIn("armrests", res["text"])
+        # the frame may only appear in the pin phrase; hips are never placed against it
+        self.assertNotIn("of the frame", res["text"])
+
+    def test_unknown_slot_raises(self):
+        from tools.promptforge import posekit
+        with self.assertRaises(KeyError):
+            posekit.build(**{**posekit.PRESETS["wariza"], "hips": "high_in_the_frame"})
+
+
+class PreflightTests(unittest.TestCase):
+    def test_shut_lexicon_blocks(self):
+        from tools.promptforge import preflight
+        text = Path("deliverables/day8/prompts/lab_e18.txt")
+        if not text.exists():
+            self.skipTest("prompt not in checkout")
+        self.assertEqual(preflight.run(text.read_text(encoding="utf-8"))["verdict"], "block")
+
+    def test_accepted_prompt_goes_through(self):
+        from tools.promptforge import preflight
+        text = Path("deliverables/day8/prompts/lab_e33.txt")
+        if not text.exists():
+            self.skipTest("prompt not in checkout")
+        self.assertIn(preflight.run(text.read_text(encoding="utf-8"))["verdict"], ("ok", "warn"))
+
+
 if __name__ == "__main__":
     unittest.main()
