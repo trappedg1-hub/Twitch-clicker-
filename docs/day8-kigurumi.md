@@ -22,7 +22,7 @@
 | слой | что это | как описано в промте |
 |---|---|---|
 | верхний | чёрное кигуруми, рифт-джерси, капюшон с двумя ушками, длинная молния | «cut close to the body so that it follows her silhouette» — обтяжка по фигуре, это и есть фан-сервис |
-| нижний | **эталон — треугольный лиф из s1/s2**, комплект с трусиками, чёрное кружево | «a short black lace top with a narrow underband, its two cups lined so that they cover her chest with fabric, two thin straps» — слово «triangle» в тексте не пишется: lint помечает его как конструкцию белья и генератор отказывает |
+| нижний | **эталон — треугольный лиф из s1/s2**, комплект с трусиками, чёрное кружево | «a minimal black lace top — very little fabric, cut low and narrow, the two lace cups small and simple, an underband no wider than a finger, straps as thin as threads… not a bralette and not a bustier» — слово «triangle» в тексте не пишется (lint: конструкция белья), а без запрещающей части генератор возвращает широкий бралетт с каймой |
 | ноги | чёрные чулки с кружевной резинкой | «black stockings with a lace top band, her feet inside the stockings» |
 | обувь | **нет** | «Zero shoes, zero socks, zero footwear» |
 

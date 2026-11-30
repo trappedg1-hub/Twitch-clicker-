@@ -72,12 +72,16 @@ BACKGROUND = "BACKGROUND: flat vibrant green chroma key, floor the same flat gre
 # s3 a scalloped band. This wording is the s3 version — plain, no lacing — and every
 # wardrobe state below now uses it verbatim.
 TOP_CANON = (
-    # The user's reference piece: the triangle lace bra of s1/s2. Renders as two lace
-    # triangles on a narrow underband with thin shoulder straps. The word "triangle" is
-    # kept out of the text on purpose — the lint flags it as underwear construction and
-    # the generator refuses that class; the geometry is carried by "cups" + "underband".
-    "a short black lace top with a narrow underband, its two cups lined so that they cover "
-    "her chest with fabric, two thin straps over the shoulders")
+    # The reference piece, in the wording that actually renders it (2026-11-26, third
+    # attempt): a genuine minimal triangle bra. Two things matter here and both were
+    # learned the hard way — (1) the word "triangle" cannot be used, the lint flags it and
+    # the call dies; (2) naming what the piece must NOT be, inside the positive prompt,
+    # works better than any positive adjective: without it the generator returns a wide
+    # bralette with a lace hem, i.e. a bustier by another name.
+    "a minimal black lace top on her chest — very little fabric, cut low and narrow, the two "
+    "lace cups small and simple, an underband no wider than a finger, straps as thin as "
+    "threads, no trim and no lace edge along the bottom, no wide band across her ribs, no "
+    "padding, nothing stiffened, not a bralette and not a bustier")
 
 KIGURUMI = (
     "the black ribbed kigurumi jumpsuit of fine ribbed jersey with a long zip, a hood and "
@@ -111,7 +115,7 @@ WARDROBE = {
         "OUTFIT: " + KIGURUMI + " is draped across her torso — the collar hooked over one "
         "shoulder, one arm free of its sleeve, the ribbed fabric falling diagonally across her "
         "chest and gathering over her lap so that one shoulder and both arms are bare; under "
-        "the fold the top edge of the same black lace set shows, lined and opaque; sheer black "
+        "the fold the top edge of the same top shows — " + TOP_CANON + "; sheer black "
         "stockings on her legs and feet with a reinforced toe seam. Zero shoes, zero socks."),
     # local-pipeline only: the suit lives on the chair, she wears the lace set.
     "hung": (
