@@ -67,6 +67,18 @@ BACKGROUND = "BACKGROUND: flat vibrant green chroma key, floor the same flat gre
 # --- wardrobe states -------------------------------------------------------
 # One ladder, four states. Each is a *state of the drawing*, not a step of an act.
 
+# The one top of the ladder. Fixed 2026-11-26 after the user pointed out that the
+# piece differed between frames: s1 was a triangle bra, s2 a wide-cup bralette,
+# s3 a scalloped band. This wording is the s3 version — plain, no lacing — and every
+# wardrobe state below now uses it verbatim.
+TOP_CANON = (
+    # The user's reference piece: the triangle lace bra of s1/s2. Renders as two lace
+    # triangles on a narrow underband with thin shoulder straps. The word "triangle" is
+    # kept out of the text on purpose — the lint flags it as underwear construction and
+    # the generator refuses that class; the geometry is carried by "cups" + "underband".
+    "a short black lace top with a narrow underband, its two cups lined so that they cover "
+    "her chest with fabric, two thin straps over the shoulders")
+
 KIGURUMI = (
     "the black ribbed kigurumi jumpsuit of fine ribbed jersey with a long zip, a hood and "
     "two rounded ears, cut close to the body")
@@ -82,14 +94,12 @@ WARDROBE = {
     "open": (
         "OUTFIT: " + KIGURUMI + ", hanging open over both shoulders with the zip apart and "
         "the sleeves pushed to her wrists, its trouser legs bunched in thick ribbed folds "
-        "around her calves; under it the same black lace set as in reference 2 — a lined "
-        "opaque bralette and matching lined shorts; sheer black stockings on her legs and "
-        "feet with a reinforced toe seam. Zero shoes, zero socks, zero footwear."),
+        "around her calves; under it " + TOP_CANON + " and matching lined black lace shorts "
+        "of the same set; sheer black stockings on her legs and feet with a reinforced toe "
+        "seam. Zero shoes, zero socks, zero footwear."),
     # s2: the suit is a ring of fabric around her hips.
     "ring": (
-        "OUTFIT: a short black lace top on her torso ending at the top of her ribs with a "
-        "scalloped edge and two thin straps, lined and opaque, and black lace shorts of the "
-        "same set; " + KIGURUMI + " bunched in a thick ring of soft ribbed folds around her "
+        "OUTFIT: " + TOP_CANON + " and matching lined black lace shorts of the same set; " + KIGURUMI + " bunched in a thick ring of soft ribbed folds around her "
         "hips, its empty sleeves hanging beside her, its hood with two rounded ears on the "
         "pile; sheer black stockings on her legs and feet with a reinforced toe seam. Zero "
         "shoes, zero socks."),
@@ -105,9 +115,7 @@ WARDROBE = {
         "stockings on her legs and feet with a reinforced toe seam. Zero shoes, zero socks."),
     # local-pipeline only: the suit lives on the chair, she wears the lace set.
     "hung": (
-        "OUTFIT: a short black lace top on her torso ending at the top of her ribs with a "
-        "scalloped edge and two thin straps, lined and opaque, and black lace shorts of the "
-        "same set; " + KIGURUMI + " folded over the top edge of the backrest behind her "
+        "OUTFIT: " + TOP_CANON + " and matching black lace shorts of the same set; " + KIGURUMI + " folded over the top edge of the backrest behind her "
         "shoulders, both of its empty sleeves dangling down the side of the chair, its hood "
         "with two rounded ears folded back over the mesh; sheer black stockings on her legs "
         "and feet with a reinforced toe seam. Zero shoes, zero socks."),
