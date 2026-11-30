@@ -425,5 +425,37 @@ class PreflightTests(unittest.TestCase):
         self.assertIn(preflight.run(text.read_text(encoding="utf-8"))["verdict"], ("ok", "warn"))
 
 
+
+class ArtifactRiskTests(unittest.TestCase):
+    def test_unpinned_leg_is_flagged_with_a_fix(self):
+        from tools.promptforge import artifacts
+        pose = ("POSE: she sits with one leg folded under her and the other extended toward the lens, "
+                "that foot turned so its sole shows in profile, her hands hold the seat, five toes")
+        res = artifacts.score(pose)
+        self.assertIn(pose.split("; ")[0][:20], pose)  # sanity
+        self.assertTrue(any("legs pinned" in r for r in res["reasons"]))
+        self.assertTrue(res["fixes"])
+
+    def test_clean_pose_scores_low(self):
+        from tools.promptforge import artifacts, posekit
+        res = artifacts.score(posekit.build(**posekit.PRESETS["wariza"])["text"])
+        self.assertEqual(res["level"], "low")
+
+    def test_gaze_into_the_lens_is_not_a_limb(self):
+        from tools.promptforge import artifacts
+        res = artifacts.score("POSE: her eyes come into the lens under half-lowered lids, "
+                              "her hands rest on the seat beside her hips, both feet on the cushion")
+        self.assertNotIn("a limb points at the lens", res["reasons"])
+
+    def test_known_bad_frames_rank_above_known_clean_ones(self):
+        from tools.promptforge import artifacts
+        base = Path("deliverables/day8/prompts")
+        if not (base / "lab_e19.txt").exists():
+            self.skipTest("prompts not in checkout")
+        bad = artifacts.score((base / "lab_e19.txt").read_text(encoding="utf-8"))["risk"]
+        good = artifacts.score((base / "lab_e33.txt").read_text(encoding="utf-8"))["risk"]
+        self.assertGreater(bad, good)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -38,6 +38,7 @@
     "art:lab": "python3 tools/promptforge/lab.py",
     "art:anatomy": "python3 tools/promptforge/anatomy.py",
     "art:wardrobe": "python3 tools/promptforge/wardrobe_lib.py --list",
+    "art:risk": "python3 tools/promptforge/artifacts.py --calibrate",
     "art:preflight": "python3 tools/promptforge/preflight.py",
     "art:lexicon": "python3 tools/promptforge/lexicon.py --table",
     "art:pose": "python3 tools/promptforge/posekit.py --list",

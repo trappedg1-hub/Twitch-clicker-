@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anatomy  # noqa: E402
+import artifacts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 BUDGET = 780  # the accepted corpus never exceeds this for a POSE block
@@ -122,7 +123,14 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
     text = (f"POSE: {SUPPORT[support]}, {HIPS[hips]}; {KNEES[knees]}; {FEET[feet]}; "
             f"{ARMS[arms]}, {PIN}; {GAZE[gaze]}, {MOUTH[mouth]}.")
     check = anatomy.check(text)
+    risk = artifacts.score(text)
     problems = list(check.get("problems") or [])
+    # a medium risk is information, not a veto: crossed shins are a legitimate pose, they are
+    # just the one that drifts (e32). Only a high score blocks.
+    notes = [f"artefact risk {risk['risk']}: {r}" for r in risk["reasons"]]
+    if risk["level"] == "high":
+        problems.append("artefact risk high — pick a slot option that does not cross or point "
+                        "at the lens")
     if len(text) > BUDGET:
         problems.append(f"POSE is {len(text)} chars, budget {BUDGET}")
     return {
@@ -131,6 +139,9 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
         "anatomy": check.get("ok", False),
         "risks": check.get("risks") or [],
         "problems": problems,
+        "notes": notes,
+        "risk": risk["risk"],
+        "risk_level": risk["level"],
         "ok": not problems,
     }
 
@@ -171,7 +182,10 @@ def main() -> int:
     result = build(**parts)
     print(result["text"])
     print(f"\nchars {result['chars']}/{BUDGET}  anatomy {'ok' if result['anatomy'] else 'FAIL'}"
+          f"  artefact risk {result['risk']} ({result['risk_level']})"
           + (f"  risks: {', '.join(result['risks'])}" if result["risks"] else ""))
+    for n in result.get("notes") or []:
+        print(f"  · {n}")
     if args.check:
         for p in result["problems"]:
             print(f"  - {p}")

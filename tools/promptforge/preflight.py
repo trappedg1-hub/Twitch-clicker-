@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import anatomy  # noqa: E402
+import artifacts  # noqa: E402
 import ceiling  # noqa: E402
 import cloud  # noqa: E402
 import corpus  # noqa: E402
@@ -63,6 +64,12 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
     steps.append({"gate": "anatomy",
                   "level": "ok" if an.get("ok") else "block",
                   "notes": list(an.get("problems") or []) + [f"risk: {r}" for r in an.get("risks") or []]})
+
+    risk = artifacts.score(text)
+    steps.append({"gate": "artefacts",
+                  "level": "block" if risk["level"] == "high" else
+                           ("warn" if risk["level"] == "medium" else "ok"),
+                  "notes": [f"risk {risk['risk']}/100"] + risk["reasons"] + risk["fixes"]})
 
     st = corpus.stats(corpus.load_corpus())
     cp = corpus.check(text, st)
