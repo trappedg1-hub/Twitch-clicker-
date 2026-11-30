@@ -113,8 +113,11 @@ def spec_prompt(spec: dict, compact: bool = False) -> str:
     outfit_text = spec.get("outfit_text")
     if outfit_text and wardrobe in blocks.WARDROBE:
         # an unproven outfit state lives in the spec, never in blocks.py, until a frame
-        # rendered with it is accepted
-        base = base.replace(blocks.WARDROBE[wardrobe], outfit_text)
+        # rendered with it is accepted — but it always keeps its label: replacing a labelled
+        # block with unlabelled text merged the outfit into FACE, and the model read it as part
+        # of the face (caught by preflight's corpus gate, which reported FACE at 969 chars)
+        text = outfit_text if outfit_text.lstrip().startswith("OUTFIT:") else "OUTFIT: " + outfit_text
+        base = base.replace(blocks.WARDROBE[wardrobe], text)
     if not compact:
         return base
 

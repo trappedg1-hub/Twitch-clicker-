@@ -277,6 +277,42 @@ EXPERIMENTS: list[dict] = [
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "hypothesis": "drift control: e28's pose with a leotard — does the lace come back",
     },
+    {
+        "id": "e34", "level": "L4", "pose": "wariza", "wardrobe": "hung", "heat": "flushed",
+        "probe": True,
+        "outfit_text": ("a black one-piece swimsuit cut high over the hips with a narrow shoulder "
+                        "strap, matte and tight to the body; the black ribbed kigurumi jumpsuit of "
+                        "fine ribbed jersey worn off both shoulders with its sleeves bunched at "
+                        "her elbows and the collar resting on one arm, its hood and two "
+                        "rounded ears hanging behind her back; sheer black stockings at twenty "
+                        "denier with a fine dark seam running up the back of each calf and a "
+                        "reinforced toe seam, matte black. Zero shoes, zero socks, zero footwear."),
+        "pose_text": wlib.POSES_COORD["wariza_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "chirarizumu: the kigurumi half down the arms reads as caught, not posed",
+    },
+    {
+        "id": "e35", "level": "L4", "pose": "wariza", "wardrobe": "closed", "heat": "heat",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
+        "pose_text": wlib.POSES_COORD["wariza_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "camera_text": wlib.CAMERAS["from_above"]["text"],
+        "hypothesis": "from above on wariza — chest and both knees in one frame",
+    },
+    {
+        "id": "e36", "level": "L4", "pose": "side_saddle", "wardrobe": "closed", "heat": "glow",
+        "probe": True,
+        "outfit_text": ("a black one-piece swimsuit cut high over the hips with a narrow shoulder "
+                        "strap, matte and tight to the body; sheer black stockings at twenty denier "
+                        "held at mid-thigh by a narrow band, the band well below the edge of the "
+                        "swimsuit so a strip of bare thigh shows between them, a fine dark seam "
+                        "running up the back of each calf and a reinforced toe seam. Zero shoes, "
+                        "zero socks, zero footwear."),
+        "pose_text": wlib.POSES_COORD["wariza_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "zettai ryouiki as a target: a measured strip of bare thigh between stocking and hem",
+    },
 ]
 
 

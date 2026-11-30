@@ -61,7 +61,7 @@ def edge_green_ratio(im: Image.Image) -> float:
     total = good = 0
     for box in ((0, 0, w, band), (0, h - band, w, h), (0, 0, band, h), (w - band, 0, w, h)):
         crop = rgb.crop(box)
-        for px in crop.getdata() if False else list(crop.getdata()):
+        for px in crop.getdata():
             total += 1
             if green_dominance(px) >= 40:
                 good += 1
@@ -181,7 +181,7 @@ def main() -> int:
         for r in reports:
             flag = "OK  " if r.ok else "FAIL"
             print(f"{flag} {Path(r.path).name:16s} {r.size[0]}x{r.size[1]} "
-                  f"green={r.edge_green:.2f} base span≈{rep.castor_blobs/10:.1f} detail={r.detail}")
+                  f"green={r.edge_green:.2f} base span≈{r.castor_blobs / 10:.1f} detail={r.detail}")
             for n in r.notes:
                 print("     - " + n)
     return 0 if all(r.ok for r in reports) else 1

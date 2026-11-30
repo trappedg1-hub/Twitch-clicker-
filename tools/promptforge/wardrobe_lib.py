@@ -281,6 +281,12 @@ POSES_COORD: dict[str, dict] = {
 }
 
 CAMERAS: dict[str, dict] = {
+    "from_above": {
+        "size": "from above 142-151k — the one big angle we have never tested",
+        "text": ("CAMERA: the camera looks down at her from above the chair, so her shoulders and "
+                 "chest are the nearest forms and both knees and both feet stay inside the "
+                 "picture below her."),
+    },
     "low_angle": {
         "size": "from below 116-124k, foreshortening 68-72k",
         "text": ("the camera sits at the height of the seat and slightly below it, looking up along her "
