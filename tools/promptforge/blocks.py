@@ -254,6 +254,11 @@ HEAT = {
               "visible in the hollow of her throat."),
     "flushed": ("the blush band running from cheekbone to cheekbone and down her throat, her eyes "
                 "glazed, her lower lip caught on her teeth."),
+    # the fourth rung: the first three add a mark to the face, this one adds the body's state —
+    # damp hair at the temple, breath, and cloth darker where it touches her
+    "heat": ("the blush band running from cheekbone to cheekbone and down her throat, her eyes "
+             "glazed, her hair damp at the temple and stuck to her neck, sweat beads along her "
+             "collarbones, her lips parted on a breath, her chest lifting."),
 }
 
 MASTERS = {

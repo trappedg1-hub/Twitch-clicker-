@@ -63,9 +63,38 @@ def profile(text: str) -> dict:
     return {"total": total, "blocks": rows}
 
 
-def load_corpus() -> list[dict]:
+def ok_labels() -> set[str]:
+    """Lab prompts that actually rendered — they belong in the corpus too.
+
+    The corpus started as the six approved day-8 frames, which all predate the CAMERA block and
+    the research poses. Growing it from the attempt log is what keeps it honest: the accepted
+    shape of a prompt changes as the work moves up the ladder.
+    """
+    path = ROOT / "deliverables/day8/explore/attempts.jsonl"
+    if not path.exists():
+        return set()
+    labels = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("verdict") == "ok" and str(row.get("label", "")).startswith("lab_"):
+            labels.add(row["label"])
+    return labels
+
+
+def load_corpus(include_lab: bool = True) -> list[dict]:
     rows = []
-    for path in sorted((ROOT / "deliverables/day8/prompts").glob("t8_s*.txt")):
+    paths = sorted((ROOT / "deliverables/day8/prompts").glob("t8_s*.txt"))
+    if include_lab:
+        rendered = ok_labels()
+        paths += [ROOT / "deliverables/day8/prompts" / f"{label}.txt" for label in sorted(rendered)]
+    for path in paths:
+        if not path.exists():
+            continue
         text = path.read_text(encoding="utf-8")
         blocks = split_blocks(text)
         if "POSE" not in blocks:

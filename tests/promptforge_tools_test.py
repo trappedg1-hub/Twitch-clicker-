@@ -10,7 +10,7 @@ import sys
 import tempfile
 import unittest
 
-from tools.promptforge import corpus
+from tools.promptforge import corpus, squint
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -308,6 +308,42 @@ class CorpusTests(unittest.TestCase):
         path = Path("deliverables/day8/prompts/t8_s0.txt")
         self.assertEqual(corpus.check(path.read_text(encoding="utf-8"), st), [])
 
+
+
+class SquintTests(unittest.TestCase):
+    FRAME = "deliverables/day8/final/t8_s0.png"
+
+    def test_measure_is_bounded(self):
+        row = squint.measure(Path(self.FRAME) if Path(self.FRAME).exists()
+                             else Path("/home/user/Twitch-clicker-") / self.FRAME, px=120)
+        self.assertEqual(row["px"], 120)
+        self.assertTrue(0.0 < row["contrast"] < 1.0)
+        self.assertGreater(row["edge"], 0.0)
+
+    def test_accepted_frame_clears_default_floor(self):
+        path = Path(self.FRAME)
+        if not path.exists():
+            self.skipTest("accepted frame not in checkout")
+        row = squint.measure(path, px=120)
+        self.assertGreaterEqual(row["contrast"], squint.DEFAULT_FLOOR["contrast"])
+        self.assertGreaterEqual(row["edge"], squint.DEFAULT_FLOOR["edge"])
+
+    def test_coordinate_poses_are_shorter_than_demands(self):
+        import wardrobe_lib as w
+        self.assertLess(len(w.POSES_COORD["wariza_coord"]["text"]),
+                        len(w.POSES_HIGH["wariza_high"]["text"]))
+        self.assertLess(len(w.POSES_COORD["the_pose_coord"]["text"]),
+                        len(w.POSES_HIGH["the_pose_high"]["text"]))
+
+    def test_sandalfoot_class_exists_and_has_no_shoes(self):
+        import wardrobe_lib as w
+        text = w.STOCKINGS["sandalfoot"]["text"]
+        self.assertIn("open", text)
+        self.assertNotIn("shoe", text)
+
+    def test_heat_rung_is_the_longest_ladder_step(self):
+        import blocks
+        self.assertGreater(len(blocks.HEAT["heat"]), len(blocks.HEAT["flushed"]))
 
 if __name__ == "__main__":
     unittest.main()

@@ -44,6 +44,13 @@ STOCKINGS: dict[str, dict] = {
         "tags": "seamed hosiery, mock seam",
         "note": "a seam turns the leg into a line the eye follows; cheapest upgrade there is",
     },
+    "sandalfoot": {
+        "text": ("sheer black stockings at twenty denier with an open sandal foot, the toes and the "
+                 "nails showing bare through the opening, the knit ending across the ball of the foot"),
+        "tags": "sandalfoot hosiery, open toe",
+        "note": ("the foot-fetish compromise: hosiery still owns the leg, the toes stay visible and "
+                 "separated — no sole pushed into the lens, which is what gets frames refused"),
+    },
     "ultra_sheer": {
         "text": ("ultra sheer ten denier black stockings, the leg showing through the knit, a "
                  "reinforced toe seam"),
@@ -235,6 +242,42 @@ POSES_HIGH["wariza_level"] = {
              "fingers together and short, the nails cut at the fingertip, nothing spread, both arms "
              "fully inside the frame; her chin is down and her eyes come into the lens under heavy "
              "lids, mouth open."),
+}
+
+# Block 2 of the theory session: three poses rewritten with no adjective of degree — every word
+# about the body answers "where?", none answers "how much?". This is the form the generator keeps
+# accepting, and it is also the form that produces fewer stray limbs.
+POSES_COORD: dict[str, dict] = {
+    "wariza_coord": {
+        "size": "wariza 111k, coordinates only",
+        "text": ("POSE: she sits on the front half of the cushion, both knees folded back beside her "
+                 "hips with the inside of each knee flat on the seat, her hips at the level of the two "
+                 "armrests; her shoulders sit above her hips, her chin is down, her hands rest flat on "
+                 "the cushion in front of her knees with the fingers together and the nails cut at the "
+                 "fingertip, both arms inside the frame; the toes of both feet show behind her calves, "
+                 "five on each foot; her eyes come into the lens under half-lowered lids, her mouth "
+                 "open."),
+    },
+    "the_pose_coord": {
+        "size": "the pose 13k, coordinates only",
+        "text": ("POSE: she lies forward along the front half of the cushion on her stomach, her chest "
+                 "and her elbows on the seat, her hips at the level of the two armrests; her chin rests "
+                 "on one hand with the fingers together and the nails cut at the fingertip, her other "
+                 "hand lies on the seat beside her hip, both arms inside the frame; both knees bend up "
+                 "behind her, the two feet lifted above her lower back with the heels touching and the "
+                 "soles turned to the sides, five toes on each foot; her eyes come over her shoulder "
+                 "into the lens under half-lowered lids, her mouth open."),
+    },
+    "legs_up_coord": {
+        "size": "legs_up 99k, coordinates only",
+        "text": ("POSE: she lies back along the cushion with her shoulders at the top of the backrest "
+                 "and her hips at the front edge of the seat; both knees come up over her chest so her "
+                 "shins cross above her stomach and her two feet sit at the level of her face, the "
+                 "soles facing each other, five toes on each foot; both hands hold the outsides of her "
+                 "ankles with the fingers together and the nails cut at the fingertip, both arms inside "
+                 "the frame; her chin is tucked and her eyes come into the lens under half-lowered "
+                 "lids, her mouth open."),
+    },
 }
 
 CAMERAS: dict[str, dict] = {

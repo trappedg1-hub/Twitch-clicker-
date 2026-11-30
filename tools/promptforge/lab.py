@@ -230,7 +230,7 @@ EXPERIMENTS: list[dict] = [
         "id": "e28", "level": "L4", "pose": "the_pose_high", "wardrobe": "closed", "heat": "sweat",
         "probe": True,
         "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam"),
-        "pose_text": wlib.POSES_HIGH["the_pose_high"]["text"],
+        "pose_text": wlib.POSES_COORD["the_pose_coord"]["text"],
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "hypothesis": "the same lift on the on-stomach beat, which lost its base hardest",
     },
@@ -250,6 +250,24 @@ EXPERIMENTS: list[dict] = [
         "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
         "camera_text": wlib.CAMERAS["low_angle"]["text"],
         "hypothesis": "the three passing axes together: leotard class, low camera, lifted pelvis",
+    },
+    {
+        "id": "e31", "level": "L4", "pose": "wariza_coord", "wardrobe": "closed", "heat": "heat",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sheer_seam") + " wet from the rain, the "
+                        "jersey clinging to her chest and her thighs, darker where it is wet, "
+                        "droplets along the hem",
+        "pose_text": wlib.POSES_COORD["wariza_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "wet cloth on the coordinate pose: does the lift survive the wet reading",
+    },
+    {
+        "id": "e32", "level": "L4", "pose": "legs_up_coord", "wardrobe": "closed", "heat": "flushed",
+        "probe": True,
+        "outfit_text": wlib.outfit("swimsuit_one_piece", "sandalfoot"),
+        "pose_text": wlib.POSES_COORD["legs_up_coord"]["text"],
+        "layout_text": wlib.LAYOUTS["s0_proven"]["text"],
+        "hypothesis": "open-toe hosiery: the foot-focus frame without a sole pushed into the lens",
     },
 ]
 

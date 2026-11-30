@@ -38,6 +38,7 @@
     "art:lab": "python3 tools/promptforge/lab.py",
     "art:anatomy": "python3 tools/promptforge/anatomy.py",
     "art:wardrobe": "python3 tools/promptforge/wardrobe_lib.py --list",
+    "art:squint": "python3 tools/promptforge/squint.py --files deliverables/day8/final/t8_s0.png deliverables/day8/final/t8_s2.png --px 120",
     "art:corpus": "python3 tools/promptforge/corpus.py --stats",
     "art:plate": "python3 tools/promptforge/readability.py"
   },
