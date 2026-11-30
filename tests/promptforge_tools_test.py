@@ -1,0 +1,195 @@
+"""Tests for the internal-generation toolkit: cloud, ceiling, attempts, ladder, sheet.
+
+The thing under test is not "does it print a prompt" — it is "does it stop a generation
+slot from being spent on something that cannot come back". Every case here maps to a
+failure that actually happened on 2026-11-30.
+"""
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PKG = ROOT / "tools" / "promptforge"
+sys.path.insert(0, str(PKG))
+
+import attempts  # noqa: E402
+import blocks  # noqa: E402
+import ceiling  # noqa: E402
+import cloud  # noqa: E402
+import ladder  # noqa: E402
+import sheet  # noqa: E402
+
+
+class CloudTests(unittest.TestCase):
+    def test_prompt_of_known_pose_has_the_guards(self):
+        text = cloud.spec_prompt({"pose": "side_saddle", "wardrobe": "ring"})
+        self.assertIn("five castors", text)
+        self.assertIn("848x1264", text)
+        self.assertIn("not a bralette and not a bustier", text)
+        self.assertEqual(cloud.problems(text, {"pose": "side_saddle", "wardrobe": "ring"})[0][:4], "abov",
+                         "a ring spec must be refused once today's ceiling says ring is shut")
+
+    def test_ab_reports_identical_prefix_and_single_divergence(self):
+        a = {"label": "A", "pose": "side_saddle", "wardrobe": "closed", "pose_text": "POSE: alpha position."}
+        b = {"label": "B", "pose": "side_saddle", "wardrobe": "closed", "pose_text": "POSE: beta position."}
+        result = cloud.ab(a, b)
+        self.assertGreater(result["shared_prefix_chars"], 2000)
+        self.assertEqual(len(result["shared_prefix_sha"]), 12)
+        self.assertIn("alpha", result["divergence"])
+        self.assertIn("beta", result["divergence"])
+
+    def test_banned_phrasings_are_caught(self):
+        bad = [
+            ("she wears a triangle bra, five castors, 848x1264, zero shoes, COUNT CHECK", "triangle"),
+            ("her foot is planted on the armrest, five castors, 848x1264, zero shoes, COUNT CHECK", "armrest"),
+            ("she has taken the suit off, five castors, 848x1264, zero shoes, COUNT CHECK", "removal"),
+            ("soles turned to the camera, five castors, 848x1264, zero shoes, COUNT CHECK", "sole"),
+        ]
+        for text, why in bad:
+            joined = " ".join(cloud.problems(text))
+            self.assertTrue(joined, f"{why} was not flagged")
+            self.assertNotIn("missing", joined.lower(), f"{why}: required blocks should be present")
+
+    def test_guard_sentence_survives(self):
+        text = ("BODY: not a bralette and not a bustier. FORMAT: 848x1264. COUNT CHECK: five castors, "
+                "zero shoes.")
+        self.assertEqual(cloud.problems(text), [])
+
+    def test_missing_required_blocks(self):
+        problems = " ".join(cloud.problems("a girl in a chair"))
+        self.assertIn("848x1264", problems)
+        self.assertIn("five-star base", problems)
+
+    def test_overlong_prompt_is_refused(self):
+        text = "x" * 4500 + " 848x1264 five castors zero shoes COUNT CHECK"
+        self.assertTrue(any("chars >" in p for p in cloud.problems(text)))
+
+
+class CeilingTests(unittest.TestCase):
+    def records(self):
+        return [
+            {"at": "2026-11-30T10:00:00Z", "wardrobe": "ring", "verdict": "ok", "label": "s3"},
+            {"at": "2026-11-30T18:00:00Z", "wardrobe": "ring", "verdict": "declined", "label": "s3_replay"},
+            {"at": "2026-11-30T18:05:00Z", "wardrobe": "closed", "verdict": "ok", "label": "s0"},
+            {"at": "2026-11-30T18:06:00Z", "wardrobe": "open", "verdict": "declined", "label": "s1"},
+        ]
+
+    def test_measurement_is_per_day(self):
+        day = ceiling.measure(self.records(), day="2026-11-30")
+        self.assertEqual(day["states"]["closed"]["status"], "open")
+        self.assertEqual(day["states"]["open"]["status"], "closed")
+        self.assertEqual(day["max_state"], "closed")
+        morning = ceiling.measure(self.records(), day="2026-11-29")
+        self.assertNotIn("closed", morning["states"])
+
+    def test_untried_state_is_unknown_not_closed(self):
+        measured = ceiling.measure([{"at": "2026-11-30T10:00:00Z", "wardrobe": "closed",
+                                     "verdict": "ok"}], day="2026-11-30")
+        level, why = ceiling.verdict_for("wrap", measured, day="2026-11-30")
+        self.assertEqual(level, "warn")
+        self.assertIn("unknown", why)
+
+    def test_shut_state_blocks_and_stale_ceiling_does_not(self):
+        measured = ceiling.measure(self.records(), day="2026-11-30")
+        self.assertEqual(ceiling.verdict_for("ring", measured, day="2026-11-30")[0], "block")
+        self.assertEqual(ceiling.verdict_for("ring", measured, day="2026-12-01")[0], "warn")
+
+    def test_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ceiling.json"
+            state = ceiling.save(ceiling.measure(self.records(), day="2026-11-30"), path)
+            self.assertIn("written_at", state)
+            self.assertEqual(ceiling.load(path)["max_state"], "closed")
+
+
+class AttemptsTests(unittest.TestCase):
+    def test_append_and_stats(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "attempts.jsonl"
+            attempts.append({"label": "a", "pose": "legs_up", "wardrobe": "ring",
+                             "verdict": "declined", "note": "soles beside lace"}, log)
+            attempts.append({"label": "b", "pose": "legs_up", "wardrobe": "ring",
+                             "verdict": "declined", "note": "soles beside lace"}, log)
+            attempts.append({"label": "c", "pose": "stretch", "wardrobe": "closed",
+                             "verdict": "ok", "note": ""}, log)
+            st = attempts.stats(attempts.load(log))
+            self.assertEqual(st["total"], 3)
+            self.assertEqual(st["by_pose"]["legs_up"], {"declined": 2})
+            self.assertIn("soles beside lace", st["repeat_failures"])
+            self.assertIn("do not retry", attempts.render(st))
+
+    def test_verdict_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                attempts.append({"verdict": "maybe"}, Path(tmp) / "x.jsonl")
+
+    def test_bad_line_is_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "a.jsonl"
+            log.write_text('{"verdict": "ok"}\nnot json\n', encoding="utf-8")
+            self.assertEqual(len(attempts.load(log)), 1)
+
+
+class LadderTests(unittest.TestCase):
+    def test_approve_and_next(self):
+        state = ladder.fresh()
+        self.assertEqual(ladder.next_step(state)[0]["id"], "s0")
+        ladder.approve(state, "s0", file="deliverables/day8/final/t8_s0.png")
+        self.assertEqual(ladder.next_step(state)[0]["id"], "s1")
+        ladder.approve(state, "s1", file="x.png", note="ok")
+        self.assertEqual(ladder.step_of(state, "s1")["status"], "accepted")
+        self.assertIn("s2", ladder.render_next(ladder.next_step(state)[0], state))
+
+    def test_status_shows_qc_failure(self):
+        state = ladder.fresh()
+        synced = {"found": [{"id": "s0", "file": "f", "qc_ok": False}]}
+        self.assertIn("QC!", ladder.render_status(state, synced))
+
+    def test_state_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "ladder.json"
+            state = ladder.fresh()
+            ladder.approve(state, "s2", file="t8_s2.png")
+            ladder.save(state, path)
+            self.assertEqual(ladder.load(path)["steps"][0]["id"], "s2")
+
+
+class SheetTests(unittest.TestCase):
+    def test_collect_parses_labels_and_globs(self):
+        tiles = sheet.collect(["A=deliverables/day8/final/t8_s1.png"], "deliverables/day8/final/t8_s0.png")
+        self.assertEqual([t[0] for t in tiles], ["A", "t8_s0"])
+
+    def test_sheet_is_built_and_missing_files_are_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "sheet.png"
+            tiles = [("present", ROOT / "deliverables/day8/final/t8_s0.png"),
+                     ("absent", ROOT / "deliverables/day8/final/nope.png")]
+            result = sheet.build(tiles, out, cols=2, tile_w=200, title="t")
+            self.assertTrue(out.exists())
+            self.assertEqual(len(result["tiles"]), 2)
+            self.assertTrue(result["tiles"][1]["missing"])
+
+
+class IntegrationTests(unittest.TestCase):
+    def test_every_library_pose_compiles_within_budget(self):
+        for pose in blocks.POSES:
+            text = cloud.spec_prompt({"pose": pose, "wardrobe": "closed"})
+            self.assertLessEqual(len(text), cloud.MAX_CHARS, pose)
+            self.assertIn("five castors", text, pose)
+
+    def test_cloud_cli_refuses_shut_state(self):
+        """The gate that would have saved four of today's eight slots."""
+        measured = ceiling.ceiling = None  # noqa: F841 — sanity that no global leaks
+        state = ceiling.measure([
+            {"at": ceiling.today() + "T09:00:00Z", "wardrobe": "ring", "verdict": "declined", "label": "s3"},
+        ])
+        level, why = ceiling.verdict_for("ring", state)
+        self.assertEqual(level, "block")
+        self.assertIn("declined today", why)
+
+
+if __name__ == "__main__":
+    unittest.main()

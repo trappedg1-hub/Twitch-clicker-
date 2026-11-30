@@ -27,9 +27,14 @@
     "art:forge": "python3 tools/promptforge/forge.py",
     "art:lint": "python3 tools/promptforge/lint.py",
     "art:comfy": "python3 tools/promptforge/comfy.py",
-    "test:promptforge": "python3 tests/promptforge_test.py",
+    "test:promptforge": "python3 tests/promptforge_test.py && python3 tests/promptforge_tools_test.py",
     "art:qc": "python3 tools/promptforge/qc.py deliverables/day8/final/t8_s*.png",
-    "art:lora": "python3 tools/promptforge/lora_dataset.py"
+    "art:lora": "python3 tools/promptforge/lora_dataset.py",
+    "art:cloud": "python3 tools/promptforge/cloud.py",
+    "art:sheet": "python3 tools/promptforge/sheet.py",
+    "art:attempts": "python3 tools/promptforge/attempts.py",
+    "art:ladder": "python3 tools/promptforge/ladder.py --status --qc",
+    "art:ceiling": "python3 tools/promptforge/ceiling.py"
   },
   "dependencies": {
     "@openbone/pixi": "^0.4.12",

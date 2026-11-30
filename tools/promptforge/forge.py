@@ -29,7 +29,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def build(pose: str, wardrobe: str, heat: str = "none", anchor: str = blocks.ANCHOR_CANON,
-          face_ref: str | None = None) -> str:
+          face_ref: str | None = None, pose_text: str | None = None,
+          feet: bool | None = None) -> str:
+    """Assemble the prompt. `pose_text`/`feet` let a candidate pose be tried without
+    first editing blocks.py — used by cloud.py for A/B specs."""
     if pose not in blocks.POSES:
         raise KeyError(f"unknown pose {pose!r}; try --list")
     if wardrobe not in blocks.WARDROBE:
@@ -38,6 +41,8 @@ def build(pose: str, wardrobe: str, heat: str = "none", anchor: str = blocks.ANC
         raise KeyError(f"unknown heat {heat!r}; try --list")
 
     p = blocks.POSES[pose]
+    text = pose_text or p["text"]
+    has_feet = p["feet"] if feet is None else feet
     parts = [
         blocks.HEADER + (blocks.HEADER_FACE_REF if face_ref else ""),
         blocks.FORMAT,
@@ -45,9 +50,9 @@ def build(pose: str, wardrobe: str, heat: str = "none", anchor: str = blocks.ANC
         blocks.BODY,
         blocks.FACE,
         blocks.WARDROBE[wardrobe],
-        p["text"],
+        text,
         blocks.ANATOMY,
-        count_check(p, wardrobe),
+        count_check({**p, "feet": has_feet}, wardrobe),
         blocks.STYLE,
         blocks.BACKGROUND,
     ]
