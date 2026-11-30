@@ -22,6 +22,8 @@ from pathlib import Path
 
 import blocks
 import lint as lintlib
+import quality as qlib
+import tags as tlib
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -109,6 +111,9 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="emit a machine-readable record")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--sdxl", action="store_true",
+                    help="also emit the tag-ordered SDXL form (for the local pipeline)")
+    ap.add_argument("--quality", action="store_true", help="print the quality report")
     args = ap.parse_args()
 
     if args.list:
@@ -135,11 +140,32 @@ def main() -> int:
         "negative": negative(),
     }
 
+    quality = qlib.check(prompt)
+    record["quality"] = {
+        "tokens": quality.tokens, "chunks": quality.chunks,
+        "order_ok": quality.order_ok, "ambiguous": quality.ambiguous,
+        "missing_guards": quality.missing_guards,
+    }
+    if args.sdxl:
+        record["sdxl"] = tlib.prompt(args.pose, args.wardrobe)
+        record["sdxl_negative"] = tlib.negative()
+
     if args.json:
         print(json.dumps(record, indent=2, ensure_ascii=False))
-    elif not args.quiet:
+    elif args.quiet:
+        if args.quality:
+            print(quality.render())
+        if args.sdxl:
+            print("\n--- SDXL tag form ---\n" + record["sdxl"])
+            print("\n--- negative ---\n" + record["sdxl_negative"])
+    else:
         print(prompt)
         print("\n---\n" + report.render())
+        if args.quality:
+            print("\n" + quality.render())
+        if args.sdxl:
+            print("\n--- SDXL tag form ---\n" + record["sdxl"])
+            print("\n--- negative ---\n" + record["sdxl_negative"])
         if record["warnings"]:
             print("\nwarnings: " + "; ".join(record["warnings"]))
 

@@ -10,6 +10,8 @@ sys.path.insert(0, str(PKG))
 import blocks  # noqa: E402
 import lint as lintlib  # noqa: E402
 import forge  # noqa: E402
+import quality  # noqa: E402
+import tags  # noqa: E402
 
 spec = importlib.util.spec_from_file_location("comfy", PKG / "comfy.py")
 comfy = importlib.util.module_from_spec(spec)
@@ -81,20 +83,81 @@ class ForgeTests(unittest.TestCase):
             self.assertIn("stockings", blocks.WARDROBE[state])
 
 
+class QualityTests(unittest.TestCase):
+    def test_guardy_v_sheete(self):
+        q = quality.check(forge.build("side_saddle", "ring"))
+        self.assertEqual(q.missing_guards, [])
+        self.assertTrue(q.order_ok)
+
+    def test_dvusmyslennost_lovitsya(self):
+        q = quality.check("OUTFIT: x. POSE: she shows her feet. STYLE: sexy.")
+        self.assertTrue(q.ambiguous)
+        self.assertTrue(any("shows her feet" in a for a in q.ambiguous))
+
+    def test_budget_tokens(self):
+        q = quality.check(forge.build("legs_up", "ring"))
+        self.assertGreater(q.tokens, 500)
+        self.assertGreaterEqual(q.chunks, 5)
+
+
+class TagsTests(unittest.TestCase):
+    def test_kazhdaya_poza_imeet_tegi(self):
+        for pose in blocks.POSES:
+            self.assertIn(pose, tags.POSE_TAGS, pose)
+
+    def test_kazhdoe_sostoyanie_imeet_tegi(self):
+        for state in blocks.WARDROBE:
+            self.assertIn(state, tags.OUTFIT_TAGS, state)
+
+    def test_break_i_vesa(self):
+        p = tags.prompt("curl_foot", "ring")
+        self.assertIn("BREAK", p)
+        self.assertIn("(masterpiece:1.2)", p)
+        self.assertIn("foot focus", p)
+
+    def test_negativ_ubiraet_korset(self):
+        neg = tags.negative()
+        for word in ("corset", "bustier", "shoes", "melted toes"):
+            self.assertIn(word, neg)
+
+    def test_pozitiv_ne_soderzhit_zapretov(self):
+        p = tags.prompt("lean_knees", "open").lower()
+        self.assertNotIn("corset", p)
+        self.assertNotIn("zero shoes", p)
+
+
 class ComfyTests(unittest.TestCase):
     def test_graph(self):
-        g = comfy.build("model.safetensors", "masterpiece, 1girl", seed=7, steps=28, cfg=5.0)
+        g = comfy.build("model.safetensors", "masterpiece, 1girl", seed=7, steps=28, cfg=5.0,
+                        detailers=False)
         self.assertEqual(g["2"]["inputs"]["text"], "masterpiece, 1girl")
         self.assertEqual(g["5"]["inputs"]["latent_image"], ["4", 0])
         self.assertEqual(g["6"]["inputs"]["samples"], ["5", 0])
         self.assertEqual(g["8"]["inputs"]["vae"], ["1", 2])
         self.assertEqual(g["9"]["inputs"]["images"], ["8", 0])
 
+    def test_deteylery_i_lora(self):
+        g = comfy.build("m.safetensors", "p", lora="miya.safetensors")
+        self.assertEqual(g["20"]["class_type"], "LoraLoader")
+        self.assertEqual(g["5"]["inputs"]["model"], ["20", 0])
+        self.assertIn("31", g)          # FaceDetailer
+        self.assertIn("33", g)          # hand detailer
+        self.assertIn("35", g)          # foot detailer
+        self.assertEqual(g["9"]["inputs"]["images"], ["35", 0])
+
+    def test_detailery_vyklyuchayutsya(self):
+        g = comfy.build("m.safetensors", "p", detailers=False)
+        self.assertEqual(g["9"]["inputs"]["images"], ["8", 0])
+
+    def test_ultimate_upscale(self):
+        g = comfy.build("m.safetensors", "p", ultimate_upscale=True)
+        self.assertEqual(g["9"]["inputs"]["images"], ["41", 0])
+
     def test_controlnet_vstavka(self):
         g = comfy.build("model.safetensors", "p", pose_image="pose.png")
         self.assertEqual(g["13"]["class_type"], "ControlNetApplyAdvanced")
         self.assertEqual(g["11"]["class_type"], "DWPreprocessor")
-        self.assertEqual(g["5"]["inputs"]["model"], ["13", 1])
+        self.assertEqual(g["5"]["inputs"]["positive"], ["13", 0])  # ControlNet rewires conditioning, not the model
 
     def test_upscale_razmer(self):
         g = comfy.build("m.safetensors", "p", width=832, height=1216, upscale=1.5)
