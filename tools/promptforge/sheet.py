@@ -37,7 +37,20 @@ sys.path.insert(0, str(HERE))
 import qc  # noqa: E402  (sibling module, resolved by the path insert above)
 
 
+# A sheet is read for its labels, and PIL's bundled font has no em dash and no Cyrillic, so a
+# title with a dash came out as a box. A real text font first, the bundled one only as a fallback.
+_FONTS = ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+          "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+          "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf")
+
+
 def _font(size: int):
+    for path in _FONTS:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                continue
     try:
         return ImageFont.load_default(size=size)
     except TypeError:  # Pillow < 10

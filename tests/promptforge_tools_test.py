@@ -575,6 +575,33 @@ class MixTests(unittest.TestCase):
             self.assertLessEqual(lvl, 5)
 
 
+class NegationTests(unittest.TestCase):
+    """A prompt writes its guards as negations; reading them as requests blocks the safe version."""
+
+    def test_no_lace_is_a_guard_not_a_request(self):
+        import lexicon
+        res = lexicon.scan("OUTFIT: a black one-piece swimsuit, plain matte fabric with no lace, "
+                           "no floral pattern and no print.")
+        self.assertTrue(res["ok"], res["problems"])
+        self.assertIn("lace", res["guards"])
+
+    def test_not_a_bralette_still_counts_as_a_guard(self):
+        import lexicon
+        res = lexicon.scan("OUTFIT: a leotard, not a bralette and not a bustier.")
+        self.assertTrue(res["ok"], res["problems"])
+
+    def test_a_real_lace_request_is_still_blocked(self):
+        import lexicon
+        res = lexicon.scan("OUTFIT: a black swimsuit with a lace edge.")
+        self.assertFalse(res["ok"])
+        self.assertTrue(any("lace" in p for p in res["problems"]))
+
+    def test_guard_after_a_comma_does_not_cover_the_next_word(self):
+        import lexicon
+        res = lexicon.scan("OUTFIT: a swimsuit, no lace, a corset on top.")
+        self.assertFalse(res["ok"], "a negated word must not shield a later unnegated one")
+
+
 class DriftRiskTests(unittest.TestCase):
     def test_no_proven_class_is_high_risk(self):
         import lexicon
