@@ -60,6 +60,15 @@ CLASSES: dict[str, dict] = {
     "swimsuit": {"status": "pass", "evidence": "class word on its own is enough", "slot": "garment"},
     "kigurumi": {"status": "pass", "evidence": "s0 s1 e12", "slot": "outer"},
     "hoodie": {"status": "pass", "evidence": "s1", "slot": "outer"},
+    # added from the danbooru attire dump; `unproven` means written down but not yet rendered
+    "highleg": {"status": "unproven", "evidence": "highleg 143k, untested here", "slot": "cut"},
+    "playboy bunny": {"status": "unproven", "evidence": "127k, body is a leotard — expected to pass", "slot": "garment"},
+    "china dress": {"status": "unproven", "evidence": "68.8k, side slits", "slot": "garment"},
+    "kimono": {"status": "unproven", "evidence": "297k", "slot": "garment"},
+    "crop top": {"status": "unproven", "evidence": "242k, midriff window", "slot": "garment"},
+    "thigh strap": {"status": "unproven", "evidence": "201k accessory", "slot": "trim"},
+    "choker": {"status": "unproven", "evidence": "516k accessory", "slot": "trim"},
+    "school swimsuit": {"status": "refuse", "evidence": "our own school guard", "slot": "garment"},
 }
 
 # risky word -> (replacement, why). Each replacement keeps the picture and lands in a class that
@@ -117,6 +126,8 @@ def scan(text: str) -> dict:
         problems.append("garment class undefined — e28 asked for a swimsuit and got a lace corset; "
                         "name the class (one-piece swimsuit / leotard)")
     for f in found:
+        if f["status"] == "unproven":
+            continue
         if f["status"] == "refuse":
             problems.append(f"{f['word']}: does not render (see {f['evidence']})")
         elif f["status"] == "drift":
@@ -127,6 +138,7 @@ def scan(text: str) -> dict:
         "substitutes": subs,
         "geometry_hints": hints,
         "problems": problems,
+        "unproven": [f for f in found if f["status"] == "unproven"],
         "ok": not problems,
     }
 

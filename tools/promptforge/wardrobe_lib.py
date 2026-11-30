@@ -26,6 +26,8 @@ Two rules learned the hard way and encoded below:
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import argparse
 import json
 
@@ -316,6 +318,87 @@ LAYOUTS: dict[str, dict] = {
 }
 
 
+# Ranked from the danbooru attire dump (post counts, Nov 2026). The counts are why the ladder is
+# ordered this way: thighhighs 1.42M is the biggest garment tag after the basics, swimsuit 821k,
+# leotard 259k, highleg 143k, playboy_bunny 127k, china_dress 68.8k.
+# `status` is OUR filter experience, not the tag's popularity: proven classes rendered,
+# unproven ones are written down so the next round can test them.
+COSTUMES: dict[str, dict] = {
+    "thighhighs": {"count": 1_419_181, "status": "proven", "note": "our whole L4 base; always with a seam"},
+    "swimsuit_one_piece": {"count": 821_020, "status": "proven", "note": "the workhorse class"},
+    "highleg_swimsuit": {"count": 143_164, "status": "unproven",
+                         "note": "highleg cut: hip line up to the waist, the strongest silhouette in a chair"},
+    "leotard": {"count": 259_381, "status": "proven", "note": "waist and shoulders, best for an S line"},
+    "playboy_bunny": {"count": 127_535, "status": "unproven",
+                      "note": "ears, collar and cuffs carry the read; the body is a leotard, so the class is safe"},
+    "china_dress": {"count": 68_829, "status": "unproven",
+                    "note": "side slits do the work of a short hem without a short hem"},
+    "wet_clothes": {"count": 58_200, "status": "proven", "note": "e12 and e31; the dark patch is what reads"},
+    "see_through_clothes": {"count": 188_232, "status": "drift",
+                            "note": "use denier instead — sheer reads, 'see-through' does not"},
+    "crop_top": {"count": 241_784, "status": "unproven",
+                 "note": "midriff window; safe class, needs the navel to read"},
+    "kimono": {"count": 297_769, "status": "unproven", "note": "collar and obi; the neck line is the point"},
+    "school_swimsuit": {"count": 75_107, "status": "banned",
+                        "note": "sukumizu is the classic ecchi garment and is refused by our own school guard"},
+    "buruma": {"count": 36_994, "status": "banned", "note": "same guard"},
+}
+
+# Accessories: cheap fetish, low filter risk. Counts from the same dump.
+ACCESSORIES: dict[str, dict] = {
+    "choker": {"count": 516_423, "note": "a horizontal at the neck; frames the face and reads at plate size"},
+    "thigh_strap": {"count": 201_357, "note": "a band on the thigh: gives the eye a second line"},
+    "wrist_cuffs": {"count": 185_964, "note": "reads as restraint without the word"},
+    "garter_straps": {"count": 102_257, "note": "drift risk — pulls toward lingerie; prefer the seam"},
+    "fishnets": {"count": 76_794, "note": "texture that survives the plate better than sheer"},
+    "single_thighhigh": {"count": 71_319, "note": "asymmetry is a story: one leg dressed, one bare"},
+    "sleeves_past_fingers": {"count": 61_184, "note": "the kigurumi's own trick; hides the hands"},
+    "o_ring": {"count": 62_031, "note": "hardware on the outfit, not on the body"},
+}
+
+# What actually gets looked at, from the feature dump. Ordered by post count, with what the
+# number means for a 507x756 plate.
+FOCUS: dict[str, dict] = {
+    "gaze": {"tags": {"looking_at_viewer": 4_163_487, "looking_back": 337_923,
+                      "half-closed_eyes": 118_710},
+             "note": "the single biggest feature tag on the site; a face aimed at the lens beats any costume"},
+    "chest": {"tags": {"breasts": 4_276_444, "cleavage": 1_230_064, "sideboob": 143_605},
+              "note": "reads at plate size as a shadow, so it needs the scoop and the light, not volume"},
+    "navel": {"tags": {"navel": 1_415_625, "midriff": 363_303, "stomach": 340_748},
+              "note": "a single dark point in the middle of the frame — the cheapest anchor there is"},
+    "shoulders": {"tags": {"bare_shoulders": 1_196_416, "collarbone": 969_351, "off_shoulder": 293_075},
+                  "note": "straps down: kinematic and readable, no class risk"},
+    "thighs": {"tags": {"thighs": 696_349, "thick_thighs": 126_668, "thigh_gap": 92_407,
+                        "long_legs": 26_923},
+               "note": "the leg is the subject of most ecchi frames; a gap needs the knees apart"},
+    "sweat": {"tags": {"sweat": 654_261, "wet": 179_196, "shiny_skin": 151_442},
+              "note": "one rung of heat and the plate contrast climbs"},
+    "armpits": {"tags": {"armpits": 295_514, "armpit_crease": 28_735},
+                "note": "strong fetish, but needs a raised arm — the highest anatomy risk of any focus"},
+    "feet": {"tags": {"feet": 244_062, "toes": 190_560, "soles": 129_150, "foot_focus": 30_722},
+             "note": "soles are 129k, toes 190k: the toes are the cheaper, safer half"},
+    "knees": {"tags": {"kneepits": 27_233, "skindentation": 142_664},
+              "note": "the crease behind the knee; a band of stocking makes it read"},
+}
+
+
+def focus_index(text: str) -> dict:
+    """Which cheap anchors does this prompt actually ask for?"""
+    low = text.lower()
+    words = {
+        "gaze": ("into the lens", "at the viewer", "half-lowered lids", "looking back"),
+        "chest": ("scoop", "cleavage", "bust"),
+        "navel": ("navel", "midriff", "stomach", "waist"),
+        "shoulders": ("shoulders", "collarbone", "strap"),
+        "thighs": ("thigh", "knees",
+                   ),
+        "sweat": ("sweat", "wet", "sheen", "droplets"),
+        "armpits": ("armpit",),
+        "feet": ("toes", "soles", "instep", "foot", "feet"),
+    }
+    return {k: any(w in low for w in v) for k, v in words.items()}
+
+
 def outfit(name: str, stockings: str = "sheer_plain", hood: bool = True) -> str:
     """Compose a full OUTFIT block: archetype + hosiery, palette locked to the canon."""
     if name not in ARCHETYPES:
@@ -350,11 +433,39 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--stockings-table", action="store_true")
+    ap.add_argument("--costumes", action="store_true", help="costume ladder with post counts")
+    ap.add_argument("--focus", action="store_true", help="what the audience looks at, by post count")
+    ap.add_argument("--focus-check", metavar="PROMPT_FILE", help="which cheap anchors a prompt has")
     ap.add_argument("--outfit")
     ap.add_argument("--stockings", default="sheer_plain")
     ap.add_argument("--pose", default=None, help="a foot pose from POSES_FOOT")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+
+    if args.costumes:
+        for name, info in sorted(COSTUMES.items(), key=lambda kv: -kv[1]["count"]):
+            print(f"{name:22s} {info['count']:>9,d}  {info['status']:9s} {info['note']}")
+        print("\naccessories:")
+        for name, info in sorted(ACCESSORIES.items(), key=lambda kv: -kv[1]["count"]):
+            print(f"{name:22s} {info['count']:>9,d}  {info['note']}")
+        return 0
+
+    if args.focus:
+        for name, info in FOCUS.items():
+            top = max(info["tags"].items(), key=lambda kv: kv[1])
+            print(f"{name:10s} {info['note']}\n           top tag: {top[0]} {top[1]:,d}")
+        return 0
+
+    if args.focus_check:
+        path = Path(args.focus_check)
+        if not path.is_absolute():
+            path = Path(__file__).resolve().parents[2] / path
+        found = focus_index(path.read_text(encoding="utf-8"))
+        have = [k for k, v in found.items() if v]
+        missing = [k for k, v in found.items() if not v]
+        print(f"anchors present: {', '.join(have) or 'none'}")
+        print(f"cheap anchors missing: {', '.join(missing) or 'none'}")
+        return 0
 
     if args.stockings_table:
         print("\n".join(f"{k:16s} [{v['tags']}]  {v['text']}" for k, v in STOCKINGS.items()))

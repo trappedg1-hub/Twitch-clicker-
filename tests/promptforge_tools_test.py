@@ -457,5 +457,31 @@ class ArtifactRiskTests(unittest.TestCase):
         self.assertGreater(bad, good)
 
 
+
+class CostumeLadderTests(unittest.TestCase):
+    def test_top_of_the_ladder_matches_the_dump(self):
+        import wardrobe_lib as w
+        top = [k for k, _ in sorted(w.COSTUMES.items(), key=lambda kv: -kv[1]["count"])][:3]
+        self.assertEqual(top, ["thighhighs", "swimsuit_one_piece", "kimono"])
+
+    def test_banned_classes_are_the_school_ones(self):
+        import wardrobe_lib as w
+        banned = [k for k, v in w.COSTUMES.items() if v["status"] == "banned"]
+        self.assertIn("school_swimsuit", banned)
+        self.assertIn("buruma", banned)
+
+    def test_focus_counts_match_the_dump(self):
+        import wardrobe_lib as w
+        self.assertEqual(w.FOCUS["gaze"]["tags"]["looking_at_viewer"], 4_163_487)
+        self.assertGreater(w.FOCUS["armpits"]["tags"]["armpits"], 200_000)
+
+    def test_focus_index_sees_the_cheap_anchors(self):
+        import wardrobe_lib as w
+        found = w.focus_index("a highleg swimsuit, the navel showing, her eyes into the lens")
+        self.assertTrue(found["gaze"])
+        self.assertTrue(found["navel"])
+        self.assertFalse(found["armpits"])
+
+
 if __name__ == "__main__":
     unittest.main()
