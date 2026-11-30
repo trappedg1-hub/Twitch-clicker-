@@ -34,7 +34,8 @@
     "art:sheet": "python3 tools/promptforge/sheet.py",
     "art:attempts": "python3 tools/promptforge/attempts.py",
     "art:ladder": "python3 tools/promptforge/ladder.py --status --qc",
-    "art:ceiling": "python3 tools/promptforge/ceiling.py"
+    "art:ceiling": "python3 tools/promptforge/ceiling.py",
+    "art:lab": "python3 tools/promptforge/lab.py"
   },
   "dependencies": {
     "@openbone/pixi": "^0.4.12",

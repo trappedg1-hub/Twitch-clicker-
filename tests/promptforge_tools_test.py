@@ -46,12 +46,18 @@ class CloudTests(unittest.TestCase):
             ("she wears a triangle bra, five castors, 848x1264, zero shoes, COUNT CHECK", "triangle"),
             ("her foot is planted on the armrest, five castors, 848x1264, zero shoes, COUNT CHECK", "armrest"),
             ("she has taken the suit off, five castors, 848x1264, zero shoes, COUNT CHECK", "removal"),
-            ("soles turned to the camera, five castors, 848x1264, zero shoes, COUNT CHECK", "sole"),
+            ("soles turned to the camera, a lace top, five castors, 848x1264, zero shoes, COUNT CHECK", "sole+lace"),
         ]
         for text, why in bad:
             joined = " ".join(cloud.problems(text))
             self.assertTrue(joined, f"{why} was not flagged")
             self.assertNotIn("missing", joined.lower(), f"{why}: required blocks should be present")
+
+    def test_soles_alone_are_allowed_on_a_dressed_frame(self):
+        """s4_e rendered soles-to-lens: the refusal was the combination, not the sole."""
+        text = ("soles half turned to the camera, a zipped jumpsuit, five castors, 848x1264, "
+                "zero shoes, COUNT CHECK")
+        self.assertEqual(cloud.problems(text), [])
 
     def test_guard_sentence_survives(self):
         text = ("BODY: not a bralette and not a bustier. FORMAT: 848x1264. COUNT CHECK: five castors, "

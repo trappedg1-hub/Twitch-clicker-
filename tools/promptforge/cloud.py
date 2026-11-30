@@ -52,7 +52,6 @@ BANNED: list[tuple[str, str]] = [
     (r"\b(bralette|bustier)\b(?!\s*and)", "'bralette/bustier' only survives inside the 'not a ...' guard"),
     (r"\bcentaur\w*\b|\bcrab\b", "crab-centaur was rejected by the user and by the filter"),
     (r"\b(teen|underage|child|loli|shota|schoolgirl|petite girl)\b", "hard refusal, and not this character"),
-    (r"\bsoles?\b[^.;]{0,25}\b(camera|lens|viewer)\b", "soles-to-lens was blocked 3/3 with described lace bottoms"),
     (r"\b(taken|taking|takes|pulled|pulling|slipped|slipping|stripped|stripping)\b[^.;]{0,40}?\b(off|down)\b",
      "verbs of removal — the outfit is a state, not a step"),
     (r"\b(on the armrest|over the armrest|straddling|riding the chair)\b", "armrest as a body perch — blocked; use joint + contact"),
@@ -104,6 +103,11 @@ def spec_prompt(spec: dict, compact: bool = False) -> str:
         base = base.replace(blocks.POSES["stretch"]["text"], pose_text)
     if pose_text and pose in blocks.POSES:
         base = base.replace(blocks.POSES[pose]["text"], pose_text)
+    outfit_text = spec.get("outfit_text")
+    if outfit_text and wardrobe in blocks.WARDROBE:
+        # an unproven outfit state lives in the spec, never in blocks.py, until a frame
+        # rendered with it is accepted
+        base = base.replace(blocks.WARDROBE[wardrobe], outfit_text)
     if not compact:
         return base
 
@@ -131,6 +135,9 @@ def problems(text: str, spec: dict | None = None, force: bool = False) -> list[s
             if "not a bralette" in low and m.group(0) in ("bralette", "bustier"):
                 continue
             out.append(f"{why}: …{low[max(0, m.start() - 30):m.end() + 30]}…")
+    if re.search(r"\bsoles?\b[^.;]{0,25}\b(camera|lens|viewer)\b", low) and \
+            re.search(r"\b(lace (top|shorts)|bralette|bustier|underwear|panties)\b", low):
+        out.append("soles-to-lens combined with described lace bottoms — blocked 3/3 when both appear")
     for pattern, why in REQUIRED:
         if not re.search(pattern, low, re.IGNORECASE):
             out.append(why)
