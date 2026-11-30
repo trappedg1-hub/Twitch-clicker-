@@ -21,6 +21,7 @@ import blocks  # noqa: E402
 import ceiling  # noqa: E402
 import cloud  # noqa: E402
 import ladder  # noqa: E402
+import readability  # noqa: E402
 import sheet  # noqa: E402
 
 
@@ -210,6 +211,33 @@ class AnatomyTests(unittest.TestCase):
             text = wardrobe_lib.outfit(name, "sheer_plain")
             self.assertNotIn("bralette", text.lower(), name)
             self.assertIn("zero shoes", text.lower(), name)
+
+
+class ReadabilityTests(unittest.TestCase):
+    """A frame that reads at 848px can still be mush in the 507x756 game plate."""
+
+    def test_shipped_frames_pass_the_gate(self):
+        shipped = sorted((ROOT / "deliverables/day8/final").glob("t8_s[0-3].png"))
+        self.assertTrue(shipped, "no shipped frames to calibrate against")
+        cal = readability.calibrate(shipped)
+        for path in shipped:
+            row = readability.check(path)
+            self.assertEqual(readability.verdict(row, cal["floor_detail"], cal["floor_contrast"]),
+                             "reads", path.name)
+
+    def test_blurred_frame_is_flagged(self):
+        from PIL import Image, ImageFilter
+        with tempfile.TemporaryDirectory() as tmp:
+            src = ROOT / "deliverables/day8/final/t8_s3.png"
+            out = Path(tmp) / "mushy.png"
+            Image.open(src).filter(ImageFilter.GaussianBlur(3)).save(out)
+            cal = readability.calibrate(sorted((ROOT / "deliverables/day8/final").glob("t8_s[0-3].png")))
+            row = readability.check(out)
+            self.assertNotEqual(readability.verdict(row, cal["floor_detail"], cal["floor_contrast"]),
+                                "reads")
+
+    def test_plate_size_is_the_game_plate(self):
+        self.assertEqual(readability.PLATE, (507, 756))
 
 
 class IntegrationTests(unittest.TestCase):

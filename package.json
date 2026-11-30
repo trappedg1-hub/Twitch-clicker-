@@ -37,7 +37,8 @@
     "art:ceiling": "python3 tools/promptforge/ceiling.py",
     "art:lab": "python3 tools/promptforge/lab.py",
     "art:anatomy": "python3 tools/promptforge/anatomy.py",
-    "art:wardrobe": "python3 tools/promptforge/wardrobe_lib.py --list"
+    "art:wardrobe": "python3 tools/promptforge/wardrobe_lib.py --list",
+    "art:plate": "python3 tools/promptforge/readability.py"
   },
   "dependencies": {
     "@openbone/pixi": "^0.4.12",
