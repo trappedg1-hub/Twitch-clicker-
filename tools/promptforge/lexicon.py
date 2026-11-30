@@ -30,7 +30,14 @@ import re
 import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import corpus  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(HERE))
+import corpus  # noqa: E402
 
 # status values are observations, not opinions: `pass` = rendered, `refuse` = declined or blocked
 # in at least one measured call, `drift` = rendered but came back as a different class.
@@ -141,6 +148,43 @@ def scan(text: str) -> dict:
         "unproven": [f for f in found if f["status"] == "unproven"],
         "ok": not problems,
     }
+
+
+PROVEN_CLASSES = ("one-piece swimsuit", "swimsuit", "leotard", "kigurumi", "jumpsuit", "hoodie",
+                  "bodysuit")
+
+
+def drift_risk(text: str) -> dict:
+    """Would this prompt's garment slot survive being drawn?
+
+    e28 asked for a swimsuit and came back in a lace corset, because the pose was unusual and the
+    garment slot was described but not *classed*. This check is narrow on purpose: does the OUTFIT
+    block name a class from the proven list, and does it carry any drift word?
+    """
+    blocks = corpus.split_blocks("\n".join(l for l in text.splitlines() if not l.startswith("#")))
+    outfit = (blocks.get("OUTFIT") or "").lower()
+    if not outfit:
+        return {"risk": "high", "reasons": ["no OUTFIT block at all — the model will class it"],
+                "ok": False}
+    named = [c for c in PROVEN_CLASSES if c in outfit]
+    drift_words = [w for w in ("bodysuit", "corset", "bustier", "pantyhose", "garter")
+                   if re.search(rf"\b{w}\b", outfit)]
+    reasons = []
+    risk_value = 0
+    if not named:
+        risk_value += 2
+        reasons.append("no proven class named in OUTFIT (swimsuit / leotard / kigurumi)")
+    for w in drift_words:
+        risk_value += 1
+        reasons.append(f"drift word in OUTFIT: {w}")
+    pose = (blocks.get("POSE") or "").lower()
+    unusual_support = bool(re.search(r"lies forward along the front half|lies back along the cushion",
+                                     pose)) and "armrests" in pose
+    if unusual_support:
+        reasons.append("unusual support for a chair pose — e28 drifted here even with a named class")
+        risk_value += 1
+    level = "high" if risk_value >= 2 else ("medium" if risk_value == 1 else "low")
+    return {"risk": level, "reasons": reasons, "classes": named, "ok": level == "low"}
 
 
 def table() -> str:

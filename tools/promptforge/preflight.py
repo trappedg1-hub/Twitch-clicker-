@@ -9,6 +9,7 @@ matters and stops at the first blocking one:
     lint       no banned lexicon, counts and format present
     cloud      the hard guards (triangle, armrest, removal, soles+underwear, sizing)
     anatomy    every hand and foot pinned in the pose (e16's dangling foot)
+    mix        costume craft and skin are both up, or the prompt says why not
     corpus     block shares within the accepted shape (no second subject inside a paragraph)
     ceiling    the wardrobe state is not shut for today
 
@@ -33,6 +34,7 @@ import artifacts  # noqa: E402
 import ceiling  # noqa: E402
 import cloud  # noqa: E402
 import corpus  # noqa: E402
+import intensity  # noqa: E402
 import lexicon  # noqa: E402
 import lint  # noqa: E402
 
@@ -50,6 +52,12 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
     lx = lexicon.scan(text)
     steps.append({"gate": "lexicon", "level": "ok" if lx["ok"] else "block",
                   "notes": lx["problems"]})
+
+    drift = lexicon.drift_risk(text)
+    steps.append({"gate": "wardrobe drift",
+                  "level": "block" if drift["risk"] == "high" else
+                           ("warn" if drift["risk"] == "medium" else "ok"),
+                  "notes": drift["reasons"] or ["a proven class is named and no drift word present"]})
 
     rep = lint.lint(text)
     banned = getattr(rep, "problems", None) or getattr(rep, "notes", None) or []
@@ -70,6 +78,18 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
                   "level": "block" if risk["level"] == "high" else
                            ("warn" if risk["level"] == "medium" else "ok"),
                   "notes": [f"risk {risk['risk']}/100"] + risk["reasons"] + risk["fixes"]})
+
+    lvl = intensity.score(text)
+    mx = intensity.mix(text)
+    if lvl["level"] < 3:
+        mix_level, mix_notes = "ok", [f"rung {lvl['level']}/5 by design, no mix needed this low"]
+    elif mx["signature"]:
+        mix_level, mix_notes = "ok", [f"drip {mx['drip']['level']}/5 · skin {mx['skin']['level']}/5"]
+    else:
+        mix_level = "warn"
+        mix_notes = [f"drip {mx['drip']['level']}/5 · skin {mx['skin']['level']}/5 — "
+                     f"rung {lvl['level']} without the second bar"] + mx["plan"][:2]
+    steps.append({"gate": "mix", "level": mix_level, "notes": mix_notes})
 
     st = corpus.stats(corpus.load_corpus())
     cp = corpus.check(text, st)

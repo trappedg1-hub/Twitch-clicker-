@@ -87,6 +87,31 @@ ARMS = {
                "nails cut at the fingertip",
 }
 
+# FIX for e35: a CAMERA block at the end of the prompt does not tilt anything. The angle has to
+# be built out of the torso, the head and the hips — so it becomes a pose slot, not a caption.
+TILT = {
+    "level": "her torso upright over her hips",
+    "back_into_seat": "her torso leaning back into the corner of the seat",
+    "forward_over_knees": "her torso leaning forward over her knees",
+    "up_to_the_lens": "her chest lifted toward the lens with her shoulders rolled back",
+    "down_and_away": "her torso turned slightly away with her chin over one shoulder",
+}
+
+HEAD = {
+    "level": "her head level",
+    "up": "her head tipped up",
+    "down": "her chin down",
+    "back": "her head tipped back",
+    "over_shoulder": "her head turned over her shoulder",
+}
+
+CAMERA_PRESETS = {
+    # what the camera should do, expressed through the figure
+    "above": {"tilt": "down_and_away", "head": "down", "gaze": "up"},
+    "below": {"tilt": "up_to_the_lens", "head": "up", "gaze": "up"},
+    "level": {"tilt": "level", "head": "level", "gaze": "up"},
+}
+
 GAZE = {
     "over_shoulder": "her eyes come over her shoulder into the lens under half-lowered lids",
     "up": "her eyes come up into the lens under half-lowered lids",
@@ -112,16 +137,27 @@ PRESETS = {
 
 
 def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
-          mouth: str = "open") -> dict:
+          mouth: str = "open", tilt: str = "level", head: str = "level",
+          camera: str | None = None) -> dict:
+    """An angle is asked for through the figure, never through a CAMERA caption.
+
+    `camera` expands to a torso tilt, a head position and a gaze, which is the only version of
+    "from above" the model actually obeys — a caption lost to the pose text (e35).
+    """
+    if camera:
+        if camera not in CAMERA_PRESETS:
+            raise KeyError(f"unknown camera {camera!r}; try --list")
+        preset = CAMERA_PRESETS[camera]
+        tilt, head, gaze = preset["tilt"], preset["head"], preset["gaze"]
     for name, table, key in (("support", SUPPORT, support), ("hips", HIPS, hips),
                              ("knees", KNEES, knees), ("feet", FEET, feet),
                              ("arms", ARMS, arms), ("gaze", GAZE, gaze),
-                             ("mouth", MOUTH, mouth)):
+                             ("mouth", MOUTH, mouth), ("tilt", TILT, tilt), ("head", HEAD, head)):
         if key not in table:
             raise KeyError(f"unknown {name} {key!r}; try --list")
 
-    text = (f"POSE: {SUPPORT[support]}, {HIPS[hips]}; {KNEES[knees]}; {FEET[feet]}; "
-            f"{ARMS[arms]}, {PIN}; {GAZE[gaze]}, {MOUTH[mouth]}.")
+    text = (f"POSE: {SUPPORT[support]}, {HIPS[hips]}; {TILT[tilt]}, {HEAD[head]}; "
+            f"{KNEES[knees]}; {FEET[feet]}; {ARMS[arms]}, {PIN}; {GAZE[gaze]}, {MOUTH[mouth]}.")
     check = anatomy.check(text)
     risk = artifacts.score(text)
     problems = list(check.get("problems") or [])
@@ -157,15 +193,21 @@ def main() -> int:
     ap.add_argument("--arms", choices=sorted(ARMS))
     ap.add_argument("--gaze", choices=sorted(GAZE), default="up")
     ap.add_argument("--mouth", choices=sorted(MOUTH), default="open")
+    ap.add_argument("--tilt", choices=sorted(TILT), default="level")
+    ap.add_argument("--head", choices=sorted(HEAD), default="level")
+    ap.add_argument("--camera", choices=sorted(CAMERA_PRESETS),
+                    help="build the angle into the figure instead of captioning it")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
 
     if args.list:
-        for title, table in (("support", SUPPORT), ("hips", HIPS), ("knees", KNEES),
+        for title, table in (("support", SUPPORT), ("hips", HIPS), ("tilt", TILT),
+                             ("head", HEAD), ("knees", KNEES),
                              ("feet", FEET), ("arms", ARMS), ("gaze", GAZE), ("mouth", MOUTH)):
             print(f"{title}: " + ", ".join(table))
         print("presets: " + ", ".join(PRESETS))
+        print("cameras: " + ", ".join(CAMERA_PRESETS) + "  (an angle is a torso, head and gaze)")
         return 0
 
     if args.preset:
@@ -176,8 +218,14 @@ def main() -> int:
             ap.error("missing slots: " + ", ".join(missing) + " (or use --preset)")
         parts = dict(support=args.support, hips=args.hips, knees=args.knees, feet=args.feet,
                      arms=args.arms)
+    if args.camera and not args.preset:
+        # an angle is geometry: it moves the torso, the head and the gaze together
+        for slot, value in CAMERA_PRESETS[args.camera].items():
+            parts[slot] = value
     parts.setdefault("gaze", args.gaze)
     parts.setdefault("mouth", args.mouth)
+    parts.setdefault("tilt", args.tilt)
+    parts.setdefault("head", args.head)
 
     result = build(**parts)
     print(result["text"])

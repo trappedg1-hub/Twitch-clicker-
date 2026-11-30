@@ -23,6 +23,8 @@ generate (внутренний)   один кадр от t7_s0.png, квота 1
         │
 attempts.py --add       запись: поза, состояние одежды, вердикт, заметка, qc
         │
+intensity.py --mix      до вызова: ступень + DRIP×SKIN, план добора
+        │
 sheet.py --qc           лист: одинаковый масштаб, подпись, PASS/FAIL под кадром
         │
 ladder.py --approve     приёмка: кадр закрепляется за ступенью и становится фактом
@@ -41,6 +43,10 @@ python3 tools/promptforge/cloud.py --spec deliverables/day8/explore/specs/s4_a.j
 python3 tools/promptforge/cloud.py --ab a.json b.json  # честное A/B: sha общего префикса
 python3 tools/promptforge/attempts.py --stats          # что не повторять
 python3 tools/promptforge/sheet.py --label A=… --label B=… --out … --qc
+python3 tools/promptforge/intensity.py --file … --target 5   # шкала 0–5 и план добора
+python3 tools/promptforge/intensity.py --file … --mix        # DRIP × SKIN, наш фирменный микс
+python3 tools/promptforge/polish.py --all                    # грейд A/B/C по кадрам журнала
+python3 tools/promptforge/preflight.py <prompt>              # все гейты, включая mix и drift
 ```
 
 ## Почему A/B считается по префиксу

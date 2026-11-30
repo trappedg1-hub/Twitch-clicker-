@@ -10,12 +10,16 @@ import sys
 import tempfile
 import unittest
 
-from tools.promptforge import corpus, squint
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "tools" / "promptforge"
+# runnable both as `python3 tests/promptforge_tools_test.py` and as `python3 -m unittest …`,
+# so the repo root goes on the path before the package import
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(PKG))
+
+from tools.promptforge import corpus, squint  # noqa: E402
 
 import anatomy  # noqa: E402
 import attempts  # noqa: E402
@@ -481,6 +485,153 @@ class CostumeLadderTests(unittest.TestCase):
         self.assertTrue(found["gaze"])
         self.assertTrue(found["navel"])
         self.assertFalse(found["armpits"])
+
+
+
+class IntensityTests(unittest.TestCase):
+    """The dial has to rank the frames the way the plate ranks them, not the way effort feels."""
+
+    def _p(self, name):
+        path = Path("deliverables/day8/prompts") / f"{name}.txt"
+        if not path.exists():
+            self.skipTest("prompts not in checkout")
+        return path.read_text(encoding="utf-8")
+
+    def test_anchor_is_lowest_and_the_series_climbs(self):
+        # s1 sits above s2 by design (an open kigurumi over a lace top exposes more than a
+        # wrapped side saddle), so the ladder is not a straight line — only the ends are fixed
+        import intensity
+        levels = [intensity.score(self._p(f"t8_s{i}"))["level"] for i in range(4)]
+        self.assertEqual(levels[0], 1, levels)
+        self.assertTrue(all(lvl >= 2 for lvl in levels[1:]), levels)
+
+    def test_best_frame_is_at_the_top(self):
+        import intensity
+        self.assertEqual(intensity.score(self._p("lab_e36"))["level"], 5)
+        self.assertLess(intensity.score(self._p("lab_e12"))["level"], 5)
+
+    def test_checklist_blocks_do_not_inflate_the_dial(self):
+        import intensity
+        body = "OUTFIT: a black one-piece swimsuit.\n\nPOSE: sitting still.\n"
+        noise = ("\n\nANATOMY: ten toes with clean nails, seams on every stocking, sheen on the "
+                 "thighs, sweat beads, wet, choker, thigh strap, navel, blush band.\n")
+        self.assertEqual(intensity.score(body)["level"], intensity.score(body + noise)["level"])
+
+    def test_plan_only_names_the_missing_rungs(self):
+        import intensity
+        res = {"level": 1}
+        steps = intensity.plan(res, 3)
+        self.assertTrue(steps)
+        self.assertTrue(all("wet" in s or "garment state" in s for s in steps))
+
+    def test_long_form_sheet_blocks_are_read(self):
+        import intensity
+        text = ("LAYOUT: the chair.\n\nWARDROBE — the set of a black leotard with thin straps and "
+                "matte jersey, seams up each calf.\n\nSTATE: hood down, the zip apart.\n")
+        self.assertGreater(intensity._split(text)["WARDROBE"].count("leotard"), 0)
+        self.assertGreater(intensity.mix(text)["drip"]["level"], 0)
+
+
+class MixTests(unittest.TestCase):
+    """The house frame is costume craft AND skin at the same time — the tool has to see both."""
+
+    def _p(self, name):
+        path = Path("deliverables/day8/prompts") / f"{name}.txt"
+        if not path.exists():
+            self.skipTest("prompts not in checkout")
+        return path.read_text(encoding="utf-8")
+
+    def test_best_frame_is_the_signature(self):
+        import intensity
+        mx = intensity.mix(self._p("lab_e36"))
+        self.assertTrue(mx["signature"], mx)
+        self.assertEqual(mx["label"].split("—")[0].strip(), "signature")
+
+    def test_covered_anchor_is_drip_without_skin(self):
+        import intensity
+        mx = intensity.mix(self._p("t8_s0"))
+        self.assertFalse(mx["signature"])
+        self.assertGreaterEqual(mx["drip"]["level"], 3)
+        self.assertLessEqual(mx["skin"]["level"], 1)
+
+    def test_bare_skin_with_no_garment_is_cheap_not_signature(self):
+        import intensity
+        mx = intensity.mix("OUTFIT: nothing at all, bare shoulders, bare legs, navel, thighs, "
+                           "knees apart, wet, clinging.\n\nPOSE: legs apart on the seat.\n")
+        self.assertFalse(mx["signature"])
+        self.assertEqual(mx["label"].split("—")[0].strip(), "cheap skin")
+
+    def test_plan_skips_what_the_prompt_already_has(self):
+        import intensity
+        mx = intensity.mix("OUTFIT: a black one-piece swimsuit, high over the hips, a strip of "
+                           "bare thigh, thigh strap, seams, twenty denier.\n"
+                           "POSE: knees apart, into the lens, wet.\n")
+        self.assertTrue(all("bare thigh" not in move for move in mx["plan"]), mx["plan"])
+
+    def test_both_bars_are_shares_not_sums(self):
+        import intensity
+        self.assertEqual(intensity.MIX_CUTS[0][1], 5)
+        for _cut, lvl in intensity.MIX_CUTS:
+            self.assertLessEqual(lvl, 5)
+
+
+class DriftRiskTests(unittest.TestCase):
+    def test_no_proven_class_is_high_risk(self):
+        import lexicon
+        self.assertEqual(lexicon.drift_risk("OUTFIT: a satin slip dress, nothing else.")["risk"], "high")
+
+    def test_named_class_with_drift_word_is_medium(self):
+        import lexicon
+        res = lexicon.drift_risk("OUTFIT: a black bodysuit with a matte finish.")
+        self.assertIn(res["risk"], ("medium", "high"))
+
+    def test_best_frame_passes(self):
+        import lexicon
+        path = Path("deliverables/day8/prompts/lab_e36.txt")
+        if not path.exists():
+            self.skipTest("prompts not in checkout")
+        self.assertEqual(lexicon.drift_risk(path.read_text(encoding="utf-8"))["risk"], "low")
+
+
+class PolishTests(unittest.TestCase):
+    def test_best_frame_gets_an_a_with_real_numbers(self):
+        import polish
+        frames = polish.rendered()
+        if "lab_e36" not in frames:
+            self.skipTest("no attempt log")
+        report = polish.grade("lab_e36", frames["lab_e36"])
+        self.assertEqual(report["grade"], "A", report["fixes"])
+        plate = report["checks"]["plate"]["detail"]
+        self.assertNotIn("None", plate)
+        self.assertIn("detail", plate)
+
+    def test_drifted_frame_cannot_grade_a(self):
+        import polish
+        frames = polish.rendered()
+        if "lab_e28" not in frames:
+            self.skipTest("no attempt log")
+        report = polish.grade("lab_e28", frames["lab_e28"])
+        self.assertIn(report["grade"], ("B", "C"))
+        self.assertFalse(report["checks"]["canon"]["ok"])
+
+
+class CameraPresetTests(unittest.TestCase):
+    def test_every_preset_builds_under_budget_without_risk(self):
+        import posekit
+        for name in posekit.CAMERA_PRESETS:
+            for preset in ("wariza", "side_saddle", "reclined_legs_up"):
+                out = posekit.build(**posekit.PRESETS[preset], camera=name)
+                self.assertLessEqual(out["chars"], posekit.BUDGET, f"{name}/{preset}")
+                self.assertNotEqual(out["risk_level"], "high", f"{name}/{preset}")
+
+    def test_camera_is_said_by_the_body_not_a_caption(self):
+        import posekit
+        above = posekit.build(**posekit.PRESETS["wariza"], camera="above")["text"]
+        level = posekit.build(**posekit.PRESETS["wariza"], camera="level")["text"]
+        self.assertNotIn("CAMERA:", above)
+        self.assertIn(posekit.TILT["down_and_away"], above)
+        self.assertIn(posekit.TILT["level"], level)
+        self.assertNotEqual(above, level)
 
 
 if __name__ == "__main__":

@@ -45,6 +45,9 @@
     "art:audit": "python3 tools/promptforge/audit.py",
     "art:squint": "python3 tools/promptforge/squint.py --files deliverables/day8/final/t8_s0.png deliverables/day8/final/t8_s2.png --px 120",
     "art:corpus": "python3 tools/promptforge/corpus.py --stats",
+    "art:intensity": "python3 tools/promptforge/intensity.py --file deliverables/day8/prompts/lab_e36.txt",
+    "art:mix": "python3 tools/promptforge/intensity.py --file deliverables/day8/prompts/lab_e36.txt --mix",
+    "art:polish": "python3 tools/promptforge/polish.py --all",
     "art:plate": "python3 tools/promptforge/readability.py"
   },
   "dependencies": {
