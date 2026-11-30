@@ -9,6 +9,8 @@ import json
 import sys
 import tempfile
 import unittest
+
+from tools.promptforge import corpus
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -269,6 +271,42 @@ class IntegrationTests(unittest.TestCase):
         level, why = ceiling.verdict_for("ring", state)
         self.assertEqual(level, "block")
         self.assertIn("declined today", why)
+
+
+
+class CorpusTests(unittest.TestCase):
+    def test_blocks_split_on_labels_and_header(self):
+        text = ("One polished illustration.\n\nFORMAT: 2:3\n\nOUTFIT: a swimsuit\n\n"
+                "POSE: she sits\n\nANATOMY: two legs")
+        blocks = corpus.split_blocks(text)
+        self.assertIn("HEADER", blocks)
+        self.assertEqual(blocks["FORMAT"], "FORMAT: 2:3")
+        self.assertIn("swimsuit", blocks["OUTFIT"])
+        self.assertNotIn("POSE", blocks["OUTFIT"])
+
+    def test_shares_sum_to_one(self):
+        prof = corpus.profile("FORMAT: a\n\nPOSE: b\n\nOUTFIT: c")
+        self.assertAlmostEqual(sum(b["share"] for b in prof["blocks"].values()), 1.0, places=2)
+
+    def test_corpus_has_accepted_prompts_and_stats(self):
+        rows = corpus.load_corpus()
+        self.assertGreaterEqual(len(rows), 5)
+        st = corpus.stats(rows)
+        self.assertGreater(st["total_median"], 3000)
+        self.assertIn("OUTFIT", st["blocks"])
+
+    def test_oversize_block_is_flagged(self):
+        rows = corpus.load_corpus()
+        st = corpus.stats(rows)
+        huge = "FORMAT: x\n\nPOSE: " + "she sits. " * 400 + "\n\nOUTFIT: y\n\nANATOMY: z"
+        problems = corpus.check(huge, st)
+        self.assertTrue(any("POSE" in p for p in problems))
+
+    def test_accepted_prompt_passes_its_own_gate(self):
+        rows = corpus.load_corpus()
+        st = corpus.stats(rows)
+        path = Path("deliverables/day8/prompts/t8_s0.txt")
+        self.assertEqual(corpus.check(path.read_text(encoding="utf-8"), st), [])
 
 
 if __name__ == "__main__":
