@@ -39,6 +39,7 @@ import re
 import sys
 from pathlib import Path
 
+import anatomy as anatomylib
 import blocks
 import ceiling as ceilinglib
 import forge
@@ -150,6 +151,9 @@ def problems(text: str, spec: dict | None = None, force: bool = False) -> list[s
         level, why = ceilinglib.verdict_for(spec.get("wardrobe", "closed"), ceilinglib.load())
         if level == "block" and not force:
             out.append(f"above today's ceiling — {why}")
+    anatomy = anatomylib.check(text)
+    if anatomy["problems"]:
+        out.extend(f"anatomy: {p}" for p in anatomy["problems"])
     if spec and spec.get("pose_text") and "POSE:" not in text:
         out.append("spec has pose_text but the compiled prompt has no POSE block")
     return out

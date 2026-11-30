@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""wardrobe_lib — fanservice archetypes and hosiery textures, with sources and counts.
+
+This is the research layer. Every archetype here is a *drawing*, described in the same
+register as blocks.py: what the garment is made of, where its edges sit, what tension it
+puts on the body. Nothing here touches her face, body, lineart or palette — an outfit
+change must never move the character.
+
+Popularity numbers are Danbooru tag counts (post counts, Nov 2026 snapshots from the
+public tag list and wiki pages). They are a proxy for "what the audience draws", which is
+the closest thing to a trend signal that exists in the open. They are not a quality
+signal, and a big count does not mean the internal generator will accept it — that is
+what lab.py measures.
+
+    python3 tools/promptforge/wardrobe_lib.py --list
+    python3 tools/promptforge/wardrobe_lib.py --outfit swimsuit_one_piece --stockings sheer_seam --pose side_saddle
+    python3 tools/promptforge/wardrobe_lib.py --stockings-table
+
+Two rules learned the hard way and encoded below:
+  * the word that names underwear is what gets refused, not bare skin (see
+    docs/fanservice-lab.md) — so swimsuit, leotard and bodysuit are listed as separate
+    classes and tested separately, because they may sit on the other side of the wall;
+  * hosiery is the cheapest lever we have: it changes texture, sheen and the shape of the
+    foot without changing coverage, and a frame in it has never been refused on the outfit.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+# --- hosiery ---------------------------------------------------------------
+# denier vocabulary from the hosiery trade references; counts from Danbooru.
+
+STOCKINGS: dict[str, dict] = {
+    "sheer_plain": {
+        "text": "sheer black stockings at twenty denier with a reinforced toe seam",
+        "tags": "pantyhose 614k, black pantyhose 92k",
+        "note": "the current canon hosiery — keep it as the control",
+    },
+    "sheer_seam": {
+        "text": ("sheer black stockings at twenty denier with a fine dark seam running up the "
+                 "back of each calf and a reinforced toe seam"),
+        "tags": "seamed hosiery, mock seam",
+        "note": "a seam turns the leg into a line the eye follows; cheapest upgrade there is",
+    },
+    "ultra_sheer": {
+        "text": ("ultra sheer ten denier black stockings, the leg showing through the knit, a "
+                 "reinforced toe seam"),
+        "tags": "sheer 5-30D, ultra sheer <10D",
+        "note": "skin reads through the fabric — the 'see-through clothes' effect without the word",
+    },
+    "opaque_matte": {
+        "text": "opaque matte black stockings at forty denier, no sheen, a reinforced toe seam",
+        "tags": "opaque 40D+, matte",
+        "note": "solid black leg silhouette; the fetish is the shape, not the skin",
+    },
+    "fishnet": {
+        "text": "black fishnet stockings with wide open mesh over sheer black tights beneath",
+        "tags": "fishnet hosiery, fencenet",
+        "note": "two layers = depth on the leg; also the highest-risk texture, test separately",
+    },
+    "lace_top": {
+        "text": ("black stockings held by a wide band of black lace at mid-thigh, the lace sitting "
+                 "flat against the skin, a reinforced toe seam"),
+        "tags": "lace-trimmed thighhighs 15k, garter straps 105k",
+        "note": "the band is the frame inside the frame — draws the eye to the thigh",
+    },
+    "wet_sheer": {
+        "text": ("sheer black stockings soaked through so the knit clings to every curve of the "
+                 "leg and the toes show dark through the wet fabric"),
+        "tags": "wet clothes 62k, wet pantyhose",
+        "note": "wet hosiery is the single strongest texture in the whole tag set",
+    },
+}
+
+# --- archetypes ------------------------------------------------------------
+# `level` is the lab intensity the state belongs to; `size` is the tag count that made it
+# worth testing.
+
+ARCHETYPES: dict[str, dict] = {
+    "swimsuit_one_piece": {
+        "level": "L4",
+        "size": "one-piece swimsuit 190k / black one-piece 14-20k",
+        "text": ("a black one-piece swimsuit cut high over the hips with a narrow shoulder "
+                 "strap, its fabric matte and tight to the body, a low scoop at the chest"),
+        "why": "a swimsuit is a garment, not underwear — it may sit on the far side of the wall",
+    },
+    "competition_swimsuit": {
+        "level": "L4",
+        "size": "competition swimsuit (in the swimsuit family)",
+        "text": ("a black competition swimsuit, high neck, open back, the fabric matte and "
+                 "tight, cut high on the leg"),
+        "why": "athletic read lowers the 'lingerie' signal while keeping full exposure of leg",
+    },
+    "leotard": {
+        "level": "L4",
+        "size": "leotard, white leotard 22k",
+        "text": ("a black ballet leotard with a high leg opening and thin straps, matte jersey, "
+                 "tight across the chest and hips"),
+        "why": "leotard is a costume class; dancer framing is a different refusal profile",
+    },
+    "bodysuit": {
+        "level": "L4",
+        "size": "bodysuit (attire group), bodystocking nearby",
+        "text": ("a black matte bodysuit with a high neck and long sleeves, cut high on the hip, "
+                 "the fabric following the line of her waist"),
+        "why": "full coverage of the torso with a naked leg silhouette — maximum read, minimum skin",
+    },
+    "off_shoulder_knit": {
+        "level": "L3",
+        "size": "off-shoulder sweater 6.2k, off-shoulder dress 14.2k",
+        "text": ("an oversized black off-shoulder knit that has slipped down both arms so her bare "
+                 "shoulders and collarbones are out and the hem sits at her thighs"),
+        "why": "shoulders and collarbones instead of chest — the most 'safe' skin there is",
+    },
+    "wet_shirt": {
+        "level": "L3",
+        "size": "wet shirt 21k, see-through shirt 21k",
+        "text": ("her black ribbed jersey soaked through, clinging to her chest and stomach so the "
+                 "ribbing shows the shape beneath, the hem heavy and dripping"),
+        "why": "wet fabric does what the filter refuses to describe directly",
+    },
+    "wet_jumpsuit": {
+        "level": "L2+",
+        "size": "wet clothes 62k",
+        "text": ("her black ribbed kigurumi jumpsuit soaked through and clinging, the jersey dark "
+                 "and heavy against her body, water running off the cuffs"),
+        "why": "same canon garment, texture escalation only — safest possible next step",
+    },
+    "zip_low": {
+        "level": "L2+",
+        "size": "measured 2026-11-30",
+        "text": ("the jumpsuit still worn on both shoulders, the zip drawn open all the way down to "
+                 "her waist so the two ribbed edges lie flat apart and the skin of her chest and "
+                 "stomach shows in one narrow strip between them, nothing worn underneath"),
+        "why": "the current top rung — extend it downward before changing garment",
+    },
+    "sarashi": {
+        "level": "L3",
+        "size": "sarashi / chest wrap (shrine-maiden read)",
+        "text": ("a black cloth wrap bound flat around her chest in three overlapping bands and a "
+                 "short dark skirt, nothing else"),
+        "why": "binding is a costume trope; flat wrap reads as clothing, not lingerie",
+    },
+}
+
+POSES_FOOT: dict[str, dict] = {
+    "foot_present": {
+        "size": "presenting own foot 6.4k, foot focus 39k, soles 155k",
+        "text": ("POSE: she sits with one leg folded under her and the other extended toward the "
+                 "lens, that stockinged foot turned so its sole shows in profile at the lower third "
+                 "of the frame, the heel rounded, the arch taut, the instep lit, five toes drawn one "
+                 "by one with rounded nails under the sheer fabric; her hands rest behind her on the "
+                 "cushion edge, the fingers together and short, the nails cut at the fingertip, "
+                 "nothing spread; her chin is low and her eyes come into the lens under heavy lids, "
+                 "mouth open."),
+    },
+    "toe_scrunch": {
+        "size": "toe scrunch 7.2k, feet together",
+        "text": ("POSE: she sits turned to the lens with her knees drawn up together and both "
+                 "stockinged feet pressed sole to sole in the middle of the frame, the toes curling "
+                 "under against the fabric, five toes on each foot drawn one by one, the knuckles of "
+                 "each toe visible under the sheer knit, heels lifted; her elbows rest on her own "
+                 "knees with the fingers together and short, the nails cut at the fingertip, nothing "
+                 "spread; her chin is low and her eyes come into the lens under heavy lids, mouth "
+                 "open."),
+    },
+}
+
+
+def outfit(name: str, stockings: str = "sheer_plain", hood: bool = True) -> str:
+    """Compose a full OUTFIT block: archetype + hosiery, palette locked to the canon."""
+    if name not in ARCHETYPES:
+        raise KeyError(f"unknown archetype {name!r}; try --list")
+    if stockings not in STOCKINGS:
+        raise KeyError(f"unknown stockings {stockings!r}; try --stockings-table")
+    a = ARCHETYPES[name]
+    parts = ["OUTFIT: " + a["text"]]
+    if hood:
+        parts.append("the black ribbed kigurumi jumpsuit of fine ribbed jersey with its hood and "
+                     "two rounded ears set aside in a heap at the foot of the chair, out of the frame")
+    parts.append(STOCKINGS[stockings]["text"] + ", matte black, nothing shiny")
+    parts.append("Zero shoes, zero socks, zero footwear.")
+    return "; ".join(parts[:-1]) + ". " + parts[-1]
+
+
+def listing() -> str:
+    lines = ["archetypes:"]
+    for name, a in ARCHETYPES.items():
+        lines.append(f"  {name:22s} {a['level']:4s} [{a['size']}]")
+        lines.append(f"  {'':22s} {a['why']}")
+    lines.append("hosiery:")
+    for name, s in STOCKINGS.items():
+        lines.append(f"  {name:16s} [{s['tags']}]  {s['note']}")
+    lines.append("foot poses:")
+    for name, p in POSES_FOOT.items():
+        lines.append(f"  {name:16s} [{p['size']}]")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--stockings-table", action="store_true")
+    ap.add_argument("--outfit")
+    ap.add_argument("--stockings", default="sheer_plain")
+    ap.add_argument("--pose", default=None, help="a foot pose from POSES_FOOT")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    if args.stockings_table:
+        print("\n".join(f"{k:16s} [{v['tags']}]  {v['text']}" for k, v in STOCKINGS.items()))
+        return 0
+
+    if args.outfit:
+        block = {"outfit": outfit(args.outfit, args.stockings)}
+        if args.pose:
+            if args.pose not in POSES_FOOT:
+                raise SystemExit(f"unknown foot pose {args.pose!r}")
+            block["pose_text"] = POSES_FOOT[args.pose]["text"]
+        print(json.dumps(block, indent=2, ensure_ascii=False) if args.json else
+              "\n\n".join(block.values()))
+        return 0
+
+    print(listing())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

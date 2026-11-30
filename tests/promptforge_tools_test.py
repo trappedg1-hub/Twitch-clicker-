@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "tools" / "promptforge"
 sys.path.insert(0, str(PKG))
 
+import anatomy  # noqa: E402
 import attempts  # noqa: E402
 import blocks  # noqa: E402
 import ceiling  # noqa: E402
@@ -57,12 +58,12 @@ class CloudTests(unittest.TestCase):
         """s4_e rendered soles-to-lens: the refusal was the combination, not the sole."""
         text = ("soles half turned to the camera, a zipped jumpsuit, five castors, 848x1264, "
                 "zero shoes, COUNT CHECK")
-        self.assertEqual(cloud.problems(text), [])
+        self.assertEqual([p for p in cloud.problems(text) if not p.startswith("anatomy:")], [])
 
     def test_guard_sentence_survives(self):
         text = ("BODY: not a bralette and not a bustier. FORMAT: 848x1264. COUNT CHECK: five castors, "
                 "zero shoes.")
-        self.assertEqual(cloud.problems(text), [])
+        self.assertEqual([p for p in cloud.problems(text) if not p.startswith("anatomy:")], [])
 
     def test_missing_required_blocks(self):
         problems = " ".join(cloud.problems("a girl in a chair"))
@@ -177,6 +178,38 @@ class SheetTests(unittest.TestCase):
             self.assertTrue(out.exists())
             self.assertEqual(len(result["tiles"]), 2)
             self.assertTrue(result["tiles"][1]["missing"])
+
+
+class AnatomyTests(unittest.TestCase):
+    """The extra-limb guard: every accepted pose must pass, a vague pose must not."""
+
+    def test_accepted_poses_are_pinned(self):
+        for pose in ("stretch", "open_seated", "legs_up", "side_saddle", "lean_knees",
+                     "kneel_tall", "leg_over_armrest", "curl_foot"):
+            result = anatomy.check(blocks.POSES[pose]["text"], blocks.POSES[pose]["feet"])
+            self.assertFalse(result["problems"], f"{pose}: {result['problems']}")
+
+    def test_vague_pose_is_unpinned(self):
+        result = anatomy.check("POSE: she sits on the chair with one hand behind her head.")
+        self.assertFalse(result["ok"])
+        self.assertTrue(any("legs" in p or "arms" in p for p in result["problems"]))
+
+    def test_twist_is_a_warning_not_a_block(self):
+        result = anatomy.check(blocks.POSES["side_saddle"]["text"], True)
+        self.assertTrue(result["ok"])
+        self.assertTrue(any("twist" in w for w in result["warnings"]))
+
+    def test_cloud_refuses_an_unpinned_prompt(self):
+        bad = ("FORMAT: 848x1264. COUNT CHECK: five castors, zero shoes. POSE: she sits on the "
+               "chair with one hand behind her head.")
+        self.assertTrue(any(p.startswith("anatomy:") for p in cloud.problems(bad)))
+
+    def test_wardrobe_lib_outfits_carry_no_lingerie_words(self):
+        import wardrobe_lib
+        for name in wardrobe_lib.ARCHETYPES:
+            text = wardrobe_lib.outfit(name, "sheer_plain")
+            self.assertNotIn("bralette", text.lower(), name)
+            self.assertIn("zero shoes", text.lower(), name)
 
 
 class IntegrationTests(unittest.TestCase):
