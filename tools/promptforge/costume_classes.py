@@ -216,6 +216,23 @@ OUTFITS = {
                      "nothing crosses her lap — a skirt taken off, not shorts; thin-rimmed glasses; black fishnet on "
                      "her left leg only, rolled to the shin, her right leg bare from hip to foot. Zero shoes, zero "
                      "socks, zero boots, zero footwear."),
+    "office_siren_off4": (
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+                     "her left forearm, her right shoulder and the top curve of her right breast bare, the silk "
+                     "twisted at the elbow; the black pencil skirt rucked up over her hips and stretched taut across "
+                     "the seat behind her, the cloth pulled tight so the two masses read through it with the seam "
+                     "running down the crease, the hem caught between her thighs and its zip open at the back — a "
+                     "skirt holding on, not shorts; thin-rimmed glasses; black fishnet on her left leg only, rolled "
+                     "to the shin, her right leg bare from hip to foot. Zero shoes, zero socks, zero boots, zero "
+                     "footwear."),
+    "office_siren_off5": (
+                     "OUTFIT: the white silk blouse slipped down off both shoulders and hanging at her elbows, both "
+                     "shoulders and the tops of both breasts bare, the silk stretched between her arms and caught at "
+                     "the crook of each elbow; the black pencil skirt unzipped down the front and pushed low on her "
+                     "hips, its sides rucked up over her hip bones, the front panel fallen straight down between her "
+                     "thighs onto the seat — a pencil skirt, not shorts; thin-rimmed glasses; black fishnet on her "
+                     "left leg only, rolled to the shin, her right leg bare from hip to foot. Zero shoes, zero "
+                     "socks, zero boots, zero footwear."),
     "office_siren_cape": (
                      "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like "
                      "an open cape, its halves falling either side of her waist, the silk damp where it lies "
