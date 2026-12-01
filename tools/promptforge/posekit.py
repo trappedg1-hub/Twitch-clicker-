@@ -323,6 +323,81 @@ MIXED = {
         "both hands gripping the front edge of the seat under her hips; her chin down on her chest and "
         "her eyes up into the lens"
     ),
+    "straddle_seat_ride": (
+        "she straddles the seat facing the lens, her hips down on the front of the cushion, the seat between "
+        "her thighs, both knees "
+        "wide on either side of it and turned out, the inside of each thigh to the key, the fold under "
+        "each buttock drawn; her hips low and rocked forward, her shins hanging down in front of the "
+        "seat and both bare feet off the floor, the toes pointed and spread with each sole turned to the "
+        "lens, the arches high, the nails in a row, the band of the mesh across each shin; both hands "
+        "white-knuckled and pale on the front edge of the cushion beside her hips, her arms straight "
+        "and trembling, her shoulders hunched; her chin "
+        "down and her eyes up into the lens from under her lashes; both feet and both hands inside "
+        "the frame"
+    ),
+    "straddle_backrest_grind": (
+        "she straddles the seat facing away from the lens, her chest down on the top of the backrest and her "
+        "hips rocked back against it, her back long and arched, the fold under each buttock drawn; her "
+        "head turned so her cheek rests on the backrest and her eyes come round into the lens; both "
+        "knees on the cushion and both bare feet up behind her, each sole turned to the lens, the toes spread "
+        "and the nails in a row, the ankle bones two small points, the arches drawn, the band of the "
+        "mesh across each shin; both hands gripping the far edge of the backrest with the knuckles "
+        "pale; both feet and both hands inside the frame"
+    ),
+    "kneel_over_seat_rock": (
+        "she kneels over the seat with both knees on the cushion and her hips down and rocked back onto her "
+        "heels, the backrest between her thighs, her chest low over the front edge of it; her lower back "
+        "arched and the inside of both thighs turned to the key, the fold under each buttock drawn; her "
+        "hands behind her on the cushion, her wrists side by side and her knuckles pale; both bare feet "
+        "up behind her, each sole turned to the lens, the toes curled and the nails in a row, the arches "
+        "lifted; her cheek on the backrest, her eyes into the lens, her mouth open; both feet and both "
+        "hands inside the frame"
+    ),
+    "armrest_straddle": (
+        "she sits astride one armrest, the padded bar pressed between her thighs and her hips rocked forward "
+        "along it, her right leg down the inside of the armrest with the bare foot on the cushion, the "
+        "sole turned to the lens and the arch lifted, her standing leg trembling, her left leg down the outside with the bare foot on the "
+        "floor, the toes gripping and the ankle bones two small points; her chest turned to the lens and "
+        "her lower back arched, the fold under each buttock drawn; both hands behind her gripping the "
+        "armrest, her arms straight; her chin down and her eyes up into the lens; both feet and both "
+        "hands inside the frame"
+    ),
+    "chair_legs_over_armrest": (
+        "she lies back across the seat, her shoulders on the far end of the cushion and her hips on "
+        "the near edge, both legs together and lifted over the near armrest so they hang down "
+        "outside it, both bare feet in the air beyond it with each sole turned to the lens, the "
+        "toes spread and the nails in a row; her back arched along the seat, the fold under each "
+        "buttock drawn, the inside of her thighs to the key; one arm folded up under her hair with "
+        "the elbow wide, the other hand flat on the cushion above her hip with the knuckles pale; "
+        "her chin up and her eyes down into the lens; both feet and both hands inside the frame"
+    ),
+    "chair_backbend_over_backrest": (
+        "she leans back over the top of the backrest, her hips on the front of the cushion and her "
+        "spine curved back over the bar so her chest, throat and chin face the lens and her head "
+        "hangs back beyond the chair, her hair falling straight down; both knees wide apart and "
+        "both bare feet on the cushion, the toes curled and the arches high, the fold under each "
+        "buttock drawn; both hands hanging back to grip the far edge of the seat with the knuckles "
+        "pale; her eyes half closed and her mouth open to the lens; both feet and both hands inside "
+        "the frame"
+    ),
+    "chair_kneel_facing_backrest": (
+        "she kneels on the seat facing the backrest, both knees on the cushion and her hips up and "
+        "back, her chest down on the top of the backrest and her cheek on it; her lower back arched "
+        "so the fold under each buttock is drawn tight and the inside of both thighs faces the key; "
+        "both bare feet up behind her, each sole turned to the lens with the toes spread and the "
+        "nails in a row, the arches lifted and the ankle bones two small points; both hands "
+        "gripping the front edge of the cushion with the knuckles pale; her eyes come round over "
+        "her shoulder into the lens; both feet and both hands inside the frame"
+    ),
+    "chair_hips_off_edge": (
+        "she arches off the front edge of the seat, her hips clear of the cushion and only her "
+        "shoulder blades and the back of her head resting on it, both legs bent and held up in the "
+        "air with the knees apart, both bare feet with each sole turned to the lens, the heels "
+        "drawn up and the toes spread; her lower back arched and her chest lifted, the fold under "
+        "each buttock drawn; one hand gripping the near armrest with the knuckles pale, her other "
+        "hand flat on her own belly; her chin down and her eyes up into the lens; both feet and "
+        "both hands inside the frame"
+    ),
 }
 
 # s21i, «more sensual pose»: the two poses the last round did not have — an arch with both hands in

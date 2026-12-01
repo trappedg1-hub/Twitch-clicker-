@@ -184,6 +184,22 @@ OUTFITS = {
                      "with a slim four-inch heel and a pointed toe, her foot inside it with five toes in the "
                      "shoe and none outside it. Zero socks, zero boots, zero sneakers."),
     # s21m: the shoes come off — a pump hid the arch, which is what this project actually sells.
+    "office_siren_strip": (
+                     "OUTFIT: the white silk blouse slipped off both shoulders so her shoulders, collarbones and "
+                     "arms are bare, the silk hanging at her elbows, unbuttoned to the waist and open down "
+                     "her front with nothing under it; the black pencil skirt rolled at the waist and rucked up over her hips, the hem at "
+                     "the top of her thighs, the fabric see-through where it clings to her; thin-rimmed glasses; black "
+                     "fishnet stockings ending above the ankle so both feet are bare and clear of the mesh, the "
+                     "diamond mesh the only thing over her legs. Zero shoes, zero socks, zero boots, zero "
+                     "footwear."),
+    "office_siren_off": (
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve "
+                     "from her left forearm, so her right shoulder, collarbone and the top curve of her right "
+                     "breast are bare and the silk is twisted at the elbow; the black pencil skirt unzipped and "
+                     "slipped down one hip, the waistband under her hip bone and the hem riding at the top of "
+                     "her thighs; thin-rimmed glasses; black fishnet stockings rolled down to mid-calf so her "
+                     "bare feet and ankles are clear of the mesh, the diamond mesh the only thing over her "
+                     "legs. Zero shoes, zero socks, zero boots, zero footwear."),
     "office_siren_barefoot": (
                      "OUTFIT: a white silk blouse as the only thing above her waist and nothing under it — "
                      "unlined, hanging open down her front, the sleeves rolled to the elbow; a black pencil "

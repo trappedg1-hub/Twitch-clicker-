@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-two rounds (s0…s21), 226 logged attempts, 122 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 229 logged attempts, 123 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -216,7 +216,7 @@ is *for*:
 Feet last in the foot ladder because a cropped foot is a visible fault; devices last in the heat ladder
 because they are what a heat round is buying. **Style first in both**, added in s21n: the STYLE block is
 craft, OPENING already names the canon of line and shading, and a frame that loses its style block is
-still the same drawing while a frame that loses a device loses its heat. 266 tests enforce all of it.
+still the same drawing while a frame that loses a device loses its heat. 271 tests enforce all of it.
 
 **The heat chain** is `heat.py` (fetish axis) → `tropes` (devices, pose conflicts, device-owned slots)
 → `recipe --priority heat` (the ladder) → `preflight` → the frame. A heat round that does not use it
@@ -304,4 +304,37 @@ numbers in `docs/s21-office-siren.md` §7–12):
   qc OK, two legs and two feet.
 - **Two-up selection** is the new default for a reviewer in the loop: `generate_image --offer-options`
   gives two engines one prompt, the user presses select, and both picks of the round went into the set.
+
+## s21o — the office-siren day, cell s1: the chair as an object
+
+The genre does not only sit on a chair; it works against one. Four mechanics were written as poses of
+their own (`straddle_seat_ride`, `straddle_backrest_grind`, `kneel_over_seat_rock`, `armrest_straddle`,
+507–743 chars, all `risk 0`), and one wardrobe state further than the barefoot set: `office_siren_strip`
+— the blouse off both shoulders and hanging at her elbows, the skirt rolled at the waist, the silk
+see-through where it clings. Stripping is written as **a position of the garments**, never as a verb:
+"she takes it off" is a removal instruction and the filter reads it as one, "the hem rolled at her waist
+and the blouse at her elbows" is a drawing.
+
+Two failures worth keeping:
+
+- **A second reference anchors the pose.** `os1_a` built with canon + a previous frame of the same
+  outfit came back in *that frame's* pose, though the prompt said "take its line and scale, not its
+  pose". Reference 1 is the canon; anything else in the reference slot is a pose instruction.
+- **"Straddle" resolves to "sit".** On a canon-only reference the render kept the stripped shoulders,
+  the sweat and the flush — the parts of the text that are *states* — and quietly sat her down with both
+  feet on the floor, knees together. Geometry that contradicts the default posture has to be spelled out
+  three ways (knees wide on either side, the cushion between the thighs, both feet off the floor).
+
+Heat of the four cells: 57 / 65 / 74 / 63 (project median 46, top 75). Platform limits, not the image
+filter, ended the round: 3 option-pairs and 10 images per turn.
+
+### s1 continued — the chair, not the seat
+
+Two more rounds of the same cell. The straddle set read as "sitting"; the set that works puts the
+**chair's geometry** into the silhouette: `chair_legs_over_armrest` (legs over an armrest, soles to the
+lens — accepted, framing 0.029, heat 55), `chair_backbend_over_backrest`, `chair_kneel_facing_backrest`,
+`chair_hips_off_edge`. Undressing became a second wardrobe state, `office_siren_off`: blouse off one
+side and hanging by the other sleeve, skirt unzipped and slipped down one hip, mesh rolled to mid-calf —
+and a test that forbids the removal verbs, because "the garment is at her elbow" is a drawing and "she
+takes it off" is an instruction.
 

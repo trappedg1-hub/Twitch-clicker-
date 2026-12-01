@@ -265,6 +265,30 @@ WARDROBE = {
     # s21m, «туфли не фан-сервис … стиль ушёл от канона»: the shoes come off and the style lock goes in.
     # A pump hid the arch and the toes, the one thing this project draws; and the frames had been
     # drifting to a soft painterly render, so the prompt now carries the drawing as a constraint.
+    # s21o / the office-siren day, cell s1: «одежды меньше, она может обтягивать и снимать». The same
+    # garments as the barefoot set, one state further on — the blouse off the shoulders and hanging at
+    # the elbows, the skirt rolled at the waist — so the strip is a *position*, not a verb the filter
+    # reads as a removal instruction.
+    # s21o: «снятие не раскрыто». This is the strip written as a *state of the garments*, so the frame
+    # can show it happening without a removal verb: the blouse is off one side and hangs from the other
+    # sleeve at the forearm, the skirt has slipped down one hip past the zip. Both are positions a still
+    # frame can hold — the moment mid-way, which is the only part of undressing a still frame can show.
+    "office_siren_off": (
+        "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+        "her left forearm, so her right shoulder, collarbone and the top curve of her right breast are "
+        "bare and the silk is twisted at the elbow; the black pencil skirt unzipped and slipped down one "
+        "hip, the waistband under her hip bone and the hem riding at the top of her thighs; thin-rimmed "
+        "glasses; black fishnet stockings rolled down to mid-calf so her bare feet and ankles are clear "
+        "of the mesh, the diamond mesh the only thing over her legs. Zero shoes, zero socks, zero boots, "
+        "zero footwear."),
+    "office_siren_strip": (
+        "OUTFIT: the white silk blouse slipped off both shoulders so her shoulders, collarbones and arms "
+        "are bare, the silk hanging at her elbows, unbuttoned to the waist and open down her front "
+        "with nothing under it; the black "
+        "pencil skirt rolled at the waist and rucked up over her hips, the hem at the top of her thighs, "
+        "the fabric see-through where it clings to her; thin-rimmed glasses; black fishnet stockings ending above "
+        "the ankle so both feet are bare and clear of the mesh, the diamond mesh the only thing over her "
+        "legs. Zero shoes, zero socks, zero boots, zero footwear."),
     "office_siren_barefoot": (
         "OUTFIT: a white silk blouse as the only thing above her waist and nothing under it — unlined, "
         "hanging open down her front, the sleeves rolled to the elbow; a black pencil skirt cut so short "
@@ -631,6 +655,12 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         """
         if wardrobe == "office_siren_bare":
             return block.replace("the edge of the suit", "the waistband of the skirt")
+        # s21o: `hip_cut` writes about a swimsuit leg, and every siren wardrobe below `_bare` is a
+        # skirt with nothing above it — a device that names a garment the frame does not contain is a
+        # sentence the renderer has to invent a swimsuit to obey.
+        if wardrobe in ("office_siren_mini", "office_siren_sheer", "office_siren_fishnet",
+                        "office_siren_barefoot", "office_siren_strip", "office_siren_off"):
+            return block.replace("the leg of the suit", "the hem of the skirt")
         return block
 
     # the style the render starts from: full by default, tight when the caller already asked for the

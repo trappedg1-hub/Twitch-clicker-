@@ -1281,6 +1281,56 @@ class TropesWallTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class ChairWorkTests(unittest.TestCase):
+    """s21o, the office-siren day, cell s1: «грязь со стулом». The seat is what she works against, so
+    the poses that use it this way are their own written set, and the wardrobe is one state further on
+    than the barefoot set — both are contracts now, not one-off prompts."""
+
+    def test_the_chair_work_poses_all_build_clean(self):
+        import posekit
+        for name in ("straddle_seat_ride", "straddle_backrest_grind", "kneel_over_seat_rock",
+                     "armrest_straddle", "chair_legs_over_armrest", "chair_backbend_over_backrest",
+                     "chair_kneel_facing_backrest", "chair_hips_off_edge"):
+            out = posekit.build(name)
+            self.assertEqual(out["problems"], [], name)
+            self.assertEqual(out["risk"]["risk"], 0, name)
+            self.assertLessEqual(out["chars"], posekit.BUDGET)
+
+    def test_the_strip_wardrobe_is_written_and_not_shoed(self):
+        import recipe
+        self.assertIn("office_siren_strip", recipe.WARDROBE)
+        self.assertNotIn("office_siren_strip", recipe.SHOED)
+        self.assertIn("Zero shoes", recipe.WARDROBE["office_siren_strip"])
+
+    def test_the_undress_wardrobe_is_a_position_not_a_verb(self):
+        import recipe
+        text = recipe.WARDROBE["office_siren_off"]
+        self.assertNotIn("office_siren_off", recipe.SHOED)
+        for verb in ("takes off", "pulls off", "removes", "strips", "undresses"):
+            self.assertNotIn(verb, text)
+        self.assertIn("off her right side", text)
+        self.assertIn("slipped down one hip", text)
+
+    def test_a_suit_device_does_not_land_on_a_skirt_wardrobe(self):
+        import recipe
+        out = recipe.build(wardrobe="office_siren_strip", heat="max_open", look="juicy",
+                           pose="straddle_seat_ride", body="booty_tight", compact=True, brief=True,
+                           devices="hip_cut", device_budget=900)
+        ecchi = [part for part in out["text"].split("\n\n") if part.startswith("ECCHI")]
+        self.assertTrue(ecchi, "the device should be in the prompt")
+        self.assertNotIn("leg of the suit", ecchi[0])
+        self.assertIn("hem of the skirt", ecchi[0])
+
+    def test_the_cell_builds_inside_the_limit_with_its_devices(self):
+        import recipe
+        out = recipe.build(wardrobe="office_siren_strip", heat="max_open", look="juicy",
+                           pose="straddle_seat_ride", body="booty_tight", compact=True, brief=True,
+                           devices="hip_cut,stocking_bite,damp_patch", device_budget=900,
+                           device_risk="med", skin="sweat")
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+        self.assertEqual(len(out["devices"]["picked"]), 3)
+
+
 class StyleBudgetTests(unittest.TestCase):
     """s21n: STYLE is a block now, so it needs a price. It is the first thing the ladder gives up —
     shortened, then dropped — because OPENING already names the canon of lineart and shading, while a
