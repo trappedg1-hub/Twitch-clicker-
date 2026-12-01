@@ -245,3 +245,96 @@ attempts 185, survival 53 % (ok 98, blocked 30, declined 46, artifact 9, aborted
     decides, and the frame can then be argued about.
 11. **The camera is the difference the filter sees.** Straight-on bottom views are refused; the same
     body at three-quarter or profile passes. Change the angle before changing the sentence.
+
+
+# 4d. Framing: the defect that shipped on every frame, and how it stopped
+
+`qc` has printed the number for rounds — `bottom-row 0.09 … 0.33` — and nothing ever acted on it. Every
+frame asked for "the whole chair, all five castors" in LAYOUT and every frame quietly cut them off. The
+eye found it after the fact, every time.
+
+`tools/promptforge/framing.py` (new) measures the four edges: the share of non-key pixels in the outer
+fourteen rows and columns. Run on the frames that shipped before this round:
+
+| frame | bottom edge | verdict |
+|---|---|---|
+| `b6_three_quarter_full` | **0.299** | castors cut, one third of the edge is figure |
+| `b8_hero_booty` | 0.217 | cut |
+| `s20_hero` | 0.092 | cut |
+| `p3_sheer` | 0.005 | nearly clean |
+| `p5_office` | **0.000** | the only clean frame of the set |
+
+## The FRAME line, and what it buys
+
+The fix is a paragraph at the top of the prompt — above LAYOUT, where the count line lives — that says
+the picture's edges are part of the picture:
+
+> *"FRAME: leave a margin of plain green along every edge … the whole chair stands inside it — back,
+> both armrests, seat, cylinder, complete five-star base, all five castors — with green under the
+> base."*
+
+Measured effect on the same pose family:
+
+| frame | FRAME line | bottom edge |
+|---|---|---|
+| `b8_hero_booty` | no | 0.217 |
+| `c2b_hero_framed` | yes | **0.064** |
+| `b6_three_quarter_full` | no | 0.299 |
+| `c1_profile_foot` | yes, with a margin clause | **0.021** |
+
+and the failures of the same line, which matter as much:
+
+| frame | asked for | got |
+|---|---|---|
+| `c3b_strap` | margins on every edge | **0.466** — the base is cut clean off |
+| `d1_profile_sole` | "fills four fifths of the height, green below the castors" | 0.092 |
+| `d3_floor_legs_up` | the same | 0.220 |
+
+> **A prompt can move the edge from 0.30 to 0.02, and cannot be trusted to reach 0.** When the figure is
+> large in the frame the model spends the margins on the figure. So the instrument becomes a **gate with
+> a threshold**, not a wish: `bottom ≤ 0.07` is accepted (it is antialiasing and one wheel's curve),
+> `> 0.10` is a rejected frame. Three of the five frames of this round pass that gate, two do not, and
+> that difference is now written down instead of being discovered by eye two rounds later.
+
+## The register, third pass: repetition has a cost
+
+| wording | verdict |
+|---|---|
+| "the **two rounded halves** bare either side of it" (booty hero, framed) | **declined** |
+| "the **curve of her seat** bare either side of it" — otherwise identical | **passed** (`c2b`) |
+| "the strap **slipped down** her upper arm, the fabric **pulled to a diagonal**" | **declined** |
+| "the strap **resting down on her upper arm instead of her shoulder**, the neckline a little lower" | **passed** (`c3b`) |
+| leaning over the backrest from behind, hips pushed back | **declined** |
+| the distant-shot version of the hero, sent immediately after it passed | **blocked** |
+| chest on the backrest, hips high, feet hanging | **blocked** |
+
+Two rules fall out of this pass. **A garment change is free; a body-part change is not** — "her seat" is
+allowed, "the two rounded halves" is not, and the same is true of "strap resting" versus "strap slipped
+down". And **a pass does not survive being repeated immediately**: the distant-shot retry of a frame
+that had just passed was refused, which matches the chair-play residue from the previous pass. The cost
+is in the repetition, not in the frame.
+
+## The set (this round)
+
+```
+c2b_hero_framed   1080x1920  head 0.118 feet 0.920  sat 0.220 con 0.253  halo 0.000  bottom 0.064
+d1_profile_sole   1080x1920  head 0.116 feet 0.920  sat 0.247 con 0.240  halo 0.000  bottom 0.092
+c1_profile_foot   1080x1920  head 0.121 feet 0.919  sat 0.237 con 0.232  halo 0.000  bottom 0.021
+c3b_strap         1080x1920  head 0.116 feet 0.919  sat 0.221 con 0.261  halo 0.000  bottom 0.466
+set OK — one scale 1.2462, alpha True on all four
+```
+
+`d1` broke two project records at once: **hip/shoulder 1.654** (canon 1.602) and **waist/hip 0.624**
+(canon 0.654) — the widest hips and the deepest waist cut yet measured, with the sole turned to the lens
+in the same frame.
+
+## Rules this round adds
+
+12. **Look at the number the tool has been printing for rounds.** `qc` knew about the cut castors since
+    s18; a defect with a number and no gate is a defect that ships.
+13. **A prompt that moves a number 0.30 → 0.02 is not a prompt that reaches 0.** Turn it into a
+    threshold and accept the imperfect frames that clear it.
+14. **Garment changes are free; body-part changes are not.** "Her seat" passes, "the two rounded halves"
+    does not; "strap resting" passes, "strap slipped down" does not.
+15. **A pass does not survive immediate repetition.** The retry of a just-passed frame is the one that
+    gets refused.

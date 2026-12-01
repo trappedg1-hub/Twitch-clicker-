@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-one rounds (s0…t9), 185 logged attempts, 98 accepted frames, one canon character on one black
+Twenty-one rounds (s0…t9), 195 logged attempts, 103 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -69,6 +69,8 @@ block changes before the next attempt, so the refusal teaches something.
 9. **The hand that is late is what makes her alive.** Acting beats cost 30–60 characters.
 10. **The typed sentence is a state, not a step.** Removal verbs are refused by the text guard; and
     as positions, the same garment movement passes.
+11-prime-a. **A defect with a number and no gate is a defect that ships.** `qc` had printed the cut
+    castors since s18; `framing.py` turns that number into an accepted/rejected threshold (bottom ≤ 0.07).
 11. **A metric that rewards the artefact is worse than no metric.** `feet.detail` scored a slab sole
     16.7 and the prettiest foot of the project 5.0; four rounds of optimising it produced flippers.
     The drawing rule came first, and a silhouette probe (`feet.shape`) was added beside the energy one.
