@@ -83,7 +83,16 @@ BODY_BOOTY = (
     "tight over the top of it, the thighs widest under the pelvis; the lower back arched. Waist 1.5 "
     "times one thigh. No balloon shapes, no doll joints."
 )
-BODY_VARIANTS = {"canon": BODY, "booty": BODY_BOOTY}
+# s21n: the booty body at full length costs 437 characters, and in a *heat* round that price was being
+# paid by the ECCHI block — one device in the prompt and the rest on the floor, which is the same fault
+# the first draft of BODY_BOOTY had, one round later. The tight version keeps every mass the formula
+# names and drops the restatement of it, and the devices come back.
+BODY_BOOTY_TIGHT = (
+    "BODY: reference 1 for face, hair, lineart, palette and skin tones; below the ribs a waist no wider "
+    "than one thigh, hips wide past the ribs, the seat full and heavy behind her with a fold under each "
+    "buttock and the skin tight over the top of it; waist 1.5 times one thigh. No doll joints."
+)
+BODY_VARIANTS = {"canon": BODY, "booty": BODY_BOOTY, "booty_tight": BODY_BOOTY_TIGHT}
 
 FACE_BASE = ("FACE: exactly the face of reference 1 — slim oval face, defined jawline, small pointed chin; "
              "heavy half-lidded eyes with a thick dark upper lash line and long lower lashes, pale violet "
@@ -121,6 +130,20 @@ ANATOMY = ("ANATOMY: one head, one neck, two shoulders, two arms exactly two, tw
 COUNT = ("COUNT CHECK: one headset, two arms, two hands of four fingers and one thumb each, two legs, two "
          "feet with five toes each, five castors, no shoes. Nothing behind the chair: no feet under the "
          "seat, no second pair of feet.")
+# s21m: the render had been drifting away from the canon — softer, painterly, a "nicer" drawing that is
+# not this drawing. The canon is not a mood, it is a set of drawing decisions, so they are spelled out at
+# the top of the prompt where they are read first: the line, the shading, the face.
+STYLE = ("STYLE: reference 1's rendering exactly — thin dark lineart, skin airbrushed smooth under a "
+         "glossy sheen, one long specular per limb and thigh, blush hatching on the cheeks and knees, its "
+         "palette; no flat cel patches, no posterised bands, no 3D gloss.")
+# s21n: the STYLE block is craft and the budget ladder never had a craft lever it could pull — so the
+# moment STYLE became a real block every default build went 150-200 characters over and the devices
+# were what fell off. The tight version says the same three things a renderer acts on (the line, the
+# airbrushed skin, the palette) and costs 105 instead of 250; the ladder pulls it before it touches a
+# device, because a cheaper style is still the same drawing and a dropped device is a lost frame.
+STYLE_TIGHT = ("STYLE: reference 1's own rendering exactly — thin dark lineart, airbrushed skin under a "
+               "glossy sheen, its palette; no cel patches, no 3D gloss.")
+
 BACKGROUND = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no "
               "texture, no gradient, no vignette, no shadow on the ground, no floor mat, no rug, "
               "nothing laid on the green.")
@@ -226,11 +249,35 @@ WARDROBE = {
         "stocking top and both suspender straps left out in the open; black stiletto heels with a "
         "slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none "
         "outside it. Zero socks, zero boots, zero sneakers."),
+    # s21l, «юбка короче, чулки без подвязок, пусть будут в сетку»: the hem stops being measured
+    # against a stocking top because there is no stocking top — the mesh starts at the waist and the
+    # skirt is simply as short as a skirt gets. No garter word anywhere: it is a drift term, and with
+    # a fishnet nothing has to hold anything up.
+    "office_siren_fishnet": (
+        "OUTFIT: a white silk blouse worn as the only thing above her waist and nothing under it — "
+        "unlined, the collar open, buttoned at the bottom only so the silk hangs open down her front, "
+        "the sleeves rolled to the elbow; a black pencil skirt cut so short that its hem ends at the "
+        "very top of her thighs and a size and a half too tight, the waistband cutting into her; "
+        "thin-rimmed glasses; black fishnet tights from the waist down, the diamond mesh the only thing "
+        "drawn over her legs, nothing else holding them up; black stiletto heels with a slim four-inch "
+        "heel and a pointed toe, her foot inside it with five toes in the shoe and none outside it. "
+        "Zero socks, zero boots, zero sneakers."),
+    # s21m, «туфли не фан-сервис … стиль ушёл от канона»: the shoes come off and the style lock goes in.
+    # A pump hid the arch and the toes, the one thing this project draws; and the frames had been
+    # drifting to a soft painterly render, so the prompt now carries the drawing as a constraint.
+    "office_siren_barefoot": (
+        "OUTFIT: a white silk blouse as the only thing above her waist and nothing under it — unlined, "
+        "hanging open down her front, the sleeves rolled to the elbow; a black pencil skirt cut so short "
+        "that its hem ends at the top of her thighs, a size and a half too tight, the waistband biting "
+        "into her; thin-rimmed glasses; black fishnet stockings ending above the ankle so both feet are "
+        "bare and clear of the mesh, the diamond mesh the only thing over her legs, the toes spread and "
+        "the arches drawn. Zero shoes, zero socks, zero boots, zero footwear."),
 }
 
 # a wardrobe that covers the foot changes the count line: shipping "no shoes" beside four-inch heels
 # asks the renderer for two contradictory frames, and the one it invents has a foot with no shoe in it
-SHOED = {"office_siren", "office_siren_mini", "office_siren_sheer", "office_siren_bare"}
+SHOED = {"office_siren", "office_siren_mini", "office_siren_sheer", "office_siren_bare",
+         "office_siren_fishnet"}
 
 
 # s13 v2: the guards were eating the budget. With LAYOUT + ANATOMY + COUNT at 832 chars, every
@@ -386,7 +433,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           devices: list[str] | str | None = None, device_budget: int = 340,
           device_risk: str = "low", body: str = "canon", tagline: bool = False,
           rating: str = "none", tag_body: str | None = None, compact: bool = False,
-          foot_view: str | None = None, legs: bool = False, brief: bool = False,
+          foot_view: str | None = None, legs: bool = False, brief: bool = False, enforce: bool = True,
           fabric: str | None = None,
           skin: str | None = None,
           cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
@@ -586,13 +633,17 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
             return block.replace("the edge of the suit", "the waistband of the skirt")
         return block
 
+    # the style the render starts from: full by default, tight when the caller already asked for the
+    # brief tier — a build that has given up the long FACE has no room to also carry the long STYLE
+    style_text = STYLE_TIGHT if brief else STYLE
+
     def render(block: str) -> str:
         # s18: a *set* is one frame plus cells that change one thing. The cell is only comparable if
         # the renderer is told to keep the camera and the chair of the frame it is a cell of, so a
         # set cell carries the base frame as reference 2 instead of re-deriving the pose from words.
         opening = OPENING[:-1] + (", and hold it to the same camera and the same chair as "
                                   "reference 2." if set_ref else ".")
-        parts = [("OPENING", opening), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
+        parts = [("OPENING", opening), ("FORMAT", FORMAT), ("STYLE", style_text)] + ([("TAGS", tag_line)] if tag_line else []) + [
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit)] + ([("CLOTH", cloth_text)] if cloth_text else []) + [
                  ("POSE", pose_out["text"].rstrip())] + ([("ANCHOR", anchor_text)] if anchor_text else []) + \
@@ -628,7 +679,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     # duplicate — COUNT stays because a frame that comes back with four limbs costs a slot, not
     # characters, and that trade is always worth 108 of them
     def lever(name: str) -> bool:
-        nonlocal legs, cloth_text, ledger_text, anatomy_text
+        nonlocal legs, cloth_text, ledger_text, anatomy_text, style_text, look
         if name == "ledger" and ledger_text:
             ledger_text = ""
         elif name == "legs" and legs:
@@ -653,15 +704,16 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     #         duplicate, which means a heat round keeps its ECCHI beats and gives up the guard instead.
     #         COUNT is never traded: a frame with four limbs costs a slot, not characters.
     PLAN = {
-        "feet": ["legs", "device", "device", "device", "anchor", "acting", "fetish", "cloth",
-                 "tease", "ledger", "foot_view"],
-        "heat": ["cloth", "fetish", "ledger", "legs", "anatomy",
+        "feet": ["legs", "style", "look", "style_off", "device", "device", "device", "anchor", "acting",
+                 "fetish", "cloth", "tease", "ledger", "foot_view"],
+        "heat": ["style", "look", "style_off", "cloth", "fetish", "ledger", "legs", "anatomy",
                  "device", "device", "device", "device",
                  "anchor", "acting", "tease", "foot_view"],
     }
 
     def spend(act: str) -> bool:
         nonlocal legs, cloth_text, ledger_text, anatomy_text, anchor_text, acting_text
+        nonlocal style_text, look
         nonlocal fetish_text, tease_text, foot_view, ecchi
         if act == "device":
             if not picked["picked"]:
@@ -671,7 +723,19 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
             picked["chars"] -= len(tropes.DEVICES[name]["text"]) + 2
             ecchi = tropes.block(picked["picked"])
             return True
-        if act == "legs":
+        if act == "style":
+            if style_text is not STYLE:
+                return False
+            style_text = STYLE_TIGHT
+        elif act == "style_off":
+            if not style_text:
+                return False
+            style_text = ""
+        elif act == "look":
+            if look == "juicy":
+                return False
+            look = "juicy"
+        elif act == "legs":
             if not legs:
                 return False
             legs = False
@@ -712,7 +776,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         return True
 
     for act in PLAN[priority]:
-        if len(text) <= CLOUD_MAX:
+        if len(text) <= CLOUD_MAX or not enforce:
             break
         before = len(text)
         if spend(act):
@@ -780,6 +844,9 @@ def main() -> int:
                     help="comma separated acting beats: late_hand, breath, eye_first, …")
     ap.add_argument("--fetish", dest="fetishes", default=None,
                     help="comma separated fetishes, or 'auto' for the most popular the pose offers")
+    ap.add_argument("--no-limit", action="store_false", dest="enforce",
+                    help="build the prompt the tier says, without the budget ladder — for comparing "
+                         "two tiers or inspecting an over-limit build")
     ap.add_argument("--brief", action="store_true",
                     help="second budget tier: face, heat and the guards written brief, so the cloth "
                          "and anchor blocks still leave room for a device")
@@ -822,7 +889,7 @@ def main() -> int:
                 tag_body=args.tag_body or args.body, compact=args.compact,
                 foot_view=args.foot_view, legs=args.legs, fabric=args.fabric,
                 skin=args.skin, cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
-                brief=args.brief, pov=args.pov, flash=args.flash, pantsu=args.pantsu,
+                brief=args.brief, enforce=args.enforce, pov=args.pov, flash=args.flash, pantsu=args.pantsu,
                 acting=args.acting, fetishes=args.fetishes, leg_ledger=args.leg_ledger,
                 **({"feet": args.foot_place} if args.foot_place else {}))
     risk = out["pose"].get("risk", "-")

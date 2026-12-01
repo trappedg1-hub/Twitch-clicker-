@@ -351,6 +351,106 @@ MIXED.update({
     ),
 })
 
+# s21k, «ломай стену»: the wall named in docs/s21-office-siren.md is the *presented* torso — hips back,
+# chest lifted, hands out of the way. These four keep the stance and give her hands a job, which is the
+# one thing the accepted frames all had in common.
+MIXED.update({
+    "stand_shoe_on_seat": (
+        "she stands turned a quarter to the lens with her left foot flat on the seat cushion inside its "
+        "high heel and her right foot on the floor inside its shoe, the pointed toe in the front of the "
+        "frame; her left knee bent and carried forward, her weight on the right leg; both hands on her "
+        "own left thigh, the fingers spread over it and the knuckles pale; her shoulders square to the "
+        "lens and her chin down, her eyes up into the lens; both feet and both hands inside the frame"
+    ),
+    "stand_hands_on_hips": (
+        "she stands beside the chair with her weight on her right leg, her left knee bent and the left "
+        "foot resting on its toe inside its high heel, five toes in the shoe; both hands on her own hips "
+        "with the elbows out and high, both thumbs on the front of her hip bones; her waist drawn in "
+        "under her ribs and her shoulders rolled back; her head tipped a little to one side and her eyes "
+        "on the lens under half-lowered lids; both feet and both hands inside the frame"
+    ),
+    "lean_forearms_chin": (
+        "she stands behind the chair and folds both forearms on the top edge of the backrest, her chin "
+        "resting on her own forearm and both hands hanging loose on the far side; her feet apart on the "
+        "floor inside their high heels with the toes of both shoes inside them; her hips a little back "
+        "and her back long, her waist dipped; her eyes up into the lens from under her lashes; both "
+        "feet and both hands inside the frame"
+    ),
+    "lie_legs_on_backrest": (
+        "she lies back along the seat with her shoulders and the back of her head against the cushion "
+        "and her hips at the front edge, both legs raised and both calves resting on the top edge of the "
+        "backrest, both knees a little apart, both feet in the air inside their high heels with the toes "
+        "of both shoes turned to the side; both hands on her own stomach, the fingers spread below her "
+        "ribs; her chin down on her chest and her eyes up into the lens; both feet and both hands inside "
+        "the frame"
+    ),
+})
+
+# s21l, «нога на стуле, перебирай стоячие позы»: one leg up on the seat is the genre's standing
+# staple and we had exactly one version of it. These are the same lever at different angles: hands in
+# her hair, elbow on her own knee, both hands on the thigh, and the toe-only version where the shoe
+# rests on the cushion by its tip.
+MIXED.update({
+    "stand_seat_hands_hair": (
+        "she stands with her left foot flat on the seat cushion inside its high heel, her left knee bent "
+        "and carried out, her right leg straight on the floor inside its shoe with the pointed toe in the "
+        "front of the frame; both arms up and both hands in her hair with the elbows out and high, so her "
+        "chest is turned square to the lens; her waist drawn in and her hips a little to the side; her "
+        "chin down and her eyes up into the lens under half-lowered lids; both feet and both hands inside "
+        "the frame"
+    ),
+    "stand_seat_elbow_on_knee": (
+        "she stands with her left foot flat on the seat cushion inside its high heel and her right foot "
+        "flat on the floor inside its shoe, the pointed toe in the front of the frame; her left knee bent "
+        "and carried forward, her left elbow on her own knee with her chin on her fist; her right hand on "
+        "her own hip with the elbow out; her back long and her shoulders square to the lens; her eyes on "
+        "the lens from under her lashes; both feet and both hands inside the frame"
+    ),
+    "stand_toe_on_seat": (
+        "she stands with only the tip of her left shoe on the seat cushion, the heel lifted and the sole "
+        "bent, her left knee carried high and out; her right leg straight on the floor inside its high "
+        "heel with the pointed toe in the front of the frame; both hands on her own left thigh, the "
+        "fingers spread over it; her chest turned a quarter to the lens and her chin down, her eyes up "
+        "into the lens; both feet and both hands inside the frame"
+    ),
+})
+
+# s21m, «туфли не фан-сервис»: the whole project draws the arch and the toes, and this wardrobe had
+# been hiding both inside a pump. These three put a BARE foot on the chair — flat, on the toes only,
+# and turned so the arch shows — with nothing on it at all.
+MIXED.update({
+    "stand_bare_foot_on_seat": (
+        "she stands beside the chair with her left bare foot up on the seat cushion in outer three-quarter, "
+        "the toe pointed and the heel lifted so the foot is one silhouette, a single curve from the ankle "
+        "to the tip of the big toe, the arch high under it, the ankle narrow, the nails in a row; her "
+        "left knee carried out; her hips clear of the seat, her weight on the right leg and that "
+        "foot bare on the floor, the heel off the ground and the toes gripping; both hands on her left "
+        "thigh, the fingers spread; her chin down and "
+        "her eyes up into the lens; both feet and both hands inside the frame"
+    ),
+    "stand_bare_toes_on_seat": (
+        "she stands beside the chair with only the toes of her left bare foot on the seat cushion, the heel "
+        "lifted high and the arch drawn taut, the whole foot one curve from the toes to the ankle, the "
+        "nails in a row on the cushion; her left knee carried out and up, the inside of that thigh "
+        "turned to the key; her right foot bare on the floor in outer three-quarter with the heel "
+        "raised and the toe pointed, the arch high, the ankle bones two small points and the skin tight "
+        "across the top of the foot; her standing leg trembling, the toes gripping; both hands in her "
+        "hair with the elbows out and the hem of the skirt drawn up over one hip; her chest "
+        "lifted to the lens, her lower back arched, her chin down and her eyes up into the lens; both "
+        "feet and both hands inside the frame"
+    ),
+    "stand_bare_foot_on_seat_elbow": (
+        "she stands beside the chair with her left bare foot up on the seat cushion, the toe pointed and the "
+        "ankle turned out so the arch is one long curve and the nails sit in a row along the edge; her "
+        "right foot bare on the floor in outer three-quarter, the heel off the ground and the toes "
+        "gripping, the instep one raised line, the skin tight across it; the inside of her raised thigh "
+        "turned to the key; her left elbow on her own knee with her chin on her fist and her standing "
+        "leg trembling, her right hand on her hip with the hem of the skirt drawn up over it; her chest "
+        "lifted to the lens, her back long and her shoulders square; her eyes on the lens from under "
+        "her lashes; both feet and both hands inside the frame"
+    ),
+})
+
 # one lookup for both tables, so a caller never has to know which of them a name lives in
 WRITTEN = {**{k: (v, "standing") for k, v in STANDING.items()},
            **{k: (v, "seated") for k, v in MIXED.items()}}

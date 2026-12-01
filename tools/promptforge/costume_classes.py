@@ -173,6 +173,26 @@ OUTFITS = {
                      "stocking top and both suspender straps left out in the open; black stiletto heels with a "
                      "slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none outside it. Zero socks, zero boots, zero "
                      "sneakers."),
+    # s21l: micro skirt + fishnet, blouse alone. The mesh replaces the stocking, and with it the belt.
+    "office_siren_fishnet": (
+                     "OUTFIT: a white silk blouse worn as the only thing above her waist and nothing under it — "
+                     "unlined, the collar open, buttoned at the bottom only so the silk hangs open down her "
+                     "front, the sleeves rolled to the elbow; a black pencil skirt cut so short that its hem "
+                     "ends at the very top of her thighs and a size and a half too tight, the waistband cutting "
+                     "into her; thin-rimmed glasses; black fishnet tights from the waist down, the diamond mesh "
+                     "the only thing drawn over her legs, nothing else holding them up; black stiletto heels "
+                     "with a slim four-inch heel and a pointed toe, her foot inside it with five toes in the "
+                     "shoe and none outside it. Zero socks, zero boots, zero sneakers."),
+    # s21m: the shoes come off — a pump hid the arch, which is what this project actually sells.
+    "office_siren_barefoot": (
+                     "OUTFIT: a white silk blouse as the only thing above her waist and nothing under it — "
+                     "unlined, hanging open down her front, the sleeves rolled to the elbow; a black pencil "
+                     "skirt cut so short that its hem ends at the top of her thighs, a size and a half too "
+                     "tight, the waistband biting into her; thin-rimmed glasses; black fishnet stockings ending "
+                     "above the ankle so both feet are bare and clear of the mesh, the diamond mesh the only "
+                     "thing over her legs, the toes spread and the arches drawn. Zero shoes, zero socks, zero "
+                     "boots, zero footwear."),
+
 
 }
 

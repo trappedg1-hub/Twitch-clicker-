@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-two rounds (s0…s21), 219 logged attempts, 116 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 226 logged attempts, 122 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -209,11 +209,14 @@ limbs   cutout   plate  # the crop the limb count is checked on, the alpha, the 
 
 **The recipe's sacrifice order** is a parameter, because the order is a statement about what the frame
 is *for*:
-- `feet` (s15–s19): legs → ECCHI devices → anchors → acting → fetish → cloth → tease → ledger → feet.
-- `heat` (s20): cloth → fetish → ledger → legs → anatomy → **then** the devices → anchors → acting →
-  tease → foot view. COUNT is never traded.
+- `feet` (s15–s19, s21n): legs → **style → look → style_off** → ECCHI devices → anchors → acting →
+  fetish → cloth → tease → ledger → feet.
+- `heat` (s20, s21n): **style → look → style_off** → cloth → fetish → ledger → legs → anatomy → **then**
+  the devices → anchors → acting → tease → foot view. COUNT is never traded.
 Feet last in the foot ladder because a cropped foot is a visible fault; devices last in the heat ladder
-because they are what a heat round is buying. 234 tests enforce all of it.
+because they are what a heat round is buying. **Style first in both**, added in s21n: the STYLE block is
+craft, OPENING already names the canon of line and shading, and a frame that loses its style block is
+still the same drawing while a frame that loses a device loses its heat. 266 tests enforce all of it.
 
 **The heat chain** is `heat.py` (fetish axis) → `tropes` (devices, pose conflicts, device-owned slots)
 → `recipe --priority heat` (the ladder) → `preflight` → the frame. A heat round that does not use it
@@ -279,3 +282,26 @@ with her own body or with a grip in front of her (`arch_hands_in_hair`, `perch_f
 `sit_sideways_legs_down`, `lie_back_on_seat` — all clean frames, 0.006–0.044 on the bottom edge) and is
 declined in every pose that *presents* the torso (`stand_behind_chair`, `lean_over_backrest`,
 `hip_on_armrest` — five refusals). The wall is the stance, not the outfit and not the skin.
+
+## s21n — the style block has a price, and the foot is a drawing
+
+Four iterations of «туфли не фан-сервис / стиль ушёл от канона / фигуру брать booty» (details and
+numbers in `docs/s21-office-siren.md` §7–12):
+
+- **STYLE was the cause of the drift, not the cure.** The s21m block asked for *flat cel shading, no
+  gradient, no airbrush* — the canon (`day7/canon2/t7_s0.png`) is thin lineart, airbrushed skin under a
+  glossy sheen, one long specular per limb, blush hatching on cheeks and knees. Rewritten to that, and it
+  now costs 250 chars as `STYLE` / 143 as `STYLE_TIGHT` / 0 when dropped — the ladder gives up craft
+  before devices.
+- **`BODY_VARIANTS['booty_tight']`** (287 chars vs 437) exists because the full booty body was being paid
+  for by the ECCHI block: a heat round with the masses written at length kept one device and dropped
+  three. With the tight body the same cell carries two.
+- **A seductive foot is three drawing facts, and they belong in POSE:** one silhouette from ankle to big
+  toe, the arch named as high/taut, the nails and the skin over the instep. `k1`/`l1` had the position and
+  not the form and read as flat feet; `n3` has the form and was accepted on the spot.
+- **Measured:** heat 22–32 for the shoe/fishnet/barefoot frames of the earlier passes, **63** for `n3`
+  with `--skin sweat --body booty_tight --heat max_open --devices hip_cut,stocking_bite`, frame 0.000,
+  qc OK, two legs and two feet.
+- **Two-up selection** is the new default for a reviewer in the loop: `generate_image --offer-options`
+  gives two engines one prompt, the user presses select, and both picks of the round went into the set.
+

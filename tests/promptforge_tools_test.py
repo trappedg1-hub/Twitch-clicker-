@@ -1281,6 +1281,34 @@ class TropesWallTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class StyleBudgetTests(unittest.TestCase):
+    """s21n: STYLE is a block now, so it needs a price. It is the first thing the ladder gives up —
+    shortened, then dropped — because OPENING already names the canon of lineart and shading, while a
+    dropped ECCHI device or a dropped FEET block is a lost frame."""
+
+    def test_a_full_build_carries_the_full_style(self):
+        import recipe
+        out = recipe.build("swimsuit", "max", "juicy_max", "knees_up_open")
+        self.assertIn("airbrushed", out["text"])
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+
+    def test_the_ladder_gives_up_the_style_before_a_device(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           cloth_state="hem_lifted", devices="flush_chest", fetishes="thighhighs",
+                           fabric="jersey", feet="on_cushion", leg_ledger=True, set_ref=True)
+        self.assertEqual(out["devices"]["picked"], ["flush_chest"])
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+        self.assertFalse(recipe.STYLE in out["text"], "the long STYLE should not survive a tight build")
+
+    def test_the_ladder_can_be_switched_off_for_a_comparison(self):
+        import recipe
+        raw = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
+                           body="booty", devices="auto", enforce=False)
+        self.assertGreater(raw["chars"], recipe.CLOUD_MAX)
+        self.assertTrue(any("> 4000" in problem for problem in raw["problems"]))
+
+
 class CompactBudgetTests(unittest.TestCase):
     """The round's structural find: the guards were eating the budget, and the ECCHI block — the only
     thing that fills heat.py's reveal axis — never fitted."""
@@ -1293,11 +1321,16 @@ class CompactBudgetTests(unittest.TestCase):
         self.assertGreaterEqual(len(out["devices"]["picked"]), 2)
 
     def test_non_compact_prompt_of_the_same_cell_is_longer(self):
+        # s21n: this compared two *laddered* prompts, and once both tiers went over the cloud limit the
+        # comparison was of two ladders, not of two tiers — the fat one came back shorter than the lean
+        # one because it had given up its STYLE block to fit. The tier is what the test is about, so it
+        # is measured with the ladder switched off (`enforce=False`), and the limit is checked by the
+        # two tests above that own it.
         import recipe
         fat = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
-                           body="booty", devices="auto")
+                           body="booty", devices="auto", enforce=False)
         lean = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
-                            body="booty", compact=True, devices="auto")
+                            body="booty", compact=True, devices="auto", enforce=False)
         self.assertGreater(fat["chars"], lean["chars"])
 
     def test_a_preset_keeps_its_own_slots_when_nothing_is_asked_for(self):
