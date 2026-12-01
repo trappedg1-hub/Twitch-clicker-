@@ -122,6 +122,21 @@ AXES: dict[str, dict] = {
         (r"knuckles? (?:pale|white)|white knuckles", 4, "pale knuckles"),
         (r"toes? curl|curled toes|toes gripped", 3, "curled toes"),
     ]},
+    # s15: нога — половина кадра в жанре, и до этого раунда она в метрике отсутствовала. Ось
+    # считает то, что делает кадр «про ноги»: подошва к объективу, свод, пальцы, лодыжка, полоса
+    # чулка, вытянутый носок. Это не эстетика, а читаемость жеста.
+    "legs": {"cap": 16, "markers": [
+        (r"sole (?:turned )?to(?: the)? lens|near sole turned", 8, "a sole to the lens"),
+        (r"\barch\b", 5, "the arch"),
+        (r"toes curled|curled toes|toes gripping", 5, "curled toes"),
+        (r"spread toes|toes spread|toes fanned", 3, "spread toes"),
+        (r"ankle bone|ankle bones|inner ankle", 3, "an ankle bone"),
+        (r"thigh-?high|top of her stocking|stocking band|band of the stocking", 4, "a stocking band"),
+        (r"crossed ankles", 4, "crossed ankles"),
+        (r"heel lifted|on the ball of|her heel high", 5, "a lifted heel"),
+        (r"nails? catching|nails? pale|nails? white", 3, "nails"),
+        (r"toes drawn back|pulled up at the ankle", 4, "dorsiflexion"),
+    ]},
     # the reveal axis is the ecchi layer: s6 and s9 were both reviewed as "clean but not hentai"
     # with the other seven axes full, because a body can be flushed and trembling and still fully
     # dressed. These markers are the cloth/flesh interface — `tropes.py` writes them by name.

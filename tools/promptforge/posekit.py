@@ -88,6 +88,14 @@ FEET = {
     # undressing and no arch, which is exactly the room the filter has left us
     "flat_in_front_curled": "both feet flat on the cushion in front of her hips, the toes curled "
                             "against the fabric, five toes on each foot",
+    # s15: placements that put a sole in the frame, which is the one view where the arch is the
+    # silhouette. `flat_in_front_curled` reads the gesture; these read the shape.
+    "soles_to_lens": "both feet flat on the cushion in front of her hips with the soles turned up "
+                     "toward the lens, five toes on each foot",
+    "one_sole_up": "the near foot flat on the cushion with its sole turned to the lens, the far foot "
+                   "tucked under her hip, five toes on each foot",
+    "dangling_edge": "the near foot hanging off the front edge of the seat, the toes drooping, the "
+                     "far foot tucked under her, five toes on each foot",
 }
 
 # front placements keep both feet in the silhouette; side and back ones are hidden behind the
@@ -101,6 +109,9 @@ FEET_PLACE = {
     "raised_flat": "mixed",
     "flat_in_front": "front",
     "flat_in_front_curled": "front",
+    "soles_to_lens": "front",
+    "one_sole_up": "mixed",
+    "dangling_edge": "side",
 }
 
 ARMS = {

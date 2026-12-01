@@ -809,13 +809,16 @@ class HeatTests(unittest.TestCase):
            "the thighs apart; her eyes into the lens through her lashes; her mouth open, her tongue at "
            "her teeth;\n\n"
            "HEAT: a bead of sweat at her temple, the sheen across her chest, her skin flushed, the blush\n"
-           "across her chest; her thighs trembling.\n\nFACE: heavy half-lidded eyes, her mouth open.")
+           "across her chest; her thighs trembling; the near sole turned to the lens, the arch high, "
+           "toes curled against the cushion.\n\nFACE: heavy half-lidded eyes, her mouth open.")
 
     def test_heat_separates_a_cold_frame_from_a_hot_one(self):
         import heat
         cold, hot = heat.score(self.COLD), heat.score(self.HOT)
         self.assertLess(cold["heat"], 30)
         self.assertEqual(cold["verdict"], "tame")
+        # the floor follows MAX_TOTAL: the `legs` axis added in s15 grew the denominator from 164
+        # to 180, so the fixture now carries a leg line — in this taxonomy a hot frame has one
         self.assertGreaterEqual(hot["heat"], 45)
         self.assertIn(hot["verdict"], ("heated", "hentai"))
         self.assertGreater(hot["heat"], 3 * cold["heat"])
@@ -1299,6 +1302,89 @@ class CompactBudgetTests(unittest.TestCase):
                              heat="max_open", body="booty", compact=True)
         self.assertNotEqual(reach["pose"]["text"], plain["pose"]["text"])
         self.assertIn("arched", reach["pose"]["text"])
+
+
+class FeetTests(unittest.TestCase):
+    """s15: нога как объект рисования. The block must carry the four landmarks a foot is drawn from,
+    and the check must fail a prompt that has none of them."""
+
+    def test_every_view_carries_the_landmarks(self):
+        import feet
+        for name in feet.VIEWS:
+            result = feet.check(feet.block(name))
+            self.assertTrue(result["ok"], f"{name}: missing {result['missing']}")
+
+    def test_unknown_view_is_an_error_not_a_silent_default(self):
+        import feet
+        with self.assertRaises(KeyError):
+            feet.block("no_such_view")
+
+    def test_a_prompt_with_no_foot_words_is_reported_thin(self):
+        import feet
+        self.assertFalse(feet.check("POSE: she sits on the cushion, her hands on her knees.")["ok"])
+
+    def test_the_leg_line_names_the_flow(self):
+        import feet
+        self.assertIn("one flow", feet.legs())
+
+    def test_foot_detail_reads_a_real_frame(self):
+        import feet
+        path = ROOT / "deliverables/day8/explore/lab/s15_g.png"
+        if not path.exists():
+            self.skipTest("no s15 frame in this checkout")
+        row = feet.detail(path)
+        self.assertGreater(row["foot_detail"], 0)
+        self.assertGreater(row["edge"], 0)
+
+
+class HeatLegsAxisTests(unittest.TestCase):
+    def test_a_sole_to_the_lens_scores_on_the_leg_axis(self):
+        import heat
+        text = ("HEAT: her near sole turned to the lens, the arch high; toes curled against the "
+                "fabric; a stocking band biting at the top of her thigh.")
+        self.assertGreater(heat.score(text)["axes"]["legs"]["points"], 10)
+
+    def test_the_axis_is_in_the_maximum(self):
+        import heat
+        self.assertIn("legs", heat.AXES)
+        self.assertEqual(heat.MAX_TOTAL, sum(a["cap"] for a in heat.AXES.values()))
+
+
+class BlockReaderTests(unittest.TestCase):
+    """The `$`-in-MULTILINE bug: a block that wraps onto a second line used to be read only up to the
+    first line break, so the metric quietly lost half the text it was scoring."""
+
+    def test_a_wrapped_block_is_read_whole(self):
+        import heat
+        text = ("POSE: she kneels.\n\nHEAT: a bead of sweat at her temple;\n"
+                "her mouth open, her breath ragged.\n")
+        self.assertIn("ragged", heat.block(text, "HEAT"))
+        self.assertGreater(heat.score(text)["axes"]["mouth"]["points"], 0)
+
+
+class RecipeFootTests(unittest.TestCase):
+    def test_foot_view_adds_a_feet_block_and_stays_under_the_cloud(self):
+        import recipe
+        out = recipe.build(pose="kneel_tall", wardrobe="maid", look="juicy", heat="split",
+                           body="booty", compact=True, devices="auto", foot_view="sole_to_lens")
+        self.assertIn("FEET:", out["text"])
+        self.assertLessEqual(out["chars"], 4000)
+
+    def test_legs_and_feet_together_drop_the_leg_line_first(self):
+        import recipe
+        out = recipe.build(pose="kneel_tall", wardrobe="maid", look="juicy", heat="split",
+                           body="booty", compact=True, devices="auto", foot_view="sole_to_lens",
+                           legs=True)
+        self.assertLessEqual(out["chars"], 4000)
+        self.assertIn("FEET:", out["text"])
+
+    def test_foot_place_moves_the_foot_slot_of_the_pose(self):
+        import recipe
+        plain = recipe.build(pose="kneel_tall", wardrobe="maid", look="juicy", heat="split",
+                             body="booty", compact=True)
+        placed = recipe.build(pose="kneel_tall", wardrobe="maid", look="juicy", heat="split",
+                              body="booty", compact=True, feet="soles_to_lens")
+        self.assertNotEqual(plain["pose"]["text"], placed["pose"]["text"])
 
 
 if __name__ == "__main__":

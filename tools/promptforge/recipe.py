@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 
 import posekit  # noqa: E402
 import stagekit
+import feet as feetlib  # noqa: E402
 import tags as taglayer
 import tropes  # noqa: E402  # noqa: E402
 
@@ -87,7 +88,8 @@ COUNT = ("COUNT CHECK: one headset, two arms, two hands of four fingers and one 
          "feet with five toes each, five castors, no shoes. Nothing behind the chair: no feet under the "
          "seat, no second pair of feet.")
 BACKGROUND = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no "
-              "texture, no gradient, no vignette, no shadow on the ground.")
+              "texture, no gradient, no vignette, no shadow on the ground, no floor mat, no rug, "
+              "nothing laid on the green.")
 
 WARDROBE = {
     "swimsuit": ("OUTFIT: a black one-piece swimsuit cut high over the hips so the hip bone shows, a narrow "
@@ -143,7 +145,8 @@ COUNT_COMPACT = ("COUNT: two arms, two hands of four fingers and one thumb each,
                  "with five toes each, five castors, no shoes; nothing behind the chair, no second "
                  "pair of feet.")
 BACKGROUND_COMPACT = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, corner to corner — no "
-                      "texture, no gradient, no vignette, no ground shadow.")
+                      "texture, no gradient, no vignette, no ground shadow, no floor mat, no rug, "
+                      "nothing laid on the green.")
 LAYOUT_COMPACT = ("LAYOUT: she is on a black mesh office chair standing alone on flat chroma-key "
                   "green; the whole chair is in frame — back, both armrests, seat, cylinder, "
                   "five-star base, all five castors; green at both sides, nothing else on the floor.")
@@ -222,7 +225,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           devices: list[str] | str | None = None, device_budget: int = 340,
           device_risk: str = "low", body: str = "canon", tagline: bool = False,
           rating: str = "none", tag_body: str | None = None, compact: bool = False,
-          **slots) -> dict:
+          foot_view: str | None = None, legs: bool = False, **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -293,7 +296,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         parts = [("OPENING", OPENING), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
-                 ("LOOK", LOOK[look])] + ([("ECCHI", block)] if block else []) + [
+                 ("LOOK", LOOK[look])] + ([("LEGS", feetlib.legs())] if legs else []) + \
+                ([("FEET", feetlib.block(foot_view))] if foot_view else []) + ([("ECCHI", block)] if block else []) + [
                  ("ANATOMY", ANATOMY),
                  ("COUNT", COUNT_COMPACT if compact else COUNT),
                  ("BACKGROUND", BACKGROUND_COMPACT if compact else BACKGROUND),
@@ -304,11 +308,20 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
 
     # the devices are the only part that can be given back: when the block pushes the prompt over
     # 4000, drop the last device until it fits rather than let a call go out on a blocked prompt
+    # the order of sacrifice, and it is a judgement: the foot block is what this round is about, so
+    # it stays; the ECCHI devices carry the reveal axis and are next; the leg line is the most
+    # general sentence in the prompt and goes first (the project's rule is "cut a block, not words")
+    if len(text) > CLOUD_MAX and legs:
+        legs = False
+        text = render(ecchi)
     while len(text) > CLOUD_MAX and picked["picked"]:
         dropped_name = picked["picked"].pop()
         picked["dropped"].append((dropped_name, "cloud limit"))
         picked["chars"] -= len(tropes.DEVICES[dropped_name]["text"]) + 2
         ecchi = tropes.block(picked["picked"])
+        text = render(ecchi)
+    if len(text) > CLOUD_MAX and foot_view:
+        foot_view = None
         text = render(ecchi)
     picked["block"] = ecchi
 
@@ -337,6 +350,12 @@ def main() -> int:
     ap.add_argument("--face-extra", default="")
     ap.add_argument("--body", default="canon", choices=sorted(BODY_VARIANTS),
                     help="canon keeps reference 1's masses; booty rebuilds the lower body")
+    ap.add_argument("--foot-view", default=None, choices=sorted(feetlib.VIEWS),
+                    help="the foot's DRAWING block: sole to the lens, instep, profile, dangling, …")
+    ap.add_argument("--foot-place", default=None, choices=sorted(posekit.FEET),
+                    help="the foot's PLACEMENT slot: soles_to_lens, one_sole_up, dangling_edge, …")
+    ap.add_argument("--legs", action="store_true",
+                    help="the leg's drawing block: one flow, calf high and outside, ankle narrow")
     ap.add_argument("--compact", action="store_true",
                     help="short guard sentences — buys room for an ECCHI device (the reveal axis)")
     ap.add_argument("--tags", action="store_true",
@@ -369,7 +388,9 @@ def main() -> int:
                 args.weight, args.face_extra, scene=args.scene, devices=args.devices,
                 device_budget=args.device_budget, device_risk=args.device_risk, body=args.body,
                 tagline=args.tags, rating=args.rating,
-                tag_body=args.tag_body or args.body, compact=args.compact)
+                tag_body=args.tag_body or args.body, compact=args.compact,
+                foot_view=args.foot_view, legs=args.legs,
+                **({"feet": args.foot_place} if args.foot_place else {}))
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]
     print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}, "
