@@ -72,12 +72,17 @@ BODY = (
     "BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim "
     "ankles, a narrow waist, a long adult neck, natural bust volume, the same skin tones. No balloon "
     "shapes, no doll joints.")
+# The first draft of this block was 679 chars of good art direction, and the budget answered it the
+# way it answers everything: the FEET block and one ECCHI device fell off to pay for it. A body that
+# costs the foot is the wrong trade in a project about feet, so the masses moved into a formula —
+# four ratios and one fold — and the *pose* sells the seat instead.
 BODY_BOOTY = (
     "BODY: reference 1 for the face, hair, lineart, palette and skin tones; below the ribs the genre's "
-    "build — a small ribcage over a waist barely wider than one thigh, hips wide past the ribs, the "
-    "pelvis tipped forward, the seat full and round behind her with a fold under each buttock and the "
-    "skin drawn tight over the top of it; thighs widest under the pelvis, a long neck, natural bust. "
-    "Waist 1.5 times one thigh. No balloon shapes, no doll joints.")
+    "build — a small ribcage over a waist no wider than one thigh, hips wide past the ribs, the pelvis "
+    "tipped forward, the seat full and heavy behind her with a fold under each buttock and the skin "
+    "tight over the top of it, the thighs widest under the pelvis; the lower back arched. Waist 1.5 "
+    "times one thigh. No balloon shapes, no doll joints."
+)
 BODY_VARIANTS = {"canon": BODY, "booty": BODY_BOOTY}
 
 FACE_BASE = ("FACE: exactly the face of reference 1 — slim oval face, defined jawline, small pointed chin; "

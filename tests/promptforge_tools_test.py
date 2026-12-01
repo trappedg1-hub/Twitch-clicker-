@@ -2140,5 +2140,31 @@ class MiniRegisterTests(unittest.TestCase):
         self.assertTrue(any("garter" in d for d in cc.DRIFT_WORDS) if hasattr(cc, "DRIFT_WORDS") else True)
 
 
+class BootyBudgetTests(unittest.TestCase):
+    """s21: the booty body was written twice — 679 chars of art direction, and the formula that fits.
+
+    The long version was better prose and worse engineering: the budget paid for it with the FEET
+    block and one ECCHI device. A body that costs the foot is the wrong trade in a project about feet.
+    """
+
+    def test_the_body_block_fits_its_budget(self):
+        import recipe
+        self.assertLessEqual(len(recipe.BODY_VARIANTS["booty"]), 520)
+        self.assertLessEqual(len(recipe.BODY_VARIANTS["canon"]), 400)
+
+    def test_the_booty_body_still_names_the_masses(self):
+        import recipe
+        text = recipe.BODY_VARIANTS["booty"].lower()
+        for word in ("waist", "hips", "seat", "buttock", "thigh", "1.5"):
+            self.assertIn(word, text, word)
+
+    def test_a_booty_frame_measures_deeper_than_the_canon(self):
+        import figure
+        canon = figure.measure(Path("deliverables/day7/canon2/t7_s0.png"))
+        hero = figure.measure(Path("deliverables/day9/lab/b8_hero_booty.png"))
+        self.assertLess(hero["waist_hip"], canon["waist_hip"])
+        self.assertGreater(hero["waist_level"], canon["waist_level"])
+
+
 if __name__ == "__main__":
     unittest.main()

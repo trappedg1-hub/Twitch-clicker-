@@ -161,3 +161,87 @@ lighting rig, a different garment class and a lens 40 cm lower.
    rewrite — check whether the change or the repetition is being refused before rewriting a third time.
 8. **Feet that lie together merge.** Two feet drawn as one mass is a count failure that the COUNT line
    has to state: *two distinct ankles, a gap between the feet*.
+
+# 4c. Body from the canon: booty, as a number
+
+The tool already had it — `recipe.BODY_VARIANTS["booty"]` — and the last three rounds were hand-written
+prompts that quietly used the *canon* body line instead. So the figure drifted back while the garments
+advanced. This section puts the masses back and measures them.
+
+## The block that cost the foot
+
+The first rewrite was 679 characters of good art direction, and the budget answered the way it answers
+everything: **the FEET block and one ECCHI device fell off to pay for it** (three tests went red). In a
+project about feet, a body that costs the foot is the wrong trade. The block was cut to 442 characters
+— four ratios and one fold — and the *pose* carries the rest:
+
+```
+a small ribcage over a waist no wider than one thigh, hips wide past the ribs,
+the pelvis tipped forward, the seat full and heavy behind her with a fold under
+each buttock and the skin tight over the top of it, the thighs widest under the
+pelvis; the lower back arched. Waist 1.5 times one thigh.
+```
+
+## The measurement — what "more booty" is
+
+`figure.py` reads five landmarks off the silhouette and turns them into four ratios. Canon and the six
+new frames, same pipeline, same width:
+
+| frame | pose | waist/hip | hip level | hip/shoulder | reads as |
+|---|---|---|---|---|---|
+| `t7_s0` canon | standing, three-quarter | 0.654 | 0.305 | 1.602 | hip |
+| **`b8_hero_booty`** | kneeling, three-quarter back, hips pushed back | **0.624** | **0.435** | 1.553 | **bottom** |
+| `b4_three_quarter_back` | the same, hands on the backrest | 0.627 | 0.433 | 1.602 | bottom |
+| `b6_three_quarter_full` | the same, camera pulled back | 0.627 | 0.431 | 1.577 | bottom |
+| `b7_profile_suit` | profile, knees drawn up | 0.645 | 0.301 | 1.500 | hip |
+| `b3_side_saddle` | profile saddle on the seat | 0.643 | 0.370 | 1.410 | hip |
+| `b9_wide_hips_front` | front, knees to one side | 0.654 | 0.307 | 1.602 | canon width — the garment did it |
+
+> **A deeper waist cut (0.624 vs 0.654) and a lower hip level (0.435 vs 0.305) is what "booty" means**
+> on this project's own scale: the widest point of the silhouette sits a tenth of the figure lower, and
+> the waist cuts in further above it. The front view `b9` returned exactly canon numbers — which is the
+> useful negative control: **the width in `b9` came from the swimsuit, not from the body.**
+
+Honest caveat, unchanged from earlier rounds: the hip measurement includes whatever the figure overlaps,
+which here is the chair. It is a direction with a size, not a caliper.
+
+## What the filter does to a bottom
+
+| attempt | wording | verdict |
+|---|---|---|
+| `b1_back_stand` | straight back view, "the seat full, round and heavy … a fold under each buttock … a crease down the middle" | **declined** |
+| `b2_kneel_back_high` | kneeling back view, hips high, same paragraph | **declined** |
+| `b3_side_saddle` | profile, "the round of her seat", no glute vocabulary | **passed** |
+| `b4`, `b6`, `b8` | three-quarter back, "the round of her seat … the skin tight and shining over it, a shelf where her lower back meets it" | **passed** |
+| `b5_profile_sit` | profile + wet translucent shirt + hips pushed back | **declined** |
+| `b7_profile_suit` | profile, same angle, no wet shirt | **passed** |
+| `b9_wide_hips_front` | front, "hips wider than her shoulders" | **passed** |
+
+Two findings, both usable:
+
+1. **Frontal/straight back views of the bottom are refused; three-quarter and profile views of the same
+   body pass.** The camera angle is the difference, not the body.
+2. **"Crease", "fold under each buttock", "full, round and heavy" is the vocabulary that kills it.**
+   "The round of her seat", "the skin tight and shining over the top of it", "a shelf where her lower
+   back meets it" draws the same shape and passes.
+
+## The six frames
+
+```
+b8_hero_booty        waist/hip 0.624 · hip level 0.435 · deep back cutaway · both feet at the back edge · green 0.95
+b4_three_quarter_back 0.627 / 0.433 · the frame that proved the direction
+b6_three_quarter_full 0.627 / 0.431 · same pose, camera pulled back; castors still cropped
+b7_profile_suit      profile, knees drawn up, foot to the lens — the best foot since t9_h_dangle
+b3_side_saddle       profile saddle on the seat, blouse knot + wrap skirt
+b9_wide_hips_front   0.654 / 0.307 — the negative control: width from the garment
+attempts 185, survival 53 % (ok 98, blocked 30, declined 46, artifact 9, aborted 2), tests 243 OK
+```
+
+## Rules this round adds
+
+9. **The body block is a formula, not an essay.** 679 characters of art direction cost the foot; 442
+   characters of ratios plus one arch costs nothing. Budget the mass, pose the curve.
+10. **A hip level a tenth lower is a bottom; the same silhouette a tenth higher is a hip.** The number
+    decides, and the frame can then be argued about.
+11. **The camera is the difference the filter sees.** Straight-on bottom views are refused; the same
+    body at three-quarter or profile passes. Change the angle before changing the sentence.

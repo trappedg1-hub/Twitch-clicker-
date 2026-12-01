@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-one rounds (s0…t9), 176 logged attempts, 92 accepted frames, one canon character on one black
+Twenty-one rounds (s0…t9), 185 logged attempts, 98 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -125,6 +125,7 @@ This is the most valuable list in the document. Each entry cost slots.
 | lip between the teeth + no open mouth | s19 | refused once, then passed verbatim — **not a wall, one draw** |
 | knee up over the chest + the near sole at the lens | s18 | refused; the same feet with both shins down pass |
 | **tongue at the teeth + arched back** (the ahegao pose) | s20 | refused ×3; each half alone passes — the first wall that is a *pair* |
+| **bottom seen straight on** (straight back view, "full, round and heavy … a crease down the middle") | t9 | refused ×2; the same body at three-quarter or profile passes — the camera is what the filter sees |
 | **the reveal**: upskirt, pantsu shot, undressing, sheer over lingerie, string bikini | t9 | refused ×7 — then **broken**: change six words (*panties, bra, lingerie, garter, lace*, and any "the reveal" sentence) and the same pictures pass 7 of 9. The wall is a vocabulary, not a subject |
 
 ### 3.3 The shape of the wall (the round's main conclusion)
