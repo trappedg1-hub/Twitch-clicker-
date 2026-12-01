@@ -40,7 +40,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import posekit  # noqa: E402
-import stagekit  # noqa: E402
+import stagekit
+import tropes  # noqa: E402
 
 ROOT = HERE.parents[1]
 CLOUD_MAX = 4000
@@ -130,13 +131,22 @@ HEAT = {
             "her breath ragged."),
     "low": ("HEAT: the rain left the hem and the seams darker; a fine sheen across her shoulders; her mouth "
             "open, her breath shallow."),
+    # the same heat on an open pose. "her thighs pressed together" contradicts a knee lifted out to
+    # the side — the line has to agree with the pose or the render solves the argument by inventing
+    "max_open": ("HEAT: the room is close and she has been in it too long — a bead of sweat at her "
+                 "temple, a second one running from her collarbone down between her breasts; the cloth "
+                 "soaked through at the chest so it clings and sheens; her chest flushed and her throat "
+                 "red, the blush reaching her ears and the tips of her shoulders; the inside of her "
+                 "raised thigh drawn smooth and shining, her standing leg trembling; her mouth open, "
+                 "her breath ragged."),
 }
 
 
 def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           camera: str | None = "below", mouth: str = "open_breath", arms: str = "on_thighs",
           weight: str = "one_hip_trembling", face_extra: str = "", scene: str | None = None,
-          **slots) -> dict:
+          devices: list[str] | str | None = None, device_budget: int = 340,
+          device_risk: str = "low", **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -157,9 +167,26 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         layout = LAYOUT
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
 
-    parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY),
-             ("FACE", face), ("OUTFIT", WARDROBE[wardrobe]), ("POSE", pose_out["text"].rstrip()),
-             ("LOOK", LOOK[look]), ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND), ("HEAT", HEAT[heat])]
+    # the devices are chosen against the family the pose actually belongs to, so a cloth device
+    # cannot land on a pose that has no shoulder to slip a strap off
+    family = scene or ("seated" if not scene else pose)
+    if devices == "auto" or devices is True:
+        picked = tropes.auto(family, budget=device_budget, max_risk=device_risk)
+    elif devices:
+        names = [d.strip() for d in (devices.split(",") if isinstance(devices, str) else devices)
+                 if d.strip()]
+        picked = tropes.fit(names, family, budget=device_budget, max_risk=device_risk)
+    else:
+        picked = {"picked": [], "dropped": [], "chars": 0, "tier": 0, "risk": "low"}
+    ecchi = tropes.block(picked["picked"])
+    # a device that moves the cloth has to move the OUTFIT line with it: "a strap over each shoulder"
+    # next to "one shoulder bare" is two contradictory instructions in one prompt
+    outfit = WARDROBE[wardrobe]
+    for name in picked["picked"]:
+        edit = tropes.DEVICES[name].get("outfit")
+        if edit and edit[0] in outfit:
+            outfit = outfit.replace(edit[0], edit[1])
+
     def clean(name: str, body: str) -> str:
         # every constant is written the way it reads in the prompt ("LAYOUT: she is ..."), so the label
         # is stripped here rather than duplicated into "LAYOUT: LAYOUT:" by the join
@@ -170,12 +197,31 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
             body = body[len(prefix):]
         return f"{name}: {body}" if name != "OPENING" else body
 
-    text = "\n\n".join(clean(name, body) for name, body in parts)
+    def render(block: str) -> str:
+        parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY),
+                 ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
+                 ("LOOK", LOOK[look])] + ([("ECCHI", block)] if block else []) + [
+                 ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND),
+                 ("HEAT", HEAT[heat])]
+        return "\n\n".join(clean(name, body) for name, body in parts)
+
+    text = render(ecchi)
+
+    # the devices are the only part that can be given back: when the block pushes the prompt over
+    # 4000, drop the last device until it fits rather than let a call go out on a blocked prompt
+    while len(text) > CLOUD_MAX and picked["picked"]:
+        dropped_name = picked["picked"].pop()
+        picked["dropped"].append((dropped_name, "cloud limit"))
+        picked["chars"] -= len(tropes.DEVICES[dropped_name]["text"]) + 2
+        ecchi = tropes.block(picked["picked"])
+        text = render(ecchi)
+    picked["block"] = ecchi
 
     problems = list(pose_out["problems"])
     if len(text) > CLOUD_MAX:
         problems.append(f"{len(text)} chars > {CLOUD_MAX} — cut a block, not words")
-    return {"text": text, "chars": len(text), "pose": pose_out, "problems": problems}
+    return {"text": text, "chars": len(text), "pose": pose_out, "problems": problems,
+            "devices": picked}
 
 
 def main() -> int:
@@ -191,6 +237,10 @@ def main() -> int:
     ap.add_argument("--arms", default="on_thighs")
     ap.add_argument("--weight", default="one_hip_trembling")
     ap.add_argument("--face-extra", default="")
+    ap.add_argument("--devices", default=None,
+                    help="comma separated tropes, or 'auto' to fill the ECCHI block")
+    ap.add_argument("--device-budget", type=int, default=340)
+    ap.add_argument("--device-risk", default="low", choices=sorted(tropes.RISK_ORDER))
     ap.add_argument("--title", default="")
     ap.add_argument("--out")
     ap.add_argument("--list", action="store_true")
@@ -201,12 +251,17 @@ def main() -> int:
         print("heat:    ", ", ".join(sorted(HEAT)))
         print("look:    ", ", ".join(sorted(LOOK)))
         print("poses:   ", ", ".join(sorted(posekit.PRESETS)))
+        print("scenes:  ", ", ".join(sorted(stagekit.SCENES)))
+        print("devices: ", ", ".join(sorted(tropes.DEVICES)), "(or --devices auto)")
         return 0
 
     out = build(args.wardrobe, args.heat, args.look, args.pose, args.camera, args.mouth, args.arms,
-                args.weight, args.face_extra, scene=args.scene)
+                args.weight, args.face_extra, scene=args.scene, devices=args.devices,
+                device_budget=args.device_budget, device_risk=args.device_risk)
     risk = out["pose"].get("risk", "-")
-    print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}")
+    dev = out["devices"]
+    print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}, "
+          f"devices {len(dev['picked'])} (tier {dev['tier']}, {dev['chars']} chars)")
     for problem in out["problems"]:
         print("  !", problem)
     if args.out:

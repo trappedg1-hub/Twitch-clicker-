@@ -59,6 +59,8 @@ CHAIR = {
                     "five of them inside the frame, and she stands clear of the seat"),
     "floor_front": ("the chair stands behind her on the green, whole, all five castors inside the "
                     "frame, and she sits on the floor in front of its base"),
+    "seat_front": ("the chair stands in front of her on the green, whole and upright, all five "
+                   "castors inside the frame, and her right foot is up on its seat"),
     "kneel_front": ("the chair stands in front of her on the green, whole, all five castors inside "
                     "the frame, and she kneels on the floor facing it"),
 }
@@ -121,8 +123,18 @@ SCENES = {
                  "toward the lens; her right hand still on the backrest behind her, her left hand at the "
                  "back of her neck; her chin down; LEDGER_R; LEDGER_L"),
     },
+    # 7. one foot up on the seat — the construction that survived s10 and made the most colourful
+    #    frame of the corpus (.194): the lifted thigh is a second lit plane at a second depth
+    "foot_on_seat": {
+        "chair": "seat_front",
+        "pose": ("she stands on her left leg with her right foot up on the seat in front of her, the "
+                 "right knee high and open to the side, the right heel on the cushion and five toes "
+                 "spread; her weight on her left leg, the left foot flat on the green with five toes "
+                 "spread, that hip pushed out, her shoulders back, her chest lifted toward the lens; "
+                 "her right forearm on her right knee, her left hand behind her neck, both arms "
+                 "outside her body; LEDGER_R; LEDGER_L"),
+    },
 }
-
 # one clause, not two: the ledger has to fit inside the 780 budget the corpus accepts, and a
 # two-legged figure needs the left and the right named in the same breath to read as two legs
 LEDGER = ("exactly two legs — the right thigh, knee and foot and the left thigh, knee and foot, one "

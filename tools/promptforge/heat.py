@@ -17,6 +17,8 @@ So this is a second score, on its own 0-100 scale, built only from the blocks th
     gaze       into the lens, half-lowered lids, through her lashes
     body       arch, hips pushed, thighs pressed, a knee on each side, inner thigh
     tension    trembling, shivering, knees weak, holding her breath
+    reveal     what the cloth and the flesh are doing to each other: a strap off the shoulder,
+               an elastic biting, a damp patch, the underside of a breast free of the cloth
 
     python3 tools/promptforge/heat.py --file deliverables/day8/prompts/t8_s6_d.txt
     python3 tools/promptforge/heat.py --all
@@ -39,7 +41,7 @@ PROMPTS = ROOT / "deliverables/day8/prompts"
 
 # only the blocks that can carry heat: STYLE and ANATOMY are craft, LAYOUT is the frame, and
 # COUNT CHECK is a guard against extra limbs — praising the craft was exactly how appeal.py lied
-HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE")
+HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE", "ECCHI")
 
 AXES: dict[str, dict] = {
     "wet": {"cap": 26, "markers": [
@@ -86,6 +88,7 @@ AXES: dict[str, dict] = {
         (r"arch(?:ed|ing)? back|back arch", 6, "an arch"),
         (r"a knee on each side|knees drawn up and open|knees? up and apart", 6, "open knees"),
         (r"inner thigh", 6, "inner thigh"),
+        (r"inside of her raised thigh|drawn smooth and shining", 6, "the inside of a raised thigh"),
         (r"hips? (?:pushed|tipped|rolled|rocked)", 4, "hips pushed"),
         (r"chest lifted|chest to the lens", 4, "chest to the lens"),
         (r"navel|hip bone", 3, "the navel / hip bone"),
@@ -97,12 +100,31 @@ AXES: dict[str, dict] = {
     "tension": {"cap": 20, "markers": [
         (r"trembl(?:e|ing|es)", 6, "trembling"),
         (r"shiver(?:ing)?", 4, "shivering"),
+        (r"standing leg trembling|her standing leg", 5, "a loaded standing leg"),
         (r"knees weak|legs weak|weak-kneed", 4, "weak knees"),
         (r"holding her breath|caught breath", 3, "caught breath"),
         # the hands are a second face: a grip says as much as an expression
         (r"grip(?:s|ping)? (?:the|her own)|fingers dug|clutch(?:es|ing)? the", 5, "a grip"),
         (r"knuckles? (?:pale|white)|white knuckles", 4, "pale knuckles"),
         (r"toes? curl|curled toes|toes gripped", 3, "curled toes"),
+    ]},
+    # the reveal axis is the ecchi layer: s6 and s9 were both reviewed as "clean but not hentai"
+    # with the other seven axes full, because a body can be flushed and trembling and still fully
+    # dressed. These markers are the cloth/flesh interface — `tropes.py` writes them by name.
+    "reveal": {"cap": 22, "markers": [
+        (r"strap (?:slipped|down|off her shoulder)|one strap down|strap down at her", 8,
+         "a strap off the shoulder"),
+        (r"shoulder (?:completely )?bare", 6, "a bare shoulder"),
+        (r"press(?:ing|es) a shallow groove|groove into the top of her thigh|the band of the stocking",
+         5, "a band that bites"),
+        (r"underboob|underside of her breast (?:lifted|free)|under her breast", 7, "underboob"),
+        (r"bit(?:ing|es|ten) into (?:the )?flesh|elastic (?:bites|digs)|cutting into the flesh", 6,
+         "an elastic that bites"),
+        (r"damp patch|dark(?:er|ening) where|wet through in (?:patches|one)", 6, "a damp patch"),
+        (r"flesh (?:of one )?(?:flattens|swelling out over|swells out)", 5, "flesh compressed"),
+        (r"hip bone bare|high enough to leave .{0,20}bare|cut high over the hip", 4, "the hip bone"),
+        (r"nipples? (?:hard|tight|against the cloth)", 5, "a hard nipple"),
+        (r"through the (?:wet )?(?:cloth|fabric) (?:her|the) (?:shape|line)", 4, "her shape through"),
     ]},
 }
 
@@ -128,11 +150,14 @@ def score(text: str) -> dict:
         total += points
         axes[name] = {"points": points, "cap": axis["cap"], "hits": hits}
     value = round(100 * total / MAX_TOTAL)
+    # the reveal axis moved the maximum from 142 to 164 points, so every prompt that has no
+    # cloth/flesh device now scores ~8 lower for the same words. The rungs are shifted with it:
+    # "hentai" has to mean the whole body is in play, not just the face and the sweat
     if value < 25:
         verdict = "tame"
     elif value < 45:
         verdict = "warm"
-    elif value < 65:
+    elif value < 62:
         verdict = "heated"
     else:
         verdict = "hentai"
@@ -153,6 +178,8 @@ def fixes(result: dict) -> list[str]:
         "gaze": "'her eyes come up into the lens through her lashes'",
         "body": "'thighs pressed together', 'her back arched', 'a knee on each side'",
         "tension": "'her thighs trembling', 'her knees weak'",
+        "reveal": "put the cloth on the flesh: 'one strap slipped down her upper arm', 'the edge "
+                  "of the suit biting into the flesh at her hip'",
     }
     return [hints[name] for name, _ in order[:3]]
 

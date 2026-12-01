@@ -993,5 +993,92 @@ class TwoLegsGateTests(unittest.TestCase):
         self.assertEqual(gate["level"], "ok", gate["notes"])
 
 
+class TropesTests(unittest.TestCase):
+    """A device is a named physical event with a cost, a tier and a risk. The catalogue is only
+    useful if it refuses to place a device the pose cannot draw."""
+
+    def test_the_catalogue_has_three_tiers_and_every_device_has_a_reason(self):
+        import tropes
+        tiers = {d["tier"] for d in tropes.DEVICES.values()}
+        self.assertEqual(tiers, {1, 2, 3})
+        for name, dev in tropes.DEVICES.items():
+            self.assertIn(dev["risk"], tropes.RISK_ORDER, name)
+            self.assertTrue(dev["why"].strip(), name)
+            self.assertTrue(dev["text"].strip(), name)
+            self.assertLessEqual(len(dev["text"]), 120, name)
+
+    def test_a_strap_cannot_land_on_a_pose_with_no_shoulder(self):
+        import tropes
+        out = tropes.fit(["strap_slip"], "kneel_on_elbows", budget=400)
+        self.assertEqual(out["picked"], [])
+        self.assertTrue(any("shoulder" in why for _, why in out["dropped"]), out["dropped"])
+
+    def test_budget_and_risk_are_hard_limits(self):
+        import tropes
+        out = tropes.fit(["toes_curl", "tongue_teeth", "grip_thigh"], "foot_on_seat",
+                         budget=400, max_risk="low")
+        self.assertNotIn("tongue_teeth", out["picked"])
+        tight = tropes.fit(["toes_curl", "grip_thigh"], "foot_on_seat", budget=40)
+        self.assertLessEqual(tight["chars"], 40)
+        self.assertEqual(tight["picked"], [])
+
+    def test_auto_fills_one_device_per_layer_before_a_second_of_any(self):
+        import tropes
+        out = tropes.auto("foot_on_seat", budget=300)
+        needs = [tropes.DEVICES[n]["needs"] for n in out["picked"]]
+        self.assertEqual(len(needs), len(set(needs)), needs)
+        self.assertEqual(out["tier"], 3)
+        self.assertTrue(out["block"].startswith("ECCHI: "))
+        self.assertTrue(out["block"].endswith("."))
+
+
+class RecipeDeviceTests(unittest.TestCase):
+    """The ECCHI block is the only part of the prompt that is chosen rather than written, so it has
+    to stay inside the 4000-character wall and it has to edit the OUTFIT line it contradicts."""
+
+    def test_devices_add_an_ecchi_block_inside_the_cloud_limit(self):
+        import recipe
+        out = recipe.build("swimsuit", "max_open", "juicy_max", scene="foot_on_seat",
+                           devices="auto", device_budget=250)
+        self.assertIn("ECCHI:", out["text"])
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+        self.assertEqual(out["problems"], [])
+        self.assertGreaterEqual(len(out["devices"]["picked"]), 2)
+
+    def test_a_slipped_strap_rewrites_the_outfit(self):
+        import recipe
+        out = recipe.build("swimsuit", "max", "juicy_max", scene="foot_on_seat",
+                           devices="strap_slip")
+        outfit = next(l for l in out["text"].splitlines() if l.startswith("OUTFIT:"))
+        self.assertIn("one narrow strap over her left shoulder", outfit)
+        self.assertNotIn("a narrow strap over each shoulder", outfit)
+
+    def test_no_devices_means_no_block(self):
+        import recipe
+        out = recipe.build("swimsuit", "max", "juicy_max", scene="foot_on_seat")
+        self.assertNotIn("ECCHI:", out["text"])
+
+
+class RevealAxisTests(unittest.TestCase):
+    """s6 and s9 both reviewed as clean-but-not-hentai with every old axis full: the body was hot
+    and fully dressed. The reveal axis is the cloth/flesh interface, and it is the new ceiling."""
+
+    def test_a_strap_device_moves_the_reveal_axis(self):
+        import heat
+        bare = heat.score("HEAT: her mouth open, her breath ragged.\n\nPOSE: her thighs trembling.")
+        dressed = heat.score("ECCHI: one shoulder completely bare above a strap down at her upper "
+                            "arm.\n\nHEAT: her mouth open, her breath ragged.\n\n"
+                            "POSE: her thighs trembling.")
+        self.assertGreater(dressed["axes"]["reveal"]["points"], bare["axes"]["reveal"]["points"])
+
+    def test_the_devices_take_a_prompt_past_the_hentai_rung(self):
+        import heat, recipe
+        plain = recipe.build("swimsuit", "max", "juicy_max", scene="foot_on_seat")
+        armed = recipe.build("swimsuit", "max_open", "juicy_max", scene="foot_on_seat",
+                             devices="auto", device_budget=250)
+        self.assertLess(heat.score(plain["text"])["heat"], heat.score(armed["text"])["heat"])
+        self.assertEqual(heat.score(armed["text"])["verdict"], "hentai")
+
+
 if __name__ == "__main__":
     unittest.main()
