@@ -338,3 +338,73 @@ in the same frame.
     does not; "strap resting" passes, "strap slipped down" does not.
 15. **A pass does not survive immediate repetition.** The retry of a just-passed frame is the one that
     gets refused.
+
+# 4e. The leg count: a total is not a pair
+
+The eye caught it before the tool did — «там по 2 ноги». The count line had said *two legs, two feet*
+for twenty rounds, and a total can be satisfied by **one merged mass with ten toes**. Audited the
+frames by cropping the leg band and looking:
+
+| frame | pose | what the crop showed |
+|---|---|---|
+| `c3b_strap` | sitting sideways, legs folded on the seat | the legs read as one mass, the far one lost in it |
+| `d3_floor_legs_up` | on the floor, legs up on the seat | **an extra limb** — three skin blobs in the leg band |
+| `e3_legs_crossed` | crossed at the knee | **a third foot** on the seat beside her hip |
+| `p6_chairplay` | kneeling astride, soles behind | the two feet **merged into one toe block** |
+| `e1_legs_saddle` | saddle, right knee up, left leg along the seat | two legs with two contacts, correct |
+| `f2_front_legsafe` | office, knees together forward, feet apart | two legs, two feet apart, correct |
+| `g3_dangle_skirt` | crossed at the knee, hanging over the edge | two legs, two feet in the air, correct |
+
+## What changed in the tool
+
+`recipe.LEG_PAIR` — the count names the pair instead of totalling it:
+
+> *"two separate legs — a visible gap between the two shins, two ankles, two feet of five toes each …
+> no third leg"*
+
+196 chars in `COUNT_BRIEF`, 282 in `COUNT_BRIEF_COUNT` (the positive twin), two tests on it. Cheap: the
+budget takes a clause, not a block.
+
+## What actually decides it: whether the legs are separated in space
+
+| pose family | legs drawn | verdict |
+|---|---|---|
+| kneeling, knees apart, feet beside the hips | 2 ✓ | safe (`s20_hero`, `c2b`, `b8`) |
+| saddle, both legs on one side | 2 ✓ | safe (`b3`, `c1`, `e1`) |
+| sitting, knees together forward, feet apart | 2 ✓ | safe (`f2`, `p5`) |
+| standing / leaning on the chair | 2 ✓ | safe (`b1` was refused for other reasons) |
+| **crossed at the knee, sitting back** | 2 ✓ in `g3`, **an extra foot in `e3`** | **50 / 50 — risk** |
+| **legs folded under her on the seat** | merged | **unsafe** (`c3b`) |
+| **both legs up from the floor** | extra limb | **unsafe** (`d3`) |
+| **soles together behind** | one toe block | **unsafe** (`p6`) |
+
+> **The rule is geometric, not verbal.** When the legs occupy *two separate places in the frame* they
+> are drawn as two; when they are pressed or folded against each other the model merges them or
+> invents a third. The count line helps the safe families; it cannot rescue the unsafe ones, and the
+> unsafe ones are exactly the poses the genre likes. That is the trade to make consciously:
+> a folded-leg pose buys heat and spends the leg count.
+
+## The frames of this pass
+
+```
+g3_dangle_skirt  crossed at the knee, office, both feet in the air and apart  halo 0.000  bottom 0.196
+e1_legs_saddle   saddle, two contacts, the feet named                 halo 0.000  bottom 0.358
+f2_front_legsafe office, knees together, feet apart on the cushion     bottom 0.311
+g1_office_distant the distant shot of the same pose                    bottom 0.265
+e3_legs_crossed  the only clean frame of the pass (bottom 0.023) — and it has a third foot
+attempts 205, survival 53 % (ok 108, blocked 37, declined 49, artifact 9, aborted 2), tests 248 OK
+```
+
+Note the disagreement in that table: the cleanest frame is the one with the defect, and the frames with
+the correct leg count are the ones that run off the bottom edge. **Framing and anatomy are pulling
+against each other** — a pose that fits inside the frame is a pose compact enough to fold the legs.
+That is the next round's real problem, and it is a problem of *camera distance*, not of words: the
+figure has to stand smaller in the frame while the pose stays open.
+
+## Rules this round adds
+
+16. **A count that totals can be satisfied by one mass.** Say the pair: two shins with a gap, two
+    ankles, two feet.
+17. **Legs are drawn as two when they occupy two places in the frame.** Folding them against each other
+    merges them or invents a third, whatever the paragraph says.
+18. **A folded-leg pose buys heat and spends the leg count.** Make that trade on purpose.

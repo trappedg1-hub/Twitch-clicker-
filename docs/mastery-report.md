@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-one rounds (s0…t9), 195 logged attempts, 103 accepted frames, one canon character on one black
+Twenty-one rounds (s0…t9), 205 logged attempts, 108 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.

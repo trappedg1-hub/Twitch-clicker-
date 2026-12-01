@@ -201,12 +201,18 @@ FACE_BRIEF = ("FACE: exactly the face of reference 1 — slim oval face, small p
               "headphones.")
 ANATOMY_BRIEF = ("ANATOMY: one head, one neck, two arms, two legs, two feet of five toes each, "
                  "nothing missing, nothing extra, no third limb, no ghost limb.")
-COUNT_BRIEF = ("COUNT: one head, two arms, two hands, two legs, two feet of five toes, five castors, "
-               "no shoes, no second pair of feet.")
+# s21d: the user looked at the frames and said «там по 2 ноги» — and the tool had no way to say it.
+# The count named two legs and never said they are *two separate legs*: in the folded poses the model
+# merges them into one mass, and the feet lying together become one toe block. The count now separates
+# the pair — a gap, two ankles, two shins — because a count that only totals can be satisfied by one
+# mass with ten toes.
+LEG_PAIR = "two separate legs — a visible gap between the two shins, two ankles, two feet"
+COUNT_BRIEF = ("COUNT: one head, two arms, two hands, " + LEG_PAIR + " of five toes each, five castors, "
+               "no shoes, no second pair of feet, no third leg.")
 # the positive twin of COUNT_BRIEF, used with LEG_LEDGER_COUNT: same count, nothing negated
-COUNT_BRIEF_COUNT = ("COUNT: one head, two arms, two hands, two legs, two feet of five toes, five "
-                     "castors, no shoes; the feet in this picture are the two she stands on, and "
-                     "that is the whole count.")
+COUNT_BRIEF_COUNT = ("COUNT: one head, two arms, two hands, " + LEG_PAIR + " of five toes each, five "
+                     "castors, no shoes, no third leg; the feet in this picture are the two she stands on, drawn "
+                     "apart from each other, and that is the whole count.")
 
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts

@@ -2186,5 +2186,24 @@ class FramingTests(unittest.TestCase):
         self.assertAlmostEqual(framing.ACCEPT, 0.07)
 
 
+class LegPairTests(unittest.TestCase):
+    """s21e: «там по 2 ноги» — the count totalled the legs and never separated them.
+
+    A count that says "two legs, two feet" is satisfied by one merged mass with ten toes, and that is
+    exactly what the folded poses kept drawing. The count now separates the pair.
+    """
+
+    def test_the_count_separates_the_pair(self):
+        import recipe
+        for brief in (recipe.COUNT_BRIEF, recipe.COUNT_BRIEF_COUNT):
+            self.assertIn("two separate legs", brief)
+            self.assertIn("no third leg", brief)
+
+    def test_the_pair_costs_almost_nothing(self):
+        # the old brief was 118 chars, the separated one 196 — the budget takes a clause, not a block
+        import recipe
+        self.assertLess(len(recipe.COUNT_BRIEF), 210)
+
+
 if __name__ == "__main__":
     unittest.main()
