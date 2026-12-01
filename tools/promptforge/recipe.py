@@ -41,6 +41,8 @@ sys.path.insert(0, str(HERE))
 
 import structure as structure_lib  # noqa: E402
 import cloth as cloth_lib  # noqa: E402
+import fetish as fetish_lib  # noqa: E402
+import tease as tease_lib  # noqa: E402
 import posekit  # noqa: E402
 import stagekit
 import feet as feetlib  # noqa: E402
@@ -249,6 +251,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           foot_view: str | None = None, legs: bool = False, brief: bool = False,
           fabric: str | None = None,
           cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
+          pov: str = "level", flash: str = "none", pantsu: str = "none",
+          acting: list[str] | str | None = None, fetishes: list[str] | str | None = None,
           **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
@@ -321,6 +325,27 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                         if a.strip()]
     anchor_text = structure_lib.block(anchor_names) if anchor_names else ""
 
+    # s17: the fanservice layer. Tease is the camera and the withhold; fetish is what the frame is
+    # *for*. Both are opt-in, because both cost the budget the pose needs.
+    tease_text = tease_lib.block(pov, flash, pantsu)
+    if tease_lib.risk(pov, flash, pantsu) == "wall":
+        raise ValueError(f"tease combination {pov}/{flash}/{pantsu} is an image refusal")
+    if acting in (None, "", []):
+        acting_text = ""
+    else:
+        names = ([a.strip() for a in acting.split(",") if a.strip()]
+                 if isinstance(acting, str) else list(acting))
+        acting_text = tease_lib.acting(names)
+    if fetishes in (None, "", []):
+        fetish_text = ""
+    elif fetishes == "auto":
+        picked_fetish = fetish_lib.auto(family if scene else pose, limit=2, budget=300)
+        fetish_text = fetish_lib.block(picked_fetish["picked"])
+    else:
+        names = ([f.strip() for f in fetishes.split(",") if f.strip()]
+                 if isinstance(fetishes, str) else list(fetishes))
+        fetish_text = fetish_lib.block(names)
+
     def clean(name: str, body: str) -> str:
         # every constant is written the way it reads in the prompt ("LAYOUT: she is ..."), so the label
         # is stripped here rather than duplicated into "LAYOUT: LAYOUT:" by the join
@@ -350,7 +375,10 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         parts = [("OPENING", OPENING), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit)] + ([("CLOTH", cloth_text)] if cloth_text else []) + [
-                 ("POSE", pose_out["text"].rstrip())] + ([("ANCHOR", anchor_text)] if anchor_text else []) + [
+                 ("POSE", pose_out["text"].rstrip())] + ([("ANCHOR", anchor_text)] if anchor_text else []) + \
+                ([(part.split(":", 1)[0], part) for part in tease_text.split("\n\n")] if tease_text else []) + \
+                ([("ACTING", acting_text)] if acting_text else []) + \
+                ([("FETISH", fetish_text)] if fetish_text else []) + [
                  ("LOOK", LOOK[look])] + ([("LEGS", feetlib.legs())] if legs else []) + \
                 ([("FEET", feetlib.block(foot_view))] if foot_view else []) + ([("ECCHI", block)] if block else []) + [
                  ("ANATOMY", anatomy_text),
@@ -382,8 +410,17 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     if len(text) > CLOUD_MAX and anchor_text:
         anchor_text = ""
         text = render(ecchi)
+    if len(text) > CLOUD_MAX and acting_text:
+        acting_text = ""
+        text = render(ecchi)
+    if len(text) > CLOUD_MAX and fetish_text:
+        fetish_text = ""
+        text = render(ecchi)
     if len(text) > CLOUD_MAX and cloth_text:
         cloth_text = ""
+        text = render(ecchi)
+    if len(text) > CLOUD_MAX and tease_text:
+        tease_text = ""
         text = render(ecchi)
     if len(text) > CLOUD_MAX and foot_view:
         foot_view = None
@@ -430,6 +467,16 @@ def main() -> int:
                          "and weight")
     ap.add_argument("--legs", action="store_true",
                     help="the leg's drawing block: one flow, calf high and outside, ankle narrow")
+    ap.add_argument("--pov", default="level", choices=sorted(tease_lib.POV),
+                    help="the naughty point of view: between_knees, foot_to_lens, upskirt, …")
+    ap.add_argument("--flash", default="none", choices=sorted(tease_lib.FLASH),
+                    help="the instant: caught, wind, held_down, adjusting")
+    ap.add_argument("--pantsu", default="none", choices=sorted(tease_lib.PANTSU),
+                    help="the panty grammar: pantylines, whale_tail, edge, …")
+    ap.add_argument("--acting", default=None,
+                    help="comma separated acting beats: late_hand, breath, eye_first, …")
+    ap.add_argument("--fetish", dest="fetishes", default=None,
+                    help="comma separated fetishes, or 'auto' for the most popular the pose offers")
     ap.add_argument("--brief", action="store_true",
                     help="second budget tier: face, heat and the guards written brief, so the cloth "
                          "and anchor blocks still leave room for a device")
@@ -471,7 +518,8 @@ def main() -> int:
                 tag_body=args.tag_body or args.body, compact=args.compact,
                 foot_view=args.foot_view, legs=args.legs, fabric=args.fabric,
                 cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
-                brief=args.brief,
+                brief=args.brief, pov=args.pov, flash=args.flash, pantsu=args.pantsu,
+                acting=args.acting, fetishes=args.fetishes,
                 **({"feet": args.foot_place} if args.foot_place else {}))
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]

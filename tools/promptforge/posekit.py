@@ -62,6 +62,14 @@ KNEES = {
     # floor. Same physics as s6_d/s6_g, two encodings so a block has somewhere to go.
     "up_open": "both knees drawn up and open to the two sides of her body",
     "up_open_plain": "both knees up with a knee on each side of her body, the thighs apart",
+    # s17: the tease angles. The whole difference is where the knee is relative to the chest: over
+    # it, the thighs foreshorten toward the lens and the soles become the nearest object in frame.
+    "up_to_lens": "both knees up over her chest and pointing at the lens, the thighs shortened and "
+                  "the knees the widest thing in frame",
+    "up_one_high": "one knee up over her chest with the foot in the air, the other leg folded low "
+                   "along the seat",
+    "up_pressed": "both knees drawn tight against her chest, the heels close to her seat and the "
+                  "soles turned out to the lens",
 }
 
 FEET = {
@@ -100,6 +108,18 @@ FEET = {
 
 # front placements keep both feet in the silhouette; side and back ones are hidden behind the
 # body and only read as a single pair under a long skirt
+# s17: the foot as the nearest object. `soles_push` is the one that changes the composition —
+# the sole is larger than the face and everything else compresses behind it.
+FEET_EXTRA = {
+    "soles_push": ("both soles pushed at the lens, the near one larger than her head and the far "
+                   "foot half hidden behind it, five toes on each"),
+    "soles_high": ("both soles turned up to the lens above the level of her knees, the heels "
+                   "together and the toes apart, five toes on each foot"),
+    "one_sole_forward": ("her near sole pushed at the lens with the toes curled back, the other "
+                         "foot under her hip, five toes on each"),
+}
+FEET.update(FEET_EXTRA)
+
 FEET_PLACE = {
     "behind_calves": "back",
     "heels_together": "back",
@@ -112,6 +132,9 @@ FEET_PLACE = {
     "soles_to_lens": "front",
     "one_sole_up": "mixed",
     "dangling_edge": "side",
+    "soles_push": "front",
+    "soles_high": "front",
+    "one_sole_forward": "front",
 }
 
 ARMS = {
@@ -129,6 +152,10 @@ ARMS = {
                  "fingers together and the nails cut at the fingertip",
     "on_seat": "both hands rest on the seat beside her hips with the fingers together and the "
                "nails cut at the fingertip",
+    # s17: the hand that is part of the tease. Without this slot the MOMENT clause and the ARMS
+    # clause contradicted each other — one said the hand was on the hem, the other on the seat.
+    "hem": "one hand flat on the hem of her dress holding it down, the other on the seat beside "
+           "her hip, the fingers together and the nails cut at the fingertip",
 }
 
 # FIX for e35: a CAMERA block at the end of the prompt does not tilt anything. The angle has to
@@ -252,6 +279,25 @@ CONFLICTS = {
     ("up_crossed", "on_cushion"): "knees over the stomach cannot have both feet beside her hips",
     ("up_behind", "on_cushion"): "knees bent up behind her cannot have both feet beside her hips",
 }
+
+
+# s17: four tease presets. They exist because the round's subject is the *camera placed in the
+# body's space* — the legs up, the sole forward, the lens low — and a preset is the only place in
+# this toolkit where a camera can be expressed as anatomy instead of as a caption.
+PRESETS.update({
+    "legs_up_to_lens": dict(support="seated_back", hips="front_edge", knees="up_to_lens",
+                            feet="soles_push", arms="on_seat", gaze="lashes", head="down",
+                            twist="ribcage_to_lens", weight="into_backrest"),
+    "legs_up_tease": dict(support="seated_back", hips="front_edge", knees="up_one_high",
+                          feet="one_sole_forward", arms="behind_hip", gaze="lashes_up", head="up",
+                          twist="ribcage_to_lens"),
+    "soles_forward": dict(support="reclined", hips="front_edge", knees="up_pressed",
+                          feet="soles_high", arms="ankles", gaze="up", head="down",
+                          weight="into_backrest"),
+    "knees_up_low": dict(support="seated", hips="front_edge", knees="up_to_lens",
+                         feet="soles_high", arms="grip_edge", gaze="up",
+                         twist="ribcage_to_lens"),
+})
 
 
 def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,

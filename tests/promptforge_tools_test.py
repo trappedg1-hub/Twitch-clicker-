@@ -1526,5 +1526,119 @@ class RecipeClothTests(unittest.TestCase):
             self.assertGreaterEqual(len(picked), 2, pose)
 
 
+class TeaseTests(unittest.TestCase):
+    """s17: the fanservice grammar. A tease is a shown and a withheld in the same picture."""
+
+    def test_every_pov_places_the_lens(self):
+        import tease
+        for name, entry in tease.POV.items():
+            if name == "level":
+                continue
+            self.assertIn("lens", entry["text"], name)
+
+    def test_the_withhold_is_a_landmark(self):
+        import tease
+        result = tease.score("OUTFIT: a dress. VIEW: the lens is below the seat.")
+        self.assertIn("withheld", result["missing"])
+
+    def test_a_full_tease_scores_above_a_bare_one(self):
+        import tease
+        bare = tease.score("OUTFIT: a black dress.")
+        full = tease.score("VIEW: the lens is below. the rest withheld. her eyes on the lens, "
+                           "the edge of it showing.")
+        self.assertGreater(full["tease"], bare["tease"] + 50)
+
+    def test_upskirt_is_a_recorded_wall(self):
+        import tease
+        self.assertEqual(tease.risk("upskirt"), "wall")
+        with self.assertRaises(KeyError):
+            tease.block("no_such_pov")
+
+    def test_the_safe_pantsu_rungs_are_the_ones_left_open(self):
+        import tease
+        for name in ("pantylines", "visible_through", "whale_tail", "panty_strap"):
+            self.assertNotEqual(tease.PANTSU[name]["risk"], "wall", name)
+        self.assertEqual(tease.PANTSU["seen"]["risk"], "wall")
+
+    def test_acting_gives_one_or_two_beats(self):
+        import tease
+        text = tease.acting(["late_hand", "breath", "hair"])
+        self.assertTrue(text.startswith("ACTING:"))
+        self.assertEqual(text.count(";"), 1)
+
+
+class FetishTests(unittest.TestCase):
+    """s17: the catalogue is ranked by the board's own counts, and each entry is a drawing
+    directive, not a tag."""
+
+    def test_the_ranking_is_by_popularity(self):
+        import fetish
+        pops = [entry["pop"] for _, entry in fetish.rank()]
+        self.assertEqual(pops, sorted(pops, reverse=True))
+        self.assertEqual(fetish.rank(1)[0][0], "navel")
+
+    def test_every_entry_has_a_part_a_light_and_a_number(self):
+        import fetish
+        for name, entry in fetish.FETISHES.items():
+            self.assertTrue(fetish.check(entry["text"])["ok"], name)
+            self.assertGreater(entry_text := len(entry["text"]), 60, name)
+            self.assertGreater(entry["pop"], 0)
+
+    def test_auto_picks_what_the_pose_offers(self):
+        import fetish
+        result = fetish.auto("kneel_tall", limit=2)
+        self.assertTrue(result["picked"])
+        for name in result["picked"]:
+            self.assertIn(fetish.FETISHES[name]["slot"], {"waist", "leg", "shoulder", "foot",
+                                                          "head", "chest"})
+
+    def test_an_unknown_fetish_is_an_error(self):
+        import fetish
+        with self.assertRaises(KeyError):
+            fetish.block(["navel", "elbow_pits"])
+
+
+class TeasePoseTests(unittest.TestCase):
+    """s17: the teasing poses — the leg up, the sole at the lens — and their budget."""
+
+    def test_the_new_presets_build_within_the_pose_budget(self):
+        import posekit
+        for name in ("legs_up_to_lens", "legs_up_tease", "soles_forward", "knees_up_low"):
+            out = posekit.build(**posekit.PRESETS[name])
+            self.assertEqual(out["problems"], [], name)
+
+    def test_the_sole_slots_exist_and_are_placed_in_front(self):
+        import posekit
+        for slot in ("soles_push", "soles_high", "one_sole_forward"):
+            self.assertIn(slot, posekit.FEET)
+            self.assertEqual(posekit.FEET_PLACE[slot], "front")
+
+    def test_the_hem_slot_exists_for_the_hand_that_holds_it(self):
+        import posekit
+        self.assertIn("hem", posekit.ARMS)
+        self.assertIn("hem", posekit.ARMS["hem"].lower())
+
+
+class RecipeTeaseTests(unittest.TestCase):
+    def test_a_pov_reaches_the_prompt_as_its_own_block(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "legs_up_to_lens", compact=True,
+                           brief=True, pov="foot_to_lens", fetishes="soles")
+        self.assertIn("VIEW:", out["text"])
+        self.assertIn("FETISH:", out["text"])
+
+    def test_the_upskirt_wall_refuses_to_build(self):
+        import recipe
+        with self.assertRaises(ValueError):
+            recipe.build("china", "high", "juicy", "knees_up_low", pov="upskirt")
+
+    def test_tease_is_measured_from_the_prompt(self):
+        import recipe, tease
+        out = recipe.build("china", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           pov="foot_to_lens", flash="held_down", fetishes="soles",
+                           acting="late_hand")
+        self.assertGreaterEqual(tease.score(out["text"])["tease"], 75)
+
+
 if __name__ == "__main__":
     unittest.main()
