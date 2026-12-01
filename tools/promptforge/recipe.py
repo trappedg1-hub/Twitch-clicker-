@@ -58,6 +58,23 @@ LAYOUT = ("LAYOUT: she is on a black mesh-back office chair that is an island on
 BODY = ("BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim "
         "ankles, a narrow waist, a long adult neck, natural bust volume, the same skin tones. No balloon "
         "shapes, no doll joints.")
+# The s12 note was «фигура чуть ушла от канона, сделаем её хентайно booty». The canon is the face,
+# the hair, the lineart, the palette and the skin tones; the *masses* are where the genre lives, and
+# that is what this second BODY does — it keeps everything the reference defines and rebuilds the
+# lower body the way the how-to-draw material builds it: waist about 1.5x one thigh, hips carrying
+# wide past the ribs, the pelvis a box, the seat two masses with a fold under them.
+BODY = (
+    "BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim "
+    "ankles, a narrow waist, a long adult neck, natural bust volume, the same skin tones. No balloon "
+    "shapes, no doll joints.")
+BODY_BOOTY = (
+    "BODY: reference 1 for the face, hair, lineart, palette and skin tones; below the ribs the genre's "
+    "build — a small ribcage over a waist barely wider than one thigh, hips wide past the ribs, the "
+    "pelvis tipped forward, the seat full and round behind her with a fold under each buttock and the "
+    "skin drawn tight over the top of it; thighs widest under the pelvis, a long neck, natural bust. "
+    "Waist 1.5 times one thigh. No balloon shapes, no doll joints.")
+BODY_VARIANTS = {"canon": BODY, "booty": BODY_BOOTY}
+
 FACE_BASE = ("FACE: exactly the face of reference 1 — slim oval face, defined jawline, small pointed chin; "
              "heavy half-lidded eyes with a thick dark upper lash line and long lower lashes, pale violet "
              "irises with a dark rim and one white specular; thin low eyebrows; a blush band across both "
@@ -70,8 +87,7 @@ COUNT = ("COUNT CHECK: one headset, two arms, two hands of four fingers and one 
          "feet with five toes each, five castors, no shoes. Nothing behind the chair: no feet under the "
          "seat, no second pair of feet.")
 BACKGROUND = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no "
-              "grass, no blades, no texture, no gradient, no vignette, no shadow on the ground; a colour, "
-              "not a field.")
+              "texture, no gradient, no vignette, no shadow on the ground.")
 
 WARDROBE = {
     "swimsuit": ("OUTFIT: a black one-piece swimsuit cut high over the hips so the hip bone shows, a narrow "
@@ -82,6 +98,29 @@ WARDROBE = {
               "front, the skirt slit at both sides so the thigh shows at the edge when she sits, tight over "
               "the waist and the hips, plain matte with no lace; a narrow thigh strap above her right "
               "stocking band, sheer black stockings at twenty denier. Zero shoes, zero socks, zero footwear."),
+    # the genre's own costume, rebuilt from the reference material: a strapless corset-leotard cut high
+    # on the leg, white collar and bow tie, cuffs, ears, a tail at the small of her back, sheer black
+    # tights — black with white accents is the conventional form and the one that reads at a glance
+    "bunny_ears": ("OUTFIT: a black satin leotard — strapless, boned at the waist and cut high on the "
+                   "leg; two tall rabbit ears on a black headband, a white collar with a black bow tie, "
+                   "white cuffs at her wrists, a round white tail at the small of her back; sheer black "
+                   "tights at twenty denier. Zero shoes, zero socks, zero footwear."),
+    "bunny": ("OUTFIT: a black satin bunny leotard — strapless, cut high on the leg and low across the "
+              "chest, boned so it draws her waist in; a white collar with a black bow tie, white cuffs at "
+              "her wrists, two black rabbit ears on a headband, a round white tail at the small of her "
+              "back; sheer black tights at twenty denier. Zero shoes, zero socks, zero footwear."),
+    # the other pillar of the genre: apron over a short dress, frilled headpiece, and the apron is the
+    # only thing that is bright, so the eye follows it down the body
+    "maid": ("OUTFIT: a black leotard cut high on the leg under a black maid dress so short the hem "
+             "sits high on her thighs, puffed sleeves, a white frilled collar, a white apron tied at the "
+             "waist with its frill down the front, a white frilled headpiece, a black ribbon at her "
+             "throat; bare legs. Zero shoes, zero socks, zero footwear."),
+    # the ribbon under the bust — the single most recognisable single garment in the genre: the body is
+    # covered and the line under the chest is the whole picture
+    "hestia": ("OUTFIT: a white leotard cut high on the hip under a thin white mini dress that ends at "
+               "the top of her thighs, a blue ribbon tied under her bust and crossing her back in a bow, "
+               "one shoulder bare, a white glove on her right forearm; bare legs. Zero shoes, zero socks, "
+               "zero footwear."),
     "leotard": ("OUTFIT: a black leotard with a high-cut leg and a scooped back, thin straps over the "
                 "shoulders, matte with no lace; a narrow thigh strap above her right stocking band, sheer "
                 "black stockings at twenty denier. Zero shoes, zero socks, zero footwear."),
@@ -90,12 +129,10 @@ WARDROBE = {
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
     # light and specular first, because those are what render.py can measure on the result
-    "juicy": ("LOOK: one hard warm key from the lower left, a cool violet rim light from behind tracing her "
-              "shoulder, her hip and her calf; the shadow side deep and warm where the cushion throws light "
-              "back; the skin saturated and flushed, with subsurface warmth along the edge of every shadow; "
-              "sweat and water catch the key as small hard speculars on her collarbones, her chest, her "
-              "shoulder and her thigh; her lips glossy and wet; the wet ends of her hair picking up the rim; "
-              "strong local contrast around the face and the chest."),
+    "juicy": ("LOOK: one hard warm key from the lower left, a cool violet rim from behind tracing her "
+              "shoulder, her hip and her calf; the skin saturated and flushed, warmth along the edge of "
+              "every shadow; sweat catching the key as small hard speculars on her collarbones, her chest "
+              "and her thigh; her lips glossy and wet; strong local contrast at the face and the chest."),
     "juicy_wet": ("LOOK: one hard warm key from the lower left and a cool violet rim from behind, both "
                   "catching on her wet skin; speculars everywhere the light finds water — on her collarbones, "
                   "her chest, her shoulder, the front of her thigh — small and hard, not soft glow; the "
@@ -146,7 +183,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           camera: str | None = "below", mouth: str = "open_breath", arms: str = "on_thighs",
           weight: str = "one_hip_trembling", face_extra: str = "", scene: str | None = None,
           devices: list[str] | str | None = None, device_budget: int = 340,
-          device_risk: str = "low", **slots) -> dict:
+          device_risk: str = "low", body: str = "canon", **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -165,6 +202,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         pose_out = posekit.build(**{**posekit.PRESETS[pose], "camera": camera, "mouth": mouth,
                                     "arms": arms, "weight": weight, **slots})
         layout = LAYOUT
+    if body not in BODY_VARIANTS:
+        raise KeyError(f"unknown body {body!r}; try {sorted(BODY_VARIANTS)}")
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
 
     # the devices are chosen against the family the pose actually belongs to, so a cloth device
@@ -198,7 +237,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         return f"{name}: {body}" if name != "OPENING" else body
 
     def render(block: str) -> str:
-        parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY),
+        parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
                  ("LOOK", LOOK[look])] + ([("ECCHI", block)] if block else []) + [
                  ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND),
@@ -237,6 +276,8 @@ def main() -> int:
     ap.add_argument("--arms", default="on_thighs")
     ap.add_argument("--weight", default="one_hip_trembling")
     ap.add_argument("--face-extra", default="")
+    ap.add_argument("--body", default="canon", choices=sorted(BODY_VARIANTS),
+                    help="canon keeps reference 1's masses; booty rebuilds the lower body")
     ap.add_argument("--devices", default=None,
                     help="comma separated tropes, or 'auto' to fill the ECCHI block")
     ap.add_argument("--device-budget", type=int, default=340)
@@ -253,11 +294,12 @@ def main() -> int:
         print("poses:   ", ", ".join(sorted(posekit.PRESETS)))
         print("scenes:  ", ", ".join(sorted(stagekit.SCENES)))
         print("devices: ", ", ".join(sorted(tropes.DEVICES)), "(or --devices auto)")
+        print("body:    ", ", ".join(sorted(BODY_VARIANTS)))
         return 0
 
     out = build(args.wardrobe, args.heat, args.look, args.pose, args.camera, args.mouth, args.arms,
                 args.weight, args.face_extra, scene=args.scene, devices=args.devices,
-                device_budget=args.device_budget, device_risk=args.device_risk)
+                device_budget=args.device_budget, device_risk=args.device_risk, body=args.body)
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]
     print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}, "

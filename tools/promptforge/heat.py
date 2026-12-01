@@ -96,6 +96,12 @@ AXES: dict[str, dict] = {
         # the soft part flattens where it meets the cushion and the edge goes soft
         (r"pressed (?:and flattened|flat)|flesh compressed|pressed into the cushion", 5, "compression"),
         (r"strap (?:cuts|bites|digs)|cutting into her skin", 4, "a strap that bites"),
+        # the seat is the mass the genre is built on: two round shapes with a fold under them, and the
+        # skin drawn tight over the top. Written as a drawing fact, not as an adjective
+        (r"the seat full|round behind her|each buttock|under each buttock|the fold under", 7,
+         "the seat as a mass"),
+        (r"hips that carry wide|hip[s]? wide past|waist that is barely wider", 5, "hip-to-waist"),
+        (r"skin tight across the top of", 4, "skin drawn over the top"),
     ]},
     "tension": {"cap": 20, "markers": [
         (r"trembl(?:e|ing|es)", 6, "trembling"),

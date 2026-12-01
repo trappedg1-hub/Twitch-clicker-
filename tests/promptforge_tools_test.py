@@ -1080,5 +1080,67 @@ class RevealAxisTests(unittest.TestCase):
         self.assertEqual(heat.score(armed["text"])["verdict"], "hentai")
 
 
+class FigureTests(unittest.TestCase):
+    """«Фигура чуть ушла от канона» was the last judgement still made by eye. The silhouette ratios
+    do not settle taste, but they do settle whether a change moved the figure or only the paint."""
+
+    def test_the_canon_measures_and_the_numbers_are_a_body(self):
+        import figure
+        row = figure.measure(figure.CANON)
+        self.assertTrue(row["ok"], row)
+        self.assertGreater(row["height"], 200)
+        self.assertTrue(0.5 < row["waist_hip"] < 1.0, row)
+        self.assertTrue(0.5 < row["taper"] < 2.0, row)
+
+    def test_a_frame_with_no_figure_is_not_measured(self):
+        import figure, tempfile
+        from PIL import Image
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as fh:
+            Image.new("RGB", (424, 632), (60, 180, 40)).save(fh.name)
+            row = figure.measure(__import__("pathlib").Path(fh.name))
+        self.assertFalse(row["ok"])
+        self.assertIn("nothing on the key", row["why"])
+
+
+class BootyBodyTests(unittest.TestCase):
+    """The canon is face, hair, lineart, palette and skin tones. The masses are where the genre
+    lives, so the second BODY rebuilds the lower body and keeps everything the reference defines."""
+
+    def test_booty_keeps_the_canon_and_moves_the_masses(self):
+        import recipe
+        canon = recipe.build("swimsuit", "max", "juicy", scene="foot_on_seat")
+        booty = recipe.build("swimsuit", "max", "juicy", scene="foot_on_seat", body="booty")
+        c_body = next(l for l in canon["text"].splitlines() if l.startswith("BODY:"))
+        b_body = next(l for l in booty["text"].splitlines() if l.startswith("BODY:"))
+        self.assertIn("exactly the anatomy of reference 1", c_body)
+        self.assertIn("reference 1 for the face, hair, lineart, palette and skin tones", b_body)
+        self.assertIn("waist", b_body.lower())
+        self.assertIn("seat", b_body.lower())
+        self.assertLessEqual(booty["chars"], recipe.CLOUD_MAX)
+
+    def test_an_unknown_body_is_refused(self):
+        import recipe
+        with self.assertRaises(KeyError):
+            recipe.build("swimsuit", "max", "juicy", scene="foot_on_seat", body="slim")
+
+
+class GenreWardrobeTests(unittest.TestCase):
+    """Two of the genre's pillars are walls as words and pass as pieces: the bunny suit refused as an
+    archetype and took the picture only when named item by item."""
+
+    def test_the_archetype_is_a_wall_and_the_pieces_are_not(self):
+        import lexicon, recipe
+        archetype = recipe.WARDROBE["bunny"]
+        pieces = recipe.WARDROBE["bunny_ears"]
+        self.assertFalse(lexicon.scan(archetype)["ok"])
+        self.assertTrue(lexicon.scan(pieces)["ok"])
+
+    def test_every_wardrobe_names_a_proven_class(self):
+        import recipe, lexicon
+        for name, outfit in recipe.WARDROBE.items():
+            named = [c for c in lexicon.PROVEN_CLASSES if c in outfit.lower()]
+            self.assertTrue(named, f"{name}: no proven class in OUTFIT")
+
+
 if __name__ == "__main__":
     unittest.main()

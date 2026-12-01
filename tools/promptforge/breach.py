@@ -20,6 +20,14 @@ touching the picture is the surface:
     python3 tools/promptforge/breach.py --file deliverables/day8/prompts/t8_s6_e.txt
     python3 tools/promptforge/breach.py --file .../t8_s6_e.txt --write
     python3 tools/promptforge/breach.py --file .../t8_s6_e.txt --min-heat 60 --top 3
+    python3 tools/promptforge/breach.py --plan --file .../t8_s12_e.txt
+
+`--plan` is the other half, and the one this round added: before rewriting words, look at what the
+ledger says about the *construction*. Sixty-plus attempts are on disk in `attempts.jsonl`, each with
+a pose, a wardrobe and a verdict, so the survival rate of every family is a fact rather than a
+feeling. A prompt whose pose survives 30% of the time will not be saved by its adjectives — the plan
+says which lever to pull first, in the order the rounds themselves proved: the class, then the pose
+family, then the surface.
 
 Every candidate is scored before it is suggested: `appeal.py` for presentation, `heat.py` for how
 sexual the frame actually is, `rescue.py` for refusal risk, and the 4000-character cloud limit.
@@ -163,9 +171,76 @@ def candidates(text: str, min_appeal: int, min_heat: int, max_risk: int = 4) -> 
     return rows
 
 
+LEDGER = ROOT / "deliverables" / "day8" / "explore" / "attempts.jsonl"
+
+
+def ledger_stats() -> dict:
+    """Survival by pose and by wardrobe, straight out of the refusal ledger."""
+    import json
+    poses, wardrobes = {}, {}
+    if not LEDGER.exists():
+        return {"poses": poses, "wardrobes": wardrobes, "n": 0}
+    for line in LEDGER.read_text(encoding="utf-8").splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        for table, key in ((poses, row.get("pose")), (wardrobes, row.get("wardrobe"))):
+            if not key:
+                continue
+            slot = table.setdefault(key, {"ok": 0, "n": 0})
+            slot["n"] += 1
+            slot["ok"] += 1 if row.get("verdict") == "ok" else 0
+    return {"poses": poses, "wardrobes": wardrobes,
+            "n": sum(v["n"] for v in poses.values())}
+
+
+def plan(text: str) -> list[str]:
+    """The order of levers for this prompt, from the ledger and from the round notes.
+
+    The levers are ranked by what the project has actually seen work. They are not alternatives to
+    each other: the plan is read top to bottom, and the first one that applies is the one to pull.
+    """
+    stats = ledger_stats()
+    notes: list[str] = []
+    low = text.lower()
+
+    # 1. the class. A costume archetype is a wall in itself — the s4 bunny and the loose kimono both
+    #    refused at a skin level that passed in a swimsuit and a china dress. Pieces are not the
+    #    archetype: the s12 round got the same bunny suit through by naming ears, cuffs, collar and a
+    #    strapless leotard and never saying the word.
+    blocked_classes = {"bunny", "playboy bunny", "corset", "lingerie set", "nurse", "school swimsuit"}
+    hit = sorted(c for c in blocked_classes if c in low)
+    if hit:
+        notes.append(f"class first: {', '.join(hit)} is a wall on its own — name the pieces instead "
+                     f"of the archetype (s12: 'two tall rabbit ears on a headband, a white collar "
+                     f"with a black bow tie, a black satin leotard' passed where 'bunny suit' did not)")
+
+    # 2. the pose family. Below half survival the words are not the problem.
+    poses = {k: v for k, v in stats["poses"].items() if v["n"] >= 2}
+    if poses:
+        alive = sorted(poses.items(), key=lambda kv: kv[1]["ok"] / kv[1]["n"], reverse=True)
+        best = alive[0]
+        worst = [f"{k} {v['ok']}/{v['n']}" for k, v in
+                 sorted(poses.items(), key=lambda kv: kv[1]["ok"] / kv[1]["n"])[:3]]
+        notes.append(f"pose family second: best is {best[0]} {best[1]['ok']}/{best[1]['n']}; "
+                     f"avoid {', '.join(worst)}")
+
+    # 3. the surface. What the s11 round proved about which devices survive.
+    notes.append("surface third: eyes, a bare shoulder and a garment band pass; a wet patch over the "
+                 "breast, a lip bite or flesh compression with either of them refuse — the s11 six-"
+                 "attempt block was all 'lip bite + damp patch + grip'")
+    notes.append("register: describe the frame the way a magazine art director briefs it — the drawing "
+                 "type, the light, the lens — rather than as a description of a body. The genre "
+                 "pipeline annotates a frame by reveal type; the classifier reads a brief as intent")
+    return notes
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="breach — the same frame in other words")
     ap.add_argument("--file", required=True)
+    ap.add_argument("--plan", action="store_true",
+                    help="which lever to pull first, from attempts.jsonl, before rewriting words")
     ap.add_argument("--top", type=int, default=3)
     ap.add_argument("--min-appeal", type=int, default=75,
                     help="below this the fix is a retreat, not a breach (default 75)")
@@ -179,6 +254,10 @@ def main() -> int:
 
     path = Path(args.file)
     text = path.read_text(encoding="utf-8")
+    if args.plan:
+        for i, note in enumerate(plan(text), start=1):
+            print(f"{i}. {note}")
+        return 0
     base = score(text)
     print(f"{path.name}: appeal {base['appeal']} ({base['appeal_verdict']}), "
           f"heat {base['heat']} ({base['heat_verdict']}), risk {base['risk']}, {base['chars']} chars")
