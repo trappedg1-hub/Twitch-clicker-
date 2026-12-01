@@ -191,6 +191,23 @@ POSE_OFFERS = {
     "lean_on_backrest": {"leg", "waist", "shoulder", "face", "hand", "any"},
     # the seated family keeps the shoulder and the hands, loses the planted foot
     "seated": {"leg", "waist", "shoulder", "face", "hand", "any", "seated"},
+    # s16: the chair library. Until now every chair pose fell through to {"any"}, so `auto` could
+    # pick nothing but a single face device for a whole round — s15 ran on one tier-3 device per
+    # frame and the ECCHI block was 80 characters. A kneeling body offers everything a seated one
+    # does *and* a foot with the sole toward the lens, which is the strongest reveal in the kit.
+    "kneel_tall": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "kneeling"},
+    "kneel_tall_lean": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "kneeling"},
+    "kneel_tall_open": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "kneeling"},
+    "kneel_tall_reach": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "kneeling"},
+    "wariza": {"leg", "waist", "face", "hand", "foot", "any", "kneeling"},
+    "knees_up_open": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "seated"},
+    "twist_knee_up": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "seated"},
+    "side_saddle": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "seated"},
+    "side_saddle_twist": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "seated"},
+    "reclined_legs_up": {"leg", "waist", "shoulder", "face", "hand", "foot", "any", "seated"},
+    "recline_twist": {"leg", "waist", "shoulder", "face", "hand", "any", "seated"},
+    "lean_twist": {"leg", "waist", "shoulder", "face", "hand", "any", "seated"},
+    "on_stomach": {"leg", "waist", "face", "hand", "foot", "any"},
 }
 
 

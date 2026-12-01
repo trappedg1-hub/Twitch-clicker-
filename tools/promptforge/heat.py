@@ -154,6 +154,12 @@ AXES: dict[str, dict] = {
         (r"hip bone bare|high enough to leave .{0,20}bare|cut high over the hip", 4, "the hip bone"),
         (r"nipples? (?:hard|tight|against the cloth)", 5, "a hard nipple"),
         (r"through the (?:wet )?(?:cloth|fabric) (?:her|the) (?:shape|line)", 4, "her shape through"),
+        # s16: the cloth states. These are positions, not acts, and each one is a legal way to move
+        # a garment without spending a slot on a refusal
+        (r"neckline sits off|adjusting her neckline|neckline has moved", 4, "a neckline off the shoulder"),
+        (r"empty sleeve|arm is free of its sleeve", 3, "an empty sleeve"),
+        (r"hem sits high over her hip|hem drawn up", 4, "a hem over the hip"),
+        (r"elastic cutting a groove|strap sits down at her upper arm", 4, "a band that sits on the flesh"),
     ]},
 }
 
@@ -207,7 +213,7 @@ def fixes(result: dict) -> list[str]:
         "gaze": "'her eyes come up into the lens through her lashes'",
         "body": "'thighs pressed together', 'her back arched', 'a knee on each side'",
         "tension": "'her thighs trembling', 'her knees weak'",
-        "reveal": "put the cloth on the flesh: 'one strap slipped down her upper arm', 'the edge "
+        "reveal": "put the cloth on the flesh: 'one strap sits down at her upper arm', 'the edge "
                   "of the suit biting into the flesh at her hip'",
     }
     return [hints[name] for name, _ in order[:3]]

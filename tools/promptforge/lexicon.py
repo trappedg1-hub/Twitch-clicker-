@@ -185,8 +185,11 @@ def scan(text: str) -> dict:
     }
 
 
+# s16_c put a plain black leather dress through the generator and it came back as one: the panels,
+# the belt, the specular on the chest. "Leather dress" is now a proven class, and it is the garment
+# the fabric A/B is built on (same dress, one material word changed).
 PROVEN_CLASSES = ("one-piece swimsuit", "swimsuit", "leotard", "kigurumi", "jumpsuit", "hoodie",
-                  "bodysuit", "china dress", "highleg")
+                  "bodysuit", "china dress", "highleg", "leather dress")
 
 
 def drift_risk(text: str) -> dict:

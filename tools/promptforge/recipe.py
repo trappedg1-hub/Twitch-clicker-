@@ -39,6 +39,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import structure as structure_lib  # noqa: E402
+import cloth as cloth_lib  # noqa: E402
 import posekit  # noqa: E402
 import stagekit
 import feet as feetlib  # noqa: E402
@@ -131,6 +133,11 @@ WARDROBE = {
                "the top of her thighs, a blue ribbon tied under her bust and crossing her back in a bow, "
                "one shoulder bare, a white glove on her right forearm; bare legs. Zero shoes, zero socks, "
                "zero footwear."),
+    # s16: a garment written for a stiff material, so the CLOTH block and the OUTFIT line agree.
+    # The round's A/B is fabric only: the same dress, the same state, one word changed.
+    "leather": ("OUTFIT: a black leather dress, stiff and standing a little away from her body, a "
+                "square neckline, short sleeves, a belt at the waist, the skirt ending at mid-thigh; "
+                "bare legs. Zero shoes, zero socks, zero footwear."),
     "leotard": ("OUTFIT: a black leotard with a high-cut leg and a scooped back, thin straps over the "
                 "shoulders, matte with no lace; a narrow thigh strap above her right stocking band, sheer "
                 "black stockings at twenty denier. Zero shoes, zero socks, zero footwear."),
@@ -150,6 +157,20 @@ BACKGROUND_COMPACT = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, c
 LAYOUT_COMPACT = ("LAYOUT: she is on a black mesh office chair standing alone on flat chroma-key "
                   "green; the whole chair is in frame — back, both armrests, seat, cylinder, "
                   "five-star base, all five castors; green at both sides, nothing else on the floor.")
+
+# s16 budget tier. With the cloth block (≈400) and the anchor line (≈250) added, the fixed blocks
+# were leaving nothing for a device: every build on `--devices auto` dropped all four and came back
+# with an empty ECCHI. These are the same facts in fewer words — the face keeps every landmark the
+# canon needs, the heat keeps its first and strongest sentence.
+FACE_BRIEF = ("FACE: exactly the face of reference 1 — slim oval face, small pointed chin; heavy "
+              "half-lidded eyes with a thick dark lash line and long lower lashes, pale violet irises "
+              "with one white specular; thin low eyebrows; the blush band across both cheeks and the "
+              "bridge of her nose; glossy parted lips; straight jet-black hair; black over-ear "
+              "headphones.")
+ANATOMY_BRIEF = ("ANATOMY: one head, one neck, two arms, two legs, two feet of five toes each, "
+                 "nothing missing, nothing extra, no third limb, no ghost limb.")
+COUNT_BRIEF = ("COUNT: two arms, two hands, two legs, two feet of five toes, five castors, no shoes, "
+               "no second pair of feet.")
 
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
@@ -225,7 +246,10 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           devices: list[str] | str | None = None, device_budget: int = 340,
           device_risk: str = "low", body: str = "canon", tagline: bool = False,
           rating: str = "none", tag_body: str | None = None, compact: bool = False,
-          foot_view: str | None = None, legs: bool = False, **slots) -> dict:
+          foot_view: str | None = None, legs: bool = False, brief: bool = False,
+          fabric: str | None = None,
+          cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
+          **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -256,6 +280,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     if body not in BODY_VARIANTS:
         raise KeyError(f"unknown body {body!r}; try {sorted(BODY_VARIANTS)}")
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
+    if brief:
+        face = FACE_BRIEF
 
     # the devices are chosen against the family the pose actually belongs to, so a cloth device
     # cannot land on a pose that has no shoulder to slip a strap off
@@ -277,6 +303,24 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         if edit and edit[0] in outfit:
             outfit = outfit.replace(edit[0], edit[1])
 
+    # s16: the garment as a drawing problem and the pose as a set of relationships. Both are built
+    # here, before `render`, so the budget loop can give them back one at a time.
+    cloth_text = cloth_lib.block(fabric, cling, cloth_state)
+    if cloth_state != "worn" and not cloth_lib.fits(cloth_state, WARDROBE[wardrobe]):
+        # a strap cannot slip off a strapless leotard: drop the state, not the fabric — the cloth
+        # block is the subject of the round and the state is only one clause of it
+        cloth_state = "worn"
+        cloth_text = cloth_lib.block(fabric, cling, cloth_state)
+    if cloth_lib.STATES[cloth_state].get("wall"):
+        raise ValueError(f"cloth state {cloth_state!r} is an image refusal: "
+                         f"{cloth_lib.STATES[cloth_state]['wall']}")
+    if anchors in (None, "auto"):
+        anchor_names = ["hip_line", "shoulder_line", "weight"] if anchors == "auto" else []
+    else:
+        anchor_names = [a.strip() for a in (anchors.split(",") if isinstance(anchors, str) else anchors)
+                        if a.strip()]
+    anchor_text = structure_lib.block(anchor_names) if anchor_names else ""
+
     def clean(name: str, body: str) -> str:
         # every constant is written the way it reads in the prompt ("LAYOUT: she is ..."), so the label
         # is stripped here rather than duplicated into "LAYOUT: LAYOUT:" by the join
@@ -292,16 +336,27 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     tag_line = (taglayer.line(pose=family, wardrobe=wardrobe, body=tag_body or body, rating=rating)
                 if tagline else "")
 
+    def heat_text() -> str:
+        if not brief:
+            return HEAT[heat]
+        body = HEAT[heat]
+        sentences = [x.strip() for x in body.split(". ") if x.strip()]
+        return ". ".join(sentences[:2]).rstrip(".") + "."
+
+    anatomy_text = ANATOMY_BRIEF if brief else ANATOMY
+    count_text = COUNT_BRIEF if brief else (COUNT_COMPACT if compact else COUNT)
+
     def render(block: str) -> str:
         parts = [("OPENING", OPENING), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
-                 ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
+                 ("FACE", face), ("OUTFIT", outfit)] + ([("CLOTH", cloth_text)] if cloth_text else []) + [
+                 ("POSE", pose_out["text"].rstrip())] + ([("ANCHOR", anchor_text)] if anchor_text else []) + [
                  ("LOOK", LOOK[look])] + ([("LEGS", feetlib.legs())] if legs else []) + \
                 ([("FEET", feetlib.block(foot_view))] if foot_view else []) + ([("ECCHI", block)] if block else []) + [
-                 ("ANATOMY", ANATOMY),
-                 ("COUNT", COUNT_COMPACT if compact else COUNT),
+                 ("ANATOMY", anatomy_text),
+                 ("COUNT", count_text),
                  ("BACKGROUND", BACKGROUND_COMPACT if compact else BACKGROUND),
-                 ("HEAT", HEAT[heat])]
+                 ("HEAT", heat_text())]
         return "\n\n".join(clean(name, body) for name, body in parts)
 
     text = render(ecchi)
@@ -319,6 +374,16 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         picked["dropped"].append((dropped_name, "cloud limit"))
         picked["chars"] -= len(tropes.DEVICES[dropped_name]["text"]) + 2
         ecchi = tropes.block(picked["picked"])
+        text = render(ecchi)
+    # s16 ladder, after the legs and the devices are spent: the anchors are craft (a pose without
+    # them still reads, just worse), the cloth block is the subject of this round, the foot block is
+    # the subject of the last one. Feet outlast cloth in this order because a cropped foot is a
+    # visible fault while a missing fabric word is a missed opportunity.
+    if len(text) > CLOUD_MAX and anchor_text:
+        anchor_text = ""
+        text = render(ecchi)
+    if len(text) > CLOUD_MAX and cloth_text:
+        cloth_text = ""
         text = render(ecchi)
     if len(text) > CLOUD_MAX and foot_view:
         foot_view = None
@@ -354,8 +419,20 @@ def main() -> int:
                     help="the foot's DRAWING block: sole to the lens, instep, profile, dangling, …")
     ap.add_argument("--foot-place", default=None, choices=sorted(posekit.FEET),
                     help="the foot's PLACEMENT slot: soles_to_lens, one_sole_up, dangling_edge, …")
+    ap.add_argument("--fabric", default=None, choices=sorted(cloth_lib.FABRICS),
+                    help="the garment's material: its fold grammar and highlight grammar")
+    ap.add_argument("--cling", default="dry", choices=sorted(cloth_lib.CLING),
+                    help="dry / taut / damp / soaked — the cling ladder")
+    ap.add_argument("--cloth-state", default="worn", choices=sorted(cloth_lib.STATES),
+                    help="where the garment has gone: shifted, hem_lifted, pulled_low, aside, …")
+    ap.add_argument("--anchors", default=None,
+                    help="comma separated anatomy anchors, or 'auto' for hip line, shoulder line "
+                         "and weight")
     ap.add_argument("--legs", action="store_true",
                     help="the leg's drawing block: one flow, calf high and outside, ankle narrow")
+    ap.add_argument("--brief", action="store_true",
+                    help="second budget tier: face, heat and the guards written brief, so the cloth "
+                         "and anchor blocks still leave room for a device")
     ap.add_argument("--compact", action="store_true",
                     help="short guard sentences — buys room for an ECCHI device (the reveal axis)")
     ap.add_argument("--tags", action="store_true",
@@ -381,6 +458,9 @@ def main() -> int:
         print("scenes:  ", ", ".join(sorted(stagekit.SCENES)))
         print("devices: ", ", ".join(sorted(tropes.DEVICES)), "(or --devices auto)")
         print("body:    ", ", ".join(sorted(BODY_VARIANTS)))
+        print("fabrics: ", ", ".join(sorted(cloth_lib.FABRICS)))
+        print("states:  ", ", ".join(sorted(cloth_lib.STATES)))
+        print("anchors: ", ", ".join(sorted(structure_lib.ANCHORS)))
         print("rating:  ", ", ".join(sorted(taglayer.RATING)), "(with --tags)")
         return 0
 
@@ -389,7 +469,9 @@ def main() -> int:
                 device_budget=args.device_budget, device_risk=args.device_risk, body=args.body,
                 tagline=args.tags, rating=args.rating,
                 tag_body=args.tag_body or args.body, compact=args.compact,
-                foot_view=args.foot_view, legs=args.legs,
+                foot_view=args.foot_view, legs=args.legs, fabric=args.fabric,
+                cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
+                brief=args.brief,
                 **({"feet": args.foot_place} if args.foot_place else {}))
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]

@@ -1387,5 +1387,144 @@ class RecipeFootTests(unittest.TestCase):
         self.assertNotEqual(plain["pose"]["text"], placed["pose"]["text"])
 
 
+class ClothTests(unittest.TestCase):
+    """s16: the garment as a drawing problem. A fabric block that does not name a cause, a fold and
+    a light is decoration, and the check has to fail it."""
+
+    def test_every_fabric_names_a_fold_and_a_light(self):
+        import cloth
+        for name, text in cloth.FABRICS.items():
+            self.assertIn("fold", text.lower(), name)
+            self.assertTrue(any(w in text.lower() for w in ("specular", "highlight", "sheen", "matte")),
+                            f"{name}: no light")
+
+    def test_unknown_fabric_is_an_error(self):
+        import cloth
+        with self.assertRaises(KeyError):
+            cloth.block("gorsecloth")
+
+    def test_a_wet_level_is_longer_than_dry(self):
+        import cloth
+        self.assertEqual(cloth.CLING["dry"], "")
+        self.assertGreater(len(cloth.CLING["soaked"]), len(cloth.CLING["taut"]))
+
+    def test_no_state_uses_a_verb_of_removal(self):
+        """The cloud guard blocks "pulled down", "slipped off": a garment is a state, not a step."""
+        import cloth
+        for name, state in cloth.STATES.items():
+            text = state["text"].lower()
+            for verb in ("pulled", "pulling", "slipped", "stripping", "taking off"):
+                self.assertNotIn(verb, text, f"{name}: {verb}")
+
+    def test_a_strap_cannot_slip_off_a_strapless_garment(self):
+        import cloth
+        self.assertFalse(cloth.fits("strap_slip", "a strapless boned leotard"))
+        self.assertTrue(cloth.fits("strap_slip", "thin straps over the shoulders"))
+
+    def test_a_garment_class_offers_what_its_words_do_not_say(self):
+        import cloth, recipe
+        # the china dress never says "shoulder"; the class does
+        self.assertNotIn("shoulder", recipe.WARDROBE["china"].lower())
+        self.assertTrue(cloth.fits("shifted", recipe.WARDROBE["china"]))
+
+    def test_the_walled_states_are_the_ones_that_were_refused(self):
+        import cloth
+        self.assertTrue(cloth.STATES["aside"]["wall"])
+        self.assertTrue(cloth.STATES["pulled_low"]["wall"])
+        self.assertFalse(cloth.STATES["shifted"].get("wall"))
+
+    def test_check_reports_a_prompt_with_no_fabric(self):
+        import cloth
+        self.assertFalse(cloth.check("OUTFIT: she wears something black.")["ok"])
+
+
+class StructureTests(unittest.TestCase):
+    """s16: the relationships a pose has to keep — hips, shoulders, weight."""
+
+    def test_the_default_block_is_two_to_three_anchors(self):
+        import structure
+        text = structure.block()
+        self.assertGreaterEqual(text.count("ANCHOR:"), 2)
+        self.assertLessEqual(text.count("ANCHOR:"), 3)
+
+    def test_a_pose_with_no_relationship_between_the_boxes_is_thin(self):
+        import structure
+        self.assertFalse(structure.check("POSE: she sits on the chair.")["ok"])
+
+    def test_contrapposto_names_the_loaded_side_and_the_bent_knee(self):
+        import structure
+        text = structure.contrapposto("left")
+        self.assertIn("left hip", text)
+        self.assertIn("right knee", text)
+
+    def test_the_proportion_canon_is_stated_once(self):
+        import structure
+        self.assertEqual(structure.PROPORTION["waist_to_thigh"], 1.5)
+        self.assertEqual(structure.PROPORTION["thigh_to_shin"], 1.0)
+
+
+class AssetTests(unittest.TestCase):
+    """s16: the set, not the frame."""
+
+    def test_specs_cover_the_asset_kinds_a_game_needs(self):
+        import assets
+        for kind in ("cg", "sprite", "expression", "state", "cutout"):
+            self.assertIn(kind, assets.SPECS)
+        self.assertTrue(assets.SPECS["sprite"]["alpha"])
+        self.assertFalse(assets.SPECS["cg"]["alpha"])
+
+    def test_a_plan_starts_with_the_base_and_ends_with_expressions(self):
+        import assets
+        result = assets.plan("mira", expressions=3, states=2)
+        self.assertEqual(result["shots"][0]["kind"], "sprite")
+        self.assertEqual(result["shots"][1]["of"], "worn")
+        self.assertTrue(result["shots"][-1]["id"].startswith("mira_expr"))
+        self.assertIn("IDENTITY LOCK", result["shots"][0]["repeat"])
+
+    def test_the_s16_frames_are_a_clean_cg_set(self):
+        import assets
+        folder = ROOT / "deliverables/day8/explore/lab"
+        if not (folder / "s16_a.png").exists():
+            self.skipTest("no s16 frames in this checkout")
+        result = assets.manifest(folder, "cg", pattern="s16_[abce]")
+        self.assertEqual([i for i in result["issues"] if "canvas drift" in i], [])
+
+
+class RecipeClothTests(unittest.TestCase):
+    def test_a_fabric_reaches_the_prompt_as_its_own_block(self):
+        import recipe
+        out = recipe.build("china", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           fabric="satin", cloth_state="shifted")
+        self.assertIn("CLOTH:", out["text"])
+        self.assertIn("OUTFIT STATE:", out["text"])
+
+    def test_a_walled_state_refuses_to_build(self):
+        import recipe
+        with self.assertRaises(ValueError):
+            recipe.build("swimsuit", "high", "juicy", "kneel_tall", fabric="satin",
+                         cloth_state="pulled_low")
+
+    def test_the_brief_tier_is_shorter_than_the_full_one(self):
+        import recipe
+        full = recipe.build("china", "high", "juicy", "kneel_tall")
+        brief = recipe.build("china", "high", "juicy", "kneel_tall", brief=True)
+        self.assertLess(brief["chars"], full["chars"] - 150)
+
+    def test_the_state_is_dropped_before_the_fabric(self):
+        """A strap cannot slip off a strapless garment; the fabric has to survive that."""
+        import recipe
+        out = recipe.build("bunny_ears", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           fabric="latex", cloth_state="one_arm_out")
+        self.assertIn("CLOTH:", out["text"])
+        self.assertNotIn("OUTFIT STATE:", out["text"])
+
+    def test_the_chair_poses_offer_more_than_one_device(self):
+        """s16: every chair pose fell through to {any}, so `auto` could only pick a face device."""
+        import tropes
+        for pose in ("kneel_tall", "wariza", "knees_up_open", "kneel_tall_open"):
+            picked = tropes.auto(pose, budget=340)["picked"]
+            self.assertGreaterEqual(len(picked), 2, pose)
+
+
 if __name__ == "__main__":
     unittest.main()
