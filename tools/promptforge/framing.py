@@ -25,6 +25,8 @@ from PIL import Image
 
 KEY = (0x3C, 0xB8, 0x21)
 ROWS = 14  # how many rows count as "the edge"
+# the gate: antialiasing plus the curve of one wheel is allowed, half a castor is not
+ACCEPT = 0.07
 
 
 def _is_key(r: int, g: int, b: int) -> bool:
@@ -48,7 +50,7 @@ def edges(path: Path | str, rows: int = ROWS) -> dict:
                 if not _is_key(*px[x, y][:3]):
                     hit += 1
         out[name] = round(hit / max(1, total), 3)
-    out["clean"] = out["bottom"] == 0 and out["left"] == 0 and out["right"] == 0
+    out["clean"] = out["bottom"] <= ACCEPT and out["left"] <= ACCEPT and out["right"] <= ACCEPT
     return out
 
 

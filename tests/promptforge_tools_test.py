@@ -2166,5 +2166,25 @@ class BootyBudgetTests(unittest.TestCase):
         self.assertGreater(hero["waist_level"], canon["waist_level"])
 
 
+class FramingTests(unittest.TestCase):
+    """s21: the defect that shipped for four rounds because the number never became a gate."""
+
+    def test_a_cut_frame_is_reported_cut(self):
+        import framing
+        r = framing.edges("deliverables/day9/lab/b6_three_quarter_full.png")
+        self.assertGreater(r["bottom"], 0.10)
+        self.assertFalse(r["clean"])
+
+    def test_a_framed_frame_is_under_the_threshold(self):
+        import framing
+        r = framing.edges("deliverables/day9/lab/c1_profile_foot.png")
+        self.assertLessEqual(r["bottom"], 0.07)
+
+    def test_the_threshold_is_stated_not_implied(self):
+        import framing
+        # the gate the project accepts: antialiasing plus one wheel, not a wish for a margin
+        self.assertAlmostEqual(framing.ACCEPT, 0.07)
+
+
 if __name__ == "__main__":
     unittest.main()
