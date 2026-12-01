@@ -41,15 +41,15 @@ sys.path.insert(0, str(HERE))
 
 import posekit  # noqa: E402
 import stagekit
-import tropes  # noqa: E402
+import tags as taglayer
+import tropes  # noqa: E402  # noqa: E402
 
 ROOT = HERE.parents[1]
 CLOUD_MAX = 4000
 
-OPENING = ("One polished full-body illustration, finished manga colour page quality. Reference 1 is the "
-           "canon of her body, face, hair, lineart, cel shading and palette: copy that anatomy, that face "
-           "and that hand exactly.")
-FORMAT = "FORMAT: vertical portrait, 2:3, taller than wide, exactly 848x1264."
+OPENING = ("One polished full-body illustration, manga colour page quality. Reference 1 is the canon of "
+           "body, face, hair, lineart, shading and palette: copy that anatomy, face and hand exactly.")
+FORMAT = "FORMAT: vertical portrait, exactly 848x1264."
 LAYOUT = ("LAYOUT: she is on a black mesh-back office chair that is an island on a flat chroma-key green; "
           "the whole chair is inside the frame — mesh backrest, both armrests, the padded seat, the cylinder "
           "and the five-star base with all five castors fully visible; a band of plain green runs along the "
@@ -130,9 +130,9 @@ LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
     # light and specular first, because those are what render.py can measure on the result
     "juicy": ("LOOK: one hard warm key from the lower left, a cool violet rim from behind tracing her "
-              "shoulder, her hip and her calf; the skin saturated and flushed, warmth along the edge of "
-              "every shadow; sweat catching the key as small hard speculars on her collarbones, her chest "
-              "and her thigh; her lips glossy and wet; strong local contrast at the face and the chest."),
+              "shoulder, hip and calf; the skin saturated and flushed, warmth along every shadow edge; "
+              "sweat catching the key as hard speculars on her collarbones, chest and thigh; her lips "
+              "glossy and wet; strong local contrast at the face and the chest."),
     "juicy_wet": ("LOOK: one hard warm key from the lower left and a cool violet rim from behind, both "
                   "catching on her wet skin; speculars everywhere the light finds water — on her collarbones, "
                   "her chest, her shoulder, the front of her thigh — small and hard, not soft glow; the "
@@ -183,7 +183,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           camera: str | None = "below", mouth: str = "open_breath", arms: str = "on_thighs",
           weight: str = "one_hip_trembling", face_extra: str = "", scene: str | None = None,
           devices: list[str] | str | None = None, device_budget: int = 340,
-          device_risk: str = "low", body: str = "canon", **slots) -> dict:
+          device_risk: str = "low", body: str = "canon", tagline: bool = False,
+          rating: str = "none", tag_body: str | None = None, **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -236,8 +237,14 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
             body = body[len(prefix):]
         return f"{name}: {body}" if name != "OPENING" else body
 
+    # the booru layer goes right after FORMAT: it is the oldest, most-weighted part of the prompt,
+    # and the subject-count tag there is what keeps a second figure out of the frame
+    tag_line = (taglayer.line(pose=family, wardrobe=wardrobe, body=tag_body or body, rating=rating)
+                if tagline else "")
+
     def render(block: str) -> str:
-        parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
+        parts = [("OPENING", OPENING), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
+                 ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
                  ("LOOK", LOOK[look])] + ([("ECCHI", block)] if block else []) + [
                  ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND),
@@ -278,6 +285,12 @@ def main() -> int:
     ap.add_argument("--face-extra", default="")
     ap.add_argument("--body", default="canon", choices=sorted(BODY_VARIANTS),
                     help="canon keeps reference 1's masses; booty rebuilds the lower body")
+    ap.add_argument("--tags", action="store_true",
+                    help="add the booru tag line (subject count, framing, body, pose, rating)")
+    ap.add_argument("--tag-body", default=None, choices=sorted(taglayer.BODY),
+                    help="body slot of the tag line (default: same as --body, 'none' for composition only)")
+    ap.add_argument("--rating", default="none", choices=sorted(taglayer.RATING),
+                    help="the board rating the frame is declared at")
     ap.add_argument("--devices", default=None,
                     help="comma separated tropes, or 'auto' to fill the ECCHI block")
     ap.add_argument("--device-budget", type=int, default=340)
@@ -295,11 +308,14 @@ def main() -> int:
         print("scenes:  ", ", ".join(sorted(stagekit.SCENES)))
         print("devices: ", ", ".join(sorted(tropes.DEVICES)), "(or --devices auto)")
         print("body:    ", ", ".join(sorted(BODY_VARIANTS)))
+        print("rating:  ", ", ".join(sorted(taglayer.RATING)), "(with --tags)")
         return 0
 
     out = build(args.wardrobe, args.heat, args.look, args.pose, args.camera, args.mouth, args.arms,
                 args.weight, args.face_extra, scene=args.scene, devices=args.devices,
-                device_budget=args.device_budget, device_risk=args.device_risk, body=args.body)
+                device_budget=args.device_budget, device_risk=args.device_risk, body=args.body,
+                tagline=args.tags, rating=args.rating,
+                tag_body=args.tag_body or args.body)
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]
     print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}, "

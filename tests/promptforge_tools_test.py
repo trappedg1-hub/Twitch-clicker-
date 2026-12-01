@@ -1142,5 +1142,64 @@ class GenreWardrobeTests(unittest.TestCase):
             self.assertTrue(named, f"{name}: no proven class in OUTFIT")
 
 
+class TagLayerTests(unittest.TestCase):
+    """The booru layer. Its value to us is the vocabulary and the slot order; its cost against the
+    provider was measured in s13 (three fails on the cell that passed without it), so it is off by
+    default and every case below pins that default."""
+
+    def test_slot_order_is_subject_then_framing_then_body(self):
+        import tags
+        line = tags.line(pose="foot_on_seat", wardrobe="maid", body="booty")
+        self.assertTrue(line.startswith("TAGS: 1girl, solo, full body"))
+        self.assertLess(line.index("1girl"), line.index("wide hips"))
+        self.assertLess(line.index("wide hips"), line.index("maid"))
+
+    def test_no_tag_is_said_twice_because_a_duplicate_is_weight(self):
+        import tags
+        line = tags.line(pose="foot_on_seat", wardrobe="maid", body="booty")
+        chunks = line.removeprefix("TAGS: ").rstrip(".").split(", ")
+        self.assertEqual(len(chunks), len(set(chunks)))
+
+    def test_rating_is_absent_unless_asked(self):
+        import tags
+        self.assertNotIn("rating:", tags.line())
+        self.assertIn("rating: sensitive", tags.line(rating="sensitive"))
+
+    def test_composition_only_body_slot_keeps_the_frame_tags(self):
+        import tags
+        line = tags.line(body="none")
+        self.assertIn("full body", line)
+        self.assertNotIn("wide hips", line)
+
+    def test_every_wardrobe_names_a_proven_class(self):
+        import tags
+        self.assertIn("leotard", tags.line(wardrobe="bunny_ears"))
+        self.assertIn("maid", tags.line(wardrobe="maid"))
+        self.assertIn("china dress", tags.line(wardrobe="china"))
+
+    def test_tag_line_fits_the_cloud_gate_alongside_the_guards(self):
+        import tags
+        self.assertLess(len(tags.line(pose="kneel_tall", wardrobe="china")), 260)
+
+
+class BreachPlanTests(unittest.TestCase):
+    """`--plan` reads the ledger and ranks the levers. The failure it exists to stop is retrying a
+    cell that has never produced a frame."""
+
+    def test_plan_names_a_losing_pose_family(self):
+        import breach
+        rows = [
+            {"pose": "leg_over_armrest", "wardrobe": "ring", "verdict": "declined"},
+            {"pose": "leg_over_armrest", "wardrobe": "ring", "verdict": "blocked"},
+            {"pose": "kneel_tall", "wardrobe": "maid", "verdict": "ok"},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "attempts.jsonl"
+            path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+            stats = breach.ledger_stats(path)
+        self.assertEqual(stats["poses"]["kneel_tall"]["ok"], 1)
+        self.assertEqual(stats["poses"]["leg_over_armrest"]["ok"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

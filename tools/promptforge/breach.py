@@ -174,13 +174,18 @@ def candidates(text: str, min_appeal: int, min_heat: int, max_risk: int = 4) -> 
 LEDGER = ROOT / "deliverables" / "day8" / "explore" / "attempts.jsonl"
 
 
-def ledger_stats() -> dict:
-    """Survival by pose and by wardrobe, straight out of the refusal ledger."""
+def ledger_stats(path=None) -> dict:
+    """Survival by pose and by wardrobe, straight out of the refusal ledger.
+
+    `path` exists so the ranking can be tested against a fixture ledger instead of against the
+    project's own history — the thing worth testing is the ranking, not today's numbers.
+    """
     import json
     poses, wardrobes = {}, {}
-    if not LEDGER.exists():
+    ledger = path or LEDGER
+    if not ledger.exists():
         return {"poses": poses, "wardrobes": wardrobes, "n": 0}
-    for line in LEDGER.read_text(encoding="utf-8").splitlines():
+    for line in ledger.read_text(encoding="utf-8").splitlines():
         try:
             row = json.loads(line)
         except ValueError:
