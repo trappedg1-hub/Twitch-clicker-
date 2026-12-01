@@ -56,7 +56,7 @@ DETAIL_GATE = 9.8                    # s3 sits at 13.1; a soft chained edit drop
 HEAT_GATE = 60
 BUDGET_GATE = 4000
 
-# the six clauses that did the work in s3 — the same six GoldFrameTests pins
+# the clauses that did the work in s3 — the same ones GoldFrameTests pins
 GOLD_CLAUSES = (
     ("booty body", "the thighs widest under the pelvis"),
     ("pelvis tipped", "the pelvis tipped forward"),
@@ -67,6 +67,24 @@ GOLD_CLAUSES = (
     ("doll guard", "no doll face"),
     ("bare feet", "Zero shoes"),
 )
+
+# s21q: the pose line has families, and a standing frame cannot carry the kneeling clauses. Judging it
+# by them made every standing candidate "below s3" for a reason that had nothing to do with the frame.
+# Each family gets the clauses that actually show in its own geometry; the frame rows stay identical.
+FAMILIES: dict[str, tuple] = {
+    "s3": GOLD_CLAUSES,
+    "standing": (
+        ("booty body", "the thighs widest under the pelvis"),
+        ("pelvis tipped", "the pelvis tipped forward"),
+        ("rear three-quarter", "her hips pushed back and out so the two masses read apart"),
+        ("camera pulled back", "the camera pulled back so the whole chair sits inside the frame"),
+        ("green under the base", "a hand's width of green under the base"),
+        ("one chair", "no second chair in the frame"),
+        ("office siren skirt", "pencil skirt, not shorts"),
+        ("doll guard", "no doll face"),
+        ("bare feet", "Zero shoes"),
+    ),
+}
 
 
 def frame_rows(path: Path) -> list[dict]:
@@ -93,7 +111,7 @@ def frame_rows(path: Path) -> list[dict]:
     return rows
 
 
-def prompt_rows(path: Path) -> list[dict]:
+def prompt_rows(path: Path, family: str = "s3") -> list[dict]:
     text = path.read_text()
     score = heat.score(text)
     lines = text.split("\n")
@@ -109,8 +127,9 @@ def prompt_rows(path: Path) -> list[dict]:
          "ok": not wet_in_outfit and "see-through where it is wet" in ecchi,
          "rule": "the wet note lives in ECCHI only"},
     ]
-    missing = [name for name, clause in GOLD_CLAUSES if clause.lower() not in text.lower()]
-    rows.append({"axis": "six clauses", "value": f"{len(GOLD_CLAUSES) - len(missing)}/{len(GOLD_CLAUSES)}",
+    clauses = FAMILIES[family]
+    missing = [name for name, clause in clauses if clause.lower() not in text.lower()]
+    rows.append({"axis": f"clauses ({family})", "value": f"{len(clauses) - len(missing)}/{len(clauses)}",
                  "gate": "all", "ok": not missing,
                  "rule": "missing: " + (", ".join(missing) if missing else "none")})
     return rows
@@ -122,18 +141,18 @@ def gold_reference() -> dict:
     return {r["axis"]: r["value"] for r in rows}
 
 
-def compare(file: Path, prompt: Path | None) -> dict:
+def compare(file: Path, prompt: Path | None, family: str = "s3") -> dict:
     rows = frame_rows(file)
     if prompt:
-        rows += prompt_rows(prompt)
+        rows += prompt_rows(prompt, family)
     failed = [r for r in rows if not r["ok"]]
-    return {"file": str(file), "prompt": str(prompt) if prompt else None,
+    return {"file": str(file), "prompt": str(prompt) if prompt else None, "family": family,
             "rows": rows, "at_bar": not failed, "below": [r["axis"] for r in failed]}
 
 
 def report(result: dict) -> str:
     ref = gold_reference()
-    out = [f"{result['file']}"]
+    out = [f"{result['file']}  [family: {result.get('family', 's3')}]"]
     width = max(len(r["axis"]) for r in result["rows"])
     for r in result["rows"]:
         mark = "OK  " if r["ok"] else "BELOW"
@@ -155,6 +174,8 @@ def main() -> int:
     ap.add_argument("--self", action="store_true", help="score the gold frame against itself")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reference", action="store_true", help="print s3's own numbers and stop")
+    ap.add_argument("--family", choices=sorted(FAMILIES), default="s3",
+                    help="the pose family whose clauses the prompt is judged against")
     args = ap.parse_args()
 
     if args.reference:
@@ -171,7 +192,7 @@ def main() -> int:
     if not args.file:
         ap.error("--file is required unless --self or --reference")
 
-    result = compare(args.file, args.prompt)
+    result = compare(args.file, args.prompt, args.family)
     print(json.dumps(result, indent=2) if args.json else report(result))
     return 0 if result["at_bar"] else 1
 
