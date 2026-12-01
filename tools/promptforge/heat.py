@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""heat — how much of the frame is actually sexual, as opposed to merely pretty.
+
+`appeal.py` answers "would a viewer stop and look"; the review of round s6 answered it and then
+said the thing it could not measure: «фансервис выше за счёт позы, хентайности мало». A pose can
+present the body perfectly and still be a picture of a girl sitting on a chair. What was missing
+is heat — the body reacting: soaked cloth, sweat, a flush that reached her chest, a mouth that is
+open because she is out of breath, thighs pressed together, weight shifted, trembling.
+
+So this is a second score, on its own 0-100 scale, built only from the blocks that can carry heat
+(OUTFIT, POSE, HEAT, FACE) and only from markers that a picture can show:
+
+    wet        soaked, drenched, see-through, clinging, through the fabric
+    sweat      sweat, a bead at her temple, a sheen, glistening
+    flush      flushed, blush across her chest, heat in her cheeks
+    mouth      tongue, mouth open, lips parted, panting, audible breath
+    gaze       into the lens, half-lowered lids, through her lashes
+    body       arch, hips pushed, thighs pressed, a knee on each side, inner thigh
+    tension    trembling, shivering, knees weak, holding her breath
+
+    python3 tools/promptforge/heat.py --file deliverables/day8/prompts/t8_s6_d.txt
+    python3 tools/promptforge/heat.py --all
+
+Verdicts, calibrated on the rounds so far: <25 tame, <45 warm, <65 heated, >=65 hentai. Round s6
+was accepted by eye as "clean but not hentai" at 38-44; the target for the next round is 65+.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+PROMPTS = ROOT / "deliverables/day8/prompts"
+
+# only the blocks that can carry heat: STYLE and ANATOMY are craft, LAYOUT is the frame, and
+# COUNT CHECK is a guard against extra limbs — praising the craft was exactly how appeal.py lied
+HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE")
+
+AXES: dict[str, dict] = {
+    "wet": {"cap": 26, "markers": [
+        (r"soaked|drenched|sodden", 10, "soaked"),
+        (r"see-through|half-transparent|translucent", 10, "see-through"),
+        (r"through the (?:wet )?(?:fabric|cloth|lycra)|showing through", 8, "through the fabric"),
+        (r"cling(?:s|ing)?|sticks to her skin|plastered", 6, "clinging"),
+        (r"\bwet\b|\bwetted\b", 6, "wet"),
+        (r"damp|darker where", 4, "damp"),
+    ]},
+    "sweat": {"cap": 18, "markers": [
+        (r"sweat|sweating", 8, "sweat"),
+        (r"bead of (?:sweat|moisture)", 6, "a bead"),
+        (r"sheen|glisten(?:s|ing)?", 4, "a sheen"),
+        (r"running down (?:her|the)|trickle|drip(?:s|ping)?", 6, "running down"),
+        (r"at (?:her )?temple", 3, "at her temple"),
+    ]},
+    "flush": {"cap": 16, "markers": [
+        (r"blush across (?:her )?chest|chest flush(?:ed)?|flushed chest", 8, "chest flush"),
+        (r"flushed|flush\b|reddened", 6, "flushed"),
+        (r"heat in her (?:cheeks|face)", 4, "heat in the face"),
+        (r"ears? (?:are )?red|ear tips", 2, "red ears"),
+    ]},
+    "mouth": {"cap": 18, "markers": [
+        (r"tongue", 8, "tongue"),
+        (r"panting|out of breath|gasping", 6, "panting"),
+        (r"biting her lip|lip between her teeth", 5, "biting her lip"),
+        (r"mouth open|lips parted", 4, "mouth open"),
+        (r"breath (?:is )?(?:shallow|audible|ragged)", 4, "ragged breath"),
+    ]},
+    "gaze": {"cap": 12, "markers": [
+        (r"into the lens", 5, "into the lens"),
+        (r"half-lowered lids|half-lidded|heavy lids", 4, "half-lowered lids"),
+        (r"through her lashes", 4, "through her lashes"),
+        (r"looking up|chin up", 2, "looking up"),
+    ]},
+    "body": {"cap": 24, "markers": [
+        (r"thighs? (?:pressed|squeezed|held) together", 8, "thighs pressed"),
+        (r"arch(?:ed|ing)? back|back arch", 6, "an arch"),
+        (r"a knee on each side|knees drawn up and open|knees? up and apart", 6, "open knees"),
+        (r"inner thigh", 6, "inner thigh"),
+        (r"hips? (?:pushed|tipped|rolled|rocked)", 4, "hips pushed"),
+        (r"chest lifted|chest to the lens", 4, "chest to the lens"),
+        (r"navel|hip bone", 3, "the navel / hip bone"),
+    ]},
+    "tension": {"cap": 14, "markers": [
+        (r"trembl(?:e|ing|es)", 6, "trembling"),
+        (r"shiver(?:ing)?", 4, "shivering"),
+        (r"knees weak|legs weak|weak-kneed", 4, "weak knees"),
+        (r"holding her breath|caught breath", 3, "caught breath"),
+    ]},
+}
+
+MAX_TOTAL = sum(axis["cap"] for axis in AXES.values())
+
+
+def block(text: str, name: str) -> str:
+    m = re.search(rf"(?ms)^{re.escape(name)}:.*?(?=\n\n[A-Z][A-Z ]+:|$)", text)
+    return m.group(0) if m else ""
+
+
+def score(text: str) -> dict:
+    corpus = " ".join(block(text, name) for name in HEAT_BLOCKS).lower()
+    axes: dict[str, dict] = {}
+    total = 0
+    for name, axis in AXES.items():
+        points, hits = 0, []
+        for pattern, weight, label in axis["markers"]:
+            if re.search(pattern, corpus):
+                points += weight
+                hits.append(label)
+        points = min(points, axis["cap"])
+        total += points
+        axes[name] = {"points": points, "cap": axis["cap"], "hits": hits}
+    value = round(100 * total / MAX_TOTAL)
+    if value < 25:
+        verdict = "tame"
+    elif value < 45:
+        verdict = "warm"
+    elif value < 65:
+        verdict = "heated"
+    else:
+        verdict = "hentai"
+    missing = [name for name, a in axes.items() if a["points"] < a["cap"] * 0.4]
+    return {"heat": value, "verdict": verdict, "axes": axes, "thin": missing,
+            "points": total, "max": MAX_TOTAL}
+
+
+def fixes(result: dict) -> list[str]:
+    """The three axes with the most room left, each with the cheapest line that fills it."""
+    order = sorted(result["axes"].items(), key=lambda kv: kv[1]["cap"] - kv[1]["points"],
+                   reverse=True)
+    hints = {
+        "wet": "soak it: 'soaked through, the cloth see-through where it clings'",
+        "sweat": "a bead of sweat running from her collarbone, a sheen on her shoulders",
+        "flush": "carry the blush past the face: 'the flush has reached her chest'",
+        "mouth": "'her mouth open, her tongue at her teeth, her breath ragged'",
+        "gaze": "'her eyes come up into the lens through her lashes'",
+        "body": "'thighs pressed together', 'her back arched', 'a knee on each side'",
+        "tension": "'her thighs trembling', 'her knees weak'",
+    }
+    return [hints[name] for name, _ in order[:3]]
+
+
+def report_one(path: Path) -> dict:
+    result = score(path.read_text(encoding="utf-8"))
+    result["file"] = path.name
+    return result
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="heat — how sexual the frame is, before it is drawn")
+    ap.add_argument("--file", help="one prompt")
+    ap.add_argument("--all", action="store_true", help="every prompt in deliverables/day8/prompts")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    if args.file:
+        rows = [report_one(Path(args.file))]
+    elif args.all:
+        rows = [report_one(p) for p in sorted(PROMPTS.glob("t8_*.txt")) if "_sheet" not in p.name]
+    else:
+        ap.error("give --file or --all")
+
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=1))
+        return 0
+    for row in rows:
+        print(f"{row['file']:28s} heat {row['heat']:3d}/100  {row['verdict']:8s} "
+              f"thin: {', '.join(row['thin']) or '-'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

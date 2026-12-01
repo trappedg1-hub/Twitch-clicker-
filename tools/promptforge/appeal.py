@@ -53,7 +53,8 @@ SIGNALS = {
              (r"sheen|glazed", 3, "the sheen")],
     "presentation": [(r"turned toward the lens|toward the lens", 6, "the body turned to the lens"),
                      (r"chest lifts? toward the lens|lifted toward the lens", 5, "the chest to the lens"),
-                     (r"knees? apart|legs apart", 3, "open knees")],
+                     # "thighs apart" is the same picture as "knees apart" and was scored as nothing
+                     (r"knees? (?:drawn up and )?apart|legs apart|thighs apart", 3, "open knees")],
     "pose": [(r"weight on her (right|left) hip|hip pushed up", 5, "weight on one hip"),
              (r"arch|leaning back", 4, "the curve of the back"),
              (r"ribcage turned|turned toward the lens", 4, "the twist toward the lens"),
@@ -113,12 +114,12 @@ def score(text: str) -> dict:
     tension = pose_theory.score(text)
     total += level["level"] * 4
     total += round(tension["tension"] / 12)
-    penalties = 0
+    applied = []
     for pattern, value, why in PENALTIES:
         import re
         if re.search(pattern, low):
-            penalties += value
-    total -= penalties
+            applied.append((why, value))
+    total -= sum(value for _why, value in applied)
     value = max(0, min(CAP, round(100 * total / MAX_TOTAL)))
     verdict = ("portrait" if value < 35 else "fan service" if value < 55 else
                "charged" if value < 75 else "hot")
@@ -130,7 +131,9 @@ def score(text: str) -> dict:
         "axes": rows,
         "intensity": level["level"],
         "tension": tension["tension"],
-        "penalties": [(why, value) for pattern, value, why in PENALTIES],
+        # only the penalties that actually matched: the report used to list both of them on every
+        # prompt, which read as if 26 points had been taken off a frame that never said either thing
+        "penalties": applied,
         "fixes": [FIXES[a] for a, _r in weakest],
     }
 

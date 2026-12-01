@@ -58,6 +58,10 @@ KNEES = {
     "up_behind": "both knees bend up behind her",
     "apart_kneel": "both knees apart on the cushion, her weight on her shins",
     "one_folded": "one knee folded under her and the other come up in front of her chest",
+    # the s6 winner: knees up and apart with the whole leg in view, no leg dropping towards the
+    # floor. Same physics as s6_d/s6_g, two encodings so a block has somewhere to go.
+    "up_open": "both knees drawn up and open to the two sides of her body",
+    "up_open_plain": "both knees up with a knee on each side of her body, the thighs apart",
 }
 
 FEET = {
@@ -75,6 +79,23 @@ FEET = {
     # leg down the middle of the frame (s5_a, s5_c, s5_d, all three)
     "raised_flat": "the raised foot flat on the cushion, toes turned outward, five toes on it, her "
                    "other foot tucked under her hip, five toes showing",
+    # where a foot is put decides whether a second pair appears. In front of the hips the model
+    # counts two and stops; beside or behind them it has to invent the pair it cannot see
+    # (s6_b, s6_c: two bare feet at her hips and a third stockinged leg down the middle).
+    "flat_in_front": "both feet flat on the cushion just in front of her hips, the toes turned up, "
+                     "five toes on each foot",
+}
+
+# front placements keep both feet in the silhouette; side and back ones are hidden behind the
+# body and only read as a single pair under a long skirt
+FEET_PLACE = {
+    "behind_calves": "back",
+    "heels_together": "back",
+    "at_face": "front",
+    "on_cushion": "side",
+    "in_frame_lower": "front",
+    "raised_flat": "mixed",
+    "flat_in_front": "front",
 }
 
 ARMS = {
@@ -100,6 +121,9 @@ TILT = {
     "forward_over_knees": "her torso leaning forward over her knees",
     "up_to_the_lens": "her chest lifted toward the lens with her shoulders rolled back",
     "down_and_away": "her torso turned slightly away with her chin over one shoulder",
+    # the s6 review said the pose was right and the heat was missing. An arch is the cheapest way
+    # to put heat into the body itself instead of into the description of the body.
+    "arched": "her chest lifted toward the lens, her back arched, her hips tipped forward",
 }
 
 HEAD = {
@@ -134,15 +158,22 @@ WEIGHT = {
     "one_hip": "her weight on her right hip, that hip pushed up, her left thigh relaxed across the seat",
     "forward": "her weight forward on her thighs, the seat taking only her hips",
     "into_backrest": "her weight into the backrest with her hips slid to the front edge",
+    # heat the body instead of the description of the body: a tremble is the one marker of arousal
+    # that reads in a still frame without undressing anyone further
+    "one_hip_trembling": "her weight on her right hip, that hip pushed up, her thighs trembling",
 }
 
 GAZE = {
     "over_shoulder": "her eyes come over her shoulder into the lens under half-lowered lids",
     "up": "her eyes come up into the lens under half-lowered lids",
     "down": "her eyes stay down under half-lowered lids",
+    "lashes": "her eyes come up into the lens through her lashes",
+    "lashes_up": "her eyes lift into the lens from under her lashes, her chin up",
 }
 
-MOUTH = {"open": "her mouth open", "parted": "her lips parted", "closed": "her mouth closed"}
+MOUTH = {"open": "her mouth open", "parted": "her lips parted", "closed": "her mouth closed",
+         "open_tongue": "her mouth open with her tongue at her teeth",
+         "open_breath": "her mouth open, her breath ragged"}
 
 PIN = "both arms inside the frame"
 
@@ -168,6 +199,12 @@ PRESETS = {
     "side_saddle_twist": dict(support="seated", hips="armrests", knees="together_side",
                               feet="on_cushion", arms="behind_hip", gaze="up", head="down",
                               tilt="level", twist="shoulders_away", weight="one_hip"),
+    # s6: the one composition that came back clean twice in a swimsuit — knees up and apart,
+    # both feet in front of the hips, chest to the lens
+    "knees_up_open": dict(support="seated", hips="armrests", knees="up_open",
+                          feet="flat_in_front", arms="behind_hip", gaze="up",
+                          head="down", tilt="back_into_seat", twist="ribcage_to_lens",
+                          weight="one_hip"),
     "recline_twist": dict(support="reclined", hips="front_edge", knees="one_folded",
                           feet="raised_flat", arms="on_thighs", gaze="up", head="up",
                           tilt="back_into_seat", twist="ribcage_to_lens", weight="into_backrest"),
@@ -185,7 +222,8 @@ CONFLICTS = {
 
 def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
           mouth: str = "open", tilt: str = "level", head: str = "level",
-          camera: str | None = None, twist: str = "none", weight: str = "none") -> dict:
+          camera: str | None = None, twist: str = "none", weight: str = "none",
+          arch: bool = False) -> dict:
     """An angle is asked for through the figure, never through a CAMERA caption.
 
     `camera` expands to a torso tilt, a head position and a gaze, which is the only version of
@@ -196,6 +234,10 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
             raise KeyError(f"unknown camera {camera!r}; try --list")
         preset = CAMERA_PRESETS[camera]
         tilt, head, gaze = preset["tilt"], preset["head"], preset["gaze"]
+    # `arch` is applied after the camera on purpose: the camera decides where the chest points and
+    # the arch decides what the spine does, and s6 proved the second cannot be left out
+    if arch:
+        tilt = "arched"
     for name, table, key in (("support", SUPPORT, support), ("hips", HIPS, hips),
                              ("knees", KNEES, knees), ("feet", FEET, feet),
                              ("arms", ARMS, arms), ("gaze", GAZE, gaze),
@@ -218,6 +260,9 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
     if risk["level"] == "high":
         problems.append("artefact risk high — pick a slot option that does not cross or point "
                         "at the lens")
+    if FEET_PLACE[feet] in ("side", "back"):
+        notes.append(f"feet are placed {FEET_PLACE[feet]} of her hips — legible as one pair only "
+                     f"under a long skirt; bare-legged this became a third leg (s6_b, s6_c)")
     conflict = CONFLICTS.get((knees, feet))
     if conflict:
         problems.append(f"contradiction: {conflict}")

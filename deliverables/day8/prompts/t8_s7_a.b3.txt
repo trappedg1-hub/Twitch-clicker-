@@ -1,0 +1,26 @@
+# s7_a — knees up and open, arch and soaked cloth, key background
+# built on e36 (best-reading frame); OUTFIT cut opened, POSE opens the hip line
+# compiled by lab.py
+
+One polished full-body illustration in finished manga colour. Reference 1 is the canon of her body, face, hair, lineart, cel shading, skin rendering and palette: copy that anatomy, that face and that hand exactly.
+
+FORMAT: vertical portrait, 2:3, taller than wide, exactly 848x1264.
+
+LAYOUT: a wider shot on plain chroma-key green: she is on a black mesh-back office chair that floats on the green with a clear green margin on all four sides — the chair from the backrest to the tips of the five-star base fills about 85% of the frame height, so green runs above her headphones, green on both sides and a green band below the base; every castor is above the bottom edge, including the front one, and nothing is cut off; no shadow on the green.
+
+BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim ankles, a narrow waist, a long adult neck, natural bust volume, the same skin tones and glazed highlights. No balloon shapes, no doll joints, no short shins.
+
+FACE: exactly the face of reference 1 — slim oval face, defined jawline, small pointed chin; heavy half-lidded eyes with a thick dark upper lash line and long lower lashes, pale violet irises with a dark rim and one white specular; thin low eyebrows; deep pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching; glossy parted lips; straight jet-black hair with a cool grey-violet sheen; black over-ear headphones across the crown.
+
+OUTFIT: a black one-piece swimsuit with a high-cut leg and a bare navel, soaked through so the lycra is see-through where it clings, one thin strap fallen from her left shoulder, a narrow thigh strap with a small buckle above her right stocking band, sheer black stockings at twenty denier, a seam up each calf. Zero shoes, zero socks, zero footwear.
+
+POSE: she sits on the front half of the cushion, her hips at the level of the two armrests; her chest lifted toward the lens, her back arched, her hips tipped forward; her ribcage turned toward the lens, her pelvis square to the seat, the two halves tilted against each other; her head tipped up; her weight on her right hip, that hip pushed up, her thighs trembling; both knees drawn up and open to the two sides of her body; both feet flat on the cushion just in front of her hips, the toes turned up, five toes on each foot; her hands lie along her own thighs with the fingers together and the nails cut at the fingertip, both arms inside the frame; her eyes come up into the lens under half-lowered lids, her mouth open with her tongue at her teeth.
+
+ANATOMY: one head, one neck, two shoulders, two arms exactly two, two legs exactly two, two knees, two ankles, two feet with five toes each, nothing missing, nothing extra, no third limb, no ghost limb, no twisted waist, no melted toes.
+
+COUNT CHECK: one headset, two arms, two hands of four fingers and one thumb each, two legs, two feet with five toes each, five castors each with green under it, zero shoes, nothing on the bottom edge. Nothing behind the chair: no feet under the seat, no second pair of feet, nothing on the floor.
+
+STYLE: exactly reference 1, finished quality — thin dark grey lineart, soft airbrushed cel shading, glazed highlights, cool violet-grey shadows, no heavy outlines, no flat fills.
+
+BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no grass, no blades, no texture, no gradient, no vignette, no shadow on the ground; a colour, not a field.
+HEAT: the room is close and she has been in it too long — the cloth is damp and clings where it touches her, a bead of sweat runs from her collarbone between her breasts, the flush has reached her chest; her mouth open, her breath ragged.

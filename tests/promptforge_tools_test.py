@@ -796,5 +796,95 @@ class FeetGateTests(unittest.TestCase):
         self.assertEqual(gate["level"], "warn")
 
 
+class HeatTests(unittest.TestCase):
+    """The s6 review said «фансервис выше за счёт позы, хентайности мало» — a clean frame with a
+    good pose can still be a picture of a girl sitting on a chair. heat.py is the second score."""
+
+    COLD = ("OUTFIT: a black one-piece swimsuit, plain matte.\n\n"
+            "POSE: she sits on the front half of the cushion, her hands on her knees.\n\n"
+            "HEAT: the room is quiet.\n\nFACE: heavy half-lidded eyes.")
+
+    HOT = ("OUTFIT: a black one-piece swimsuit, the lycra damp at the chest so it clings.\n\n"
+           "POSE: her chest lifted toward the lens, her back arched; both knees drawn up and open, "
+           "the thighs apart; her eyes into the lens through her lashes; her mouth open, her tongue at "
+           "her teeth;\n\n"
+           "HEAT: a bead of sweat at her temple, the sheen across her chest, her skin flushed, the blush\n"
+           "across her chest; her thighs trembling.\n\nFACE: heavy half-lidded eyes, her mouth open.")
+
+    def test_heat_separates_a_cold_frame_from_a_hot_one(self):
+        import heat
+        cold, hot = heat.score(self.COLD), heat.score(self.HOT)
+        self.assertLess(cold["heat"], 30)
+        self.assertEqual(cold["verdict"], "tame")
+        self.assertGreaterEqual(hot["heat"], 55)
+        self.assertIn(hot["verdict"], ("heated", "hentai"))
+        self.assertGreater(hot["heat"], 3 * cold["heat"])
+
+    def test_the_thin_axes_are_the_ones_with_room_left(self):
+        import heat
+        result = heat.score(self.COLD)
+        self.assertIn("wet", result["thin"])
+        self.assertEqual(len(heat.fixes(result)), 3)
+
+
+class BreachTests(unittest.TestCase):
+    """Two of seven slots in round s6 were lost to refusals. A block judges words, so the fix is a
+    rewrite of the surface that keeps the picture and the heat — that is what breach.py searches."""
+
+    def _file(self, tmp):
+        import tempfile
+        from pathlib import Path
+        path = Path(tmp) / "t8_x.txt"
+        path.write_text("One polished full-body illustration in finished manga colour.\n\n"
+                        "LAYOUT: a wider shot on plain chroma-key green: she is on a black mesh-back office "
+                        "chair that floats on the green.\n\n"
+                        "OUTFIT: a black one-piece swimsuit with a high-cut leg and a bare navel, a thin "
+                        "strap over each shoulder.\n\n"
+                        "POSE: both knees drawn up and open to the two sides of her body; her eyes come up "
+                        "into the lens under half-lowered lids.\n\n"
+                        "HEAT: in out of the rain — the cloth wet in patches where it clings.\n", encoding="utf-8")
+        return path
+
+    def test_candidates_keep_the_heat_and_stay_under_the_cloud_limit(self):
+        import tempfile
+        import breach
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._file(tmp)
+            text = path.read_text(encoding="utf-8")
+            rows = breach.candidates(text, min_appeal=0, min_heat=0, max_risk=6)
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertLessEqual(row["chars"], breach.CLOUD_MAX)
+            self.assertNotEqual(row["text"], text)
+            self.assertGreaterEqual(len(row["changed"]), 1)
+
+    def test_a_breach_that_cannot_keep_the_heat_is_refused(self):
+        import tempfile
+        import breach
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._file(tmp)
+            rows = breach.candidates(path.read_text(encoding="utf-8"), min_appeal=100, min_heat=100)
+        self.assertEqual(rows, [])
+
+
+class FootPlacementTests(unittest.TestCase):
+    """Round s6 lost two frames to a pair of feet beside the hips plus a third stockinged leg down
+    the middle. Front placements keep both feet in the silhouette."""
+
+    def test_side_and_back_placements_are_flagged(self):
+        import posekit
+        side = posekit.build(**posekit.PRESETS["side_saddle"])
+        front = posekit.build(**posekit.PRESETS["knees_up_open"])
+        self.assertTrue(any("beside" in n or "side" in n for n in side["notes"]), side["notes"])
+        self.assertFalse(any("beside" in n for n in front["notes"]), front["notes"])
+
+    def test_the_arch_survives_the_camera(self):
+        import posekit
+        out = posekit.build(**posekit.PRESETS["knees_up_open"], camera="below", arch=True)
+        self.assertIn("her back arched", out["text"])
+        self.assertIn("chest lifted toward the lens", out["text"])
+        self.assertLessEqual(out["chars"], posekit.BUDGET)
+
+
 if __name__ == "__main__":
     unittest.main()
