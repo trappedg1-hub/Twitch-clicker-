@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-two rounds (s0…s21), 231 logged attempts, 123 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 232 logged attempts, 123 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -349,4 +349,16 @@ open pelvis aimed at the lens, not the foot. That is the first wall in this proj
 Third undress state shipped as text: `office_siren_cape` — the blouse off both arms and hanging from the
 collar like a cape, the skirt pushed down onto the hips, the mesh rolled to one shin and gone from the
 other leg. Prompts `os3_a…os3_d`, heat 56–66, all with the STYLE block inside the budget.
+
+### The cape does not survive the renderer
+
+Two experiments with one wardrobe and two poses settled it: "the blouse off both arms, hanging from the
+collar like a cape" is drawn as an ordinary open blouse, and the pose is lost with it (astride an armrest
+came back as a square seated pose, feet cut off, framing 0.331 BOTTOM CUT). What the renderer *does*
+follow is s1's shape — blouse off one side, hanging from the other sleeve. So the escalation for s2 moved
+down the body instead: `office_siren_off2`, mesh on the left leg only and rolled to the shin, the right
+leg bare hip to foot.
+
+Also measured: **a failed generation spends the turn's image slots, and an all-models refusal spends
+two.** Plan one option-pair per turn, not three.
 

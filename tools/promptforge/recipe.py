@@ -284,6 +284,19 @@ WARDROBE = {
     # s21o, cell s2: the third state of the same garment. Both arms are out of the blouse, so it can only
     # hang from the collar — an open cape down her front, which is *more* undress than the strip state and
     # still a garment on the body, and the mesh is off one leg altogether. Positions again, not verbs.
+    # s21o, cell s2b: the *cape* idea did not survive the renderer — "off both arms, hanging from the
+    # collar" was drawn as an ordinary open blouse, and the frame lost the pose with it. So the undress
+    # goes one step further inside the shape the renderer already obeys (s1's `_off`: blouse off one
+    # side, hanging from the other sleeve) and the escalation moves to the legs: the mesh is gone from
+    # one leg entirely, and the other is rolled to the shin.
+    "office_siren_off2": (
+        "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+        "her left forearm, so her right shoulder, collarbone and the top curve of her right breast are "
+        "bare and the silk is twisted at the elbow; the black pencil skirt unzipped and pushed down onto "
+        "her hips, its waistband low on her hip bones, its hem at the top of her thighs; thin-rimmed "
+        "glasses; black fishnet on her left leg only, rolled to the shin, her right leg bare from hip to "
+        "foot, both feet and both ankles clear of the mesh. Zero shoes, zero socks, zero boots, zero "
+        "footwear."),
     "office_siren_cape": (
         "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like an open "
         "cape, its halves falling either side of her waist, the silk damp where it lies across it, nothing "
@@ -671,7 +684,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         # sentence the renderer has to invent a swimsuit to obey.
         if wardrobe in ("office_siren_mini", "office_siren_sheer", "office_siren_fishnet",
                         "office_siren_barefoot", "office_siren_strip", "office_siren_off",
-                        "office_siren_cape"):
+                        "office_siren_cape", "office_siren_off2"):
             return block.replace("the leg of the suit", "the hem of the skirt")
         return block
 

@@ -192,6 +192,14 @@ OUTFITS = {
                      "fishnet stockings ending above the ankle so both feet are bare and clear of the mesh, the "
                      "diamond mesh the only thing over her legs. Zero shoes, zero socks, zero boots, zero "
                      "footwear."),
+    "office_siren_off2": (
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve "
+                     "from her left forearm, so her right shoulder, collarbone and the top curve of her right "
+                     "breast are bare and the silk is twisted at the elbow; the black pencil skirt unzipped and "
+                     "pushed down onto her hips, its waistband low on her hip bones, its hem at the top of her "
+                     "thighs; thin-rimmed glasses; black fishnet on her left leg only, rolled to the shin, her "
+                     "right leg bare from hip to foot, both feet and both ankles clear of the mesh. Zero shoes, "
+                     "zero socks, zero boots, zero footwear."),
     "office_siren_cape": (
                      "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like "
                      "an open cape, its halves falling either side of her waist, the silk damp where it lies "
