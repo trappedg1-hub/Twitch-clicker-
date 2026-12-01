@@ -10,6 +10,7 @@ matters and stops at the first blocking one:
     cloud      the hard guards (triangle, armrest, removal, soles+underwear, sizing)
     anatomy    every hand and foot pinned in the pose (e16's dangling foot)
     pose theory  the pose has a line of action and a counter-tilt, not just joints
+    feet       each foot is placed by name and nothing is left behind the chair
     mix        costume craft and skin are both up, or the prompt says why not
     corpus     block shares within the accepted shape (no second subject inside a paragraph)
     ceiling    the wardrobe state is not shut for today
@@ -39,6 +40,7 @@ import intensity  # noqa: E402
 import lexicon  # noqa: E402
 import lint  # noqa: E402
 import pose_theory  # noqa: E402
+import re  # noqa: E402
 
 ROOT = HERE.parents[1]
 
@@ -80,6 +82,26 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
         pose_level = "ok"
         pose_notes = [f"tension {pt['tension']}/100 ({pt['verdict']})"]
     steps.append({"gate": "pose theory", "level": pose_level, "notes": pose_notes})
+
+    # feet left unplaced are the ones the model duplicates: two extra feet behind the chair appeared
+    # in three frames of the s5 round, all of them with "both feet on the cushion" and no guard line
+    pose_text = _block(text, "POSE")
+    foot_mentions = len(re.findall(r"\bf(?:oo|ee)t\b", pose_text, re.I))
+    guard = bool(re.search(r"no feet behind|nothing behind the chair|nothing under the seat|"
+                           r"no second pair", text, re.I))
+    if foot_mentions < 2 or not guard:
+        missing = []
+        if foot_mentions < 2:
+            missing.append(f"the pose names feet {foot_mentions} time(s)")
+        if not guard:
+            missing.append("no guard line")
+        steps.append({"gate": "feet", "level": "warn",
+                      "notes": missing + ["put each foot where it is — 'her left foot here, her "
+                                          "right foot there' — and add 'nothing behind the chair: "
+                                          "no feet under the seat, no second pair'"]})
+    else:
+        steps.append({"gate": "feet", "level": "ok",
+                      "notes": [f"{foot_mentions} foot placements, guard line present"]})
 
     steps.append({"gate": "anatomy",
                   "level": "ok" if an.get("ok") else "block",

@@ -30,6 +30,7 @@ sys.path.insert(0, str(HERE))
 
 import artifacts  # noqa: E402
 import intensity  # noqa: E402
+import keyplate
 import lexicon  # noqa: E402
 import qc  # noqa: E402
 import readability  # noqa: E402
@@ -63,8 +64,9 @@ def rendered() -> dict[str, str]:
 
 
 def grade(label: str, frame: str) -> dict:
-    prompt_path = PROMPTS / f"{label}.txt"
-    text = prompt_path.read_text(encoding="utf-8") if prompt_path.exists() else ""
+    # the ledger labels frames s6_a while the prompt file is t8_s6_a.txt — try both, in that order
+    prompt_path = next((p for p in (PROMPTS / f"{label}.txt", PROMPTS / f"t8_{label}.txt") if p.exists()), None)
+    text = prompt_path.read_text(encoding="utf-8") if prompt_path else ""
     image = (ROOT / frame) if not Path(frame).is_absolute() else Path(frame)
 
     checks: dict[str, dict] = {}
@@ -83,12 +85,16 @@ def grade(label: str, frame: str) -> dict:
         sq = squint.measure(image, px=120)
         sq_ok = (sq["contrast"] >= squint.DEFAULT_FLOOR["contrast"]
                  and sq["edge"] >= squint.DEFAULT_FLOOR["edge"])
+        kp = keyplate.measure(image)
+        checks["key"] = {"ok": kp["ready"], "detail": f"green sd {kp['green_sd']}",
+                         "notes": kp["problems"]}
         checks["plate"] = {"ok": plates_ok and sq_ok,
                            "detail": f"detail {r.get('plate_detail')} band {r.get('band_contrast')} "
                                      f"squint edge {sq['edge']}",
                            "notes": [] if plates_ok and sq_ok else ["fails the plate or the squint"]}
     else:
         checks["frame"] = {"ok": False, "detail": "missing file", "notes": [str(image)]}
+        checks["key"] = {"ok": False, "detail": "missing file", "notes": []}
         checks["plate"] = {"ok": False, "detail": "missing file", "notes": []}
 
     if text:
@@ -115,7 +121,7 @@ def grade(label: str, frame: str) -> dict:
         if name == "level":
             continue
         if not c["ok"]:
-            if name in ("frame", "canon"):
+            if name in ("frame", "canon", "key"):
                 fails += 1
             else:
                 warns += 1

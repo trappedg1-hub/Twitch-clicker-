@@ -742,5 +742,59 @@ class CameraPresetTests(unittest.TestCase):
         self.assertNotEqual(above, level)
 
 
+class KeyplateTests(unittest.TestCase):
+    """The background is a key, not a field. Grass reads as flat green to the eye and as noise to
+    the edge strip, which is the only difference the tool needs to see."""
+
+    def _measure(self, fill):
+        import random
+        from PIL import Image
+        im = Image.new("RGB", (200, 300))
+        px = im.load()
+        random.seed(7)
+        for x in range(200):
+            for y in range(300):
+                px[x, y] = fill(x, y, random)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "frame.png"
+            im.save(path)
+            import keyplate
+            return keyplate.measure(path)
+
+    def test_a_flat_key_is_ready(self):
+        row = self._measure(lambda x, y, r: (60, 184, 33))
+        self.assertTrue(row["ready"], row["problems"])
+        self.assertLess(row["green_sd"], 1)
+
+    def test_grass_is_not_a_key(self):
+        row = self._measure(lambda x, y, r: (90, 170 + r.randint(-60, 60), 50))
+        self.assertFalse(row["ready"], row)
+        self.assertGreater(row["green_sd"], 10)
+
+
+class FeetGateTests(unittest.TestCase):
+    """'her left foot / her right foot' is two placements. The gate used to count the word 'feet'
+    only, so a prompt that named both feet warned that it named none."""
+
+    def test_two_feet_named_separately_count_as_two(self):
+        import preflight
+        text = ("OUTFIT: a black swimsuit, plain matte.\n\n"
+                "POSE: her left foot flat on the cushion, her right foot beside it, the toes turned "
+                "up; her chest lifted toward the lens; her ribcage turned toward the lens while her "
+                "pelvis stays square to the seat; her eyes into the lens. Nothing behind the chair: "
+                "no feet under the seat, no second pair.")
+        gate = next(s for s in preflight.run(text)["steps"] if s["gate"] == "feet")
+        self.assertEqual(gate["level"], "ok", gate["notes"])
+        self.assertTrue(any("guard line present" in n for n in gate["notes"]), gate["notes"])
+        self.assertGreaterEqual(int("".join(gate["notes"]).split()[0]), 2)
+
+    def test_the_guard_line_is_what_stops_extra_feet(self):
+        import preflight
+        text = ("OUTFIT: a black swimsuit, plain matte.\n\n"
+                "POSE: both feet rest on the cushion beside her hips, five on each foot.")
+        gate = next(s for s in preflight.run(text)["steps"] if s["gate"] == "feet")
+        self.assertEqual(gate["level"], "warn")
+
+
 if __name__ == "__main__":
     unittest.main()
