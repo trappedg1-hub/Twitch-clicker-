@@ -115,7 +115,7 @@ FIXES = {
 
 def pose_block(text: str) -> str:
     """The POSE block, or the whole text when there is no block (a bare pose line)."""
-    m = re.search(r"(?ms)^POSE:\s*(.*?)(?=\n\n[A-Z][A-Z ]+:|$)", text)
+    m = re.search(r"(?ms)^POSE:\s*(.*?)(?=\n\n[A-Z][A-Z ]+:|\Z)", text)
     return (m.group(1) if m else text).strip()
 
 

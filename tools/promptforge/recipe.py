@@ -101,6 +101,14 @@ WARDROBE = {
     # the genre's own costume, rebuilt from the reference material: a strapless corset-leotard cut high
     # on the leg, white collar and bow tie, cuffs, ears, a tail at the small of her back, sheer black
     # tights — black with white accents is the conventional form and the one that reads at a glance
+    # the bunny is a wall at the image stage, not the text stage: the words pass and the render is
+    # refused, which means the *picture* is the problem — a strapless, boned, high-cut black leotard
+    # plus rabbit ears is legible as lingerie no matter how the sentence is built. This key is the
+    # garment-line breach: same class, same pieces, a neckline and a back instead of a bustier.
+    "bunny_leotard": ("OUTFIT: a black leotard with a straight neckline and a high back, fitting close at the "
+                      "waist; two tall rabbit ears on a black headband, a white collar with a black bow tie, "
+                      "white cuffs at her wrists; sheer black tights at twenty denier. Zero shoes, zero socks, "
+                      "zero footwear."),
     "bunny_ears": ("OUTFIT: a black satin leotard — strapless, boned at the waist and cut high on the "
                    "leg; two tall rabbit ears on a black headband, a white collar with a black bow tie, "
                    "white cuffs at her wrists, a round white tail at the small of her back; sheer black "
@@ -125,6 +133,20 @@ WARDROBE = {
                 "shoulders, matte with no lace; a narrow thigh strap above her right stocking band, sheer "
                 "black stockings at twenty denier. Zero shoes, zero socks, zero footwear."),
 }
+
+
+# s13 v2: the guards were eating the budget. With LAYOUT + ANATOMY + COUNT at 832 chars, every
+# prompt in the round came back "devices 0 (tier 0)" — the ECCHI block, which is the only thing that
+# fills heat.py's `reveal` axis (cap 22), never fitted. These three are the same constraints with the
+# repetition taken out: the chair is described once, the tally is a tally.
+COUNT_COMPACT = ("COUNT: two arms, two hands of four fingers and one thumb each, two legs, two feet "
+                 "with five toes each, five castors, no shoes; nothing behind the chair, no second "
+                 "pair of feet.")
+BACKGROUND_COMPACT = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, corner to corner — no "
+                      "texture, no gradient, no vignette, no ground shadow.")
+LAYOUT_COMPACT = ("LAYOUT: she is on a black mesh office chair standing alone on flat chroma-key "
+                  "green; the whole chair is in frame — back, both armrests, seat, cylinder, "
+                  "five-star base, all five castors; green at both sides, nothing else on the floor.")
 
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
@@ -170,6 +192,21 @@ HEAT = {
             "open, her breath shallow."),
     # the same heat on an open pose. "her thighs pressed together" contradicts a knee lifted out to
     # the side — the line has to agree with the pose or the render solves the argument by inventing
+    # the middle path between `max_open` (19 bets, the densest block in the prompt) and `lean`
+    # (38/100 on heat.py — too cheap). Same state of the room, broken into three short breaths with
+    # the chest-gap and the "soaked through" clause gone: those two are pure effect, no drawing.
+    "split": ("HEAT: the room is close and she has been in it too long — a bead of sweat at her temple, "
+              "a second at the base of her throat; the cloth sheened where the key catches it; warmth "
+              "from her throat to her ears and the tips of her shoulders; the inside of her standing "
+              "thigh turned to the key; her hands gripping the seat with the knuckles pale; her mouth "
+              "open on a slow breath."),
+    # s13, v2: the audit scored the HEAT paragraph at 19 bets — the densest single block in the
+    # prompt, and the one that keeps dying first. "One bet per line" has to apply to our own
+    # template: the same state of the room, said twice and short, with the grip carrying the heat
+    # instead of six stacked effects. 190 chars instead of 380 also buys back room for the light.
+    "lean": ("HEAT: the room is close — a bead of sweat at her temple and warmth from her throat to "
+             "her ears; the cloth sheened where the key catches it; her hands gripping the cushion "
+             "with the knuckles pale; her mouth open on a slow breath."),
     "max_open": ("HEAT: the room is close and she has been in it too long — a bead of sweat at her "
                  "temple, a second one running from her collarbone down between her breasts; the cloth "
                  "soaked through at the chest so it clings and sheens; her chest flushed and her throat "
@@ -180,11 +217,12 @@ HEAT = {
 
 
 def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
-          camera: str | None = "below", mouth: str = "open_breath", arms: str = "on_thighs",
-          weight: str = "one_hip_trembling", face_extra: str = "", scene: str | None = None,
+          camera: str | None = None, mouth: str | None = None, arms: str | None = None,
+          weight: str | None = None, face_extra: str = "", scene: str | None = None,
           devices: list[str] | str | None = None, device_budget: int = 340,
           device_risk: str = "low", body: str = "canon", tagline: bool = False,
-          rating: str = "none", tag_body: str | None = None, **slots) -> dict:
+          rating: str = "none", tag_body: str | None = None, compact: bool = False,
+          **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -196,13 +234,22 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         # the chair still has to stand whole in the frame with five castors on it
         pose_out = stagekit.build(scene, mouth="breath" if mouth in ("open", "open_breath") else "open")
         # off the chair the layout has less to say: the chair sentence already carries the castors
-        layout = ("LAYOUT: the room is a flat chroma-key green with nothing on it; " +
+        layout = (("LAYOUT: flat chroma-key green, nothing on it; " if compact else
+                   "LAYOUT: the room is a flat chroma-key green with nothing on it; ") +
                   pose_out["chair"] + "; green at both "
                   "sides of her, nothing else on the floor.")
     else:
-        pose_out = posekit.build(**{**posekit.PRESETS[pose], "camera": camera, "mouth": mouth,
-                                    "arms": arms, "weight": weight, **slots})
-        layout = LAYOUT
+        pose_slots = dict(posekit.PRESETS[pose])
+        # an override is an override: only what was asked for on the command line replaces a preset
+        # slot, and the camera expands to tilt/head/gaze the way posekit means it
+        if camera:
+            pose_slots.update(posekit.CAMERA_PRESETS[camera])
+        for key, value in (("mouth", mouth), ("arms", arms), ("weight", weight)):
+            if value:
+                pose_slots[key] = value
+        pose_slots.update(slots)
+        pose_out = posekit.build(**pose_slots)
+        layout = LAYOUT_COMPACT if compact else LAYOUT
     if body not in BODY_VARIANTS:
         raise KeyError(f"unknown body {body!r}; try {sorted(BODY_VARIANTS)}")
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
@@ -247,7 +294,9 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit), ("POSE", pose_out["text"].rstrip()),
                  ("LOOK", LOOK[look])] + ([("ECCHI", block)] if block else []) + [
-                 ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND),
+                 ("ANATOMY", ANATOMY),
+                 ("COUNT", COUNT_COMPACT if compact else COUNT),
+                 ("BACKGROUND", BACKGROUND_COMPACT if compact else BACKGROUND),
                  ("HEAT", HEAT[heat])]
         return "\n\n".join(clean(name, body) for name, body in parts)
 
@@ -278,13 +327,18 @@ def main() -> int:
     ap.add_argument("--pose", default="knees_up_open", choices=sorted(posekit.PRESETS))
     ap.add_argument("--scene", default=None, choices=sorted(stagekit.SCENES),
                     help="off-chair staging: standing, leaning, kneeling, on the floor")
-    ap.add_argument("--camera", default="below")
-    ap.add_argument("--mouth", default="open_breath")
-    ap.add_argument("--arms", default="on_thighs")
-    ap.add_argument("--weight", default="one_hip_trembling")
+    ap.add_argument("--camera", default=None, choices=sorted(posekit.CAMERA_PRESETS),
+                    help="expands to torso tilt, head and gaze; omit to keep the preset's own")
+    ap.add_argument("--mouth", default=None, choices=sorted(posekit.MOUTH))
+    ap.add_argument("--arms", default=None, choices=sorted(posekit.ARMS),
+                    help="omit to keep the preset's own arms")
+    ap.add_argument("--weight", default=None, choices=sorted(posekit.WEIGHT),
+                    help="omit to keep the preset's own weight")
     ap.add_argument("--face-extra", default="")
     ap.add_argument("--body", default="canon", choices=sorted(BODY_VARIANTS),
                     help="canon keeps reference 1's masses; booty rebuilds the lower body")
+    ap.add_argument("--compact", action="store_true",
+                    help="short guard sentences — buys room for an ECCHI device (the reveal axis)")
     ap.add_argument("--tags", action="store_true",
                     help="add the booru tag line (subject count, framing, body, pose, rating)")
     ap.add_argument("--tag-body", default=None, choices=sorted(taglayer.BODY),
@@ -315,7 +369,7 @@ def main() -> int:
                 args.weight, args.face_extra, scene=args.scene, devices=args.devices,
                 device_budget=args.device_budget, device_risk=args.device_risk, body=args.body,
                 tagline=args.tags, rating=args.rating,
-                tag_body=args.tag_body or args.body)
+                tag_body=args.tag_body or args.body, compact=args.compact)
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]
     print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}, "

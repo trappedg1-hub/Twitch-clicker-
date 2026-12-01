@@ -55,9 +55,12 @@ AXES: dict[str, dict] = {
     "sweat": {"cap": 18, "markers": [
         (r"sweat|sweating", 8, "sweat"),
         (r"bead of (?:sweat|moisture)", 6, "a bead"),
-        (r"sheen|glisten(?:s|ing)?", 4, "a sheen"),
+        (r"sheen|glisten(?:s|ing)?|sheened where the key", 4, "a sheen"),
         (r"running down (?:her|the)|trickle|drip(?:s|ping)?", 6, "running down"),
         (r"at (?:her )?temple", 3, "at her temple"),
+        # s13: the softened line that replaced "a second one running down between her breasts" and
+        # still passed. Heat that is a direction on the body, not a noun, counts the same.
+        (r"throat to her ears|warmth (?:from|rising from) her throat", 4, "warmth up the throat"),
     ]},
     "flush": {"cap": 20, "markers": [
         (r"blush across (?:her )?chest|chest flush(?:ed)?|flushed chest", 8, "chest flush"),
@@ -88,7 +91,8 @@ AXES: dict[str, dict] = {
         (r"arch(?:ed|ing)? back|back arch", 6, "an arch"),
         (r"a knee on each side|knees drawn up and open|knees? up and apart", 6, "open knees"),
         (r"inner thigh", 6, "inner thigh"),
-        (r"inside of her raised thigh|drawn smooth and shining", 6, "the inside of a raised thigh"),
+        (r"inside of her raised thigh|drawn smooth and shining|thigh turned to the key", 6,
+         "the inside of a raised thigh"),
         (r"hips? (?:pushed|tipped|rolled|rocked)", 4, "hips pushed"),
         (r"chest lifted|chest to the lens", 4, "chest to the lens"),
         (r"navel|hip bone", 3, "the navel / hip bone"),
@@ -100,6 +104,10 @@ AXES: dict[str, dict] = {
         # skin drawn tight over the top. Written as a drawing fact, not as an adjective
         (r"the seat full|round behind her|each buttock|under each buttock|the fold under", 7,
          "the seat as a mass"),
+        # the drawing-instruction encoding of the same two masses. This is the phrasing that passed
+        # in s12_a2 after the flesh version was refused twice: the metric must not prefer the words
+        # that lose (s13 audit: 19 bets in HEAT, and the body axis was paying for them).
+        (r"two clear masses|shadow of the crease|crease between them", 7, "masses and a crease"),
         (r"hips that carry wide|hip[s]? wide past|waist that is barely wider", 5, "hip-to-waist"),
         (r"skin tight across the top of", 4, "skin drawn over the top"),
     ]},
@@ -138,7 +146,7 @@ MAX_TOTAL = sum(axis["cap"] for axis in AXES.values())
 
 
 def block(text: str, name: str) -> str:
-    m = re.search(rf"(?ms)^{re.escape(name)}:.*?(?=\n\n[A-Z][A-Z ]+:|$)", text)
+    m = re.search(rf"(?ms)^{re.escape(name)}:.*?(?=\n\n[A-Z][A-Z ]+:|\Z)", text)
     return m.group(0) if m else ""
 
 

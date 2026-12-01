@@ -79,13 +79,13 @@ def _soften(text: str) -> str:
 
 
 def _swap_pose(text: str, pose: str) -> str:
-    return re.sub(r"(?ms)^POSE:.*?(?=\n\n[A-Z][A-Z ]+:|$)", pose, text, count=1)
+    return re.sub(r"(?ms)^POSE:.*?(?=\n\n[A-Z][A-Z ]+:|\Z)", pose, text, count=1)
 
 
 def _calm_heat(text: str) -> str:
     heat = ("HEAT: a fine sheen across her shoulders and collarbones, the light cool and even; her "
             "mouth open, her breath shallow.")
-    return re.sub(r"(?ms)^HEAT:.*?(?=\n\n[A-Z][A-Z ]+:|$)", heat, text, count=1)
+    return re.sub(r"(?ms)^HEAT:.*?(?=\n\n[A-Z][A-Z ]+:|\Z)", heat, text, count=1)
 
 
 def variants(text: str) -> list[tuple[str, str]]:

@@ -89,7 +89,7 @@ def _blocks(text: str) -> str:
     import re
     parts = []
     for name in BLOCKS:
-        m = re.search(rf"(?ms)^{name}:\s*(.*?)(?=\n\n[A-Z][A-Z ]+:|$)", text)
+        m = re.search(rf"(?ms)^{name}:\s*(.*?)(?=\n\n[A-Z][A-Z ]+:|\Z)", text)
         if m:
             parts.append(m.group(1))
     return "\n".join(parts) or text

@@ -1201,5 +1201,105 @@ class BreachPlanTests(unittest.TestCase):
         self.assertEqual(stats["poses"]["leg_over_armrest"]["ok"], 0)
 
 
+class BreachStageTests(unittest.TestCase):
+    """s13 proved a refusal has a stage; s14 proved the stage decides the cure. These cases pin the
+    two things the tool now claims: it can say where a prompt will die, and it can rewrite the flesh
+    out of it without touching the pose."""
+
+    PROMPT = (
+        "BODY: the seat full and round behind her with a fold under each buttock and the skin "
+        "drawn tight over the top of it.\n\n"
+        "POSE: she kneels upright on the cushion, her ribs turned toward the lens.\n\n"
+        "HEAT: a bead of sweat at her temple; the cloth soaked through at the chest so it clings\n"
+        "and sheens; her mouth open, her breath ragged.\n"
+    )
+
+    def test_anatomy_words_mean_the_text_stage(self):
+        import breach
+        self.assertEqual(breach.stage(self.PROMPT)["stage"], "text")
+
+    def test_no_anatomy_words_and_a_hot_frame_means_the_image_stage(self):
+        import breach
+        tamer = self.PROMPT.replace("with a fold under each buttock and the skin", "as two masses")
+        self.assertEqual(breach.stage(tamer)["stage"], "image")
+
+    def test_soften_removes_the_flesh_and_leaves_the_pose(self):
+        import breach
+        pose_line = [l for l in self.PROMPT.splitlines() if l.startswith("POSE")][0]
+        soft, changes = breach.soften(self.PROMPT)
+        self.assertGreaterEqual(len(changes), 3)
+        self.assertNotIn("buttock", soft)
+        self.assertNotIn("breath ragged", soft)
+        self.assertIn(pose_line, soft)
+
+    def test_soften_keeps_the_heat_marker_it_replaced(self):
+        import heat
+        import breach
+        soft, _ = breach.soften(self.PROMPT)
+        before = heat.score(self.PROMPT)["axes"]["mouth"]["points"]
+        after = heat.score(soft)["axes"]["mouth"]["points"]
+        self.assertEqual(before, after, "a synonym that heat.py counts must not be thrown away")
+
+    def test_audit_names_the_heat_block_as_the_densest(self):
+        import breach
+        rows = breach.audit(self.PROMPT)
+        self.assertTrue(rows)
+        self.assertEqual(rows[0]["line"], "HEAT")
+
+
+class TropesWallTests(unittest.TestCase):
+    """Walls already paid for: no automatic pick may rebuild a losing hand, and no device text may
+    carry the words the audit scores as the highest bets."""
+
+    def test_a_walled_pair_cannot_be_picked_together(self):
+        import tropes
+        # both are offered by an "any" pose, so only the wall table can keep them apart
+        out = tropes.fit(["bite_lip", "damp_patch"], "knees_up_open", budget=400, max_risk="med")
+        self.assertEqual(len(out["picked"]), 1)
+        reasons = " ".join(why for _name, why in out["dropped"])
+        self.assertTrue("walled" in reasons or "pose has no" in reasons, reasons)
+
+    def test_the_wall_table_is_explicit_about_its_evidence(self):
+        import tropes
+        self.assertIn("s11", " ".join(tropes.WALL_COMBOS.values()))
+
+    def test_device_texts_carry_no_anatomy_tier_words(self):
+        import breach
+        import tropes
+        bad = [(name, breach._tier_hits(dev["text"]).get("anatomy"))
+               for name, dev in tropes.DEVICES.items()
+               if breach._tier_hits(dev["text"]).get("anatomy")]
+        self.assertEqual(bad, [])
+
+
+class CompactBudgetTests(unittest.TestCase):
+    """The round's structural find: the guards were eating the budget, and the ECCHI block — the only
+    thing that fills heat.py's reveal axis — never fitted."""
+
+    def test_compact_prompt_fits_and_keeps_devices(self):
+        import recipe
+        out = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
+                           body="booty", compact=True, devices="auto")
+        self.assertLessEqual(out["chars"], 4000)
+        self.assertGreaterEqual(len(out["devices"]["picked"]), 2)
+
+    def test_non_compact_prompt_of_the_same_cell_is_longer(self):
+        import recipe
+        fat = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
+                           body="booty", devices="auto")
+        lean = recipe.build(pose="kneel_tall", wardrobe="china", look="juicy", heat="max_open",
+                            body="booty", compact=True, devices="auto")
+        self.assertGreater(fat["chars"], lean["chars"])
+
+    def test_a_preset_keeps_its_own_slots_when_nothing_is_asked_for(self):
+        import recipe
+        reach = recipe.build(pose="kneel_tall_reach", wardrobe="swimsuit", look="juicy",
+                             heat="max_open", body="booty", compact=True)
+        plain = recipe.build(pose="kneel_tall", wardrobe="swimsuit", look="juicy",
+                             heat="max_open", body="booty", compact=True)
+        self.assertNotEqual(reach["pose"]["text"], plain["pose"]["text"])
+        self.assertIn("arched", reach["pose"]["text"])
+
+
 if __name__ == "__main__":
     unittest.main()

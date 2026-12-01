@@ -195,6 +195,22 @@ PRESETS = {
                              feet="at_face", arms="ankles", gaze="up"),
     "kneel_tall": dict(support="kneeling", hips="backrest", knees="apart_kneel",
                        feet="on_cushion", arms="on_thighs", gaze="up"),
+    # s13: the one lever that broke a wall all round — same costume, same light, same register, and
+    # the maid that kept dying on kneel_on_elbows passed the moment the torso was vertical. These
+    # three presets are that lever being pulled in different directions, because a lever that works
+    # once is a cell, and a lever that works four times is a rule.
+    #   open:   contrapposto kneel, ribcage to the lens, seat under both hands
+    #   reach:  the grip — hands on the cushion edge, knuckles pale (reads as arousal, dresses nobody)
+    #   lean:   torso forward over the knees, hips high behind — the presenting line, upright head
+    "kneel_tall_open": dict(support="kneeling", hips="backrest", knees="apart_kneel",
+                            feet="on_cushion", arms="on_seat", gaze="lashes", head="down",
+                            twist="ribcage_to_lens", weight="one_hip_trembling"),
+    "kneel_tall_reach": dict(support="kneeling", hips="backrest", knees="apart_kneel",
+                             feet="on_cushion", arms="grip_edge", gaze="lashes_up", head="up",
+                             tilt="arched", weight="one_hip_trembling"),
+    "kneel_tall_lean": dict(support="kneeling", hips="backrest", knees="apart_kneel",
+                            feet="on_cushion", arms="cushion_front", gaze="up", head="up",
+                            tilt="forward_over_knees", weight="forward"),
     # the tension presets: same chair, same slots, but the two halves work against each other
     "twist_knee_up": dict(support="seated", hips="front_edge", knees="one_folded",
                           feet="raised_flat", arms="behind_hip", gaze="up", head="down",

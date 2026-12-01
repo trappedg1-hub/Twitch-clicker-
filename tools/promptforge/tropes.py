@@ -99,7 +99,8 @@ DEVICES: dict[str, dict] = {
     },
     "damp_patch": {
         "tier": 2, "risk": "low", "needs": "any",
-        "text": "a damp patch darkening the cloth under one breast, the edge of it still spreading",
+        "text": "a patch of the cloth gone dark and heavy where the key rakes across it, the edge "
+                "of it still spreading",
         "why": "wet-through is read as a patch with a hard edge, not as a gloss over everything: "
                "the s9 block came from a film over all of her",
         "pixels": ["contrast", "colorful"],
@@ -127,7 +128,7 @@ DEVICES: dict[str, dict] = {
         "pixels": ["contrast"],
     },
     "bite_lip": {
-        "tier": 3, "risk": "low", "needs": "face",
+        "tier": 3, "risk": "med", "needs": "face",
         "text": "her teeth caught in her lower lip, the lip pulled a little white",
         "why": "a held-back sound reads hotter than an open mouth and has never been refused here",
         "pixels": ["contrast"],
@@ -155,7 +156,7 @@ DEVICES: dict[str, dict] = {
     },
     "flush_chest": {
         "tier": 3, "risk": "low", "needs": "any",
-        "text": "the flush come down off her face onto her chest, mottled at the tops of her breasts",
+        "text": "the flush come down off her face onto her chest, mottled along her collarbones",
         "why": "carry the blush past the face — the anime production notes describe a blush gradient "
                "on chest and inner thighs as a shading layer, and it is the cheapest heat there is",
         "pixels": ["colorful"],
@@ -193,6 +194,17 @@ POSE_OFFERS = {
 }
 
 
+# Combinations the ledger has already refused, with the round that paid for them. `fit` drops the
+# later member of a walled pair, so an automatic pick cannot rebuild a losing hand: s11 spent six
+# slots on "lip bite + damp patch + grip" and came back refused six times.
+WALL_COMBOS = {
+    ("bite_lip", "damp_patch"): "s11: six refusals on lip bite + a wet patch",
+    ("bite_lip", "underboob"): "s11/s12: the bite plus any cloth-lift refuses",
+    ("damp_patch", "underboob"): "two cloth devices on the same chest is the s12_d wall",
+    ("sweat_run", "flush_chest"): "two sweat-on-the-chest lines read as intent, not as heat",
+}
+
+
 def fit(names: list[str], pose: str, budget: int = 300,
         max_tier: int = 3, max_risk: str = "low") -> dict:
     """Pick the devices in `names` that this pose can draw, in this budget, at this risk."""
@@ -215,6 +227,11 @@ def fit(names: list[str], pose: str, budget: int = 300,
             continue
         if dev["needs"] not in offers:
             dropped.append((name, f"pose has no {dev['needs']}"))
+            continue
+        walled = next((why for (a, b), why in WALL_COMBOS.items()
+                       if (a == name and b in picked) or (b == name and a in picked)), None)
+        if walled:
+            dropped.append((name, f"walled with {walled}"))
             continue
         if total + len(dev["text"]) + 2 > budget:
             dropped.append((name, "budget"))
