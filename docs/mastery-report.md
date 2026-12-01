@@ -412,3 +412,13 @@ pose, the camera line in LAYOUT, wetness in ECCHI only. The breakdown lives in `
 five `GoldFrameTests` pin the clauses that did the work — a shared block may still change, but it can no longer
 take the reference frame apart silently.
 
+### The cloth wall, again
+
+s4 asked for more boldness than the gold frame, and the first two answers were walls made of clothes, not of
+pose: a skirt worked down off her hips (bare hips under a blouse) was refused twice, and so was the underboob
+line. The pose that is bold enough (`armrest_straddle`) reads tame by comparison — the user declined both
+options with «слабо». So in this round the undress has a ceiling at the s3 state — skirt down and open at the
+front but still on the hips — and boldness has to come from the pose and from the wet note in ECCHI. The
+queued `os23_a` pushes exactly that: chest and cheek down on the cushion, hips up, the rear the highest point
+of the frame, both soles to the lens, on the gold wardrobe unchanged.
+

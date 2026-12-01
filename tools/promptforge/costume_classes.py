@@ -208,6 +208,14 @@ OUTFITS = {
                      "down the front and pushed low on her hips, its front panel fallen between her thighs, its hem "
                      "hanging below her; thin-rimmed glasses; black fishnet on her left leg only, rolled to the "
                      "shin, her right leg bare from hip to foot. Zero shoes, zero socks, zero boots, zero footwear."),
+    "office_siren_off3": (
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+                     "her left forearm, her right shoulder and the top curve of her right breast bare, the silk "
+                     "twisted at the elbow; the black pencil skirt worked down off her hips and caught around one "
+                     "calf, the hem hanging loose below it, so her hips and the fold under each buttock are bare and "
+                     "nothing crosses her lap — a skirt taken off, not shorts; thin-rimmed glasses; black fishnet on "
+                     "her left leg only, rolled to the shin, her right leg bare from hip to foot. Zero shoes, zero "
+                     "socks, zero boots, zero footwear."),
     "office_siren_cape": (
                      "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like "
                      "an open cape, its halves falling either side of her waist, the silk damp where it lies "
