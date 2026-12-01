@@ -2476,3 +2476,56 @@ class StandingPoseTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class S3BarTests(unittest.TestCase):
+    """s21q: the approved s3 is the bar. This stops the next round from arguing from taste.
+
+    Every row is a failure that actually happened on the way to s3 (see docs/s21-masterpiece-s3.md):
+    os16_a cut the castor at 0.212, os19_a cut it again at 0.165, the redraw os52_a came back softer at
+    detail 8.23. A frame that cannot clear the same rows has no business being offered as s4.
+    """
+
+    def _paths(self):
+        root = Path(__file__).resolve().parents[1]
+        return root, root / "deliverables/day9/lab/os20_a_kneel_booty_framed.png", \
+            root / "deliverables/day9/prompts/os20_a.txt"
+
+    def test_the_gold_frame_is_at_its_own_bar(self):
+        import s3bar
+        _, png, prompt = self._paths()
+        result = s3bar.compare(png, prompt)
+        self.assertTrue(result["at_bar"], result["below"])
+
+    def test_a_cropped_frame_is_below_the_bar_on_frame(self):
+        import s3bar
+        from PIL import Image
+        _, png, prompt = self._paths()
+        with tempfile.TemporaryDirectory() as tmp:
+            cropped = Path(tmp) / "cropped.png"
+            im = Image.open(png).convert("RGB")
+            # the os19_a failure: the camera comes in and the base leaves the picture
+            im.crop((0, 0, im.width, int(im.height * 0.82))).resize(im.size, Image.LANCZOS).save(cropped)
+            result = s3bar.compare(cropped, None)
+        self.assertFalse(result["at_bar"])
+        self.assertIn("frame", result["below"])
+
+    def test_a_prompt_that_lost_the_camera_line_is_below_the_bar(self):
+        import s3bar
+        _, _, prompt = self._paths()
+        with tempfile.TemporaryDirectory() as tmp:
+            stripped = Path(tmp) / "no_camera.txt"
+            text = prompt.read_text().replace(
+                "the camera pulled back so the whole chair sits inside the frame with green above and below", "")
+            stripped.write_text(text)
+            rows = s3bar.prompt_rows(stripped)
+        clause_row = [r for r in rows if r["axis"] == "six clauses"][0]
+        self.assertFalse(clause_row["ok"])
+        self.assertIn("camera pulled back", clause_row["rule"])
+
+    def test_reference_prints_the_gold_numbers(self):
+        import s3bar
+        ref = s3bar.gold_reference()
+        self.assertEqual(ref["size"], "848x1264")
+        self.assertGreaterEqual(ref["heat"], 60)
+        self.assertEqual(ref["six clauses"], "8/8")
