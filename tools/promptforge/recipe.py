@@ -85,6 +85,20 @@ FACE_BASE = ("FACE: exactly the face of reference 1 — slim oval face, defined 
              "irises with a dark rim and one white specular; thin low eyebrows; a blush band across both "
              "cheeks and the bridge of her nose with fine diagonal hatching; glossy parted lips; straight "
              "jet-black hair with a cool grey-violet sheen; black over-ear headphones across the crown.")
+# s18: the far leg. `stagekit` writes this ledger for every off-chair scene and the chair poses never
+# had one, which is why s17_b's second leg drifted to the castors. Naming each leg with its own
+# contact is the fix; naming "two legs" alone is not, because a count does not say where either is.
+# The ledger names each leg *and its contact*, because a count without a contact is what leaves a
+# limb with no stated position — and an unpinned limb is where the extra one grows from. The contact
+# comes from the pose's own foot slot, so the ledger cannot contradict the pose.
+LEG_LEDGER = ("TWO LEGS: exactly two legs, each named once — the right thigh, knee and foot, and the "
+              "left thigh, knee and foot, both ending at {contact}; nothing between them, no leg "
+              "behind the chair, no foot under the seat.")
+CONTACT = {"front": "her own foot of five toes set forward on the cushion",
+           "side": "her own foot of five toes beside her hip",
+           "back": "her own foot of five toes behind her",
+           "mixed": "her own foot of five toes, each one placed where the pose puts it"}
+
 ANATOMY = ("ANATOMY: one head, one neck, two shoulders, two arms exactly two, two legs exactly two, two "
            "knees, two ankles, two feet with five toes each, nothing missing, nothing extra, no third limb, "
            "no ghost limb, no melted toes.")
@@ -253,7 +267,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
           pov: str = "level", flash: str = "none", pantsu: str = "none",
           acting: list[str] | str | None = None, fetishes: list[str] | str | None = None,
-          **slots) -> dict:
+          leg_ledger: bool = False, set_ref: bool = False, **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -283,9 +297,12 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         layout = LAYOUT_COMPACT if compact else LAYOUT
     if body not in BODY_VARIANTS:
         raise KeyError(f"unknown body {body!r}; try {sorted(BODY_VARIANTS)}")
+    # brief mode is a shorter identity line, not a reason to lose the expression beat: an s18 set
+    # differs only in the face on e1/e2, so a brief build that silently dropped face_extra shipped
+    # two prompts with the same face and called it a range.
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
     if brief:
-        face = FACE_BRIEF
+        face = FACE_BRIEF[:-1] + (f"; {face_extra}" if face_extra else "") + "."
 
     # the devices are chosen against the family the pose actually belongs to, so a cloth device
     # cannot land on a pose that has no shoulder to slip a strap off
@@ -327,6 +344,11 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
 
     # s17: the fanservice layer. Tease is the camera and the withhold; fetish is what the frame is
     # *for*. Both are opt-in, because both cost the budget the pose needs.
+    ledger_text = ""
+    if leg_ledger:
+        place = posekit.FEET_PLACE.get(pose_slots.get("feet", ""), "front") if not scene else "front"
+        ledger_text = LEG_LEDGER.format(contact=CONTACT[place])
+
     tease_text = tease_lib.block(pov, flash, pantsu)
     if tease_lib.risk(pov, flash, pantsu) == "wall":
         raise ValueError(f"tease combination {pov}/{flash}/{pantsu} is an image refusal")
@@ -372,11 +394,17 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     count_text = COUNT_BRIEF if brief else (COUNT_COMPACT if compact else COUNT)
 
     def render(block: str) -> str:
-        parts = [("OPENING", OPENING), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
+        # s18: a *set* is one frame plus cells that change one thing. The cell is only comparable if
+        # the renderer is told to keep the camera and the chair of the frame it is a cell of, so a
+        # set cell carries the base frame as reference 2 instead of re-deriving the pose from words.
+        opening = OPENING[:-1] + (", and hold it to the same camera and the same chair as "
+                                  "reference 2." if set_ref else ".")
+        parts = [("OPENING", opening), ("FORMAT", FORMAT)] + ([("TAGS", tag_line)] if tag_line else []) + [
                  ("LAYOUT", layout), ("BODY", BODY_VARIANTS[body]),
                  ("FACE", face), ("OUTFIT", outfit)] + ([("CLOTH", cloth_text)] if cloth_text else []) + [
                  ("POSE", pose_out["text"].rstrip())] + ([("ANCHOR", anchor_text)] if anchor_text else []) + \
                 ([(part.split(":", 1)[0], part) for part in tease_text.split("\n\n")] if tease_text else []) + \
+                ([("TWO LEGS", ledger_text)] if ledger_text else []) + \
                 ([("ACTING", acting_text)] if acting_text else []) + \
                 ([("FETISH", fetish_text)] if fetish_text else []) + [
                  ("LOOK", LOOK[look])] + ([("LEGS", feetlib.legs())] if legs else []) + \
@@ -421,6 +449,9 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         text = render(ecchi)
     if len(text) > CLOUD_MAX and tease_text:
         tease_text = ""
+        text = render(ecchi)
+    if len(text) > CLOUD_MAX and ledger_text:
+        ledger_text = ""
         text = render(ecchi)
     if len(text) > CLOUD_MAX and foot_view:
         foot_view = None
@@ -473,6 +504,9 @@ def main() -> int:
                     help="the instant: caught, wind, held_down, adjusting")
     ap.add_argument("--pantsu", default="none", choices=sorted(tease_lib.PANTSU),
                     help="the panty grammar: pantylines, whale_tail, edge, …")
+    ap.add_argument("--leg-ledger", action="store_true",
+                    help="name each leg once with its own contact — the known fix for a far leg that "
+                         "drifts or a third leg that appears")
     ap.add_argument("--acting", default=None,
                     help="comma separated acting beats: late_hand, breath, eye_first, …")
     ap.add_argument("--fetish", dest="fetishes", default=None,
@@ -519,7 +553,7 @@ def main() -> int:
                 foot_view=args.foot_view, legs=args.legs, fabric=args.fabric,
                 cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
                 brief=args.brief, pov=args.pov, flash=args.flash, pantsu=args.pantsu,
-                acting=args.acting, fetishes=args.fetishes,
+                acting=args.acting, fetishes=args.fetishes, leg_ledger=args.leg_ledger,
                 **({"feet": args.foot_place} if args.foot_place else {}))
     risk = out["pose"].get("risk", "-")
     dev = out["devices"]

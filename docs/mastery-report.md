@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Seventeen rounds (s0…s17), ~135 logged attempts, 70 accepted frames, one canon character on one black
+Eighteen rounds (s0…s18), 143 logged attempts, 74 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -20,7 +20,7 @@ work, because each stage costs something different:
 | 4. the budget | `recipe` | nothing | the 4000-character cloud limit, which is the real constraint |
 | 5. the text filter | the provider | one slot | the sentence the model refuses to accept |
 | 6. the image filter | the provider | one slot | the picture the model refuses to draw |
-| 7. the artefact | `qc`, `render`, `keyplate`, `cloth --detail`, `feet --detail` | a review | four legs, a melted foot, a floor mat, a flat render |
+| 7. the artefact | `qc`, `render`, `keyplate`, `cloth --detail`, `feet --detail`, `limbs` | a review | a melted foot, a floor mat, a flat render — and **not** a fourth leg: every gate is an average, so the count is checked by eye on a `limbs.py` crop |
 
 The discipline that came out of this: **"one bet per block"** — when a prompt is refused, exactly one
 block changes before the next attempt, so the refusal teaches something.
@@ -38,11 +38,12 @@ block changes before the next attempt, so the refusal teaches something.
 | saturation | `render` | 0.21–0.25 | > 0.20 | colour, not grey |
 | contrast | `render` | 0.22–0.31 | > 0.26 | the key is doing work |
 | specular | `render` | 0.5–4.9 % | > 3 % | the "juicy" look; anything under 1 % is flat |
-| foot detail | `feet --detail` | 2.2–14.4 | > 9 | a foot that is actually drawn |
+| foot detail | `feet --detail` | 2.2–15.8 | > 9 | a foot that is actually drawn — **state the band**; the 0.72–1.0 default scores 1.0 on a frame whose soles are mid-frame |
 | fold energy | `cloth --detail` | 10.1–13.9 | > 12 | a garment with folds |
 | heat | `heat` | 38–61 | ≥ 45 | the body is aroused |
 | tease | `tease` | 50–100 | ≥ 75 | the picture is withholding something |
-| survival | `attempts` | 52 % | — | 70 of 135 attempts were accepted |
+| survival | `attempts` | 52 % | — | 74 of 143 attempts were accepted |
+| lock drift | `assets --lock` | 0.000–0.037 | < 0.03 | head/feet height and saturation across a set |
 
 ### 2.2 The findings that changed the most frames
 
@@ -65,6 +66,15 @@ block changes before the next attempt, so the refusal teaches something.
 9. **The hand that is late is what makes her alive.** Acting beats cost 30–60 characters.
 10. **The typed sentence is a state, not a step.** Removal verbs are refused by the text guard; and
     as positions, the same garment movement passes.
+11. **A set is a measurement, not a folder.** Four cells with the base held to three decimals on head
+    and feet height, one variable each — s18. What drifts is the *light*: 0.037 of saturation across
+    cells that differ only in the mouth.
+12. **A state cell must be a visible difference.** `hem_lifted` on a suit already cut high over the
+    hip rendered as no change at all; a state that lives only above the chest is a refusal, not a
+    cell.
+13. **A guard written as a negation can create the thing it forbids.** The four feet of `s18_legs`
+    appeared on the one prompt carrying "no leg behind the chair, no foot under the seat" — and the
+    same pose without that line drew two.
 
 ---
 
@@ -90,6 +100,8 @@ This is the most valuable list in the document. Each entry cost slots.
 | upskirt / any lens below the hip line | s17 | refused, even with the garment undrawn |
 | three tier-3 devices at once | s14 | declined; two devices pass |
 | strapless bunny leotard as a class | s12 | refused; a neckline and a back pass |
+| neckline off one shoulder, armhole open (`shifted`) | s18 | refused — milder than `pulled_low` and still at the chest |
+| knee up over the chest + the near sole at the lens | s18 | refused; the same feet with both shins down pass |
 
 ### 3.3 The shape of the wall (the round's main conclusion)
 
@@ -104,6 +116,12 @@ index, is the metric that predicts whether a frame will pass.
 
 - a fourth leg when the second support is unnamed → `stagekit` writes a leg ledger; `preflight`
   warns when the pose names one side only;
+- **a fourth leg that no number sees (s18).** `s18_legs` drew two soles at the lens plus two feet
+  toes-down behind her hips, and passed `qc`, `keyplate`, `render` and `preflight` while doing it. The
+  ledger and the `COUNT` line were both present. The prime suspect is the guard's own negation —
+  "no leg behind the chair, no foot under the seat" — which puts a foot exactly where it must not be;
+  `s15_b`, the same pose without it, drew two feet. Untested: the next slot goes to a count phrasing
+  with no negation. Until then, a limb count is an **eye check on a blown-up crop** (`limbs.py`);
 - a melted foot at extreme foreshortening (s17);
 - a floor mat appearing uninvited (s15) → `BACKGROUND` forbids it explicitly;
 - the chair base leaving the frame in forward-leaning poses (s16E, s17B).
@@ -152,27 +170,34 @@ tropes    tease    fetish     costume_classes  wardrobe_lib  tags  # the genre l
 heat   appeal   tease   pose_theory   artifacts   readability  squint  # the scores
 recipe                 # assemble, budget, sacrifice in a documented order
 qc   render   keyplate   sheet   attempts   assets   rescue   polish   # the measurement
+limbs                  # the crop the limb count is checked on (a map, not a verdict)
 ```
 
 **The recipe's sacrifice order** (when the 4000-character limit is hit): legs → ECCHI devices →
-anchors → acting beats → fetish → cloth → tease → feet. Feet last because a cropped foot is a visible
-fault; tease nearly last because it is the round's subject. 187 tests enforce all of it.
+anchors → acting beats → fetish → cloth → tease → ledger → feet. Feet last because a cropped foot is a
+visible fault; the ledger and tease nearly last because they are the round's subject. 203 tests
+enforce all of it.
 
 ---
 
 ## 6. Open problems, in priority order
 
-1. **The far leg.** In s17B the second leg hangs to the castors instead of joining the composition.
-   The `two legs` warning names it; nothing solves it yet.
+1. **The far leg.** Still open, and now from the other direction: s18's ledger call holds perfectly
+   in the *beside the hips* pose and fails in the *soles to the lens* pose, which drew four feet.
+   The failure is invisible to every metric, so `limbs.py` exists as the crop the eye checks. The
+   next experiment is a count guard with no negation in it.
 2. **Toes at extreme foreshortening.** Measured, unsolved: the closer the sole, the softer the toes.
 3. **The chair inside the cloth metric.** `cloth --detail` cannot separate the black garment from the
    black chair; the numbers compare but they do not isolate.
-4. **Expression range.** The canon face is one face. Every expression set needs the same identity
-   lock, and `assets.py` can check the set but cannot generate the variety.
+4. **Expression range.** Half-closed now: s18 produced a four-cell set with `top`/`bottom` identical
+   to three decimals and a working expression delta. Still open is the *light* — saturation spread
+   0.037 against a 0.03 tolerance with a one-variable cell, and a cloth-state cell that rendered
+   without rendering a difference.
 5. **Anatomy measurement.** Structure is enforced in words only — no image metric can tell us whether
    the hip line was honoured.
-6. **Sets.** One round has passed the manifest check (s15). A real asset set — base, expressions,
-   undress states — has not been produced end to end.
+6. **Sets.** s18 is the first set with a measured lock (base + two expressions + one state + a
+   control). Still missing: a state cell that is visible below the chest, and a sprite pass with
+   alpha (`assets` flags keyed plates for `sprite`/`bust` kinds).
 7. **The wall.** It has been mapped, not moved. Everything above the shoulder/hem/sleeve register is
    refused, and the only honest strategy left is texture, structure and acting.
 

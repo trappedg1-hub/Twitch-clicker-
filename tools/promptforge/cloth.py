@@ -140,8 +140,11 @@ STATES: dict[str, dict] = {
         "text": ""},
     "shifted": {
         "needs": ("shoulder",), "weight": 2, "tags": ("off shoulder",),
-        "text": ("OUTFIT STATE: the neckline sits off her left shoulder, the shoulder and the top "
-                 "of her arm bare, the cloth caught on the upper arm and the armhole standing open.")},
+        # s18: 161 chars down to 104. The state has to be short enough that a set can hold it and a
+        # device at once — the old wording cost the ECCHI block at the 4000-char limit, so the one
+        # cell that differs in the cloth silently differed in the device too.
+        "text": ("OUTFIT STATE: the neckline off her left shoulder, the armhole open, the strap "
+                 "caught on her upper arm.")},
     "strap_slip": {
         "needs": ("shoulder", "strap"), "weight": 2, "tags": ("strap slip",),
         "text": ("OUTFIT STATE: one narrow strap sits down at her upper arm and the edge of the "

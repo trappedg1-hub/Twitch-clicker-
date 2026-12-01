@@ -145,7 +145,14 @@ def _skin_mask(px: Image.Image) -> tuple[int, int]:
 
 
 def detail(path, lo: float = 0.72, hi: float = 1.0) -> dict:
-    """Edge energy in the lower band of a frame, weighted by skin coverage."""
+    """Edge energy in the lower band of a frame, weighted by skin coverage.
+
+    The default band assumes the project's long-standing framing: feet at the bottom of the frame.
+    s18_legs broke that assumption — the soles sat in the middle of the frame, the tool read the
+    band under them (seat and green) and scored 1.0 on a frame whose toes are the largest in the
+    round. So `lo`/`hi` are arguments: measure the band the *pose* puts the feet in, and say which
+    band you measured, or the number means nothing.
+    """
     from PIL import Image, ImageFilter
     img = Image.open(path).convert("RGB")
     w, h = img.size

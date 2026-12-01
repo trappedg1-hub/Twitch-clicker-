@@ -108,7 +108,7 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
     # accounted for, which is the only prompt-level defence against a four-legged frame.
     right = re.search(r"\bright (?:leg|thigh|knee|foot|shin)\b", pose_text, re.I)
     left = re.search(r"\bleft (?:leg|thigh|knee|foot|shin)\b", pose_text, re.I)
-    ledger = bool(re.search(r"exactly two legs|one leg each", pose_text, re.I))
+    ledger = bool(re.search(r"exactly two legs|one leg each", text, re.I))
     elevated = re.search(r"(foot|knee|shin|thigh)[^.;]{0,60}(on the (?:cushion|seat|armrest|backrest))",
                          pose_text, re.I)
     grounded = re.search(r"(foot|knee|shin)[^.;]{0,60}(on the floor|on the ground|on the green)", pose_text, re.I)
@@ -121,7 +121,10 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
         leg_level = "warn"
         leg_notes.append("no leg ledger: add 'exactly two legs — the right thigh, knee and foot and "
                          "the left thigh, knee and foot' (stagekit writes it)")
-    if (elevated and not grounded) or (grounded and not elevated and not ledger):
+    # s18: a ledger that names a contact for *each* leg answers this question, so it silences the
+    # warning instead of only the count part of it. Before, a prompt carrying the full ledger still
+    # warned about an unstated contact, which is how a check teaches a reviewer to ignore it.
+    if (elevated and not grounded and not ledger) or (grounded and not elevated and not ledger):
         leg_level = "warn"
         leg_notes.append("a support is on the furniture and the other leg has no stated contact — "
                          "say where the second foot is")

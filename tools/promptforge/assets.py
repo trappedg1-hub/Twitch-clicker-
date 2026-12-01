@@ -136,10 +136,17 @@ def _measure(path: Path) -> dict:
     }
 
 
-def manifest(folder: Path, kind: str | None = None, pattern: str | None = None) -> dict:
+def manifest(folder: Path, kind: str | None = None, pattern: str | None = None,
+             lock: bool = False, skip: list[str] | None = None) -> dict:
     files = sorted(p for p in folder.glob("*.png") if not p.name.endswith("_sheet.png"))
     if pattern:
         files = [p for p in files if re.search(pattern, p.name)]
+    # s18: the round that produces a *set* also produces frames that are deliberately outside it
+    # (a control pose, a diagnostic). The lock is a promise about the cells of one shot, so a
+    # member that was never meant to be a cell has to be excludable — otherwise the check fires on
+    # the one frame that was correct by design and the reviewer learns to ignore it.
+    if skip:
+        files = [p for p in files if not any(re.search(s, p.name) for s in skip)]
     rows = [_measure(p) for p in files]
     issues: list[str] = []
     if not rows:
@@ -171,6 +178,18 @@ def manifest(folder: Path, kind: str | None = None, pattern: str | None = None) 
                 issues.append(f"{r['file']}: subject touches the frame edge")
         if not r["alpha"] and kind in ("sprite", "bust", "expression", "state"):
             issues.append(f"{r['file']}: no alpha channel — this is a keyed plate, not a sprite")
+    # the identity lock, measured: the same shot means the same head height, the same feet height
+    # and the same palette. A set can be beautiful and unusable; this is the check that says so.
+    if lock and len(rows) >= 2:
+        for key, label, tol in (("top", "head height", 0.03), ("bottom", "feet height", 0.03)):
+            values = [r[key] for r in rows if key in r]
+            if values and max(values) - min(values) > tol:
+                issues.append(f"{label} drifts {min(values):.3f}-{max(values):.3f} across the set "
+                              f"(tolerance {tol})")
+        sats_lock = [r["sat"] for r in rows if "sat" in r]
+        if sats_lock and max(sats_lock) - min(sats_lock) > 0.03:
+            issues.append(f"saturation spreads {min(sats_lock):.3f}-{max(sats_lock):.3f} — "
+                          "the light or the palette moved between shots")
     # palette drift: the set's own mean, so a set that is uniformly different is not flagged
     sats = [r["sat"] for r in rows if "sat" in r]
     if len(sats) >= 3:
@@ -191,6 +210,11 @@ def main() -> int:
     ap.add_argument("--states", type=int, default=4)
     ap.add_argument("--manifest", metavar="FOLDER")
     ap.add_argument("--pattern", default=None, help="only files matching this regex")
+    ap.add_argument("--except", dest="skip", action="append", default=[],
+                    help="regex of filenames to leave out of the lock (a control pose, a diagnostic)")
+    ap.add_argument("--lock", action="store_true",
+                    help="also check the identity lock: head height, feet height and palette across "
+                         "the set")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -214,7 +238,8 @@ def main() -> int:
             print("  ·", rule)
         return 0
     if args.manifest:
-        result = manifest(Path(args.manifest), args.kind, args.pattern)
+        result = manifest(Path(args.manifest), args.kind, args.pattern, lock=args.lock,
+                          skip=args.skip)
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=1))
             return 0

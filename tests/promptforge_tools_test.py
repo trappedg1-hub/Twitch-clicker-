@@ -23,6 +23,7 @@ from tools.promptforge import corpus, squint  # noqa: E402
 
 import anatomy  # noqa: E402
 import attempts  # noqa: E402
+import limbs  # noqa: E402
 import blocks  # noqa: E402
 import ceiling  # noqa: E402
 import cloud  # noqa: E402
@@ -1638,6 +1639,179 @@ class RecipeTeaseTests(unittest.TestCase):
                            pov="foot_to_lens", flash="held_down", fetishes="soles",
                            acting="late_hand")
         self.assertGreaterEqual(tease.score(out["text"])["tease"], 75)
+
+
+class LedgerTests(unittest.TestCase):
+    """s18: the two-legs ledger, and the contact line that was the same for every pose."""
+
+    def _ledger(self, feet, **kw):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           feet=feet, leg_ledger=True, fetishes="thighhighs", **kw)
+        return [p for p in out["text"].split("\n\n") if p.startswith("TWO LEGS")][0]
+
+    def test_ledger_names_both_sides_once(self):
+        line = self._ledger("on_cushion")
+        self.assertIn("exactly two legs", line)
+        self.assertIn("right thigh", line)
+        self.assertIn("left thigh", line)
+
+    def test_the_contact_follows_the_foot_slot(self):
+        # the bug this test exists for: three different foot placements produced one sentence
+        a = self._ledger("on_cushion")
+        b = self._ledger("soles_to_lens")
+        c = self._ledger("behind_calves")
+        self.assertNotEqual(a, b)
+        self.assertNotEqual(b, c)
+        self.assertIn("beside her hip", a)
+        self.assertIn("forward on the cushion", b)
+
+    def test_ledger_is_absent_unless_asked(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True)
+        self.assertNotIn("TWO LEGS", out["text"])
+
+    def test_the_ledger_is_sacrificed_last(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           feet="on_cushion", leg_ledger=True, devices="flush_chest",
+                           fabric="jersey", fetishes="thighhighs")
+        self.assertLessEqual(len(out["text"]), recipe.CLOUD_MAX)
+        self.assertIn("TWO LEGS", out["text"])
+
+    def test_preflight_accepts_the_ledger_as_stated_contact(self):
+        import preflight
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           feet="on_cushion", leg_ledger=True)
+        legs = [s for s in preflight.run(out["text"])["steps"] if s["gate"] == "two legs"][0]
+        self.assertEqual(legs["level"], "ok")
+
+    def test_preflight_still_warns_without_the_ledger(self):
+        import preflight
+        text = "POSE: she kneels with one knee on the cushion, her hands on the seat."
+        legs = [s for s in preflight.run(text)["steps"] if s["gate"] == "two legs"][0]
+        self.assertEqual(legs["level"], "warn")
+
+
+class SetTests(unittest.TestCase):
+    """s18: what a set is — one shot, one variable per cell, and a reference to the base frame."""
+
+    def test_set_cells_cite_the_base_frame(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           set_ref=True)
+        self.assertIn("reference 2", out["text"].split("\n\n")[0])
+
+    def test_the_base_frame_does_not(self):
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True)
+        self.assertNotIn("reference 2", out["text"].split("\n\n")[0])
+
+    def test_brief_mode_keeps_the_expression_beat(self):
+        # brief mode used to replace the face line and drop face_extra with it, which shipped two
+        # cells of the same face and called it a range
+        import recipe
+        extra = "a single wet line down from the near eye"
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           face_extra=extra)
+        face = [p for p in out["text"].split("\n\n") if p.startswith("FACE")][0]
+        self.assertIn(extra, face)
+
+    def test_a_short_cloth_state_leaves_room_for_the_device(self):
+        # hem_lifted has to coexist with an ECCHI device under the 4000-char cloud limit; the old
+        # 161-char 'shifted' text silently ate the device instead
+        import recipe
+        out = recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                           cloth_state="hem_lifted", devices="flush_chest", fetishes="thighhighs",
+                           fabric="jersey", feet="on_cushion", leg_ledger=True, set_ref=True)
+        self.assertLessEqual(len(out["text"]), recipe.CLOUD_MAX)
+        self.assertEqual(out["devices"]["picked"], ["flush_chest"])
+
+
+class LockTests(unittest.TestCase):
+    """s18: the identity lock is a measurement, and a set can be beautiful and unusable."""
+
+    def _frame(self, folder, name, *, head=0.02, sat=0.25, colour=(240, 200, 180)):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (848, 1264), (60, 184, 33))
+        d = ImageDraw.Draw(im)
+        d.rectangle([250, int(1264 * head), 600, 1240], fill=colour)
+        im.save(folder / name)
+        return folder / name
+
+    def test_lock_passes_on_a_matched_set(self):
+        import assets
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for i in range(3):
+                self._frame(folder, f"a{i}.png")
+            r = assets.manifest(folder, "cg", lock=True)
+            self.assertEqual([i for i in r["issues"] if "drifts" in i], [])
+
+    def test_lock_catches_a_head_that_moved(self):
+        import assets
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self._frame(folder, "a.png", head=0.02)
+            self._frame(folder, "b.png", head=0.09)
+            r = assets.manifest(folder, "cg", lock=True)
+            self.assertTrue(any("head height drifts" in i for i in r["issues"]))
+
+    def test_skip_leaves_a_control_pose_out_of_the_lock(self):
+        import assets
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            self._frame(folder, "base.png", head=0.02)
+            self._frame(folder, "e1.png", head=0.02)
+            self._frame(folder, "legs.png", head=0.10)
+            with_control = assets.manifest(folder, "cg", lock=True)
+            self.assertTrue(any("drifts" in i for i in with_control["issues"]))
+            without = assets.manifest(folder, "cg", lock=True, skip=["legs"])
+            self.assertFalse(any("drifts" in i for i in without["issues"]))
+
+
+class LimbsTests(unittest.TestCase):
+    """s18: the frame with four feet passed every number, so the crop is the instrument."""
+
+    def test_blobs_find_warm_shapes_in_the_band(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "f.png"
+            im = Image.new("RGB", (848, 1264), (60, 184, 33))
+            d = ImageDraw.Draw(im)
+            d.ellipse([300, 800, 420, 950], fill=(235, 190, 165))
+            d.ellipse([460, 800, 580, 950], fill=(235, 190, 165))
+            im.save(p)
+            info = limbs.blobs(p)
+            self.assertEqual(len(info["blobs"]), 2)
+
+    def test_crop_is_written_and_is_larger_than_the_band(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "f.png"
+            im = Image.new("RGB", (848, 1264), (60, 184, 33))
+            ImageDraw.Draw(im).ellipse([300, 800, 420, 950], fill=(235, 190, 165))
+            im.save(p)
+            dest = limbs.crop_for_eye(p, Path(tmp) / "crop.png", scale=2)
+            out = Image.open(dest)
+            self.assertEqual(out.width, 848 * 2)
+            self.assertGreater(out.height, 100)
+
+    def test_it_never_claims_to_count_legs(self):
+        # the honest limit: s18_legs has four feet and three blobs. If this test ever needs
+        # rewriting because the tool "counts legs", the tool has started lying.
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "f.png"
+            im = Image.new("RGB", (848, 1264), (60, 184, 33))
+            d = ImageDraw.Draw(im)
+            for box in ([280, 780, 420, 960], [430, 780, 570, 960], [600, 800, 640, 860]):
+                d.ellipse(box, fill=(235, 190, 165))
+            im.save(p)
+            info = limbs.blobs(p)
+            self.assertNotIn("feet", info)
+            self.assertNotIn("verdict", info)
 
 
 if __name__ == "__main__":
