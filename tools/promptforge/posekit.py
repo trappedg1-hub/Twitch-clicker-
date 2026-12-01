@@ -112,6 +112,25 @@ CAMERA_PRESETS = {
     "level": {"tilt": "level", "head": "level", "gaze": "up"},
 }
 
+# The two halves of a pose that make it read: the twist between ribcage and pelvis, and where the
+# weight actually is. Every preset before this round was flat (pose_theory.py scored them 13-34)
+# because the slot vocabulary had no way of saying either of these things.
+TWIST = {
+    "none": "",
+    "ribcage_to_lens": "her ribcage turned toward the lens while her pelvis stays square to the seat, "
+                       "the two halves tilted against each other",
+    "shoulders_away": "her shoulders turned away from the lens while her hips face the seat, the two "
+                      "tilted opposite ways",
+    "over_shoulder": "her shoulders turned away with her chin over the near shoulder",
+}
+
+WEIGHT = {
+    "none": "",
+    "one_hip": "her weight on her right hip, that hip pushed up, her left thigh relaxed across the seat",
+    "forward": "her weight forward on her thighs, the seat taking only her hips",
+    "into_backrest": "her weight into the backrest with her hips slid to the front edge",
+}
+
 GAZE = {
     "over_shoulder": "her eyes come over her shoulder into the lens under half-lowered lids",
     "up": "her eyes come up into the lens under half-lowered lids",
@@ -133,12 +152,26 @@ PRESETS = {
                              feet="at_face", arms="ankles", gaze="up"),
     "kneel_tall": dict(support="kneeling", hips="backrest", knees="apart_kneel",
                        feet="on_cushion", arms="on_thighs", gaze="up"),
+    # the tension presets: same chair, same slots, but the two halves work against each other
+    "twist_knee_up": dict(support="seated", hips="front_edge", knees="one_folded",
+                          feet="on_cushion", arms="behind_hip", gaze="up", head="down",
+                          tilt="back_into_seat", twist="ribcage_to_lens", weight="one_hip"),
+    "lean_twist": dict(support="seated", hips="front_edge", knees="one_folded",
+                       feet="on_cushion", arms="behind_hip", gaze="over_shoulder",
+                       head="over_shoulder", tilt="forward_over_knees", twist="over_shoulder",
+                       weight="forward"),
+    "side_saddle_twist": dict(support="seated", hips="armrests", knees="together_side",
+                              feet="on_cushion", arms="behind_hip", gaze="up", head="down",
+                              tilt="level", twist="shoulders_away", weight="one_hip"),
+    "recline_twist": dict(support="reclined", hips="front_edge", knees="one_folded",
+                          feet="on_cushion", arms="on_thighs", gaze="up", head="up",
+                          tilt="back_into_seat", twist="ribcage_to_lens", weight="into_backrest"),
 }
 
 
 def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
           mouth: str = "open", tilt: str = "level", head: str = "level",
-          camera: str | None = None) -> dict:
+          camera: str | None = None, twist: str = "none", weight: str = "none") -> dict:
     """An angle is asked for through the figure, never through a CAMERA caption.
 
     `camera` expands to a torso tilt, a head position and a gaze, which is the only version of
@@ -152,11 +185,15 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
     for name, table, key in (("support", SUPPORT, support), ("hips", HIPS, hips),
                              ("knees", KNEES, knees), ("feet", FEET, feet),
                              ("arms", ARMS, arms), ("gaze", GAZE, gaze),
-                             ("mouth", MOUTH, mouth), ("tilt", TILT, tilt), ("head", HEAD, head)):
+                             ("mouth", MOUTH, mouth), ("tilt", TILT, tilt), ("head", HEAD, head),
+                             ("twist", TWIST, twist), ("weight", WEIGHT, weight)):
         if key not in table:
             raise KeyError(f"unknown {name} {key!r}; try --list")
 
-    text = (f"POSE: {SUPPORT[support]}, {HIPS[hips]}; {TILT[tilt]}, {HEAD[head]}; "
+    # empty slots simply do not appear: a pose that does not ask for a twist should not say
+    # "twist: none" to the model
+    torso = "; ".join(x for x in (TILT[tilt], TWIST[twist], HEAD[head], WEIGHT[weight]) if x)
+    text = (f"POSE: {SUPPORT[support]}, {HIPS[hips]}; {torso}; "
             f"{KNEES[knees]}; {FEET[feet]}; {ARMS[arms]}, {PIN}; {GAZE[gaze]}, {MOUTH[mouth]}.")
     check = anatomy.check(text)
     risk = artifacts.score(text)
@@ -195,6 +232,9 @@ def main() -> int:
     ap.add_argument("--mouth", choices=sorted(MOUTH), default="open")
     ap.add_argument("--tilt", choices=sorted(TILT), default="level")
     ap.add_argument("--head", choices=sorted(HEAD), default="level")
+    ap.add_argument("--twist", choices=sorted(TWIST), default="none",
+                    help="ribcage against pelvis: the axis every old preset was missing")
+    ap.add_argument("--weight", choices=sorted(WEIGHT), default="none")
     ap.add_argument("--camera", choices=sorted(CAMERA_PRESETS),
                     help="build the angle into the figure instead of captioning it")
     ap.add_argument("--check", action="store_true")
@@ -204,7 +244,8 @@ def main() -> int:
     if args.list:
         for title, table in (("support", SUPPORT), ("hips", HIPS), ("tilt", TILT),
                              ("head", HEAD), ("knees", KNEES),
-                             ("feet", FEET), ("arms", ARMS), ("gaze", GAZE), ("mouth", MOUTH)):
+                             ("feet", FEET), ("arms", ARMS), ("gaze", GAZE), ("mouth", MOUTH),
+                             ("twist", TWIST), ("weight", WEIGHT)):
             print(f"{title}: " + ", ".join(table))
         print("presets: " + ", ".join(PRESETS))
         print("cameras: " + ", ".join(CAMERA_PRESETS) + "  (an angle is a torso, head and gaze)")
@@ -226,10 +267,15 @@ def main() -> int:
     parts.setdefault("mouth", args.mouth)
     parts.setdefault("tilt", args.tilt)
     parts.setdefault("head", args.head)
+    parts.setdefault("twist", args.twist)
+    parts.setdefault("weight", args.weight)
 
     result = build(**parts)
+    import pose_theory  # local: pose_theory imports nothing from here, so no cycle
+    tension = pose_theory.score(result["text"])
     print(result["text"])
     print(f"\nchars {result['chars']}/{BUDGET}  anatomy {'ok' if result['anatomy'] else 'FAIL'}"
+          f"  tension {tension['tension']}/100 ({tension['verdict']})"
           f"  artefact risk {result['risk']} ({result['risk_level']})"
           + (f"  risks: {', '.join(result['risks'])}" if result["risks"] else ""))
     for n in result.get("notes") or []:

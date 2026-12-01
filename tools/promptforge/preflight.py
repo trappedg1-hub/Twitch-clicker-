@@ -9,6 +9,7 @@ matters and stops at the first blocking one:
     lint       no banned lexicon, counts and format present
     cloud      the hard guards (triangle, armrest, removal, soles+underwear, sizing)
     anatomy    every hand and foot pinned in the pose (e16's dangling foot)
+    pose theory  the pose has a line of action and a counter-tilt, not just joints
     mix        costume craft and skin are both up, or the prompt says why not
     corpus     block shares within the accepted shape (no second subject inside a paragraph)
     ceiling    the wardrobe state is not shut for today
@@ -37,6 +38,7 @@ import corpus  # noqa: E402
 import intensity  # noqa: E402
 import lexicon  # noqa: E402
 import lint  # noqa: E402
+import pose_theory  # noqa: E402
 
 ROOT = HERE.parents[1]
 
@@ -69,6 +71,16 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
 
     pose = _block(text, "POSE")
     an = anatomy.check(pose) if pose else {"ok": False, "problems": ["no POSE block"]}
+    pt = pose_theory.score(text)
+    if pt["verdict"] == "flat":
+        pose_level = "warn"
+        pose_notes = [f"tension {pt['tension']}/100 — the pose names joints but asks for no tension"] \
+            + pt["fixes"][:2]
+    else:
+        pose_level = "ok"
+        pose_notes = [f"tension {pt['tension']}/100 ({pt['verdict']})"]
+    steps.append({"gate": "pose theory", "level": pose_level, "notes": pose_notes})
+
     steps.append({"gate": "anatomy",
                   "level": "ok" if an.get("ok") else "block",
                   "notes": list(an.get("problems") or []) + [f"risk: {r}" for r in an.get("risks") or []]})

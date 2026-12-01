@@ -143,7 +143,7 @@ MISSING_FOR = {
 
 MIX_SIGNALS = {
     "drip": [
-        (r"one-piece swimsuit|leotard|kigurumi|jumpsuit|swimsuit", 0.8),
+        (r"one-piece swimsuit|leotard|kigurumi|jumpsuit|swimsuit|china dress|cheongsam", 0.8),
         (r"matte|ribbed|jersey|knit|satin|velvet|mesh|opaque|worsted|chiffon", 0.4),
         (r"narrow (?:shoulder )?strap|thin straps?|underband|zip|buckle|o-ring|hardware", 0.4),
         (r"seam|hem|trim|piping|stitching|lacing|panel|cuff|gusset|denier|reinforced toe", 0.4),

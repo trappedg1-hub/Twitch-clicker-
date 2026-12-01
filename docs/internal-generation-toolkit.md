@@ -48,6 +48,7 @@ python3 tools/promptforge/intensity.py --file … --mix        # DRIP × SKIN, �
 python3 tools/promptforge/polish.py --all                    # грейд A/B/C по кадрам журнала
 python3 tools/promptforge/preflight.py <prompt>              # все гейты, включая mix и drift
 python3 tools/promptforge/costume_classes.py --ladder        # классы костюмов: стена/дрейф/микс
+python3 tools/promptforge/pose_theory.py --presets           # натяжение позы 0-100 + слабые оси
 ```
 
 ## Почему A/B считается по префиксу

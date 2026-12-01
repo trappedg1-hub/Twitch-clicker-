@@ -651,6 +651,62 @@ class PolishTests(unittest.TestCase):
         self.assertFalse(report["checks"]["canon"]["ok"])
 
 
+class PoseTheoryTests(unittest.TestCase):
+    """Every pose we accepted before this round was flat on paper — that is the finding to keep."""
+
+    OLD = ("wariza", "side_saddle", "on_stomach", "reclined_legs_up", "kneel_tall")
+    NEW = ("twist_knee_up", "recline_twist", "lean_twist", "side_saddle_twist")
+
+    def test_old_presets_are_flat(self):
+        import pose_theory, posekit
+        for name in self.OLD:
+            text = posekit.build(**posekit.PRESETS[name])["text"]
+            res = pose_theory.score(text)
+            self.assertLess(res["tension"], 45, f"{name} scores {res['tension']}")
+
+    def test_tension_presets_are_charged(self):
+        import pose_theory, posekit
+        for name in self.NEW:
+            text = posekit.build(**posekit.PRESETS[name])["text"]
+            res = pose_theory.score(text)
+            self.assertGreaterEqual(res["tension"], 55, f"{name} scores {res['tension']}")
+
+    def test_the_twist_preset_fits_the_budget_and_the_anatomy(self):
+        import posekit
+        out = posekit.build(**posekit.PRESETS["twist_knee_up"])
+        self.assertLessEqual(out["chars"], posekit.BUDGET)
+        self.assertTrue(out["anatomy"], out["problems"])
+        self.assertNotEqual(out["risk_level"], "high")
+
+    def test_a_stacked_pose_scores_flat_and_gets_fixes(self):
+        import pose_theory
+        res = pose_theory.score("POSE: she sits upright over her hips, her head level, both hands "
+                                "on her knees, both feet together.")
+        self.assertEqual(res["verdict"], "flat")
+        self.assertTrue(any("counter-tilt" in f or "curve" in f for f in res["fixes"]), res["fixes"])
+
+    def test_counter_tilt_is_the_axis_that_was_missing(self):
+        import pose_theory
+        plain = pose_theory.score("POSE: she sits on the cushion, her knees folded, her hands on "
+                                  "her thighs.")["axes"]["counter-tilt"]["score"]
+        twisted = pose_theory.score("POSE: she sits on the cushion; her ribcage turned toward the "
+                                    "lens while her pelvis stays square to the seat, the two halves "
+                                    "tilted against each other; her hands on her thighs.") \
+            ["axes"]["counter-tilt"]["score"]
+        self.assertEqual(plain, 0)
+        self.assertGreaterEqual(twisted, 8)
+
+    def test_preflight_warns_on_a_flat_pose(self):
+        import preflight
+        text = ("OUTFIT: a black one-piece swimsuit cut high over the hips, plain matte, a choker.\n\n"
+                "POSE: she sits upright over her hips, her head level, both hands on her knees, both "
+                "feet flat, her eyes into the lens.")
+        res = preflight.run(text)
+        gate = next(s for s in res["steps"] if s["gate"] == "pose theory")
+        self.assertEqual(gate["level"], "warn")
+        self.assertTrue(gate["notes"])
+
+
 class CameraPresetTests(unittest.TestCase):
     def test_every_preset_builds_under_budget_without_risk(self):
         import posekit

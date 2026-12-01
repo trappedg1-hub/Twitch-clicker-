@@ -129,6 +129,22 @@ python3 tools/promptforge/intensity.py --file deliverables/day8/prompts/lab_e36.
 `preflight.py` теперь валит `warn` на гейте **mix**, если кадр выше ступени 3 без второй планки,
 а `polish.py` ставит A/B/C уже по отрендеренному кадру.
 
+## 8. Поза: натяжение, а не суставы
+
+Поза читается не количеством названных суставов, а натяжением: одна линия действия, бёдра и плечи
+наклонены навстречу, вес на одном бедре, грудная клетка повёрнута против таза, одна конечность
+перекрывает другую, голова против корпуса, кисти не зеркальны.
+
+```bash
+python3 tools/promptforge/pose_theory.py --presets                                  # все пресеты
+python3 tools/promptforge/pose_theory.py --file deliverables/day8/prompts/t8_s5_twist.txt
+```
+
+Замер: принятые s0/s1 — 23 и 10 из 100 (flat), s2/s3 — 41, раунд s4 — 61, новый `twist_knee_up` —
+**83**. Причина: в словаре слотов не было ни поворота, ни веса; добавлены `--twist` и `--weight`,
+и гейт **pose theory** в `preflight` больше не пропускает плоскую позу молча. Полная теория и
+чек-лист — `docs/pose-theory.md`.
+
 ## Источники
 
 - Danbooru: `tag_group:posture`, `wariza`, `seiza`, `the_pose`, `from_below`, `foreshortening`,
