@@ -678,6 +678,22 @@ class PoseTheoryTests(unittest.TestCase):
         self.assertTrue(out["anatomy"], out["problems"])
         self.assertNotEqual(out["risk_level"], "high")
 
+    def test_a_raised_knee_with_the_foot_beside_the_hip_is_a_contradiction(self):
+        # this pair cost three frames: the model resolves "knee up" + "foot beside her hip" by
+        # inventing a third leg down the centre of the frame (s5_a, s5_c, s5_d)
+        import posekit
+        out = posekit.build(support="seated", hips="front_edge", knees="one_folded",
+                            feet="on_cushion", arms="on_thighs", gaze="up")
+        self.assertFalse(out["ok"])
+        self.assertTrue(any("contradiction" in p for p in out["problems"]), out["problems"])
+
+    def test_the_consistent_feet_slot_resolves_it(self):
+        import posekit
+        out = posekit.build(support="seated", hips="front_edge", knees="one_folded",
+                            feet="raised_flat", arms="on_thighs", gaze="up")
+        self.assertFalse(any("contradiction" in p for p in out["problems"]))
+        self.assertLessEqual(out["chars"], posekit.BUDGET)
+
     def test_a_stacked_pose_scores_flat_and_gets_fixes(self):
         import pose_theory
         res = pose_theory.score("POSE: she sits upright over her hips, her head level, both hands "

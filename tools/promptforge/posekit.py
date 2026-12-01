@@ -70,6 +70,11 @@ FEET = {
                   "five on each foot",
     "in_frame_lower": "both feet rest on the cushion in the lower third of the frame, the toes "
                       "toward the lens and the nails showing, five on each foot",
+    # with a raised knee the old on_cushion wording was a contradiction — a knee in front of the
+    # chest cannot have its foot beside her hip — and the model resolved it by inventing a third
+    # leg down the middle of the frame (s5_a, s5_c, s5_d, all three)
+    "raised_flat": "the raised foot flat on the cushion, toes turned outward, five toes on it, her "
+                   "other foot tucked under her hip, five toes showing",
 }
 
 ARMS = {
@@ -77,8 +82,8 @@ ARMS = {
                      "together and the nails cut at the fingertip",
     "on_thighs": "her hands lie along her own thighs with the fingers together and the nails cut "
                  "at the fingertip",
-    "behind_hip": "one hand rests on the cushion behind her hip while the other lies along her "
-                  "knee, the fingers together and the nails cut at the fingertip",
+    "behind_hip": "one hand behind her hip on the cushion, the other along her knee, the fingers "
+                  "together and the nails cut at the fingertip",
     "chin": "her chin rests on one hand while the other lies on the seat beside her hip, the "
             "fingers together and the nails cut at the fingertip",
     "ankles": "both hands hold the outsides of her ankles with the fingers together and the nails "
@@ -117,8 +122,8 @@ CAMERA_PRESETS = {
 # because the slot vocabulary had no way of saying either of these things.
 TWIST = {
     "none": "",
-    "ribcage_to_lens": "her ribcage turned toward the lens while her pelvis stays square to the seat, "
-                       "the two halves tilted against each other",
+    "ribcage_to_lens": "her ribcage turned toward the lens, her pelvis square to the seat, the two "
+                       "halves tilted against each other",
     "shoulders_away": "her shoulders turned away from the lens while her hips face the seat, the two "
                       "tilted opposite ways",
     "over_shoulder": "her shoulders turned away with her chin over the near shoulder",
@@ -154,18 +159,27 @@ PRESETS = {
                        feet="on_cushion", arms="on_thighs", gaze="up"),
     # the tension presets: same chair, same slots, but the two halves work against each other
     "twist_knee_up": dict(support="seated", hips="front_edge", knees="one_folded",
-                          feet="on_cushion", arms="behind_hip", gaze="up", head="down",
+                          feet="raised_flat", arms="behind_hip", gaze="up", head="down",
                           tilt="back_into_seat", twist="ribcage_to_lens", weight="one_hip"),
     "lean_twist": dict(support="seated", hips="front_edge", knees="one_folded",
-                       feet="on_cushion", arms="behind_hip", gaze="over_shoulder",
+                       feet="raised_flat", arms="behind_hip", gaze="over_shoulder",
                        head="over_shoulder", tilt="forward_over_knees", twist="over_shoulder",
                        weight="forward"),
     "side_saddle_twist": dict(support="seated", hips="armrests", knees="together_side",
                               feet="on_cushion", arms="behind_hip", gaze="up", head="down",
                               tilt="level", twist="shoulders_away", weight="one_hip"),
     "recline_twist": dict(support="reclined", hips="front_edge", knees="one_folded",
-                          feet="on_cushion", arms="on_thighs", gaze="up", head="up",
+                          feet="raised_flat", arms="on_thighs", gaze="up", head="up",
                           tilt="back_into_seat", twist="ribcage_to_lens", weight="into_backrest"),
+}
+
+
+# slot values that cannot both be true; the model does not resolve them, it invents a limb
+CONFLICTS = {
+    ("one_folded", "on_cushion"): "the raised knee cannot have its foot beside her hip — use feet="
+                                  "raised_flat",
+    ("up_crossed", "on_cushion"): "knees over the stomach cannot have both feet beside her hips",
+    ("up_behind", "on_cushion"): "knees bent up behind her cannot have both feet beside her hips",
 }
 
 
@@ -204,6 +218,9 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
     if risk["level"] == "high":
         problems.append("artefact risk high — pick a slot option that does not cross or point "
                         "at the lens")
+    conflict = CONFLICTS.get((knees, feet))
+    if conflict:
+        problems.append(f"contradiction: {conflict}")
     if len(text) > BUDGET:
         problems.append(f"POSE is {len(text)} chars, budget {BUDGET}")
     return {
