@@ -372,13 +372,15 @@ MIXED = {
         "her chin up and her eyes down into the lens; both feet and both hands inside the frame"
     ),
     "chair_backbend_over_backrest": (
-        "she leans back over the top of the backrest, her hips on the front of the cushion and her "
-        "spine curved back over the bar so her chest, throat and chin face the lens and her head "
-        "hangs back beyond the chair, her hair falling straight down; both knees wide apart and "
-        "both bare feet on the cushion, the toes curled and the arches high, the fold under each "
-        "buttock drawn; both hands hanging back to grip the far edge of the seat with the knuckles "
-        "pale; her eyes half closed and her mouth open to the lens; both feet and both hands inside "
-        "the frame"
+        "she leans back over the top of the backrest, her hips on the front of the cushion and "
+        "rolled up, her spine curved back over the bar so her chest and throat face the lens and "
+        "her head hangs back beyond the chair, her hair falling straight down; both knees wide "
+        "apart and both bare feet up on the cushion with the toes curled into it and the nails "
+        "pale, the arches high, the inside of each thigh drawn smooth and shining, the fold under "
+        "each buttock drawn; both arms straight and reaching back to grip the far edge of the seat "
+        "with the knuckles pale and trembling; her eyes half closed and looking up into the lens through her "
+        "lashes, her mouth open; "
+        "both feet and both hands inside the frame"
     ),
     "chair_kneel_facing_backrest": (
         "she kneels on the seat facing the backrest, both knees on the cushion and her hips up and "
@@ -397,6 +399,16 @@ MIXED = {
         "each buttock drawn; one hand gripping the near armrest with the knuckles pale, her other "
         "hand flat on her own belly; her chin down and her eyes up into the lens; both feet and "
         "both hands inside the frame"
+    ),
+    "chair_knees_over_armrests": (
+        "she sits on the front of the seat with both knees hooked out over the two armrests, her "
+        "thighs spread wide and both shins hanging outside the chair, both bare feet in the air "
+        "below them, heels lifted, toes curled and spread, the nails pale in a row, the soles "
+        "turned out to either side and the arches lifted; her hips rolled up off the cushion, the "
+        "fold under each buttock drawn, the inside of each thigh drawn smooth and shining; her "
+        "chest to the lens, both arms reaching back to the far edge of the seat, her hands flat on "
+        "it, knuckles pale and trembling; her chin down and her eyes up into the lens; both feet "
+        "and both hands inside the frame"
     ),
 }
 

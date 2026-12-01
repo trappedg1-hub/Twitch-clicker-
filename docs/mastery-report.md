@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-two rounds (s0…s21), 229 logged attempts, 123 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 231 logged attempts, 123 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -337,4 +337,16 @@ lens — accepted, framing 0.029, heat 55), `chair_backbend_over_backrest`, `cha
 side and hanging by the other sleeve, skirt unzipped and slipped down one hip, mesh rolled to mid-calf —
 and a test that forbids the removal verbs, because "the garment is at her elbow" is a drawing and "she
 takes it off" is an instruction.
+
+### s2 — the wall that fires on the picture, not on the text
+
+The wide-open version of `chair_knees_over_armrests` (knees over both armrests, thighs spread, both soles
+to the lens) was refused **by every model in the battle**, twice, while `posekit.build` and `artifacts`
+gave it `risk 0` and `problems []`. Rewriting the soles to face outwards did not help; the trigger is the
+open pelvis aimed at the lens, not the foot. That is the first wall in this project that fires on the
+*image* before it fires on the *words*, and it is worth recording as such: a text scan cannot see it.
+
+Third undress state shipped as text: `office_siren_cape` — the blouse off both arms and hanging from the
+collar like a cape, the skirt pushed down onto the hips, the mesh rolled to one shin and gone from the
+other leg. Prompts `os3_a…os3_d`, heat 56–66, all with the STYLE block inside the budget.
 

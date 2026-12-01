@@ -141,8 +141,8 @@ STYLE = ("STYLE: reference 1's rendering exactly — thin dark lineart, skin air
 # were what fell off. The tight version says the same three things a renderer acts on (the line, the
 # airbrushed skin, the palette) and costs 105 instead of 250; the ladder pulls it before it touches a
 # device, because a cheaper style is still the same drawing and a dropped device is a lost frame.
-STYLE_TIGHT = ("STYLE: reference 1's own rendering exactly — thin dark lineart, airbrushed skin under a "
-               "glossy sheen, its palette; no cel patches, no 3D gloss.")
+STYLE_TIGHT = ("STYLE: reference 1's own rendering — thin lineart, airbrushed skin under a glossy sheen, "
+               "its palette; no cel patches, no 3D gloss.")
 
 BACKGROUND = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no "
               "texture, no gradient, no vignette, no shadow on the ground, no floor mat, no rug, "
@@ -281,6 +281,17 @@ WARDROBE = {
         "glasses; black fishnet stockings rolled down to mid-calf so her bare feet and ankles are clear "
         "of the mesh, the diamond mesh the only thing over her legs. Zero shoes, zero socks, zero boots, "
         "zero footwear."),
+    # s21o, cell s2: the third state of the same garment. Both arms are out of the blouse, so it can only
+    # hang from the collar — an open cape down her front, which is *more* undress than the strip state and
+    # still a garment on the body, and the mesh is off one leg altogether. Positions again, not verbs.
+    "office_siren_cape": (
+        "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like an open "
+        "cape, its halves falling either side of her waist, the silk damp where it lies across it, nothing "
+        "under it; the black pencil skirt unzipped and pushed down onto her hips, its waistband low, its hem "
+        "at the top of her thighs; thin-rimmed glasses; black fishnet stockings rolled to her shins on one "
+        "leg and gone from the other, so one leg is bare to the hip, both feet and both ankles clear of the "
+        "mesh. Zero shoes, zero socks, zero boots, zero footwear."),
+
     "office_siren_strip": (
         "OUTFIT: the white silk blouse slipped off both shoulders so her shoulders, collarbones and arms "
         "are bare, the silk hanging at her elbows, unbuttoned to the waist and open down her front "
@@ -659,7 +670,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         # skirt with nothing above it — a device that names a garment the frame does not contain is a
         # sentence the renderer has to invent a swimsuit to obey.
         if wardrobe in ("office_siren_mini", "office_siren_sheer", "office_siren_fishnet",
-                        "office_siren_barefoot", "office_siren_strip", "office_siren_off"):
+                        "office_siren_barefoot", "office_siren_strip", "office_siren_off",
+                        "office_siren_cape"):
             return block.replace("the leg of the suit", "the hem of the skirt")
         return block
 
