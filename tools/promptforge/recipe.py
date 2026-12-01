@@ -142,7 +142,7 @@ STYLE = ("STYLE: reference 1's rendering exactly — thin dark lineart, skin air
 # airbrushed skin, the palette) and costs 105 instead of 250; the ladder pulls it before it touches a
 # device, because a cheaper style is still the same drawing and a dropped device is a lost frame.
 STYLE_TIGHT = ("STYLE: reference 1's own rendering — thin lineart, airbrushed skin under a glossy sheen, "
-               "its palette; no cel patches, no 3D gloss.")
+               "its palette; no cel patches, no 3D gloss; no doll face, no glassy eyes, no porcelain skin.")
 
 BACKGROUND = ("BACKGROUND: one flat chroma-key green, exactly #3CB821, the same green corner to corner — no "
               "texture, no gradient, no vignette, no shadow on the ground, no floor mat, no rug, "
@@ -290,13 +290,21 @@ WARDROBE = {
     # side, hanging from the other sleeve) and the escalation moves to the legs: the mesh is gone from
     # one leg entirely, and the other is rolled to the shin.
     "office_siren_off2": (
-        "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
-        "her left forearm, so her right shoulder, collarbone and the top curve of her right breast are "
-        "bare and the silk is twisted at the elbow; the black pencil skirt unzipped and pushed down onto "
-        "her hips, its waistband low on her hip bones, its hem at the top of her thighs; thin-rimmed "
-        "glasses; black fishnet on her left leg only, rolled to the shin, her right leg bare from hip to "
-        "foot, both feet and both ankles clear of the mesh. Zero shoes, zero socks, zero boots, zero "
-        "footwear."),
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+                     "her left forearm, so her right shoulder is completely bare and the top curve of her right "
+                     "breast is bare, the silk twisted at the elbow; the black pencil skirt still on her, unzipped "
+                     "at the back and sitting low across one hip, its hem falling forward over her belly and hanging "
+                     "down between her thighs, so the cloth covers her lap from the front and the hem drops over the "
+                     "edge of the cushion — a skirt that covers her, not shorts; thin-rimmed glasses; black fishnet "
+                     "on her left leg only, rolled to the shin, her right leg bare from hip to foot. Zero shoes, "
+                     "zero socks, zero boots, zero footwear."),
+    "office_siren_soaked": (
+                     "OUTFIT: the white silk blouse soaked through, hanging open down her front and off her right "
+                     "side entirely by the left sleeve from her left forearm, the wet silk clinging to her skin and "
+                     "darker in the folds, the collar back off her right shoulder; the black pencil skirt unzipped "
+                     "down the front and pushed low on her hips, its front panel fallen between her thighs, its hem "
+                     "hanging below her; thin-rimmed glasses; black fishnet on her left leg only, rolled to the "
+                     "shin, her right leg bare from hip to foot. Zero shoes, zero socks, zero boots, zero footwear."),
     "office_siren_cape": (
         "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like an open "
         "cape, its halves falling either side of her waist, the silk damp where it lies across it, nothing "
@@ -351,6 +359,9 @@ FACE_BRIEF = ("FACE: exactly the face of reference 1 — slim oval face, small p
               "with one white specular; thin low eyebrows; the blush band across both cheeks and the "
               "bridge of her nose; glossy parted lips; straight jet-black hair; black over-ear "
               "headphones.")
+# s21p: «никаких кукольных черт». The canon face is an adult woman drawn with a thin line, and every
+# render that drifted to a doll did it the same way — porcelain-flat skin, glassy eyes, doll joints. Said
+# in the guard block, because that block is read as a list of things not to draw.
 ANATOMY_BRIEF = ("ANATOMY: one head, one neck, two arms, two legs, two feet of five toes each, "
                  "nothing missing, nothing extra, no third limb, no ghost limb.")
 # s21d: the user looked at the frames and said «там по 2 ноги» — and the tool had no way to say it.

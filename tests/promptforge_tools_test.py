@@ -1311,6 +1311,27 @@ class ChairWorkTests(unittest.TestCase):
         self.assertIn("off her right side", text)
         self.assertIn("slipped down one hip", text)
 
+    def test_the_s2_wardrobe_keeps_the_blouse_and_the_mesh_apart(self):
+        # s21q: the wardrobe of the frame the user accepted as s2. The blouse is off one side — the shape
+        # that survives the renderer — the mesh is on one leg only, and the feet are named free of it.
+        # Every version that said "off both arms" turned into a plain open blouse and lost the pose.
+        import recipe, costume_classes
+        text = recipe.WARDROBE["office_siren_off2"]
+        self.assertNotIn("office_siren_off2", recipe.SHOED)
+        self.assertEqual(text, costume_classes.OUTFITS["office_siren_off2"])
+        self.assertIn("off her right side", text)
+        self.assertIn("black fishnet on her left leg only", text)
+        self.assertIn("her right leg bare from hip to foot", text)
+        self.assertIn("Zero shoes", text)
+
+    def test_the_doll_guard_rides_in_the_style_line(self):
+        # s21q: «никаких кукольных черт». The guard lives in STYLE, not in ANATOMY: the budget ladder gives
+        # up STYLE before it gives up a device, and an ANATOMY that grew by 57 characters silently dropped
+        # flush_chest out of every swimsuit build — two budget tests caught it.
+        import recipe
+        self.assertIn("no doll face", recipe.STYLE_TIGHT)
+        self.assertNotIn("doll", recipe.ANATOMY_BRIEF)
+
     def test_a_suit_device_does_not_land_on_a_skirt_wardrobe(self):
         import recipe
         out = recipe.build(wardrobe="office_siren_strip", heat="max_open", look="juicy",

@@ -193,13 +193,21 @@ OUTFITS = {
                      "diamond mesh the only thing over her legs. Zero shoes, zero socks, zero boots, zero "
                      "footwear."),
     "office_siren_off2": (
-                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve "
-                     "from her left forearm, so her right shoulder, collarbone and the top curve of her right "
-                     "breast are bare and the silk is twisted at the elbow; the black pencil skirt unzipped and "
-                     "pushed down onto her hips, its waistband low on her hip bones, its hem at the top of her "
-                     "thighs; thin-rimmed glasses; black fishnet on her left leg only, rolled to the shin, her "
-                     "right leg bare from hip to foot, both feet and both ankles clear of the mesh. Zero shoes, "
+                     "OUTFIT: the white silk blouse off her right side entirely and hanging by the left sleeve from "
+                     "her left forearm, so her right shoulder is completely bare and the top curve of her right "
+                     "breast is bare, the silk twisted at the elbow; the black pencil skirt still on her, unzipped "
+                     "at the back and sitting low across one hip, its hem falling forward over her belly and hanging "
+                     "down between her thighs, so the cloth covers her lap from the front and the hem drops over the "
+                     "edge of the cushion — a skirt that covers her, not shorts; thin-rimmed glasses; black fishnet "
+                     "on her left leg only, rolled to the shin, her right leg bare from hip to foot. Zero shoes, "
                      "zero socks, zero boots, zero footwear."),
+    "office_siren_soaked": (
+                     "OUTFIT: the white silk blouse soaked through, hanging open down her front and off her right "
+                     "side entirely by the left sleeve from her left forearm, the wet silk clinging to her skin and "
+                     "darker in the folds, the collar back off her right shoulder; the black pencil skirt unzipped "
+                     "down the front and pushed low on her hips, its front panel fallen between her thighs, its hem "
+                     "hanging below her; thin-rimmed glasses; black fishnet on her left leg only, rolled to the "
+                     "shin, her right leg bare from hip to foot. Zero shoes, zero socks, zero boots, zero footwear."),
     "office_siren_cape": (
                      "OUTFIT: the white silk blouse off both arms, hanging from the collar down her front like "
                      "an open cape, its halves falling either side of her waist, the silk damp where it lies "
