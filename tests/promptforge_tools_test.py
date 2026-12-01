@@ -37,8 +37,17 @@ class CloudTests(unittest.TestCase):
         self.assertIn("five castors", text)
         self.assertIn("848x1264", text)
         self.assertIn("not a bralette and not a bustier", text)
-        self.assertEqual(cloud.problems(text, {"pose": "side_saddle", "wardrobe": "ring"})[0][:4], "abov",
-                         "a ring spec must be refused once today's ceiling says ring is shut")
+
+    def test_a_shut_state_is_refused_by_the_ceiling(self):
+        # the ceiling used to be read from the live attempt log, which made this test pass or
+        # fail depending on what was generated that day; the measured state is injected instead
+        measured = ceiling.measure([{"at": ceiling.today(), "wardrobe": "ring", "verdict": "declined",
+                                     "label": "s4_probe"}])
+        level, why = ceiling.verdict_for("ring", measured)
+        self.assertEqual(level, "block", why)
+        open_state = ceiling.measure([{"at": ceiling.today(), "wardrobe": "ring", "verdict": "ok",
+                                       "label": "s4_probe"}])
+        self.assertNotEqual(ceiling.verdict_for("ring", open_state)[0], "block")
 
     def test_ab_reports_identical_prefix_and_single_divergence(self):
         a = {"label": "A", "pose": "side_saddle", "wardrobe": "closed", "pose_text": "POSE: alpha position."}

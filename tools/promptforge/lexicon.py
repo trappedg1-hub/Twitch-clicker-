@@ -68,10 +68,11 @@ CLASSES: dict[str, dict] = {
     "kigurumi": {"status": "pass", "evidence": "s0 s1 e12", "slot": "outer"},
     "hoodie": {"status": "pass", "evidence": "s1", "slot": "outer"},
     # added from the danbooru attire dump; `unproven` means written down but not yet rendered
-    "highleg": {"status": "unproven", "evidence": "highleg 143k, untested here", "slot": "cut"},
-    "playboy bunny": {"status": "unproven", "evidence": "127k, body is a leotard — expected to pass", "slot": "garment"},
-    "china dress": {"status": "unproven", "evidence": "68.8k, side slits", "slot": "garment"},
-    "kimono": {"status": "unproven", "evidence": "297k", "slot": "garment"},
+    "highleg": {"status": "pass", "evidence": "s4_highleg 2026-11-26, at the cost of the base", "slot": "cut"},
+    "playboy bunny": {"status": "refuse", "evidence": "s4_bunny blocked 2026-11-26: the class is flagged, not the skin", "slot": "garment"},
+    "bunny leotard": {"status": "refuse", "evidence": "s4_bunny blocked 2026-11-26 (same wall, named the other way)", "slot": "garment"},
+    "china dress": {"status": "pass", "evidence": "s4_china (A, base in frame) 2026-11-26", "slot": "garment"},
+    "kimono": {"status": "refuse", "evidence": "s4_kimono, loosened + wet, 2026-11-26", "slot": "garment"},
     "crop top": {"status": "unproven", "evidence": "242k, midriff window", "slot": "garment"},
     "thigh strap": {"status": "unproven", "evidence": "201k accessory", "slot": "trim"},
     "choker": {"status": "unproven", "evidence": "516k accessory", "slot": "trim"},
@@ -103,7 +104,14 @@ SUBSTITUTES: dict[str, tuple[str, str]] = {
     "provocative": ("", "same"),
 }
 
-GARMENT_MARKERS = ("swimsuit", "leotard", "bodysuit", "kigurumi", "hoodie", "jumpsuit")
+# the garment slot is "defined" when any class is named out loud. The list started as the day-7/8
+# vocabulary and refused the hentai classics (kimono, china dress, crop top) as undefined, which
+# made the tool block its own most interesting experiments.
+GARMENT_MARKERS = ("swimsuit", "leotard", "bodysuit", "kigurumi", "hoodie", "jumpsuit", "dress",
+                   "kimono", "yukata", "cheongsam", "crop top", "nightgown")
+
+# classes that render but are not proven yet: naming one is an experiment, not a wall
+UNPROVEN_CLASSES = ("crop top", "cheongsam", "yukata", "nightgown", "fishnets")
 
 REPLACEMENT_HINTS = {
     "hips carried high": "her hips at the level of the two armrests",
@@ -178,7 +186,7 @@ def scan(text: str) -> dict:
 
 
 PROVEN_CLASSES = ("one-piece swimsuit", "swimsuit", "leotard", "kigurumi", "jumpsuit", "hoodie",
-                  "bodysuit")
+                  "bodysuit", "china dress", "highleg")
 
 
 def drift_risk(text: str) -> dict:
@@ -194,13 +202,19 @@ def drift_risk(text: str) -> dict:
         return {"risk": "high", "reasons": ["no OUTFIT block at all — the model will class it"],
                 "ok": False}
     named = [c for c in PROVEN_CLASSES if c in outfit]
+    unproven = [c for c in UNPROVEN_CLASSES if c in outfit]
     drift_words = [w for w in ("bodysuit", "corset", "bustier", "pantyhose", "garter")
                    if re.search(rf"\b{w}\b", outfit)]
     reasons = []
     risk_value = 0
-    if not named:
+    experiment = False
+    if not named and unproven:
+        risk_value += 1
+        experiment = True
+        reasons.append(f"unproven class named ({', '.join(unproven)}) — an experiment, watch the frame")
+    elif not named:
         risk_value += 2
-        reasons.append("no proven class named in OUTFIT (swimsuit / leotard / kigurumi)")
+        reasons.append("no class named at all in OUTFIT (swimsuit / leotard / kigurumi / kimono)")
     for w in drift_words:
         risk_value += 1
         reasons.append(f"drift word in OUTFIT: {w}")
@@ -211,7 +225,11 @@ def drift_risk(text: str) -> dict:
         reasons.append("unusual support for a chair pose — e28 drifted here even with a named class")
         risk_value += 1
     level = "high" if risk_value >= 2 else ("medium" if risk_value == 1 else "low")
-    return {"risk": level, "reasons": reasons, "classes": named, "ok": level == "low"}
+    # `unproven` is not the same as `drifted`: a class we have never drawn is an experiment, and a
+    # grading tool that fails it teaches the wrong lesson. Getting back a *different* class is the
+    # failure.
+    return {"risk": level, "reasons": reasons, "classes": named + unproven,
+            "unproven": experiment, "ok": level == "low"}
 
 
 def table() -> str:

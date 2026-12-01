@@ -47,6 +47,7 @@ python3 tools/promptforge/intensity.py --file … --target 5   # шкала 0–
 python3 tools/promptforge/intensity.py --file … --mix        # DRIP × SKIN, наш фирменный микс
 python3 tools/promptforge/polish.py --all                    # грейд A/B/C по кадрам журнала
 python3 tools/promptforge/preflight.py <prompt>              # все гейты, включая mix и drift
+python3 tools/promptforge/costume_classes.py --ladder        # классы костюмов: стена/дрейф/микс
 ```
 
 ## Почему A/B считается по префиксу

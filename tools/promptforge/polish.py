@@ -97,8 +97,12 @@ def grade(label: str, frame: str) -> dict:
                              "detail": f"risk {risk['risk']} ({risk['level']})",
                              "notes": risk["reasons"][:2]}
         drift = lexicon.drift_risk(text)
-        checks["canon"] = {"ok": drift["ok"],
-                           "detail": f"drift {drift['risk']}",
+        # an unproven class is an experiment, not a defect: it is reported, but it does not fail
+        # the frame — otherwise the first try of every new costume grades C by construction
+        canon_ok = drift["ok"] or drift.get("unproven", False)
+        checks["canon"] = {"ok": canon_ok,
+                           "detail": ("unproven class" if drift.get("unproven") and drift["ok"] is False
+                                      else f"drift {drift['risk']}"),
                            "notes": drift["reasons"][:2]}
         lvl = intensity.score(text)
         checks["level"] = {"ok": True, "detail": f"{lvl['level']}/5 {lvl['name']}", "notes": []}

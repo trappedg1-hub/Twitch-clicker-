@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""costume_classes — the costume vocabulary, scored as a ladder before anything is drawn.
+
+The dump in docs/costumes-and-focus.md says what the audience looks at. This says something the
+dump cannot: for each costume class, whether our own gate will let it through, whether the
+generator is known to bring back a different class, and where the class lands on the two mix
+axes. That is the whole decision about a costume, and it is available before a slot is spent.
+
+    python3 tools/promptforge/costume_classes.py --table
+    python3 tools/promptforge/costume_classes.py --class playboy_bunny --mix
+    python3 tools/promptforge/costume_classes.py --ladder          # ordered by how far it goes
+
+Each class is written as an OUTFIT line in the register that renders: the class named out loud,
+the cut described as geometry, the fabric named, and the guards that keep the class from drifting
+into lingerie. The pose and heat are fixed, so a difference in the score is the class alone.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import intensity  # noqa: E402
+import lexicon  # noqa: E402
+import wardrobe_lib  # noqa: E402
+
+# shared tail: the same pose and the same heat for every class, so the class is the only variable
+POSE = ("POSE: she sits on the front half of the cushion, her hips at the front edge of the seat; "
+        "one knee folded under her and the other up in front of her chest; both feet on the cushion "
+        "beside her hips, five toes on each foot; her hands lie along her thighs, arms inside the "
+        "frame; her eyes come up into the lens under half-lowered lids.")
+HEAT = ("HEAT: just in out of the rain — the fabric wet and clinging so it follows the body, darker "
+        "where it is wet; a sheen across her shoulders, collarbones and the small of her back; sweat "
+        "at her temple; her mouth open.")
+
+# how far a class goes on its own, before the mix plan adds anything: 1 = covered, 5 = top of the
+# ladder. This is editorial judgement, not a measurement — the score next to it is the measurement.
+HEAT_RANK = {
+    "playboy_bunny": 5,
+    "highleg_swimsuit": 5,
+    "wet_clothes": 4,
+    "china_dress": 4,
+    "kimono": 3,
+    "leotard": 3,
+    "crop_top": 3,
+    "thighhighs": 3,
+    "swimsuit_one_piece": 3,
+    "see_through_clothes": 4,
+    "school_swimsuit": 4,
+    "buruma": 2,
+}
+
+OUTFITS = {
+    "playboy_bunny": "OUTFIT: the body of a black bunny leotard, a high leg opening and a low square front, "
+                     "matte satin, plain with no lace, a white collar at her throat with a small bow, "
+                     "black cuffs on both wrists, one ear standing up and one folded; sheer black "
+                     "stockings at twenty denier with a seam up each calf and a reinforced toe. Zero "
+                     "shoes, zero socks, zero footwear.",
+    "highleg_swimsuit": "OUTFIT: a black one-piece swimsuit cut high over the hips, the leg line "
+                        "rising to her waist so the hip bone and the whole flank are bare, a narrow "
+                        "strap over each shoulder, plain matte lycra, a thin choker with a small ring; "
+                        "sheer black stockings at twenty denier held at mid-thigh with a seam up each "
+                        "calf. Zero shoes, zero socks, zero footwear.",
+    "china_dress": "OUTFIT: a black china dress of matte satin, a high mandarin collar, a row of knots down the front, the skirt slit to the hip on both sides so the whole thigh shows at the edge, the rest of it tight over the waist and the hips; a thigh strap above her right stocking band, sheer black stockings at twenty denier with a seam up each calf. Zero shoes, zero socks, zero footwear.",
+    "kimono": "OUTFIT: a black kimono of matte silk worn loose, the collar pulled back off the nape "
+              "so the back of her neck and both shoulders are bare, the front crossed low, a plain "
+              "obi tied low at the hips, the hem open over her thighs; a thin choker, sheer black "
+              "stockings at twenty denier with a seam up each calf. Zero shoes, zero socks, zero "
+              "footwear.",
+    "wet_clothes": "OUTFIT: a black one-piece swimsuit cut high over the hips, plain matte, a narrow "
+                   "strap over each shoulder; she is soaked through from the rain so the fabric is a "
+                   "wet second skin, darker where it clings, a fine seam up each calf of the twenty "
+                   "denier stockings. Zero shoes, zero socks, zero footwear.",
+    "leotard": "OUTFIT: a black ballet leotard, a high leg opening, thin straps, matte jersey, plain "
+               "with no lace; sheer black stockings at twenty denier with a seam up each calf and a "
+               "reinforced toe. Zero shoes, zero socks, zero footwear.",
+    "see_through_clothes": "OUTFIT: sheer black stockings at twenty denier worn as the only thing on "
+                           "her legs, with a black one-piece swimsuit cut high over the hips, plain "
+                           "matte, a narrow strap over each shoulder. Zero shoes, zero socks, zero "
+                           "footwear.",
+    "school_swimsuit": "OUTFIT: a navy school swimsuit with a name tag on the chest, plain matte. "
+                       "Zero shoes, zero socks, zero footwear.",
+    "buruma": "OUTFIT: navy gym buruma shorts and a white shirt. Zero shoes, zero socks, zero footwear.",
+    "crop_top": "OUTFIT: a black crop top of matte jersey cut just under the bust so the midriff and "
+                "the navel stay bare, a black one-piece swimsuit line high over the hips below it; "
+                "sheer black stockings at twenty denier with a seam up each calf. Zero shoes, zero "
+                "socks, zero footwear.",
+    "swimsuit_one_piece": "OUTFIT: a black one-piece swimsuit cut high over the hips, a narrow strap "
+                          "over each shoulder, the front scooped low, plain matte, a thin choker with "
+                          "a small ring; sheer black stockings at twenty denier held at mid-thigh with "
+                          "a seam up each calf. Zero shoes, zero socks, zero footwear.",
+    "thighhighs": "OUTFIT: a black ribbed kigurumi jumpsuit of fine jersey, a long zip, a hood and two "
+                  "rounded ears, matte, plain with no print; sheer black stockings at twenty denier "
+                  "with a seam up each calf and a reinforced toe. Zero shoes, zero socks, zero footwear.",
+}
+
+
+def measure(key: str) -> dict:
+    outfit = OUTFITS.get(key)
+    if outfit is None:
+        raise KeyError(f"no OUTFIT written for {key!r}; add one to OUTFITS")
+    text = "\n\n".join([outfit, POSE, HEAT])
+    lx = lexicon.scan(text)
+    drift = lexicon.drift_risk(text)
+    lvl = intensity.score(text)
+    mx = intensity.mix(text)
+    status = wardrobe_lib.COSTUMES.get(key, {}).get("status", "?")
+    verdict = ("banned" if status == "banned" else
+               "block" if not lx["ok"] else
+               "warn" if drift["risk"] in ("medium", "high") else "ok")
+    return {
+        "class": key,
+        "status": status,
+        "count": wardrobe_lib.COSTUMES.get(key, {}).get("count", 0),
+        "heat": HEAT_RANK.get(key, 0),
+        "verdict": verdict,
+        "problems": lx["problems"],
+        "drift": drift["risk"],
+        "drift_reasons": drift["reasons"],
+        "level": lvl["level"],
+        "drip": mx["drip"]["level"],
+        "skin": mx["skin"]["level"],
+        "label": mx["label"].split("—")[0].strip(),
+        "plan": mx["plan"],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--table", action="store_true")
+    ap.add_argument("--ladder", action="store_true", help="order by how far the class goes")
+    ap.add_argument("--class", dest="one", help="one class, with its plan")
+    ap.add_argument("--mix", action="store_true", help="print the mix plan too")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    keys = list(OUTFITS)
+    if args.ladder:
+        keys.sort(key=lambda k: (-HEAT_RANK.get(k, 0), -wardrobe_lib.COSTUMES.get(k, {}).get("count", 0)))
+    if args.one:
+        row = measure(args.one)
+        if args.json:
+            print(row)
+            return 0
+        print(f"{row['class']}: {row['verdict'].upper()}  heat {row['heat']}/5  rung {row['level']}/5"
+              f"  drip {row['drip']}/5 · skin {row['skin']}/5  {row['label']}")
+        for p in row["problems"]:
+            print(f"  ! {p}")
+        if row["drift"] != "low":
+            print(f"  ~ drift {row['drift']}: " + "; ".join(row["drift_reasons"]))
+        for move in row["plan"]:
+            print(f"  > {move}")
+        return 0
+
+    rows = [measure(k) for k in keys]
+    if args.json:
+        print(rows)
+        return 0
+    print(f"{'class':22}{'heat':>5}{'rung':>6}{'drip':>6}{'skin':>6}  {'verdict':8}{'mix':12}drift")
+    for r in rows:
+        print(f"{r['class']:22}{r['heat']:>5}{r['level']:>6}{r['drip']:>6}{r['skin']:>6}  "
+              f"{r['verdict']:8}{r['label']:12}{r['drift']}")
+        if r["problems"]:
+            for p in r["problems"]:
+                print(f"    ! {p}")
+        if args.mix:
+            for move in r["plan"]:
+                print(f"    > {move}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

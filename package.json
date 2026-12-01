@@ -48,6 +48,7 @@
     "art:intensity": "python3 tools/promptforge/intensity.py --file deliverables/day8/prompts/lab_e36.txt",
     "art:mix": "python3 tools/promptforge/intensity.py --file deliverables/day8/prompts/lab_e36.txt --mix",
     "art:polish": "python3 tools/promptforge/polish.py --all",
+    "art:classes": "python3 tools/promptforge/costume_classes.py --ladder",
     "art:plate": "python3 tools/promptforge/readability.py"
   },
   "dependencies": {
