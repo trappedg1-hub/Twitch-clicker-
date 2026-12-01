@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-two rounds (s0…s21), 238 logged attempts, 125 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 240 logged attempts, 125 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -394,4 +394,13 @@ round: `os4_a_hips_off_edge.png` scored MSE 1576 where the next candidate scored
 framing 0.000 clean, drawn by ideogram-4.5 out of the select pair. Known compromise, recorded not hidden: the
 skirt sits low and does not close underneath; the pencil-skirt-between-the-legs phrasing rendered once
 (`os9_a`) and was refused on the rerun, so it carries into s3.
+
+### Fanservice costs frame, and the camera line buys it back
+
+`s3` in the day-7 `booty` body (437 chars of build, against 287 for `booty_tight`) plus one sentence in POSE —
+*the seat turned three-quarter to the lens so the two masses read apart* — is the fanservice the user asked
+for, and it comes out at text heat 82. What it also does is push the camera in: `os19_a` cut the chair base
+(framing 0.165). The fix is not a new pose, it is `LAYOUT` read before the chair is named — *the camera pulled
+back so the whole chair sits inside the frame with green above and below, a hand's width of green under the
+base* — and `os20_a` comes back 0.000 clean.
 

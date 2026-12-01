@@ -453,3 +453,23 @@ pencil skirt dropped down between her legs, not shorts»**. Работают т�
 
 Итог линии: s1 — `os2_a_legs_over_armrest`, s2 — `os4_a_hips_off_edge`.
 
+## 32. s3, версия 2: канон buти и камера отъехала
+
+| кадр | тело | heat | рама | qc |
+|---|---|---|---|---|
+| `os19_a_kneel_booty.png` | `booty` (**437**) | 82 | 0.165 BOTTOM CUT — отрезана база кресла | OK |
+| `os20_a_kneel_booty_framed.png` | `booty` | 82 | **0.000 clean** | OK, 848×1264 |
+
+Смена `--body booty_tight` (287) → **`--body booty` (437)** дала то, чего просил пользователь: «канон тела
+бути» — таз вперёд, сиденье полное и тяжёлое, складка под каждой половиной, бёдра шире всего под тазом.
+Фан-сервис добавила строка в POSE — **«the seat turned three-quarter to the lens so the two masses read
+apart»**: это разворот корпуса, а не новая поза, поэтому поза не рассыпается.
+
+Цена: тело съело 150 символов, пришлось снять `Waist 1.5 times one thigh` из BODY и по одной строке из
+OUTFIT/LOOK. Компенсировал камерой: `os19_a` садился крупно и резал базу (0.165), `os20_a` собран с
+явной строкой **«the camera pulled back so the whole chair sits inside the frame with green above and
+below … a hand's width of green under the base»** — рама чистая.
+
+Вывод на будущее: **крупный фан-сервис и чистая рама конфликтуют**, и решает это не поза, а одна строка
+про камеру, поставленная в LAYOUT до упоминания кресла.
+
