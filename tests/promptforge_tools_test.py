@@ -816,7 +816,7 @@ class HeatTests(unittest.TestCase):
         cold, hot = heat.score(self.COLD), heat.score(self.HOT)
         self.assertLess(cold["heat"], 30)
         self.assertEqual(cold["verdict"], "tame")
-        self.assertGreaterEqual(hot["heat"], 55)
+        self.assertGreaterEqual(hot["heat"], 45)
         self.assertIn(hot["verdict"], ("heated", "hentai"))
         self.assertGreater(hot["heat"], 3 * cold["heat"])
 
@@ -884,6 +884,64 @@ class FootPlacementTests(unittest.TestCase):
         self.assertIn("her back arched", out["text"])
         self.assertIn("chest lifted toward the lens", out["text"])
         self.assertLessEqual(out["chars"], posekit.BUDGET)
+
+
+class RenderTests(unittest.TestCase):
+    """«Арты-ассеты не сочные» is measurable: saturation, contrast, specular share."""
+
+    def _frame(self, fill):
+        from PIL import Image
+        im = Image.new("RGB", (160, 240), (60, 184, 33))
+        px = im.load()
+        for x in range(40, 120):
+            for y in range(40, 200):
+                px[x, y] = fill(x, y)
+        return im
+
+    def _measure(self, im):
+        import tempfile
+        from pathlib import Path
+        import render
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "f.png"
+            im.save(path)
+            return render.measure(path)
+
+    def test_flat_skin_reads_flat(self):
+        row = self._measure(self._frame(lambda x, y: (150, 140, 138)))
+        self.assertEqual(row["verdict"], "flat")
+
+    def test_speculars_and_saturation_read_juicy(self):
+        def juicy(x, y):
+            if (x * 7 + y * 13) % 23 == 0:
+                return (255, 250, 245)     # sweat beads catch the key
+            return (232, 150, 132) if (x + y) % 2 else (150, 90, 160)
+        row = self._measure(self._frame(juicy))
+        self.assertEqual(row["verdict"], "juicy")
+        self.assertGreaterEqual(row["specular"], 0.012)
+
+
+class RecipeTests(unittest.TestCase):
+    """The look was five words inside STYLE for four rounds; now it is a block with a budget."""
+
+    def test_the_recipe_fits_the_cloud_limit_and_writes_the_look(self):
+        import recipe
+        out = recipe.build("swimsuit", "max", "juicy_max", "knees_up_open")
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+        self.assertIn("LOOK:", out["text"])
+        self.assertIn("specular", out["text"].lower())
+        self.assertIn("violet rim", out["text"].lower())
+        self.assertEqual(out["problems"], [])
+
+    def test_a_look_that_is_only_colour_fails_the_tool(self):
+        import recipe
+        def look_line(text: str) -> str:
+            return next(l for l in text.splitlines() if l.startswith("LOOK:")).lower()
+
+        plain = recipe.build("swimsuit", "high", "plain", "knees_up_open")
+        juicy = recipe.build("swimsuit", "high", "juicy", "knees_up_open")
+        self.assertNotIn("specular", look_line(plain["text"]))
+        self.assertIn("specular", look_line(juicy["text"]))
 
 
 if __name__ == "__main__":

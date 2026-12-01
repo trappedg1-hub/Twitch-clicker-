@@ -57,11 +57,14 @@ AXES: dict[str, dict] = {
         (r"running down (?:her|the)|trickle|drip(?:s|ping)?", 6, "running down"),
         (r"at (?:her )?temple", 3, "at her temple"),
     ]},
-    "flush": {"cap": 16, "markers": [
+    "flush": {"cap": 20, "markers": [
         (r"blush across (?:her )?chest|chest flush(?:ed)?|flushed chest", 8, "chest flush"),
         (r"flushed|flush\b|reddened", 6, "flushed"),
         (r"heat in her (?:cheeks|face)", 4, "heat in the face"),
-        (r"ears? (?:are )?red|ear tips", 2, "red ears"),
+        (r"ears? (?:are )?red|red to the ears|ear tips", 3, "red ears"),
+        # bar blush is the manga sign for flustered, and it is a shape, not a colour: a band
+        (r"bar blush|blush band|band of blush", 4, "bar blush"),
+        (r"neck red|red to the neck|throat red", 3, "red neck"),
     ]},
     "mouth": {"cap": 18, "markers": [
         (r"tongue", 8, "tongue"),
@@ -69,14 +72,16 @@ AXES: dict[str, dict] = {
         (r"biting her lip|lip between her teeth", 5, "biting her lip"),
         (r"mouth open|lips parted", 4, "mouth open"),
         (r"breath (?:is )?(?:shallow|audible|ragged)", 4, "ragged breath"),
+        (r"mouth tilted|one corner of her mouth|lip (?:caught|pulled) between", 3, "a tilted mouth"),
     ]},
     "gaze": {"cap": 12, "markers": [
         (r"into the lens", 5, "into the lens"),
         (r"half-lowered lids|half-lidded|heavy lids", 4, "half-lowered lids"),
         (r"through her lashes", 4, "through her lashes"),
         (r"looking up|chin up", 2, "looking up"),
+        (r"lower lid", 2, "lower-lid tension"),
     ]},
-    "body": {"cap": 24, "markers": [
+    "body": {"cap": 28, "markers": [
         (r"thighs? (?:pressed|squeezed|held) together", 8, "thighs pressed"),
         (r"arch(?:ed|ing)? back|back arch", 6, "an arch"),
         (r"a knee on each side|knees drawn up and open|knees? up and apart", 6, "open knees"),
@@ -84,12 +89,20 @@ AXES: dict[str, dict] = {
         (r"hips? (?:pushed|tipped|rolled|rocked)", 4, "hips pushed"),
         (r"chest lifted|chest to the lens", 4, "chest to the lens"),
         (r"navel|hip bone", 3, "the navel / hip bone"),
+        # compression is what a body looks like when it is actually resting its weight on something:
+        # the soft part flattens where it meets the cushion and the edge goes soft
+        (r"pressed (?:and flattened|flat)|flesh compressed|pressed into the cushion", 5, "compression"),
+        (r"strap (?:cuts|bites|digs)|cutting into her skin", 4, "a strap that bites"),
     ]},
-    "tension": {"cap": 14, "markers": [
+    "tension": {"cap": 20, "markers": [
         (r"trembl(?:e|ing|es)", 6, "trembling"),
         (r"shiver(?:ing)?", 4, "shivering"),
         (r"knees weak|legs weak|weak-kneed", 4, "weak knees"),
         (r"holding her breath|caught breath", 3, "caught breath"),
+        # the hands are a second face: a grip says as much as an expression
+        (r"grip(?:s|ping)? (?:the|her own)|fingers dug|clutch(?:es|ing)? the", 5, "a grip"),
+        (r"knuckles? (?:pale|white)|white knuckles", 4, "pale knuckles"),
+        (r"toes? curl|curled toes|toes gripped", 3, "curled toes"),
     ]},
 }
 

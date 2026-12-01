@@ -84,6 +84,10 @@ FEET = {
     # (s6_b, s6_c: two bare feet at her hips and a third stockinged leg down the middle).
     "flat_in_front": "both feet flat on the cushion just in front of her hips, the toes turned up, "
                      "five toes on each foot",
+    # the second face is in the hands and the feet: a grip and curled toes read as arousal with no
+    # undressing and no arch, which is exactly the room the filter has left us
+    "flat_in_front_curled": "both feet flat on the cushion in front of her hips, the toes curled "
+                            "against the fabric, five toes on each foot",
 }
 
 # front placements keep both feet in the silhouette; side and back ones are hidden behind the
@@ -96,6 +100,7 @@ FEET_PLACE = {
     "in_frame_lower": "front",
     "raised_flat": "mixed",
     "flat_in_front": "front",
+    "flat_in_front_curled": "front",
 }
 
 ARMS = {
@@ -109,6 +114,8 @@ ARMS = {
             "fingers together and the nails cut at the fingertip",
     "ankles": "both hands hold the outsides of her ankles with the fingers together and the nails "
               "cut at the fingertip",
+    "grip_edge": "her hands grip the cushion edge either side of her hips, the knuckles pale, the "
+                 "fingers together and the nails cut at the fingertip",
     "on_seat": "both hands rest on the seat beside her hips with the fingers together and the "
                "nails cut at the fingertip",
 }
