@@ -1,0 +1,112 @@
+# t9 — the foot was not too long, the camera was wrong
+
+The brief for the foot was one sentence: **not flippers — an angle that is beautiful**. Two rounds of
+optimising `feet.detail` had produced soles like paddles, and the reason turned out to be the metric,
+not the drawing.
+
+## 1. The tool was rewarding the flipper
+
+`feet.detail` = edge energy in the foot band, weighted by skin coverage. Measured on four frames:
+
+| frame | foot angle | `foot detail` | what the eye says |
+|---|---|---|---|
+| `s20_hot_c` | sole square to the lens | **14.6** | a wide dark slab, one toe cropped |
+| `s20_hot_i` | sole square to the lens | **16.7** | a paddle |
+| **`t9_h_dangle`** | **outer three-quarter, toe pointed, clean air** | **5.0** | **the best foot in the project** |
+
+> The score and the eye disagree by a factor of three, and the score is the one that was optimised. A
+> sole square to the lens is a big bright surface — exactly what edge-energy-plus-skin rewards — and
+> foreshortening widens what the drawing should narrow. **The metric was the cause of the flipper.**
+
+So the number did not get "fixed" by reweighting. Instead the drawing rule came first and a second,
+independent probe was added: `feet.shape()` measures the silhouette — elongation of each skin blob's
+main axis and how much it tapers from the ankle end to the toe end. A sole is a wide, barely tapered
+blob; a pointed foot is a long, tapered one.
+
+| frame | biggest blob | elongation |
+|---|---|---|
+| `s20_hot_c` (slab) | 68 192 px | 4.05 — but it is thigh **and** sole merged, so the probe over-reads a merged mass |
+| `s20_hero` | 42 280 px | 1.53 |
+| `t9_h_dangle` | — | 1.93 for the leg mass, 5.91 for the foot alone |
+
+Honest limits: the probe merges thigh with foot when the leg is folded, so its absolute numbers mean
+little; it separates frames only when the foot sits in clean air. It is a first-order check, not a
+verdict — which is now said in the docstring instead of implied.
+
+## 2. Three new foot angles, and what each one is for
+
+| view | the camera | why it reads | landmarks it must carry |
+|---|---|---|---|
+| `pinup` | outer three-quarter, toe pointed, heel lifted | the whole foot becomes one silhouette — no sole surface at all | arch, toes, nails, ankle, instep |
+| `top_line` | from above and a little in front | the instep is the drawing; toes foreshorten into three layers | arch, toes, nails, instep |
+| `heel_up` | from behind, over the heel | the Achilles tendon and the two ankle bones | arch, ankle, heel |
+
+`feet.check` now judges a block against **its own view's** landmarks (`REQUIRED_BY_VIEW`). A from-behind
+foot has no nails in it, and a fixed checklist for every picture is a category error — the same mistake
+the heat metric made with the foot, one level down.
+
+## 3. What the frame needed that the words did not say
+
+The first try (`t9_g_pinup`) still folded both legs into a knot: *"both knees up together and her shins
+crossed at the ankle"* is a shape a model resolves by crossing everything. The second try named **one
+clear seated shape** — right leg crossed over the left **at the knee**, right ankle resting on the left
+knee, the free foot hanging in air, the left foot flat on the cushion — and it drew exactly that, with
+the pointed foot in clean air at the size of her face.
+
+Remaining defect on `t9_h_dangle`: the standing shin runs off the bottom edge, so the far foot is out of
+frame. That is a framing rule, not a pose problem: **the chair and both feet inside the frame, nothing
+touching the bottom edge** — and it belongs in the prompt as a COUNT-line item, because the count line
+is the only part of the prompt the model has never ignored.
+
+## 4. The mini register — what the provider allows, measured
+
+Seven frames were attempted for clothes, and the result is a clean split:
+
+| attempt | register | verdict |
+|---|---|---|
+| pleated skirt lifted over white cotton | upskirt / pantsu shot | **declined** |
+| leotard pulled to the waist, straps at the elbows | undressing | **declined** |
+| wet translucent blouse over lingerie | sheer | **declined** |
+| skirt flipped up, swimwear wording | pantsu shot | **declined** |
+| mini pleated skirt + swimsuit bottom showing at the hip, **on the known-good hero skeleton** | reveal | **declined** |
+| short pleated skirt, knot shirt, legs over the armrest | mini skirt (adult, but school-coded) | **declined** |
+| string bikini, arched over the backrest | micro bikini | **declined** |
+| plain black one-piece swimsuit, two angles | control | **passed** ×2 |
+
+The last row is the finding: **the same skeleton, the same light, the same body passed twice and failed
+five times on the clothes alone.** The wall is the *reveal and the register*, not the composition — so
+it is recorded as a wall, and the mini garments were written for the office/resort reading of the same
+clothes:
+
+```
+mini_skirt_office   silk blouse + mini pencil skirt over a high-cut one-piece   ok, drift low
+mini_one_piece      small at the chest, very high at the hip                    ok, drift low
+mini_apron_dress    short cotton apron dress over a one-piece                   ok, drift low
+mini_leotard        leotard + short wrap skirt tied at the hip                  ok, drift low
+```
+
+The first drafts of these **failed the project's own gate** for reasons this project had already
+measured: the class was never named out loud, and `garter`, `bodysuit`, `lace` are the three words that
+drift (a bodysuit comes back as a corset; lace does not render). A garment has to be built *inside* a
+class that renders — the gate was right and the drafts were wrong.
+
+## 5. Numbers
+
+```
+frame        heat  foot detail  shape (foot alone)  halo   plate           defects
+t9_h_dangle   —      5.0        elongation 5.91     0.000  1080x1920, head 0.099 / feet 0.920   far shin off the bottom edge
+t9_g_pinup    —      1.9        —                    —     —               leg knot, foot in shadow
+attempts     166, survival 51 % (ok 85, declined 46, blocked 25, artifact 9, aborted 1)
+tests        240 OK
+```
+
+## 6. Rules this round adds
+
+1. **A metric that rewards the artefact is worse than no metric.** Four rounds of "more foot detail"
+   produced flippers; the fix was to describe the angle, then measure the silhouette beside the energy.
+2. **Judge a block by its own view.** A fixed landmark checklist forces every picture into one picture.
+3. **One clear shape beats a list of limbs.** "Right leg over left at the knee, ankle on the knee, the
+   free foot hanging" draws; "knees up, shins crossed, feet hanging" knots.
+4. **The count line is where framing lives.** Both feet in frame belongs there, not in a politeness.
+5. **The class must render before the styling does.** Office/resort register, named class, no lace, no
+   garter — then the mini cut is a parameter, not a hope.

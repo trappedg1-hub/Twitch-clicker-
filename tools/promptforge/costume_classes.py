@@ -96,6 +96,32 @@ OUTFITS = {
     "thighhighs": "OUTFIT: a black ribbed kigurumi jumpsuit of fine jersey, a long zip, a hood and two "
                   "rounded ears, matte, plain with no print; sheer black stockings at twenty denier "
                   "with a seam up each calf and a reinforced toe. Zero shoes, zero socks, zero footwear.",
+    # s21, the mini register. The first drafts of these failed `measure` — not because they were badly
+    # written but because the class was never named out loud, and because "garter", "bodysuit" and
+    # "lace" are the three words this project has already measured as drifts (a bodysuit comes back as
+    # a corset, lace does not render at all). A garment has to be built inside a class that renders.
+    "mini_skirt_office": ("OUTFIT: a white silk blouse cut close and buttoned only to the ribs, over a "
+                          "black one-piece swimsuit cut high over the hips; a black mini pencil skirt "
+                          "worn over it, ending well above mid-thigh and pulling across her hips, a "
+                          "thin black belt, thin-rimmed glasses; a thigh strap above her right "
+                          "stocking band, sheer black stockings at twenty denier with a seam up each "
+                          "calf. Zero shoes, zero socks, zero footwear."),
+    "mini_one_piece": ("OUTFIT: a black one-piece swimsuit cut small at the chest and very high over "
+                       "the hips, the leg line rising to the waist so the hip bone and the whole flank "
+                       "are bare, one narrow strap over each shoulder, plain matte lycra with no "
+                       "lace, a thin choker with a small ring; a thigh strap above her right stocking "
+                       "band, sheer black stockings at twenty denier with a seam up each calf. Zero "
+                       "shoes, zero socks, zero footwear."),
+    "mini_apron_dress": ("OUTFIT: a black one-piece swimsuit cut high over the hips with a short "
+                         "apron dress of matte cotton worn over it — a white collar, a bib, the skirt "
+                         "cut very short and standing out from the hips — black cuffs at both wrists, "
+                         "a thigh strap above her right stocking band, sheer black stockings at "
+                         "twenty denier with a seam up each calf. Zero shoes, zero socks, zero "
+                         "footwear."),
+    "mini_leotard": ("OUTFIT: a black ballet leotard with a high leg opening and thin straps, matte "
+                     "jersey, a narrow back and a square front; a short wrap skirt of the same matte "
+                     "jersey tied at the hip; sheer black stockings at twenty denier with a seam up "
+                     "each calf. Zero shoes, zero socks, zero footwear."),
 }
 
 

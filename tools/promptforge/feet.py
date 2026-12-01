@@ -89,6 +89,31 @@ VIEWS = {
         "the tendons standing over the instep, the arch lifted, the ankle narrow above the heel, "
         "the nails pressed white; the shadow of each curled toe separate and sharp."
     ),
+    # s21: the round where the sole-to-the-lens shot read as a flipper. The fault was never the length
+    # of the foot, it was the camera: a sole square to the lens is a slab, and foreshortening widens
+    # what it should narrow. These two angles are the ones the genre actually uses when the foot has to
+    # be *beautiful* — the outer three-quarter with the toe pointed (the whole shape in one silhouette,
+    # no sole), and the long line from above, where the instep is the drawing.
+    "pinup": (
+        "FEET: the near foot in outer three-quarter, the toe pointed and the heel lifted, so the whole "
+        "shape is one silhouette — a single curve from the ankle to the tip of the big toe with the arch "
+        "high under it; the ankle narrow and the two bones of it small hard points; the toes stacked so "
+        "the big toe is nearest and only the five nails read in a row, each nail a short pale oval; the "
+        "little toe half behind the fourth; a fold at the front of the ankle where the foot bends, and "
+        "the tendon of the big toe one raised line over the instep."
+    ),
+    "top_line": (
+        "FEET: the near foot from above and a little in front, so the instep is the drawing — one long "
+        "line from the ankle to the base of the toes, high on the big-toe side and falling to the little "
+        "toe, the tendon of the big toe a second line beside it; the toes foreshortened into three layers "
+        "with the nails catching the key; the arch only a shadow on the inner edge, never a surface."
+    ),
+    "heel_up": (
+        "FEET: the near foot seen from behind and above, photographed over the heel — the heel a small "
+        "round form with the fat pad drawn, the tendon of Achilles one clean line up the back of the "
+        "ankle, the two ankle bones as small points either side, the outer edge of the sole a thin line "
+        "and the toes out of sight; the foot supinated a little so the inner arch shows as a hollow."
+    ),
     "crossed_ankles": (
         "FEET: both feet crossed at the ankles, the near one over the far, the soles to the same "
         "side and the arches lifted clear of the cushion; the two ankle bones touching as small "
@@ -167,6 +192,78 @@ def detail(path, lo: float = 0.72, hi: float = 1.0) -> dict:
 # a foot block that has no arch, no ankle and no nails is a foot nothing is drawn from
 REQUIRED = ("arch", "toes", "nails", "ankle")
 
+# s21: a from-behind angle hides the nails and shows the heel — that is the angle doing its job, not
+# the block failing. The requirement moves with the view; it is not a fixed checklist for one picture.
+REQUIRED_BY_VIEW = {
+    "heel_up": ("arch", "ankle", "heel"),
+    "top_line": ("arch", "toes", "nails", "instep"),
+}
+
+
+def shape(path, lo: float = 0.45, hi: float = 0.95) -> dict:
+    """The shape of the foot, not the amount of drawing in it.
+
+    s21 found the trap: `detail` rewards a big bright surface in the foot band, and a sole square to
+    the lens is exactly that — so four rounds of optimising `detail` produced *flippers*, wide slabs
+    where the genre draws a pointed foot. The eye was right and the number was wrong. This measures
+    the silhouette instead: for every skin blob in the band, the elongation of its main axis (long
+    axis ÷ short axis) and how much it tapers from the ankle end to the toe end. A sole to the lens is
+    a wide, barely tapered blob; an elegant pointed foot is a long, strongly tapered one.
+    """
+    import numpy as np
+    from PIL import Image
+    img = Image.open(path).convert("RGB")
+    w, h = img.size
+    box = (0, round(h * lo), w, round(h * hi))
+    arr = np.asarray(img.crop(box)).astype("float32")
+    r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+    mask = (r > 95) & (r > g + 18) & (r > b + 10)
+    out = []
+    # cheap connected components without scipy: flood over a coarse grid
+    step = 2
+    small = mask[::step, ::step]
+    seen = np.zeros_like(small, dtype=bool)
+    for yy in range(small.shape[0]):
+        for xx in range(small.shape[1]):
+            if not small[yy, xx] or seen[yy, xx]:
+                continue
+            stack = [(yy, xx)]
+            seen[yy, xx] = True
+            pts = []
+            while stack:
+                cy, cx = stack.pop()
+                pts.append((cy, cx))
+                for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    ny, nx = cy + dy, cx + dx
+                    if 0 <= ny < small.shape[0] and 0 <= nx < small.shape[1] \
+                            and small[ny, nx] and not seen[ny, nx]:
+                        seen[ny, nx] = True
+                        stack.append((ny, nx))
+            if len(pts) < 400:
+                continue
+            P = np.array(pts, dtype="float32") * step
+            c = P - P.mean(axis=0)
+            cov = np.cov(c.T)
+            vals, vecs = np.linalg.eigh(cov)
+            order = np.argsort(vals)[::-1]
+            vals, vecs = vals[order], vecs[:, order]
+            elong = float(np.sqrt(vals[0] / max(vals[1], 1e-6)))
+            axis = vecs[:, 0]
+            proj = c @ axis
+            perp = c @ vecs[:, 1]
+            n = len(proj)
+            head = perp[proj > np.percentile(proj, 80)]
+            tail = perp[proj < np.percentile(proj, 20)]
+            width_far = float(np.percentile(head, 90) - np.percentile(head, 10)) if len(head) else 0.0
+            width_near = float(np.percentile(tail, 90) - np.percentile(tail, 10)) if len(tail) else 0.0
+            taper = width_far / width_near if width_near > 1 else 0.0
+            out.append({"px": int(len(pts) * step * step), "elongation": round(elong, 2),
+                        "taper": round(taper, 2)})
+    out.sort(key=lambda d: -d["px"])
+    best = max(out, key=lambda d: d["elongation"]) if out else {"elongation": 0, "taper": 0}
+    return {"file": str(path).split("/")[-1], "blobs": out[:4],
+            "best_elongation": best["elongation"], "best_taper": best["taper"]}
+
 
 def block(view: str = "sole_to_lens") -> str:
     if view not in VIEWS:
@@ -178,10 +275,11 @@ def legs() -> str:
     return LEGS
 
 
-def check(text: str) -> dict:
+def check(text: str, view: str | None = None) -> dict:
     low = text.lower()
     found = {name: bool(re.search(pattern, low)) for name, pattern in LANDMARKS.items()}
-    missing = [name for name in REQUIRED if not found[name]]
+    required = REQUIRED_BY_VIEW.get(view, REQUIRED) if view else REQUIRED
+    missing = [name for name in required if not found[name]]
     return {"ok": not missing, "found": found, "missing": missing}
 
 
@@ -191,6 +289,10 @@ def main() -> int:
     ap.add_argument("--view", choices=sorted(VIEWS), default="sole_to_lens")
     ap.add_argument("--legs", action="store_true")
     ap.add_argument("--check", default=None, help="a prompt file: what of the landmarks is named")
+    ap.add_argument("--of-view", default=None, choices=sorted(VIEWS),
+                    help="judge the file against this view's own landmarks")
+    ap.add_argument("--shape", nargs="+", default=None,
+                    help="frames: elongation and taper of the foot silhouette")
     ap.add_argument("--detail", nargs="+", default=None,
                     help="frames: edge energy in the foot band, weighted by skin")
     args = ap.parse_args()
@@ -199,6 +301,15 @@ def main() -> int:
         for name, text in VIEWS.items():
             print(f"{name:14s} {len(text):4d}  {text[6:76]}…")
         print(f"{'legs':14s} {len(LEGS):4d}  {LEGS[6:76]}…")
+        return 0
+
+    if args.shape:
+        print(f"{'file':22s} {'elong':>6s} {'taper':>6s}  biggest blob")
+        for p in args.shape:
+            r = shape(p)
+            top = r["blobs"][0] if r["blobs"] else {"px": 0, "elongation": 0, "taper": 0}
+            print(f"{r['file']:22s} {r['best_elongation']:6.2f} {r['best_taper']:6.2f}  "
+                  f"{top['px']}px e={top['elongation']}")
         return 0
 
     if args.detail:

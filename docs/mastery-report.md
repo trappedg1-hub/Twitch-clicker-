@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty rounds (s0…s20), 157 logged attempts, 83 accepted frames, one canon character on one black
+Twenty-one rounds (s0…t9), 166 logged attempts, 85 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -69,7 +69,12 @@ block changes before the next attempt, so the refusal teaches something.
 9. **The hand that is late is what makes her alive.** Acting beats cost 30–60 characters.
 10. **The typed sentence is a state, not a step.** Removal verbs are refused by the text guard; and
     as positions, the same garment movement passes.
-11. **A metric that does not read the round's own subject is lying.** The heat index had no fetish
+11. **A metric that rewards the artefact is worse than no metric.** `feet.detail` scored a slab sole
+    16.7 and the prettiest foot of the project 5.0; four rounds of optimising it produced flippers.
+    The drawing rule came first, and a silhouette probe (`feet.shape`) was added beside the energy one.
+11a. **Judge a block by its own view.** A fixed landmark checklist turns every picture into one
+    picture; `feet.check` takes the view's own landmarks now.
+11-prime. **A metric that does not read the round's own subject is lying.** The heat index had no fetish
     axis and no FEET block for four rounds, so the project's own subject was invisible to it; the fix
     was a block list, and the numbers moved 46 → 75 on the same drawings.
 11b. **The sacrifice ladder says what a frame is for.** Two ladders now: a foot round keeps its foot
@@ -120,6 +125,7 @@ This is the most valuable list in the document. Each entry cost slots.
 | lip between the teeth + no open mouth | s19 | refused once, then passed verbatim — **not a wall, one draw** |
 | knee up over the chest + the near sole at the lens | s18 | refused; the same feet with both shins down pass |
 | **tongue at the teeth + arched back** (the ahegao pose) | s20 | refused ×3; each half alone passes — the first wall that is a *pair* |
+| **the reveal**: upskirt, pantsu shot, undressing, sheer over lingerie, string bikini | t9 | refused ×7, including on a skeleton that passed twice with a plain swimsuit — the wall is the register, not the composition |
 
 ### 3.3 The shape of the wall (the round's main conclusion)
 

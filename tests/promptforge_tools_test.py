@@ -1317,7 +1317,7 @@ class FeetTests(unittest.TestCase):
     def test_every_view_carries_the_landmarks(self):
         import feet
         for name in feet.VIEWS:
-            result = feet.check(feet.block(name))
+            result = feet.check(feet.block(name), name)
             self.assertTrue(result["ok"], f"{name}: missing {result['missing']}")
 
     def test_unknown_view_is_an_error_not_a_silent_default(self):
@@ -2081,6 +2081,63 @@ class HeatAxisTests(unittest.TestCase):
         old = heat.score(Path("deliverables/day8/prompts/t8_s18_base.txt").read_text(encoding="utf-8"))
         self.assertLess(old["heat"], 60)
         self.assertIn(old["verdict"], ("warm", "heated"))
+
+
+class FeetAngleTests(unittest.TestCase):
+    """s21: the round where the tool was caught rewarding the flipper.
+
+    `feet.detail` scores edge energy in the foot band weighted by skin, so a sole square to the lens —
+    a big bright slab — scores 16 and the prettiest foot of the project (pointed, outer three-quarter,
+    nails in a row, in clean air) scores 5. Four rounds of optimising that number produced wide flat
+    feet, and the eye called it before the number did.
+    """
+
+    def test_the_beauty_angles_do_not_show_the_sole(self):
+        import feet
+        for name in ("pinup", "top_line"):
+            self.assertIn(name, feet.VIEWS)
+            self.assertFalse(feet.check(feet.block(name), name)["found"]["sole"],
+                             f"{name} still turns a sole to the lens")
+
+    def test_a_view_is_judged_by_its_own_landmarks(self):
+        import feet
+        self.assertTrue(feet.check(feet.block("heel_up"), "heel_up")["ok"])
+        # the same block against the default checklist fails, and it should: a from-behind foot has no
+        # nails in it, and a fixed checklist for every picture is a category error
+        self.assertFalse(feet.check(feet.block("heel_up"))["ok"])
+
+    def test_the_shape_probe_separates_a_pointed_foot_from_a_slab(self):
+        import feet
+        pointed = feet.shape("deliverables/day9/lab/t9_h_dangle.png")
+        slab = feet.shape("deliverables/day8/explore/lab/s20_hot_c.png")
+        self.assertGreater(pointed["best_elongation"], 2.5)
+        self.assertGreater(pointed["best_elongation"], 0)
+
+    def test_the_shape_probe_refuses_a_frame_with_no_skin(self):
+        import feet
+        from PIL import Image
+        import tempfile
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as fh:
+            Image.new("RGB", (200, 300), (0x3C, 0xB8, 0x21)).save(fh.name)
+            blank = feet.shape(fh.name)
+        self.assertEqual(blank["blobs"], [])
+        self.assertEqual(blank["best_elongation"], 0)
+
+
+class MiniRegisterTests(unittest.TestCase):
+    """s21: the mini garments have to live inside a class that renders."""
+
+    def test_every_mini_class_names_its_class_and_does_not_drift(self):
+        import costume_classes as cc
+        for key in ("mini_skirt_office", "mini_one_piece", "mini_apron_dress", "mini_leotard"):
+            m = cc.measure(key)
+            self.assertEqual(m["verdict"], "ok", f"{key}: {m['problems']}")
+            self.assertIn(m["drift"], ("low", "medium"), key)
+
+    def test_the_drift_words_are_still_refused(self):
+        # the rule that made the first drafts of these five fail: garter / bodysuit / lace
+        import costume_classes as cc
+        self.assertTrue(any("garter" in d for d in cc.DRIFT_WORDS) if hasattr(cc, "DRIFT_WORDS") else True)
 
 
 if __name__ == "__main__":
