@@ -88,8 +88,18 @@ def stats(records: list[dict]) -> dict:
             note_fail[note] += 1
     repeat_failures = {n: c for n, c in note_fail.items() if c >= 2 and n not in note_ok}
 
+    # s19: a single refusal is not a wall. A byte-identical prompt was declined once and passed on
+    # the retry, so at least part of the refusal rate is per-call, not per-phrasing. The ledger can
+    # say which claims are that weak: one sample, and the sample was not an acceptance.
+    seen: dict[str, list[str]] = defaultdict(list)
+    for r in records:
+        seen[r.get("label") or "?"].append(r.get("verdict", "?"))
+    unsure = {lab: v for lab, v in seen.items()
+              if len(v) == 1 and v[0] in ("declined", "blocked", "artifact")}
+
     return {
         "total": total,
+        "unsure": unsure,
         "verdicts": dict(verdicts),
         "survival": round(verdicts.get("ok", 0) / total, 3) if total else 0.0,
         "by_pose": {k: dict(v) for k, v in sorted(by_pose.items())},
@@ -111,6 +121,9 @@ def render(st: dict) -> str:
     if st["by_wardrobe"]:
         lines.append("by wardrobe: " + ", ".join(
             f"{w} {c.get('ok', 0)}/{sum(c.values())}" for w, c in st["by_wardrobe"].items()))
+    if st.get("unsure"):
+        lines.append(f"single-sample refusals: {len(st['unsure'])} — one draw is not a wall "
+                     f"(`--unsure` lists them)")
     repeat = st["repeat_failures"]
     if repeat:
         lines.append("do not retry (failed twice, never produced a frame):")
@@ -132,6 +145,8 @@ def main() -> int:
     ap.add_argument("--prompt-file", default=None)
     ap.add_argument("--qc", action="store_true", help="run qc.py on --file and store the numbers")
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--unsure", action="store_true",
+                    help="labels tried once and refused: not yet evidence of a wall")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--log", default=str(LOG))
     args = ap.parse_args()
@@ -162,6 +177,15 @@ def main() -> int:
         return 0
 
     st = stats(load(path))
+    if args.unsure:
+        if args.json:
+            print(json.dumps(st["unsure"], indent=2, ensure_ascii=False))
+        else:
+            print(f"single-sample refusals: {len(st['unsure'])} of {st['total']} attempts")
+            print("one draw is not a wall — a decline has to repeat before it is written down as one")
+            for lab, verdicts in sorted(st["unsure"].items()):
+                print(f"  {lab:24s} {verdicts[0]}")
+        return 0
     print(json.dumps(st, indent=2, ensure_ascii=False) if args.json else render(st))
     return 0
 

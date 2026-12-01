@@ -87,8 +87,12 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
     # in three frames of the s5 round, all of them with "both feet on the cushion" and no guard line
     pose_text = _block(text, "POSE")
     foot_mentions = len(re.findall(r"\bf(?:oo|ee)t\b", pose_text, re.I))
+    # s19: the guard has two working shapes and this gate accepts either. The negative one names the
+    # place a foot must not be; the positive one says the feet in the frame are the two she has. Which
+    # one survives the image stage is exactly the experiment that needs the gate out of the way.
     guard = bool(re.search(r"no feet behind|nothing behind the chair|nothing under the seat|"
-                           r"no second pair", text, re.I))
+                           r"no second pair|all of her: she stands on the two|"
+                           r"the count of feet in the frame is two|the feet in this picture are the two", text, re.I))
     if foot_mentions < 2 or not guard:
         missing = []
         if foot_mentions < 2:

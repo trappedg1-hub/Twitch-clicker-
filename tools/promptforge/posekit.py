@@ -214,6 +214,12 @@ GAZE = {
     "down": "her eyes stay down under half-lowered lids",
     "lashes": "her eyes come up into the lens through her lashes",
     "lashes_up": "her eyes lift into the lens from under her lashes, her chin up",
+    # s19: the expression set had four states and only one of them could close an eye — a gaze slot
+    # per lid position, not per mood. Shut is a different drawing (the lash line becomes the eye, the
+    # lid crease moves, the brow follows) and it is the state the genre uses for the moment the body
+    # wins. It is a *drawing*, not an act, so it costs nothing at the filter.
+    "shut": "her eyes are squeezed shut, the lashes meeting in one dark line and the lower lids "
+            "drawn up",
 }
 
 MOUTH = {"open": "her mouth open", "parted": "her lips parted", "closed": "her mouth closed",

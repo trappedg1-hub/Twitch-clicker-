@@ -94,6 +94,17 @@ FACE_BASE = ("FACE: exactly the face of reference 1 — slim oval face, defined 
 LEG_LEDGER = ("TWO LEGS: exactly two legs, each named once — the right thigh, knee and foot, and the "
               "left thigh, knee and foot, both ending at {contact}; nothing between them, no leg "
               "behind the chair, no foot under the seat.")
+# s19: the s18 control frame drew four feet on a prompt that carried the ledger above, and s15_b —
+# the same pose with no ledger at all — drew two. The difference between those two prompts is a
+# sentence that names the place a foot must not be, and naming it is exactly how a model is told to
+# put one there. So the guard has two phrasings and they are an *experiment*, not a preference:
+#   negation  what s18 shipped and lost with
+#   count     the same information as a count, with nothing negated and no location mentioned
+# The `count` form says where the feet ARE and that they are all of them — the whole guard is
+# positive. Whether it works is a measurement, not an opinion, and `attempts.jsonl` owns the verdict.
+LEG_LEDGER_COUNT = ("TWO LEGS: exactly two legs, each named once — the right thigh, knee and foot, and "
+                    "the left thigh, knee and foot, both ending at {contact}; those two feet are all "
+                    "of her, and the count of feet in the frame is two.")
 CONTACT = {"front": "her own foot of five toes set forward on the cushion",
            "side": "her own foot of five toes beside her hip",
            "back": "her own foot of five toes behind her",
@@ -187,6 +198,10 @@ ANATOMY_BRIEF = ("ANATOMY: one head, one neck, two arms, two legs, two feet of f
                  "nothing missing, nothing extra, no third limb, no ghost limb.")
 COUNT_BRIEF = ("COUNT: two arms, two hands, two legs, two feet of five toes, five castors, no shoes, "
                "no second pair of feet.")
+# the positive twin of COUNT_BRIEF, used with LEG_LEDGER_COUNT: same count, nothing negated
+COUNT_BRIEF_COUNT = ("COUNT: two arms, two hands, two legs, two feet of five toes, five castors, no "
+                     "shoes; the feet in this picture are the two she stands on, and that is the "
+                     "whole count.")
 
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
@@ -267,7 +282,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
           pov: str = "level", flash: str = "none", pantsu: str = "none",
           acting: list[str] | str | None = None, fetishes: list[str] | str | None = None,
-          leg_ledger: bool = False, set_ref: bool = False, **slots) -> dict:
+          leg_ledger: bool = False, set_ref: bool = False, leg_guard: str = "negation",
+          **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
@@ -345,9 +361,12 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     # s17: the fanservice layer. Tease is the camera and the withhold; fetish is what the frame is
     # *for*. Both are opt-in, because both cost the budget the pose needs.
     ledger_text = ""
+    if leg_guard not in ("negation", "count"):
+        raise KeyError(f"unknown leg guard {leg_guard!r}; try ('count', 'negation')")
     if leg_ledger:
         place = posekit.FEET_PLACE.get(pose_slots.get("feet", ""), "front") if not scene else "front"
-        ledger_text = LEG_LEDGER.format(contact=CONTACT[place])
+        template = LEG_LEDGER if leg_guard == "negation" else LEG_LEDGER_COUNT
+        ledger_text = template.format(contact=CONTACT[place])
 
     tease_text = tease_lib.block(pov, flash, pantsu)
     if tease_lib.risk(pov, flash, pantsu) == "wall":
@@ -391,7 +410,12 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         return ". ".join(sentences[:2]).rstrip(".") + "."
 
     anatomy_text = ANATOMY_BRIEF if brief else ANATOMY
-    count_text = COUNT_BRIEF if brief else (COUNT_COMPACT if compact else COUNT)
+    # the count line follows the guard it is paired with: shipping the positive ledger next to
+    # "no second pair of feet" would leave the negative half of the experiment in the prompt
+    if leg_guard == "count":
+        count_text = COUNT_BRIEF_COUNT
+    else:
+        count_text = COUNT_BRIEF if brief else (COUNT_COMPACT if compact else COUNT)
 
     def render(block: str) -> str:
         # s18: a *set* is one frame plus cells that change one thing. The cell is only comparable if

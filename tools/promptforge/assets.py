@@ -48,6 +48,7 @@ SPECS: dict[str, dict] = {
         "notes": "rendered as a page, keyed green for compositing over a room plate"},
     "sprite": {
         "size": (1080, 1920), "alpha": True, "feet_in_frame": True, "margin": 0.02,
+        "head": 0.06, "foot": 0.92,
         "what": "a full-body character standing in the dialogue layer",
         "notes": "feet at 92% of the height, head at 6%, never touching either edge"},
     "bust": {
@@ -56,10 +57,12 @@ SPECS: dict[str, dict] = {
         "notes": "same head position as the sprite, cropped at mid-torso"},
     "expression": {
         "size": (1080, 1920), "alpha": True, "feet_in_frame": False, "margin": 0.02,
+        "head": 0.06, "foot": 0.92,
         "what": "one face state over the sprite's own body",
         "notes": "identical framing to the base sprite; only the face and the blush move"},
     "state": {
         "size": (1080, 1920), "alpha": True, "feet_in_frame": True, "margin": 0.02,
+        "head": 0.06, "foot": 0.92,
         "what": "one rung of the undress ladder for the same body",
         "notes": "same pose, same light; the cloth moves and nothing else does"},
     "cutout": {
@@ -201,6 +204,34 @@ def manifest(folder: Path, kind: str | None = None, pattern: str | None = None,
     return {"folder": str(folder), "kind": kind, "rows": rows, "issues": issues}
 
 
+def silhouette(path: Path | str, size: tuple[int, int] = (216, 384)) -> "np.ndarray":
+    """Alpha mask at a fixed size, for comparing a cell's silhouette with the base frame's.
+
+    s18 measured head and feet height and called the lock held; s19's `e4` then shipped with the
+    arms somewhere else entirely and the lock still read clean, because "same head, same feet" says
+    nothing about what the middle of the body is doing. The silhouette is the thing the eye sees:
+    IoU of the two alpha masks is 1.0 for a cell that only moved the face, and drops by roughly the
+    area the arms swept.
+    """
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGBA").resize(size, Image.LANCZOS)
+    a = np.asarray(im)[..., 3]
+    return a > 24
+
+
+def silhouette_agreement(paths: list[Path | str], size: tuple[int, int] = (216, 384)) -> dict:
+    import numpy as np
+    base = silhouette(paths[0], size)
+    rows = []
+    for p in paths:
+        m = silhouette(p, size)
+        inter = float((base & m).sum())
+        union = float((base | m).sum())
+        rows.append({"file": Path(p).name, "iou": round(inter / union, 3) if union else 0.0})
+    return {"base": str(paths[0]), "rows": rows}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="assets — the set, not the frame")
     ap.add_argument("--specs", action="store_true")
@@ -212,6 +243,8 @@ def main() -> int:
     ap.add_argument("--pattern", default=None, help="only files matching this regex")
     ap.add_argument("--except", dest="skip", action="append", default=[],
                     help="regex of filenames to leave out of the lock (a control pose, a diagnostic)")
+    ap.add_argument("--silhouette", action="store_true",
+                    help="IoU of each cutout's alpha against the first: did the body actually stay")
     ap.add_argument("--lock", action="store_true",
                     help="also check the identity lock: head height, feet height and palette across "
                          "the set")
@@ -237,6 +270,20 @@ def main() -> int:
         for rule in result["rules"]:
             print("  ·", rule)
         return 0
+    if args.silhouette:
+        files = sorted(p for p in Path(args.manifest).glob("*.png")
+                       if not p.name.endswith("_sheet.png") and re.search(args.pattern or "", p.name))
+        if len(files) < 2:
+            print("silhouette: need at least two cutouts")
+            return 1
+        res = silhouette_agreement(files)
+        print(f"silhouette against {Path(res['base']).name}:")
+        for r in res["rows"]:
+            verdict = "same body" if r["iou"] >= 0.98 else \
+                      ("moved" if r["iou"] >= 0.93 else "DIFFERENT BODY")
+            print(f"  {r['file']:24s} IoU {r['iou']:.3f}  {verdict}")
+        return 0
+
     if args.manifest:
         result = manifest(Path(args.manifest), args.kind, args.pattern, lock=args.lock,
                           skip=args.skip)

@@ -23,7 +23,9 @@ from tools.promptforge import corpus, squint  # noqa: E402
 
 import anatomy  # noqa: E402
 import attempts  # noqa: E402
+import cutout  # noqa: E402
 import limbs  # noqa: E402
+import plate  # noqa: E402
 import blocks  # noqa: E402
 import ceiling  # noqa: E402
 import cloud  # noqa: E402
@@ -1812,6 +1814,188 @@ class LimbsTests(unittest.TestCase):
             info = limbs.blobs(p)
             self.assertNotIn("feet", info)
             self.assertNotIn("verdict", info)
+
+
+class LegGuardTests(unittest.TestCase):
+    """s19: the guard is an experiment, so the two phrasings have to be tellable apart in the text."""
+
+    def _build(self, guard, ledger=True):
+        import recipe
+        return recipe.build("swimsuit", "high", "juicy", "kneel_tall", compact=True, brief=True,
+                            feet="soles_to_lens", leg_ledger=ledger, leg_guard=guard)["text"]
+
+    def test_the_two_guards_are_different_sentences(self):
+        self.assertNotEqual(self._build("negation"), self._build("count"))
+
+    def test_the_count_guard_negates_nothing(self):
+        import recipe
+        text = self._build("count")
+        legs = [p for p in text.split("\n\n") if p.startswith("TWO LEGS")][0]
+        self.assertEqual(legs, recipe.LEG_LEDGER_COUNT.format(
+            contact=recipe.CONTACT["front"]))
+        for word in ("nothing", " no ", "never"):
+            self.assertNotIn(word, legs.lower())
+
+    def test_the_count_guard_also_fixes_the_count_line(self):
+        # shipping a positive ledger next to "no second pair of feet" leaves half the experiment in
+        text = self._build("count")
+        count = [p for p in text.split("\n\n") if p.startswith("COUNT")][0]
+        self.assertNotIn("no second pair", count.lower())
+
+    def test_an_unknown_guard_is_refused(self):
+        import recipe
+        with self.assertRaises(KeyError):
+            recipe.build("swimsuit", "high", "juicy", "kneel_tall", leg_ledger=True,
+                         leg_guard="maybe")
+
+    def test_preflight_accepts_either_guard(self):
+        import preflight
+        for guard in ("negation", "count"):
+            text = self._build(guard)
+            feet = [s for s in preflight.run(text)["steps"] if s["gate"] == "feet"][0]
+            self.assertEqual(feet["level"], "ok", guard)
+
+
+class CutoutTests(unittest.TestCase):
+    """s19: the key becomes an alpha, and the edge is a number instead of an opinion."""
+
+    def _frame(self, folder):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (300, 300), (60, 184, 33))
+        d = ImageDraw.Draw(im)
+        d.ellipse([80, 60, 220, 260], fill=(40, 40, 45))       # a dark figure: the hard case
+        p = folder / "f.png"
+        im.save(p)
+        return p
+
+    def test_green_becomes_transparent_and_the_figure_stays(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._frame(Path(tmp))
+            rgba = cutout.key(p)
+            self.assertEqual(rgba.mode, "RGBA")
+            self.assertEqual(rgba.getpixel((5, 5))[3], 0)
+            self.assertGreater(rgba.getpixel((150, 160))[3], 200)
+
+    def test_the_halo_is_measured_after_the_despill(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._frame(Path(tmp))
+            rgba = cutout.key(p)
+            self.assertLess(cutout.halo(rgba), cutout.HALO_WARN)
+
+    def test_despill_pulls_green_out_of_the_figure(self):
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "f.png"
+            im = Image.new("RGB", (120, 120), (60, 184, 33))
+            ImageDraw.Draw(im).rectangle([30, 30, 90, 90], fill=(90, 150, 80))   # green-tinged figure
+            im.save(p)
+            rgba = cutout.key(p)
+            r, g, b, _ = rgba.getpixel((60, 60))
+            self.assertLessEqual(g, max(r, b))
+
+    def test_run_writes_a_file_and_reports(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._frame(Path(tmp))
+            r = cutout.run(p, Path(tmp) / "out.png")
+            self.assertTrue(Path(r["out"]).exists())
+            self.assertTrue(r["ok"], r["notes"])
+
+
+class PlateTests(unittest.TestCase):
+    """s19: a canvas family needs one scale, and the plater is where sets broke without it."""
+
+    def _cut(self, folder, name, w=200, h=400):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rectangle([20, 10, w - 20, h - 1], fill=(200, 160, 140, 255))
+        p = folder / name
+        im.save(p)
+        return p
+
+    def test_the_subject_box_finds_the_figure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._cut(Path(tmp), "a.png")
+            from PIL import Image
+            x0, y0, x1, y1 = plate.subject_box(Image.open(p))
+            # PIL's rectangle includes both corners, and the box is half-open at the far end
+            self.assertEqual((x0, y0, x1, y1), (20, 10, 181, 400))
+
+    def test_a_plated_sprite_lands_on_the_canvas(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = self._cut(Path(tmp), "a.png")
+            r = plate.plate(p, "sprite", Path(tmp) / "out.png")
+            self.assertEqual(r["size"], "1080x1920")
+            self.assertAlmostEqual(r["bottom"], 0.92, places=2)
+
+    def test_a_set_shares_one_scale(self):
+        # the bug this test exists for: plated one by one, the wide chair frames fitted by width and
+        # the narrow pose by height, and the set arrived with heads 0.039 apart
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            wide = self._cut(folder, "wide.png", 600, 400)
+            tall = self._cut(folder, "tall.png", 200, 700)
+            rows = plate.plate_set([wide, tall], "sprite", folder)
+            self.assertEqual(len({r["scale"] for r in rows}), 1)
+            for r in rows:                      # nothing may touch a side of the canvas
+                self.assertGreaterEqual(r["left"], 0.0)
+                self.assertLessEqual(r["right"], 0.99)
+
+    def test_an_empty_alpha_is_refused(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "empty.png"
+            Image.new("RGBA", (100, 100), (0, 0, 0, 0)).save(p)
+            with self.assertRaises(ValueError):
+                plate.plate(p, "sprite", Path(tmp) / "o.png")
+
+
+class SilhouetteTests(unittest.TestCase):
+    """s19: head and feet can hold while the arms move — the silhouette is what the eye sees."""
+
+    def _cut(self, folder, name, shrink=0):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGBA", (240, 400), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle([60 + shrink, 20, 180 - shrink, 380], fill=(200, 160, 140, 255))
+        p = folder / name
+        im.save(p)
+        return p
+
+    def test_an_identical_body_scores_one(self):
+        import assets
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp)
+            a, b = self._cut(f, "a.png"), self._cut(f, "b.png")
+            res = assets.silhouette_agreement([a, b])
+            self.assertAlmostEqual(res["rows"][1]["iou"], 1.0, places=2)
+
+    def test_a_body_that_moved_is_caught(self):
+        import assets
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp)
+            a, b = self._cut(f, "a.png"), self._cut(f, "b.png", shrink=25)
+            res = assets.silhouette_agreement([a, b])
+            self.assertLess(res["rows"][1]["iou"], 0.95)
+
+
+class UnsureTests(unittest.TestCase):
+    """s19: one refusal is not a wall — the ledger has to say which claims are that weak."""
+
+    def test_a_single_refusal_is_listed(self):
+        recs = [{"label": "a", "verdict": "declined"}, {"label": "b", "verdict": "ok"}]
+        self.assertEqual(attempts.stats(recs)["unsure"], {"a": ["declined"]})
+
+    def test_a_repeated_refusal_is_not_listed_as_unsure(self):
+        recs = [{"label": "a", "verdict": "declined"}, {"label": "a", "verdict": "declined"}]
+        self.assertNotIn("a", attempts.stats(recs)["unsure"])
+
+    def test_a_single_acceptance_is_not_unsure(self):
+        recs = [{"label": "a", "verdict": "ok"}]
+        self.assertEqual(attempts.stats(recs)["unsure"], {})
+
+    def test_the_render_says_how_many(self):
+        recs = [{"label": "a", "verdict": "declined"}, {"label": "b", "verdict": "ok"}]
+        self.assertIn("single-sample refusals: 1", attempts.render(attempts.stats(recs)))
 
 
 if __name__ == "__main__":
