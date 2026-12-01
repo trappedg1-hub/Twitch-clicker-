@@ -173,7 +173,64 @@ WARDROBE = {
     "leotard": ("OUTFIT: a black leotard with a high-cut leg and a scooped back, thin straps over the "
                 "shoulders, matte with no lace; a narrow thigh strap above her right stocking band, sheer "
                 "black stockings at twenty denier. Zero shoes, zero socks, zero footwear."),
+    # s21g: the office siren stops being a one-off prompt and becomes a wardrobe slot, because a look
+    # that lives in a chat message cannot be rebuilt in three months. Note the last clause: every other
+    # key here ends zero shoes — this project draws the arch — and this one spends the arch on a
+    # stiletto, so the foot is drawn *inside* a shoe and COUNT has to stop saying "no shoes".
+    "office_siren": (
+        "OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a black pencil skirt two "
+        "sizes smaller than her, ending well above mid-thigh and pulling across her hips, with a deep "
+        "slit at the back; a white silk blouse buttoned to the ribs, the collar open, the sleeves rolled "
+        "to the elbow and the cuffs undone; thin-rimmed glasses; sheer black stockings at twenty denier "
+        "with a seam up each calf, held at mid-thigh by a black suspender belt whose straps are left "
+        "visible below the hem on purpose; black stiletto heels with a slim four-inch heel and a pointed "
+        "toe, her foot inside it with five toes in the shoe and none outside it. Zero socks, zero "
+        "boots, zero sneakers."),
+    # «юбку выше, юбка карандаш, всё обтягивает, видно конец чулка на бедре» — the same class, one hem
+    # higher and one size tighter. The hem is not "short": it is named against the stocking top, so the
+    # two ends of the garment cannot drift apart in the render.
+    "office_siren_mini": (
+        "OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a black pencil skirt a "
+        "size and a half too tight, cut so short that the hem sits above the tops of her stockings and "
+        "no cloth hangs over the thigh and the waistband cuts into her; a white silk blouse a "
+        "size too small, pulling across the bust and taut over her "
+        "shoulders, buttoned only to the ribs with the collar open, the sleeves rolled to the elbow; "
+        "thin-rimmed glasses; sheer black stockings at twenty denier, the wide band of each stocking top "
+        "and both suspender straps left out in the open; black stiletto "
+        "heels with a slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none outside it. "
+        "Zero socks, zero boots, zero sneakers."),
+    # «и рубашка более transparent, stockings too». Transparency is written as a weave, never as
+    # water: the s21f frame that said "wet, see-through shirt" was declined, and the difference is
+    # exactly the word — a thin silk and a ten-denier stocking are a garment detail, while "wet"
+    # asks for a state the filter reads as the beginning of a strip. Everything else is the mini.
+    "office_siren_sheer": (
+        "OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a black pencil skirt a "
+        "size and a half too tight, cut so short that the hem sits above the tops of her stockings and "
+        "no cloth hangs over the thigh, the waistband cutting into her; a white silk blouse a size too "
+        "small, unlined and thin as gauze, so the black swimsuit under it reads through the cloth as a "
+        "soft dark shape, pulling across the bust and taut over her shoulders, buttoned only to the "
+        "ribs with the collar open, the sleeves rolled to the elbow; thin-rimmed glasses; sheer black "
+        "stockings at ten denier, the shade of her legs passing through the mesh, the wide band of "
+        "each stocking top and both suspender straps left out in the open; "
+        "black stiletto heels with a slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none outside it. "
+        "Zero socks, zero boots, zero sneakers."),
+    # s21i, «под рубашкой ничего нет»: the blouse stops being a layer over a swimsuit and becomes the
+    # only garment above the waist. Written as an opening, not as a strip — the shirt is open in the
+    # front because it is one buttoned button, which is a state of the garment, not a gesture.
+    "office_siren_bare": (
+        "OUTFIT: a white silk blouse worn as the only thing above her waist and nothing under it — "
+        "unlined, the collar open, buttoned at the bottom only so the silk hangs open down her "
+        "front, the sleeves rolled to the elbow; a black pencil skirt a size and a half too tight, "
+        "cut so short that the hem sits above the tops of her stockings and the waistband cuts into "
+        "her; thin-rimmed glasses; sheer black stockings at ten denier, the wide band of each "
+        "stocking top and both suspender straps left out in the open; black stiletto heels with a "
+        "slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none "
+        "outside it. Zero socks, zero boots, zero sneakers."),
 }
+
+# a wardrobe that covers the foot changes the count line: shipping "no shoes" beside four-inch heels
+# asks the renderer for two contradictory frames, and the one it invents has a foot with no shoe in it
+SHOED = {"office_siren", "office_siren_mini", "office_siren_sheer", "office_siren_bare"}
 
 
 # s13 v2: the guards were eating the budget. With LAYOUT + ANATOMY + COUNT at 832 chars, every
@@ -245,6 +302,47 @@ LOOK = {
               "the shoulders and the thighs."),
 }
 
+# s21f: «она же не будет всегда мокрой». The cloth had a cling ladder (dry / taut / damp / soaked) but
+# the *skin* did not: every HEAT block opened with a bead of sweat at the temple, so every frame of
+# twenty rounds came out wet whatever the room was doing. Sweat is a state, not a mood — and a dry frame
+# is not a colder frame, it is the same heat with the marks removed: flushed skin, a matte surface, the
+# breath and the mouth doing the work.
+SKIN = {
+    "dry": ("the skin matte, only a dry sheen along her collarbones and the tops of her shoulders; "
+            "her chest flushed above the neckline; her mouth open on a slow breath"),
+    "sheen": ("a fine even sheen across her shoulders, her collarbones and the fronts of her thighs and "
+              "not one drop running; her chest flushed; her lips wet, her mouth open"),
+    "sweat": ("a bead of sweat at her temple and a second one running from her collarbone to her throat; "
+              "her chest flushed and damp at the neckline; her mouth open, her breath ragged"),
+    "soaked": ("sweat running from her temple to her jaw and from her collarbone down between her "
+               "breasts; her hair damp at the neck; her chest flushed red to the collarbones; her "
+               "mouth open, her breath ragged"),
+}
+SKIN_BASE = ("HEAT: the room is warm and she has been in it a while — {}; her thighs warm against each "
+             "other, the light holding the shape of her hip.")
+
+# s21h: the skin axis was half-wired. `--skin dry` rewrote the HEAT block and left the LOOK block saying
+# "sweat catching the key as hard speculars" and "her lips glossy and wet", so the prompt asked for a dry
+# body and a wet one in the same frame — the renderer picked the wet one, because it is the louder
+# sentence. A state that is contradicted downstream is not a state, it is a suggestion.
+LOOK_SKIN_EDITS = {
+    "dry": [("sweat catching the key as hard speculars on her collarbones, chest and thigh",
+             "the light breaking dry on her collarbones, her chest and the front of her thigh"),
+            ("her lips glossy and wet", "her lips glossy")],
+    "sheen": [("sweat catching the key as hard speculars on her collarbones, chest and thigh",
+               "a fine even sheen catching the key along her collarbones, her chest and her thigh"),
+              ("her lips glossy and wet", "her lips glossy")],
+}
+
+
+def look_for_skin(look: str, skin: str | None) -> str:
+    """The LOOK block with its wet clauses pulled out when the skin is dry."""
+    text = LOOK[look]
+    for old, new in (LOOK_SKIN_EDITS.get(skin) or []):
+        text = text.replace(old, new)
+    return text
+
+
 HEAT = {
     "high": ("HEAT: the room is close and she has been in it too long — a bead of sweat at her temple, a "
              "second one running from her collarbone to her throat; the cloth damp at the chest so it clings; "
@@ -290,13 +388,17 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           rating: str = "none", tag_body: str | None = None, compact: bool = False,
           foot_view: str | None = None, legs: bool = False, brief: bool = False,
           fabric: str | None = None,
+          skin: str | None = None,
           cling: str = "dry", cloth_state: str = "worn", anchors: list[str] | str | None = None,
           pov: str = "level", flash: str = "none", pantsu: str = "none",
           acting: list[str] | str | None = None, fetishes: list[str] | str | None = None,
           leg_ledger: bool = False, set_ref: bool = False, leg_guard: str = "negation",
           priority: str = "feet", **slots) -> dict:
+    if skin is not None and skin not in SKIN:
+        raise KeyError(f"unknown skin {skin!r}; try {sorted(SKIN)}")
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
-                             ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
+                             ("look", LOOK, look),
+                             ("pose", {**posekit.PRESETS, **posekit.WRITTEN}, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
         if key not in table:
             raise KeyError(f"unknown {name} {key!r}")
@@ -311,6 +413,16 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                    "LAYOUT: the room is a flat chroma-key green with nothing on it; ") +
                   pose_out["chair"] + "; green at both "
                   "sides of her, nothing else on the floor.")
+    elif pose in posekit.WRITTEN:
+        # s21g: a written pose (standing, perch, hip on the armrest, lying on the seat) is one finished
+        # sentence. It has no slots to override — an override on it would be a second pose — so the
+        # camera and the slot flags are refused out loud instead of being quietly dropped.
+        for flag, value in (("camera", camera), ("mouth", mouth), ("arms", arms), ("weight", weight),
+                            ("slots", slots or None)):
+            if value:
+                raise KeyError(f"pose {pose!r} is written whole; {flag} would be a second pose")
+        pose_out = posekit.build(support=pose)
+        pose_slots = {}
     else:
         pose_slots = dict(posekit.PRESETS[pose])
         # an override is an override: only what was asked for on the command line replaces a preset
@@ -348,7 +460,7 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         picked["picked"] = kept
         picked["dropped"] = list(picked["dropped"]) + conflicts
         picked["chars"] = len(tropes.block(kept))
-    if not scene:
+    if not scene and pose_slots:
         # a device that owns a slot writes it into the pose before the pose is built, so the two
         # blocks cannot disagree; the command line still wins
         for name in picked["picked"]:
@@ -359,6 +471,16 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                     continue
                 pose_slots[slot] = value
         pose_out = posekit.build(**pose_slots)
+        layout = LAYOUT_COMPACT if compact else LAYOUT
+    elif not scene:
+        # a written pose has no slots: it was built above, and the chair sentence still applies. A
+        # device that wants to own a slot has nothing to write into, so it is dropped here rather
+        # than shipped as a sentence that contradicts the pose it sits next to.
+        movable = [d for d in picked["picked"] if tropes.DEVICE_SLOTS.get(d)]
+        if movable:
+            picked["picked"] = [d for d in picked["picked"] if d not in movable]
+            picked["dropped"] = list(picked["dropped"]) + movable
+            picked["chars"] = len(tropes.block(picked["picked"]))
         layout = LAYOUT_COMPACT if compact else LAYOUT
     ecchi = tropes.block(picked["picked"])
     # a device that moves the cloth has to move the OUTFIT line with it: "a strap over each shoulder"
@@ -435,8 +557,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
 
     def heat_text() -> str:
         if not brief:
-            return HEAT[heat]
-        body = HEAT[heat]
+            return HEAT[heat] if skin is None else SKIN_BASE.format(SKIN[skin])
+        body = HEAT[heat] if skin is None else SKIN_BASE.format(SKIN[skin])
         sentences = [x.strip() for x in body.split(". ") if x.strip()]
         return ". ".join(sentences[:2]).rstrip(".") + "."
 
@@ -447,6 +569,22 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         count_text = COUNT_BRIEF_COUNT
     else:
         count_text = COUNT_BRIEF if brief else (COUNT_COMPACT if compact else COUNT)
+    if wardrobe in SHOED:
+        # one shoe per foot, and nothing left standing on the floor: the fault this guards against is
+        # a spare pair of pumps beside the chair, which reads as a third foot at a glance
+        count_text = count_text.replace("no shoes", "one shoe on each foot, no spare pair of shoes")
+
+    def ecchi_for(block: str) -> str:
+        """The device block as this wardrobe can carry it.
+
+        s21i: the bare-blouse outfit has no swimsuit in it, so a device that bites into one ("the edge
+        of the suit biting into the flesh at her hip") is a sentence about a garment the frame does not
+        contain. The pressure moves to the waistband of the skirt. Applied here, at render, because the
+        budget ladder rebuilds the device block every time it spends one.
+        """
+        if wardrobe == "office_siren_bare":
+            return block.replace("the edge of the suit", "the waistband of the skirt")
+        return block
 
     def render(block: str) -> str:
         # s18: a *set* is one frame plus cells that change one thing. The cell is only comparable if
@@ -462,8 +600,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                 ([("TWO LEGS", ledger_text)] if ledger_text else []) + \
                 ([("ACTING", acting_text)] if acting_text else []) + \
                 ([("FETISH", fetish_text)] if fetish_text else []) + [
-                 ("LOOK", LOOK[look])] + ([("LEGS", feetlib.legs())] if legs else []) + \
-                ([("FEET", feetlib.block(foot_view))] if foot_view else []) + ([("ECCHI", block)] if block else []) + [
+                 ("LOOK", look_for_skin(look, skin))] + ([("LEGS", feetlib.legs())] if legs else []) + \
+                ([("FEET", feetlib.block(foot_view))] if foot_view else []) + ([("ECCHI", ecchi_for(block))] if block else []) + [
                  ("ANATOMY", anatomy_text),
                  ("COUNT", count_text),
                  ("BACKGROUND", BACKGROUND_COMPACT if compact else BACKGROUND),
@@ -597,7 +735,9 @@ def main() -> int:
     ap.add_argument("--wardrobe", default="swimsuit", choices=sorted(WARDROBE))
     ap.add_argument("--heat", default="high", choices=sorted(HEAT))
     ap.add_argument("--look", default="juicy", choices=sorted(LOOK))
-    ap.add_argument("--pose", default="knees_up_open", choices=sorted(posekit.PRESETS))
+    ap.add_argument("--pose", default="knees_up_open",
+                    choices=sorted({**posekit.PRESETS, **posekit.WRITTEN}),
+                    help="a slot preset, or a written pose: standing, perch, hip on the armrest, lying")
     ap.add_argument("--scene", default=None, choices=sorted(stagekit.SCENES),
                     help="off-chair staging: standing, leaning, kneeling, on the floor")
     ap.add_argument("--camera", default=None, choices=sorted(posekit.CAMERA_PRESETS),
@@ -616,6 +756,8 @@ def main() -> int:
                     help="the foot's PLACEMENT slot: soles_to_lens, one_sole_up, dangling_edge, …")
     ap.add_argument("--fabric", default=None, choices=sorted(cloth_lib.FABRICS),
                     help="the garment's material: its fold grammar and highlight grammar")
+    ap.add_argument("--skin", default=None, choices=sorted(SKIN),
+                    help="dry / sheen / sweat / soaked — the skin, apart from the cloth")
     ap.add_argument("--cling", default="dry", choices=sorted(cloth_lib.CLING),
                     help="dry / taut / damp / soaked — the cling ladder")
     ap.add_argument("--cloth-state", default="worn", choices=sorted(cloth_lib.STATES),
@@ -663,6 +805,7 @@ def main() -> int:
         print("heat:    ", ", ".join(sorted(HEAT)))
         print("look:    ", ", ".join(sorted(LOOK)))
         print("poses:   ", ", ".join(sorted(posekit.PRESETS)))
+        print("written: ", ", ".join(sorted(posekit.WRITTEN)))
         print("scenes:  ", ", ".join(sorted(stagekit.SCENES)))
         print("devices: ", ", ".join(sorted(tropes.DEVICES)), "(or --devices auto)")
         print("body:    ", ", ".join(sorted(BODY_VARIANTS)))
@@ -678,7 +821,7 @@ def main() -> int:
                 tagline=args.tags, rating=args.rating,
                 tag_body=args.tag_body or args.body, compact=args.compact,
                 foot_view=args.foot_view, legs=args.legs, fabric=args.fabric,
-                cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
+                skin=args.skin, cling=args.cling, cloth_state=args.cloth_state, anchors=args.anchors,
                 brief=args.brief, pov=args.pov, flash=args.flash, pantsu=args.pantsu,
                 acting=args.acting, fetishes=args.fetishes, leg_ledger=args.leg_ledger,
                 **({"feet": args.foot_place} if args.foot_place else {}))

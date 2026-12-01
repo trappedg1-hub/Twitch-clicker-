@@ -2205,5 +2205,124 @@ class LegPairTests(unittest.TestCase):
         self.assertLess(len(recipe.COUNT_BRIEF), 210)
 
 
+class SkinStateTests(unittest.TestCase):
+    """s21f: «она же не будет всегда мокрой» — sweat is a state, not a mood."""
+
+    def test_a_dry_frame_names_no_sweat(self):
+        import recipe
+        out = recipe.build(wardrobe="swimsuit", heat="high", look="juicy", skin="dry",
+                           brief=True, compact=True)
+        heat_block = [p for p in out["text"].split("\n\n") if p.startswith("HEAT")][0].lower()
+        for word in ("sweat", "bead", "dripping", "soaked"):
+            self.assertNotIn(word, heat_block, word)
+
+    def test_the_four_states_are_ordered_by_water(self):
+        import recipe, heat
+        scores = {}
+        for state in ("dry", "sheen", "sweat", "soaked"):
+            out = recipe.build(wardrobe="swimsuit", heat="high", look="juicy", skin=state,
+                               brief=True, compact=True)
+            scores[state] = heat.score(out["text"])["heat"]
+        self.assertLess(scores["dry"], scores["sweat"])
+
+    def test_an_unknown_state_is_refused(self):
+        import recipe
+        with self.assertRaises(KeyError):
+            recipe.build(wardrobe="swimsuit", heat="high", look="juicy", skin="dampish",
+                         brief=True, compact=True)
+
+    def test_the_default_is_unchanged(self):
+        import recipe
+        out = recipe.build(wardrobe="swimsuit", heat="high", look="juicy", brief=True, compact=True)
+        self.assertIn("bead of sweat", out["text"])
+
+
+class StandingPoseTests(unittest.TestCase):
+    """s21f: the pose library was a chair library — five ways to be on the chair and nothing else."""
+
+    def test_there_are_poses_that_are_not_sitting(self):
+        import posekit
+        self.assertGreaterEqual(len(posekit.STANDING), 5)
+        for name in posekit.STANDING:
+            self.assertNotIn("cushion", posekit.STANDING[name].split(";")[0].lower()
+                             if name != "stand_foot_on_seat" else "", name)
+
+    def test_every_standing_pose_survives_the_anatomy_check(self):
+        import posekit
+        for name in posekit.STANDING:
+            r = posekit.build(support=name)
+            self.assertEqual(r["check"].get("problems") or [], [], name)
+            self.assertTrue(r["text"].startswith("POSE: "))
+
+    def test_mixed_poses_are_not_the_chair_library_either(self):
+        """s21g: «микс стоячих и сидячих, и даже можно лежачую на стуле» — four in between."""
+        import posekit
+        self.assertGreaterEqual(len(posekit.MIXED), 4)
+        for name in posekit.MIXED:
+            r = posekit.build(support=name)
+            self.assertEqual(r["problems"], [], name)
+            self.assertEqual(r["family"], "seated", name)
+
+    def test_the_written_table_is_one_lookup(self):
+        import posekit
+        self.assertEqual(set(posekit.WRITTEN), set(posekit.STANDING) | set(posekit.MIXED))
+        for name, (text, family) in posekit.WRITTEN.items():
+            self.assertIn(family, ("standing", "seated"), name)
+            self.assertGreater(len(text), 150, name)
+
+    def test_recipe_accepts_a_written_pose_and_refuses_to_override_it(self):
+        import recipe
+        out = recipe.build("office_siren", "high", "juicy", "arch_hands_in_hair", skin="dry")
+        self.assertEqual(out["problems"], [])
+        with self.assertRaises(KeyError):
+            recipe.build("office_siren", "high", "juicy", "arch_hands_in_hair", camera="below")
+
+    def test_a_shoed_wardrobe_stops_the_count_saying_no_shoes(self):
+        import recipe
+        for key in recipe.SHOED:
+            out = recipe.build(key, "high", "juicy", "sit_sideways_legs_down", skin="dry",
+                               compact=True)
+            self.assertNotIn("no shoes", out["text"], key)
+            self.assertIn("one shoe on each foot", out["text"], key)
+        bare = recipe.build("swimsuit", "high", "juicy", "knees_up_open", compact=True)
+        self.assertIn("no shoes", bare["text"])
+
+    def test_the_dry_skin_axis_reaches_the_look_block(self):
+        """s21h: the LOOK block said 'sweat catching the key' over a dry body — the wet sentence wins."""
+        import recipe
+        dry = recipe.build("office_siren", "high", "juicy", "perch_front_edge", skin="dry")
+        wet = recipe.build("office_siren", "high", "juicy", "perch_front_edge", skin="sweat")
+        self.assertNotIn("sweat catching the key", dry["text"])
+        self.assertIn("the light breaking dry", dry["text"])
+        self.assertIn("sweat catching the key", wet["text"])
+
+    def test_the_hem_is_named_against_the_stocking_top(self):
+        import costume_classes as cc
+        mini = cc.OUTFITS["office_siren_mini"]
+        self.assertIn("above the tops of her stockings", mini)
+        self.assertIn("pencil skirt", mini)
+        self.assertIn("a size and a half too tight", mini)
+
+    def test_nothing_under_the_blouse_is_its_own_wardrobe(self):
+        import recipe
+        import costume_classes as cc
+        bare = recipe.WARDROBE["office_siren_bare"]
+        self.assertIn("nothing under it", bare)
+        self.assertNotIn("swimsuit", bare.split("OUTFIT:")[1].split(";")[0].replace(
+            "one-piece swimsuit", ""))
+        self.assertEqual(cc.measure("office_siren_bare")["problems"], [])
+
+    def test_a_limb_pointing_at_the_lens_is_not_written_into_a_pose(self):
+        import posekit
+        for name in ("lie_back_on_seat", "sit_sideways_legs_down", "arch_hands_in_hair"):
+            self.assertLess(posekit.build(support=name)["risk"]["risk"], 20, name)
+
+    def test_the_office_siren_passes_the_costume_gate(self):
+        import costume_classes as cc
+        m = cc.measure("office_siren")
+        self.assertEqual(m["verdict"], "ok", m["problems"])
+        self.assertIn("heel", cc.OUTFITS["office_siren"])
+
+
 if __name__ == "__main__":
     unittest.main()

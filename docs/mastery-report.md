@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Twenty-one rounds (s0…t9), 205 logged attempts, 108 accepted frames, one canon character on one black
+Twenty-two rounds (s0…s21), 219 logged attempts, 116 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -260,3 +260,22 @@ gets 44; a heat round that does gets 65–75 on the same chair, the same body an
 - Cut a block, never words, when the budget overruns.
 - Measure before reviewing, review before choosing, and keep the sheet — the sheet is the artefact.
 - Prefer a rule that worked four times to a cell that worked once.
+
+## s21 — the round that stopped being a chair library
+
+Three axes were added and one wall was named (details in `docs/s21-office-siren.md`):
+
+- **Skin is a state.** `recipe.SKIN` (dry / sheen / sweat / soaked) plus `look_for_skin`, because the
+  LOOK block kept shouting "sweat catching the key" over a dry body and the wet sentence won. Measured:
+  dry 34 / sheen 37 / soaked 40 / sweat 44 heat against 51 for the untouched default.
+- **Poses are a ladder, not a chair.** `posekit.STANDING` (6) + `posekit.MIXED` (6) = 12 whole poses from
+  standing to lying, all passing `anatomy.check` with zero problems; `recipe.build` refuses slot
+  overrides on them instead of silently dropping them.
+- **The wardrobe has four steps** (`office_siren`, `_mini`, `_sheer`, `_bare`), each one garment away
+  from the next, and `recipe.SHOED` stops COUNT from saying "no shoes" beside four-inch heels.
+
+The stance wall, measured over eleven draws: a bare chest passes in poses where her hands are occupied
+with her own body or with a grip in front of her (`arch_hands_in_hair`, `perch_front_edge`,
+`sit_sideways_legs_down`, `lie_back_on_seat` — all clean frames, 0.006–0.044 on the bottom edge) and is
+declined in every pose that *presents* the torso (`stand_behind_chair`, `lean_over_backrest`,
+`hip_on_armrest` — five refusals). The wall is the stance, not the outfit and not the skin.

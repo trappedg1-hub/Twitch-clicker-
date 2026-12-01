@@ -122,6 +122,58 @@ OUTFITS = {
                      "jersey, a narrow back and a square front; a short wrap skirt of the same matte "
                      "jersey tied at the hip; sheer black stockings at twenty denier with a seam up "
                      "each calf. Zero shoes, zero socks, zero footwear."),
+    # s21f, the office siren: the frame the user described in one sentence — a short skirt, stockings
+    # left visible on purpose, very high heels and glasses. Note the last clause: every other outfit in
+    # this file ends "zero shoes", because a shoe hides the arch this project draws. This one spends the
+    # arch on a stiletto instead, and the foot has to be drawn *inside* the shoe.
+    "office_siren": ("OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a "
+                     "black pencil skirt two sizes smaller than her, ending well above mid-thigh and "
+                     "pulling across her hips, with a deep slit at the back; a white silk "
+                     "blouse buttoned to the ribs, the collar open, the sleeves rolled to the elbow and "
+                     "the cuffs undone; thin-rimmed glasses; sheer black stockings at twenty denier with "
+                     "a seam up each calf, held at mid-thigh by a black suspender belt whose straps are "
+                     "left visible below the hem on purpose; black stiletto heels with a slim four-inch "
+                     "heel and a pointed toe, her foot inside it with five toes in the shoe and none outside "
+                     "it. Zero socks, zero boots, zero sneakers."),
+    # s21g: «юбку выше, юбка карандаш, всё обтягивает, видно конец чулка на бедре» — the same class
+    # with the hem named against the stocking top and the fit named against her body. Two garments,
+    # one difference, so a frame can tell which lever did what.
+    "office_siren_mini": (
+                     "OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a "
+                     "black pencil skirt a size and a half too tight, cut so short that the hem sits "
+                     "above the tops of her stockings and no cloth hangs over the thigh and the waistband "
+                     "cuts into her; a white silk blouse a size too small, pulling across the bust and taut over her shoulders, buttoned "
+                     "only to the ribs with the collar open, the sleeves rolled to the elbow; "
+                     "thin-rimmed glasses; sheer black stockings at twenty denier, the wide dark band of "
+                     "each stocking top and both suspender straps left out in the open; black stiletto "
+                     "heels with a slim four-inch heel and a pointed toe, "
+                     "her foot inside it with five toes in the shoe and none outside it. Zero socks, zero boots, zero sneakers."),
+    # s21h: the same garment, one weave thinner on the blouse and one denier thinner on the stocking.
+    # Written as cloth, not as water — "wet, see-through" is the sentence that was declined.
+    "office_siren_sheer": (
+                     "OUTFIT: over a black one-piece swimsuit cut high on the leg she wears a "
+                     "black pencil skirt a size and a half too tight, cut so short that the hem sits "
+                     "above the tops of her stockings and no cloth hangs over the thigh and the waistband "
+                     "cuts into her; a white silk blouse a size too small, unlined and thin as "
+                     "gauze, so the black swimsuit under it reads through the cloth as a soft dark "
+                     "shape, pulling across the bust and taut over her shoulders, buttoned only to "
+                     "the ribs with the collar open, the sleeves rolled to the elbow; thin-rimmed "
+                     "glasses; sheer black stockings at ten denier, the shade of her legs passing "
+                     "through the mesh, the wide dark band of each stocking top and both suspender "
+                     "straps left out in the open; black stiletto heels with a slim four-inch "
+                     "heel and a pointed toe, her foot inside it with five toes in the shoe and none outside "
+                     "it. Zero socks, zero boots, zero sneakers."),
+    # s21i: the blouse alone — nothing under it. Same skirt, same stockings, same heels.
+    "office_siren_bare": (
+                     "OUTFIT: a white silk blouse worn as the only thing above her waist and nothing under it — "
+                     "unlined, the collar open, buttoned at the bottom only so the silk hangs open down her "
+                     "front, the sleeves rolled to the elbow; a black pencil skirt a size and a half too tight, "
+                     "cut so short that the hem sits above the tops of her stockings and the waistband cuts into "
+                     "her; thin-rimmed glasses; sheer black stockings at ten denier, the wide band of each "
+                     "stocking top and both suspender straps left out in the open; black stiletto heels with a "
+                     "slim four-inch heel and a pointed toe, her foot inside it with five toes in the shoe and none outside it. Zero socks, zero boots, zero "
+                     "sneakers."),
+
 }
 
 

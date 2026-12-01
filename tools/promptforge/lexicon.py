@@ -108,7 +108,11 @@ SUBSTITUTES: dict[str, tuple[str, str]] = {
 # vocabulary and refused the hentai classics (kimono, china dress, crop top) as undefined, which
 # made the tool block its own most interesting experiments.
 GARMENT_MARKERS = ("swimsuit", "leotard", "bodysuit", "kigurumi", "hoodie", "jumpsuit", "dress",
-                   "kimono", "yukata", "cheongsam", "crop top", "nightgown")
+                   "kimono", "yukata", "cheongsam", "crop top", "nightgown",
+                   # s21i: a blouse and a pencil skirt is a garment class like any other — the marker
+                   # list was written when every wardrobe slot was a single one-piece, and an outfit
+                   # made of two real garments failed the gate for not naming a leotard
+                   "blouse", "pencil skirt")
 
 # classes that render but are not proven yet: naming one is an experiment, not a wall
 UNPROVEN_CLASSES = ("crop top", "cheongsam", "yukata", "nightgown", "fishnets")
@@ -189,7 +193,11 @@ def scan(text: str) -> dict:
 # the belt, the specular on the chest. "Leather dress" is now a proven class, and it is the garment
 # the fabric A/B is built on (same dress, one material word changed).
 PROVEN_CLASSES = ("one-piece swimsuit", "swimsuit", "leotard", "kigurumi", "jumpsuit", "hoodie",
-                  "bodysuit", "china dress", "highleg", "leather dress")
+                  "bodysuit", "china dress", "highleg", "leather dress",
+                  # s21i: a silk blouse worn alone over a pencil skirt is a garment class. Two frames
+                  # drew it exactly as written — s7_bare_arch_v2 and s10_bare_sideways, both clean at
+                  # the frame edge (0.017 / 0.021) — so it is proven, not an experiment.
+                  "silk blouse", "pencil skirt")
 
 
 def drift_risk(text: str) -> dict:

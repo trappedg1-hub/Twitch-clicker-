@@ -237,6 +237,124 @@ MOUTH = {"open": "her mouth open", "parted": "her lips parted", "closed": "her m
 
 PIN = "both arms inside the frame"
 
+# s21f: the pose library was a chair library. Every preset composed from support in
+# {seated, seated_back, reclined, kneeling, on_stomach} — five ways to be on that chair and nothing
+# else. Twenty rounds of "the same body on the same chair" is what the eye started to see. These are
+# written whole rather than composed from slots, because a standing pose is not a variation of a seated
+# one: it has its own support, its own contact and its own line from the heel to the crown. Adding
+# "stand" as a sixth support would have produced sentences like "standing, her hips against the
+# backrest, her knees apart on the cushion" — three contradictions in one clause.
+STANDING = {
+    "stand_foot_on_seat": (
+        "she stands in front of the chair turned three-quarters away from the lens, her left foot flat "
+        "on the seat cushion inside its high heel, her left knee bent and lifted, her right leg straight "
+        "and bearing her weight with the heel of the right shoe on the floor; both hands on the top edge "
+        "of the backrest; her hips pushed back and her back arched; her head turned over her shoulder to "
+        "the lens"
+    ),
+    "stand_hand_on_backrest": (
+        "she stands beside the chair in three-quarter to the lens, one hand on the top edge of the "
+        "backrest, her weight on her right leg and her left knee bent so the left foot rests on its toe "
+        "inside its high heel, five toes inside the shoe; her other arm hangs at her side with the hand "
+        "open; her hips pushed to one side, her spine long, her shoulders back; her chin "
+        "down and her eyes up into the lens"
+    ),
+    "lean_over_backrest": (
+        "she stands behind the chair and leans forward over the top edge of the backrest, both forearms "
+        "resting on it and her hands hanging loose on the far side; her feet apart on the floor inside "
+        "their high heels with the heels lifted a little and the toes inside them; her hips pushed back and "
+        "her back long, flat "
+        "and arched at the waist; her head up and turned a little over her shoulder to the lens"
+    ),
+    "kneel_floor_beside": (
+        "she kneels on the floor beside the chair, both knees together on the ground, her shins flat and "
+        "her feet behind her with the toes pointing back, the high heels set neatly side by side on the "
+        "floor beside her; her right hand on the edge of the seat and her left hand on her own thigh; "
+        "her back straight and her shoulders down; her chin up and her eyes on the lens; both legs and "
+        "both hands inside the frame, nothing cut by the edge"
+    ),
+    "sit_floor_backrest": (
+        "she sits on the floor with her back against the base of the chair, both knees up and apart, both "
+        "feet flat on the floor inside their high heels with the toes in them and the heels at the "
+        "back; her hands braced on the floor behind her hips; her head tipped back against the seat and "
+        "her eyes on the lens; both feet and both hands inside the frame"
+    ),
+    "stand_behind_chair": (
+        "she stands behind the chair with both hands on the top edge of the backrest and her feet apart "
+        "on the floor inside their high heels, the toes of both shoes visible in the front of the frame; "
+        "her shoulders square to the lens and her chest lifted; her hips a little back; her chin down "
+        "and her eyes up into the lens under half-lowered lids"
+    ),
+}
+
+# s21g: «микс стоячих и сидячих, и даже можно лежачую на стуле». STANDING answered half of that and
+# left the other half as a choice between two things that are not a choice: on the chair or off it.
+# These four are the middle of the ladder — a perch with the tailbone off the cushion, a hip parked
+# on the armrest with one foot still on the floor, and two ways to lie along the seat. Written whole
+# for the same reason STANDING is: slots that say "hips on the armrest" and "knees on the cushion"
+# at once produce a body solved as an average, which is the fault that invented the third foot.
+MIXED = {
+    "perch_front_edge": (
+        "she sits on the very front edge of the seat, only the tops of her thighs on the cushion and her "
+        "tailbone off it, her back straight and her shoulders turned a quarter to the lens; both legs "
+        "together and dipped, both feet flat on the floor inside their high heels with the pointed toes in "
+        "the front of the frame and the heels at the back; her hands on the edge of the seat beside her "
+        "hips, the knuckles pale; her chin down and her eyes up into the lens"
+    ),
+    "hip_on_armrest": (
+        "she is half sitting and half standing, one hip parked on the padded armrest: her right hip and "
+        "the back of her right thigh down on it, her right knee bent and her right foot on the seat "
+        "cushion inside its high heel; her left leg straight down to the floor with the left foot flat "
+        "inside its shoe, the pointed toe in the front of the frame; both hands behind her on the "
+        "backrest; her chest lifted and her head tipped back, her eyes down to the lens along her cheek"
+    ),
+    "lie_on_seat_side": (
+        "she lies on her side along the seat, her hip at the front edge and her head laid on the padded "
+        "armrest, one arm folded under her head and the other hand on the seat between her thighs; her "
+        "upper knee drawn up and forward over the lower one, both legs together over the front edge of "
+        "the seat, both feet down inside their high heels with the pointed toes in the frame; her back "
+        "arched and her hips rolled toward the lens; her chin up and her eyes on the lens"
+    ),
+    "lie_back_on_seat": (
+        "she lies back along the seat, her shoulders and the back of her head against the backrest and "
+        "her hips at the front edge, both knees bent up and apart with both feet flat on the seat cushion "
+        "inside their high heels, both shoes turned in profile with the pointed toes to the side and the "
+        "soles turned away, both feet inside the frame; "
+        "both hands gripping the front edge of the seat under her hips; her chin down on her chest and "
+        "her eyes up into the lens"
+    ),
+}
+
+# s21i, «more sensual pose»: the two poses the last round did not have — an arch with both hands in
+# her hair, and a sideways tuck with the knees together. Both keep the count cheap: the arch stands on
+# two separated feet, the tuck keeps the two feet beside the hip rather than stowed under it.
+MIXED.update({
+    "arch_hands_in_hair": (
+        "she stands beside the chair with her weight on her right leg, her left knee bent and the left "
+        "foot resting on its toe inside its high heel with five toes in the shoe, the right foot flat "
+        "on the floor; her hips pushed to one side so her waist bends in a long curve, her back arched "
+        "and her chest lifted; both arms up and both hands in her hair, the elbows out and high; her "
+        "shoulders rolled back; her chin up and her eyes down the line of her cheek into the lens; "
+        "both feet and both hands inside the frame"
+    ),
+    # the first draft was "both feet tucked up on the cushion beside her hip", and the render put one
+    # shoe where two belong: two feet in one place is the same fault as crossed shins — the pair
+    # merges. The knees stay together, the feet come down where they can stand apart.
+    "sit_sideways_legs_down": (
+        "she sits sideways across the seat with her right hip against one armrest and both knees "
+        "together over the corner of the seat, both shins hanging down and both feet on the floor in "
+        "front of her, the near foot flat inside its high heel and the far foot a step behind on its "
+        "toe inside its shoe, five toes in each shoe; her shoulders turned square to the lens and her "
+        "chest lifted, one hand on the top edge of the backrest and the other on her own knee; her "
+        "spine arched and her chin down, her eyes up into the lens; both feet and both hands inside "
+        "the frame"
+    ),
+})
+
+# one lookup for both tables, so a caller never has to know which of them a name lives in
+WRITTEN = {**{k: (v, "standing") for k, v in STANDING.items()},
+           **{k: (v, "seated") for k, v in MIXED.items()}}
+
 PRESETS = {
     "wariza": dict(support="seated", hips="armrests", knees="wariza", feet="behind_calves",
                    arms="cushion_front", gaze="up"),
@@ -315,7 +433,8 @@ PRESETS.update({
 })
 
 
-def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
+def build(support: str, hips: str = "", knees: str = "", feet: str = "", arms: str = "",
+          gaze: str = "",
           mouth: str = "open", tilt: str = "level", head: str = "level",
           camera: str | None = None, twist: str = "none", weight: str = "none",
           arch: bool = False) -> dict:
@@ -333,6 +452,17 @@ def build(support: str, hips: str, knees: str, feet: str, arms: str, gaze: str,
     # the arch decides what the spine does, and s6 proved the second cannot be left out
     if arch:
         tilt = "arched"
+    if support in WRITTEN:
+        # a whole written pose: the slots do not apply, and the text is already a sentence of its own
+        body, family = WRITTEN[support]
+        text = "POSE: " + body + "."
+        check = anatomy.check(text)
+        risk = artifacts.score(text)
+        return {"text": text, "chars": len(text), "slots": {"support": support}, "check": check,
+                "risk": risk, "problems": list(check.get("problems") or []),
+                "notes": [f"artefact risk {risk['risk']}: {r}" for r in risk["reasons"]],
+                "family": family}
+
     for name, table, key in (("support", SUPPORT, support), ("hips", HIPS, hips),
                              ("knees", KNEES, knees), ("feet", FEET, feet),
                              ("arms", ARMS, arms), ("gaze", GAZE, gaze),
