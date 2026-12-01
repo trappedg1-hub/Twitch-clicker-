@@ -25,6 +25,7 @@ four feet. If the tool ever claims to have counted the legs, it has started lyin
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -112,6 +113,17 @@ def crop_for_eye(path: Path | str, dest: Path, band: tuple[float, float] = BAND,
     return dest
 
 
+def _plain(obj):
+    """numpy ints are not JSON — the eye report has been silently un-dumpable since s18."""
+    if isinstance(obj, dict):
+        return {str(k): _plain(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_plain(v) for v in obj]
+    if hasattr(obj, "item"):
+        return obj.item()
+    return obj
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="the crop the eye checks the limb count on")
     ap.add_argument("paths", nargs="+")
@@ -130,8 +142,7 @@ def main() -> int:
             dest = crop_for_eye(path, out_dir / f"limbs_{path.stem}.png", band)
             info["crop"] = str(dest)
         if args.json:
-            import json
-            print(json.dumps(info))
+            print(json.dumps(_plain(info)))
         else:
             boxes = ", ".join(f"#{i} {b['px']}px" for i, b in enumerate(info["blobs"], 1))
             print(f"{path.name}: {len(info['blobs'])} skin blobs in band "

@@ -287,6 +287,41 @@ def auto(pose: str, budget: int = 300, max_tier: int = 3, max_risk: str = "low")
     return fit(order, pose, budget=budget, max_tier=max_tier, max_risk=max_risk)
 
 
+# s20: a device can contradict a slot, and the picture resolves the contradiction by breaking the
+# pose. `thigh_press` on a `soles_to_lens` frame produced crossed legs, a tangle of feet and a cropped
+# toe in the bottom edge — the hottest prompt of the project, drawn as a leg knot. The device table is
+# where the dance between cloth and body is written, so the rule belongs here: a device that requires
+# a limb position the pose has already spent is not added, and the reason is recorded.
+POSE_CONFLICTS: dict[str, tuple[str, tuple[str, ...], str]] = {
+    "thigh_press": ("feet", ("soles_to_lens", "flat_in_front", "flat_in_front_curled",
+                             "soles_push", "one_sole_forward", "soles_high"),
+                    "thighs pressed together cannot be drawn with both soles forward — the legs cross"),
+}
+
+
+# a device can also *own* a slot: the grip is written twice, once as the ECCHI marker the heat score
+# reads and once as the hand in the POSE. When the device is picked, the slot follows it, so the
+# prompt cannot say "her hands lie along her own thighs" and "her fingers dug into her own thigh" in
+# the same breath — which is exactly what s20_d did before this existed.
+DEVICE_SLOTS: dict[str, dict[str, str]] = {
+    "grip_thigh": {"arms": "grip_own_thigh"},
+}
+
+
+def reconcile(names: list[str], slots: dict) -> tuple[list[str], list[tuple[str, str]]]:
+    """Split the requested devices into (kept, dropped-with-reason) against the pose's own slots."""
+    kept, dropped = [], []
+    for name in names:
+        rule = POSE_CONFLICTS.get(name)
+        if rule:
+            slot, values, reason = rule
+            if slots.get(slot) in values:
+                dropped.append((name, f"pose conflict: {reason}"))
+                continue
+        kept.append(name)
+    return kept, dropped
+
+
 def block(names: list[str]) -> str:
     """The devices as one prompt block — physical facts in one sentence, no commentary."""
     parts = [DEVICES[n]["text"] for n in names]

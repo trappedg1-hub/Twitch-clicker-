@@ -196,12 +196,12 @@ FACE_BRIEF = ("FACE: exactly the face of reference 1 — slim oval face, small p
               "headphones.")
 ANATOMY_BRIEF = ("ANATOMY: one head, one neck, two arms, two legs, two feet of five toes each, "
                  "nothing missing, nothing extra, no third limb, no ghost limb.")
-COUNT_BRIEF = ("COUNT: two arms, two hands, two legs, two feet of five toes, five castors, no shoes, "
-               "no second pair of feet.")
+COUNT_BRIEF = ("COUNT: one head, two arms, two hands, two legs, two feet of five toes, five castors, "
+               "no shoes, no second pair of feet.")
 # the positive twin of COUNT_BRIEF, used with LEG_LEDGER_COUNT: same count, nothing negated
-COUNT_BRIEF_COUNT = ("COUNT: two arms, two hands, two legs, two feet of five toes, five castors, no "
-                     "shoes; the feet in this picture are the two she stands on, and that is the "
-                     "whole count.")
+COUNT_BRIEF_COUNT = ("COUNT: one head, two arms, two hands, two legs, two feet of five toes, five "
+                     "castors, no shoes; the feet in this picture are the two she stands on, and "
+                     "that is the whole count.")
 
 LOOK = {
     # the review that created this block: «арты-ассеты не сочные, как еда без специй». Every LOOK puts
@@ -283,13 +283,14 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           pov: str = "level", flash: str = "none", pantsu: str = "none",
           acting: list[str] | str | None = None, fetishes: list[str] | str | None = None,
           leg_ledger: bool = False, set_ref: bool = False, leg_guard: str = "negation",
-          **slots) -> dict:
+          priority: str = "feet", **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
         if key not in table:
             raise KeyError(f"unknown {name} {key!r}")
 
+    pose_slots: dict = {}
     if scene:
         # a scene owns its own pose and its own chair sentence: she is not glued to the seat, and
         # the chair still has to stand whole in the frame with five castors on it
@@ -309,8 +310,6 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
             if value:
                 pose_slots[key] = value
         pose_slots.update(slots)
-        pose_out = posekit.build(**pose_slots)
-        layout = LAYOUT_COMPACT if compact else LAYOUT
     if body not in BODY_VARIANTS:
         raise KeyError(f"unknown body {body!r}; try {sorted(BODY_VARIANTS)}")
     # brief mode is a shorter identity line, not a reason to lose the expression beat: an s18 set
@@ -331,6 +330,25 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
         picked = tropes.fit(names, family, budget=device_budget, max_risk=device_risk)
     else:
         picked = {"picked": [], "dropped": [], "chars": 0, "tier": 0, "risk": "low"}
+    # a device that needs a limb position the pose has already spent is dropped here, before the
+    # budget, so the prompt never asks for two shapes of the same leg (see tropes.POSE_CONFLICTS)
+    kept, conflicts = tropes.reconcile(picked["picked"], pose_slots)
+    if conflicts:
+        picked["picked"] = kept
+        picked["dropped"] = list(picked["dropped"]) + conflicts
+        picked["chars"] = len(tropes.block(kept))
+    if not scene:
+        # a device that owns a slot writes it into the pose before the pose is built, so the two
+        # blocks cannot disagree; the command line still wins
+        for name in picked["picked"]:
+            for slot, value in tropes.DEVICE_SLOTS.get(name, {}).items():
+                if slot in slots:
+                    continue
+                if slot == "arms" and arms:
+                    continue
+                pose_slots[slot] = value
+        pose_out = posekit.build(**pose_slots)
+        layout = LAYOUT_COMPACT if compact else LAYOUT
     ecchi = tropes.block(picked["picked"])
     # a device that moves the cloth has to move the OUTFIT line with it: "a strap over each shoulder"
     # next to "one shoulder bare" is two contradictory instructions in one prompt
@@ -361,6 +379,8 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
     # s17: the fanservice layer. Tease is the camera and the withhold; fetish is what the frame is
     # *for*. Both are opt-in, because both cost the budget the pose needs.
     ledger_text = ""
+    if priority not in ("feet", "heat"):
+        raise KeyError(f"unknown priority {priority!r}; try ('feet', 'heat')")
     if leg_guard not in ("negation", "count"):
         raise KeyError(f"unknown leg guard {leg_guard!r}; try ('count', 'negation')")
     if leg_ledger:
@@ -437,49 +457,121 @@ def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
                  ("COUNT", count_text),
                  ("BACKGROUND", BACKGROUND_COMPACT if compact else BACKGROUND),
                  ("HEAT", heat_text())]
-        return "\n\n".join(clean(name, body) for name, body in parts)
+        # a block that was sacrificed by one of the ladders must leave nothing behind: an empty
+        # "ANATOMY: " line is a label the renderer reads as an instruction with no content
+        return "\n\n".join(clean(name, body) for name, body in parts if body and body.strip())
 
     text = render(ecchi)
 
-    # the devices are the only part that can be given back: when the block pushes the prompt over
-    # 4000, drop the last device until it fits rather than let a call go out on a blocked prompt
-    # the order of sacrifice, and it is a judgement: the foot block is what this round is about, so
-    # it stays; the ECCHI devices carry the reveal axis and are next; the leg line is the most
-    # general sentence in the prompt and goes first (the project's rule is "cut a block, not words")
-    if len(text) > CLOUD_MAX and legs:
-        legs = False
-        text = render(ecchi)
-    while len(text) > CLOUD_MAX and picked["picked"]:
-        dropped_name = picked["picked"].pop()
-        picked["dropped"].append((dropped_name, "cloud limit"))
-        picked["chars"] -= len(tropes.DEVICES[dropped_name]["text"]) + 2
-        ecchi = tropes.block(picked["picked"])
-        text = render(ecchi)
-    # s16 ladder, after the legs and the devices are spent: the anchors are craft (a pose without
-    # them still reads, just worse), the cloth block is the subject of this round, the foot block is
-    # the subject of the last one. Feet outlast cloth in this order because a cropped foot is a
-    # visible fault while a missing fabric word is a missed opportunity.
-    if len(text) > CLOUD_MAX and anchor_text:
-        anchor_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and acting_text:
-        acting_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and fetish_text:
-        fetish_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and cloth_text:
-        cloth_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and tease_text:
-        tease_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and ledger_text:
-        ledger_text = ""
-        text = render(ecchi)
-    if len(text) > CLOUD_MAX and foot_view:
-        foot_view = None
-        text = render(ecchi)
+    # s20: the sacrifice ladder is a statement about what the frame is *for*, and until now there was
+    # only one ladder — the foot one — because every round was a foot round. A heat round cannot use
+    # it: three ECCHI devices were dropped for the cloud limit on every candidate built with the foot
+    # ladder, and the devices are the axis this round is buying. So the ladder is a parameter.
+    #   feet  the s15-s19 order: the general leg sentence goes first, the foot block last
+    #   heat  the ledger goes first (s19 measured that it does not prevent the fourth leg), then the
+    #         general leg sentence, then the fabric block, then the anatomy duplicate — the devices
+    #         come last and therefore survive
+    # Both ladders keep the foot block and the key background until nothing else is left, because
+    # those two are visible faults; everything a ladder trades away is a sentence, not a drawing.
+    # the heat ladder spends its characters on the devices, so it gives up, in order: the fabric
+    # block (craft, and this round buys heat), the general leg sentence, the ledger (s19 measured
+    # that it does not prevent the fourth leg), and only after the devices are spent, the anatomy
+    # duplicate — COUNT stays because a frame that comes back with four limbs costs a slot, not
+    # characters, and that trade is always worth 108 of them
+    def lever(name: str) -> bool:
+        nonlocal legs, cloth_text, ledger_text, anatomy_text
+        if name == "ledger" and ledger_text:
+            ledger_text = ""
+        elif name == "legs" and legs:
+            legs = False
+        elif name == "cloth" and cloth_text:
+            cloth_text = ""
+        elif name == "anatomy" and anatomy_text:
+            anatomy_text = ""
+        else:
+            return False
+        return True
+
+    # One ordered plan per priority, applied until the prompt fits. A plan is a list of actions:
+    # "device" gives back the last ECCHI device, anything else names a block.
+    #
+    #   feet  s15-s19: the general leg sentence first, the devices next, and the blocks that are the
+    #         subject of a foot round last — the foot block goes last of all, because a cropped foot
+    #         is a visible fault.
+    #   heat  s20: the fabric block first (craft, and this round buys heat), the general leg sentence
+    #         next, and the ledger third — s19 measured that the ledger does not prevent a fourth leg,
+    #         so it is the cheapest 240 characters in the prompt. The devices come before the anatomy
+    #         duplicate, which means a heat round keeps its ECCHI beats and gives up the guard instead.
+    #         COUNT is never traded: a frame with four limbs costs a slot, not characters.
+    PLAN = {
+        "feet": ["legs", "device", "device", "device", "anchor", "acting", "fetish", "cloth",
+                 "tease", "ledger", "foot_view"],
+        "heat": ["cloth", "fetish", "ledger", "legs", "anatomy",
+                 "device", "device", "device", "device",
+                 "anchor", "acting", "tease", "foot_view"],
+    }
+
+    def spend(act: str) -> bool:
+        nonlocal legs, cloth_text, ledger_text, anatomy_text, anchor_text, acting_text
+        nonlocal fetish_text, tease_text, foot_view, ecchi
+        if act == "device":
+            if not picked["picked"]:
+                return False
+            name = picked["picked"].pop()
+            picked["dropped"].append((name, "cloud limit"))
+            picked["chars"] -= len(tropes.DEVICES[name]["text"]) + 2
+            ecchi = tropes.block(picked["picked"])
+            return True
+        if act == "legs":
+            if not legs:
+                return False
+            legs = False
+        elif act == "cloth":
+            if not cloth_text:
+                return False
+            cloth_text = ""
+        elif act == "ledger":
+            if not ledger_text:
+                return False
+            ledger_text = ""
+        elif act == "anatomy":
+            if not anatomy_text:
+                return False
+            anatomy_text = ""
+        elif act == "anchor":
+            if not anchor_text:
+                return False
+            anchor_text = ""
+        elif act == "acting":
+            if not acting_text:
+                return False
+            acting_text = ""
+        elif act == "fetish":
+            if not fetish_text:
+                return False
+            fetish_text = ""
+        elif act == "tease":
+            if not tease_text:
+                return False
+            tease_text = ""
+        elif act == "foot_view":
+            if not foot_view:
+                return False
+            foot_view = None
+        else:
+            return False
+        return True
+
+    for act in PLAN[priority]:
+        if len(text) <= CLOUD_MAX:
+            break
+        before = len(text)
+        if spend(act):
+            text = render(ecchi)
+            import os
+            if os.environ.get("RECIPE_DEBUG"):
+                print(f"  spend {act}: {before} -> {len(text)}")
+
     picked["block"] = ecchi
 
     problems = list(pose_out["problems"])

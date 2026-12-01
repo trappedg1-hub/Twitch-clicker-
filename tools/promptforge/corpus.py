@@ -123,6 +123,13 @@ def stats(rows: list[dict]) -> dict:
     return out
 
 
+# s20: the gate was purely relative — a block was too long if it beat twice the accepted maximum —
+# and this round's own prompts lifted the POSE maximum from 1154 to 2103, which quietly raised the
+# bar the round is judged against. A relative gate that the subject can move is not a gate. These
+# caps are absolute: past them a block is holding a second subject whatever the corpus says.
+CAPS = {"POSE": 1600, "FACE": 760, "OUTFIT": 760, "ANATOMY": 520, "LAYOUT": 760, "HEAT": 520}
+
+
 def check(text: str, st: dict, factor: float = 2.0) -> list[str]:
     prof = profile(text)
     problems: list[str] = []
@@ -138,6 +145,10 @@ def check(text: str, st: dict, factor: float = 2.0) -> list[str]:
         if info["chars"] > max(ref["chars_max"] * factor, ref["chars_median"] * 2):
             problems.append(f"{name} is {info['chars']} chars, accepted max {ref['chars_max']} — "
                             f"a block this long usually holds a second subject")
+        cap = CAPS.get(name)
+        if cap and info["chars"] > cap:
+            problems.append(f"{name} is {info['chars']} chars, past the absolute cap {cap} — "
+                            f"cut a clause, this block is holding a second subject")
     for name in ("POSE", "OUTFIT", "ANATOMY"):
         if name not in prof["blocks"]:
             problems.append(f"{name} missing")

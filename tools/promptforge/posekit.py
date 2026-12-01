@@ -138,6 +138,15 @@ FEET_PLACE = {
 }
 
 ARMS = {
+    # s20: the grip. A finished pose puts the hands somewhere; the hot pose puts them *in* something —
+    # fingers dug into her own thigh hard enough to dent it. It is the same hand as `on_thighs` with
+    # pressure in it, which is why it is a slot and not a different pose.
+    # "the flesh dented where she holds it" rendered as two red patches on her knees in s20_hot_i and
+    # s20_hot_j — the model draws a dent as a mark on the skin, not as a displacement of it. The grip
+    # is carried by the fingers, the knuckles and the tendons instead: those are lines, and lines get
+    # drawn. Same heat, no bruise.
+    "grip_own_thigh": ("her hands grip her own thighs, the fingers dug in, the knuckles pale and the "
+                       "tendons standing on the back of her hand"),
     "cushion_front": "her hands rest flat on the cushion in front of her knees with the fingers "
                      "together and the nails cut at the fingertip",
     "on_thighs": "her hands lie along her own thighs with the fingers together and the nails cut "

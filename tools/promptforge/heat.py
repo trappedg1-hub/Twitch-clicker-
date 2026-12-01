@@ -23,8 +23,11 @@ So this is a second score, on its own 0-100 scale, built only from the blocks th
     python3 tools/promptforge/heat.py --file deliverables/day8/prompts/t8_s6_d.txt
     python3 tools/promptforge/heat.py --all
 
-Verdicts, calibrated on the rounds so far: <25 tame, <45 warm, <65 heated, >=65 hentai. Round s6
-was accepted by eye as "clean but not hentai" at 38-44; the target for the next round is 65+.
+Verdicts, recalibrated in s20 when the corpus grew (FETISH and FEET blocks, the fetish axis — the
+max went 180 -> 198 and every score moved): over all 188 prompts in the project the median is 46 and
+the top is 75. <25 tame, <45 warm, <60 heated, >=60 hentai. s8_a, accepted by eye as the hottest
+frame of its round, sits at 67; the s20 candidates are the three highest numbers the project has ever
+produced (74, 71, 75) and that is a claim about the *text*, which the frame still has to honour.
 """
 
 from __future__ import annotations
@@ -41,7 +44,11 @@ PROMPTS = ROOT / "deliverables/day8/prompts"
 
 # only the blocks that can carry heat: STYLE and ANATOMY are craft, LAYOUT is the frame, and
 # COUNT CHECK is a guard against extra limbs — praising the craft was exactly how appeal.py lied
-HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE", "ECCHI")
+# s20: FETISH and FEET are in. A frame whose whole subject is a sole turned to the lens was scoring
+# 44 because the block that draws the foot was not in the corpus — the metric was measuring the
+# round before the round that made feet the subject. Everything here is body content, and the axes
+# below are what a picture can show, so the block list follows the drawing, not the file order.
+HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE", "ECCHI", "FETISH", "FEET")
 
 AXES: dict[str, dict] = {
     "wet": {"cap": 26, "markers": [
@@ -137,6 +144,21 @@ AXES: dict[str, dict] = {
         (r"nails? catching|nails? pale|nails? white", 3, "nails"),
         (r"toes drawn back|pulled up at the ankle", 4, "dorsiflexion"),
     ]},
+    # s20: the fetish axis. The genre's heat does not only live in sweat and flush; the most-pinned
+    # feet in the genre are *drawn* — the sole layered toes-first, the arch, the ankle bone, the
+    # stocking band cutting the thigh. None of that was scored, so a foot round could not measure
+    # itself. Cap 18, and every marker is a drawing instruction, not an adjective.
+    "fetish": {"cap": 18, "markers": [
+        (r"sole (?:turned |pushed )?(?:to|at) the lens|near sole", 7, "a sole to the lens"),
+        (r"\bthe arch\b|arch lifted", 4, "the arch"),
+        (r"five toes|toes overlapping|the big toe", 4, "five toes drawn"),
+        (r"band of the stocking|stocking band|top of her stocking", 4, "the stocking band"),
+        (r"inner thigh|inside of her thigh", 4, "the inner thigh"),
+        (r"skin tight across|drawn tight over", 3, "skin drawn over the form"),
+        (r"ankle bone|the ankle last|slim ankle", 3, "the ankle bone"),
+        (r"nails? in the key|nails? cut at the fingertip", 3, "nails"),
+        (r"flesh compressed|pressed and flattened", 4, "compression"),
+    ]},
     # the reveal axis is the ecchi layer: s6 and s9 were both reviewed as "clean but not hentai"
     # with the other seven axes full, because a body can be flushed and trembling and still fully
     # dressed. These markers are the cloth/flesh interface — `tropes.py` writes them by name.
@@ -185,14 +207,15 @@ def score(text: str) -> dict:
         total += points
         axes[name] = {"points": points, "cap": axis["cap"], "hits": hits}
     value = round(100 * total / MAX_TOTAL)
-    # the reveal axis moved the maximum from 142 to 164 points, so every prompt that has no
-    # cloth/flesh device now scores ~8 lower for the same words. The rungs are shifted with it:
-    # "hentai" has to mean the whole body is in play, not just the face and the sweat
+    # the rungs move with the maximum: reveal took it 142 -> 164 in s17, and the fetish axis plus the
+    # FETISH/FEET blocks took it 180 -> 198 in s20. Recalibrated on all 188 prompts: median 46, top 75.
+    # "hentai" has to mean the whole body is in play — including the feet, which the genre scores as
+    # high as it scores a flush — not just the face and the sweat.
     if value < 25:
         verdict = "tame"
     elif value < 45:
         verdict = "warm"
-    elif value < 62:
+    elif value < 60:
         verdict = "heated"
     else:
         verdict = "hentai"

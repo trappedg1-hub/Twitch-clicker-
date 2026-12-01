@@ -1,6 +1,6 @@
 # What we know — the whole training, in one place
 
-Nineteen rounds (s0…s19), 149 logged attempts, 78 accepted frames, one canon character on one black
+Twenty rounds (s0…s20), 157 logged attempts, 83 accepted frames, one canon character on one black
 mesh chair against chroma green. This document is the state of the craft as this project has measured
 it: what works, what the numbers are, what the walls are, and what is still open. Everything here is
 either measured on our own frames or was tested in a round and is dated.
@@ -42,7 +42,8 @@ block changes before the next attempt, so the refusal teaches something.
 | halo | `cutout` | 0.000 | < 0.06 | green rim on the cut silhouette, measured after the despill |
 | silhouette IoU | `assets --silhouette` | 0.998–1.000 | > 0.98 | the body actually stayed; 0.876 caught arms that moved |
 | fold energy | `cloth --detail` | 10.1–13.9 | > 12 | a garment with folds |
-| heat | `heat` | 38–61 | ≥ 45 | the body is aroused |
+| heat | `heat` | 46–75 | ≥ 60 | the body is aroused (scale recalibrated in s20: median 46 over 188 prompts) |
+| fetish axis | `heat` | 0–18 | ≥ 12 | the foot is scored at all: sole to the lens, arch, toes, stocking band |
 | tease | `tease` | 50–100 | ≥ 75 | the picture is withholding something |
 | survival | `attempts` | 52 % | — | 78 of 149 attempts were accepted — **a rate over draws, not over phrases** |
 | lock drift | `assets --lock` | 0.000–0.037 | < 0.03 | head/feet height and saturation across a set |
@@ -68,7 +69,14 @@ block changes before the next attempt, so the refusal teaches something.
 9. **The hand that is late is what makes her alive.** Acting beats cost 30–60 characters.
 10. **The typed sentence is a state, not a step.** Removal verbs are refused by the text guard; and
     as positions, the same garment movement passes.
-11. **A set is a measurement, not a folder.** Four cells with the base held to three decimals on head
+11. **A metric that does not read the round's own subject is lying.** The heat index had no fetish
+    axis and no FEET block for four rounds, so the project's own subject was invisible to it; the fix
+    was a block list, and the numbers moved 46 → 75 on the same drawings.
+11b. **The sacrifice ladder says what a frame is for.** Two ladders now: a foot round keeps its foot
+    block, a heat round gives up fabric words to keep its ECCHI devices (three survive instead of none).
+11c. **Two halves of a register can each pass while the pair is a wall.** The tongue passes, the arch
+    passes, the arch with the tongue is refused every time.
+12. **A set is a measurement, not a folder.** Four cells with the base held to three decimals on head
     and feet height, one variable each — s18. What drifts is the *light*: 0.037 of saturation across
     cells that differ only in the mouth.
 12. **A state cell must be a visible difference.** `hem_lifted` on a suit already cut high over the
@@ -111,6 +119,7 @@ This is the most valuable list in the document. Each entry cost slots.
 | neckline off one shoulder, armhole open (`shifted`) | s18 | refused — milder than `pulled_low` and still at the chest |
 | lip between the teeth + no open mouth | s19 | refused once, then passed verbatim — **not a wall, one draw** |
 | knee up over the chest + the near sole at the lens | s18 | refused; the same feet with both shins down pass |
+| **tongue at the teeth + arched back** (the ahegao pose) | s20 | refused ×3; each half alone passes — the first wall that is a *pair* |
 
 ### 3.3 The shape of the wall (the round's main conclusion)
 
@@ -135,6 +144,10 @@ index, is the metric that predicts whether a frame will pass.
   draw in four and it is **sampling noise**. The answer is a redraw, priced at one slot in four, plus
   the crop check. Until then, a limb count is an **eye check on a blown-up crop** (`limbs.py`);
 - a melted foot at extreme foreshortening (s17);
+- **"the flesh dented where she holds it" → two red patches on her knees** (s20, twice): a dent is
+  drawn as a mark, not as a displacement, so pressure lives in the fingers and knuckles now;
+- **arch + soles forward resolves as crossed legs** (s20, three times): soles forward puts the shins
+  under her, which is the opposite of an arch — in the arched pose the feet go beside the hips;
 - a floor mat appearing uninvited (s15) → `BACKGROUND` forbids it explicitly;
 - the chair base leaving the frame in forward-leaning poses (s16E, s17B).
 
@@ -185,10 +198,17 @@ qc   render   keyplate   sheet   attempts   assets   rescue   polish   # the mea
 limbs   cutout   plate  # the crop the limb count is checked on, the alpha, the canvas
 ```
 
-**The recipe's sacrifice order** (when the 4000-character limit is hit): legs → ECCHI devices →
-anchors → acting beats → fetish → cloth → tease → ledger → feet. Feet last because a cropped foot is a
-visible fault; the ledger and tease nearly last because they are the round's subject. 222 tests
-enforce all of it.
+**The recipe's sacrifice order** is a parameter, because the order is a statement about what the frame
+is *for*:
+- `feet` (s15–s19): legs → ECCHI devices → anchors → acting → fetish → cloth → tease → ledger → feet.
+- `heat` (s20): cloth → fetish → ledger → legs → anatomy → **then** the devices → anchors → acting →
+  tease → foot view. COUNT is never traded.
+Feet last in the foot ladder because a cropped foot is a visible fault; devices last in the heat ladder
+because they are what a heat round is buying. 234 tests enforce all of it.
+
+**The heat chain** is `heat.py` (fetish axis) → `tropes` (devices, pose conflicts, device-owned slots)
+→ `recipe --priority heat` (the ladder) → `preflight` → the frame. A heat round that does not use it
+gets 44; a heat round that does gets 65–75 on the same chair, the same body and the same light.
 
 **The asset chain** is now complete and measured end to end:
 `recipe` → `preflight` → the frame → `qc`/`render`/`keyplate`/`feet`/`limbs` → `cutout` (alpha, halo
@@ -216,7 +236,10 @@ enforce all of it.
    `set OK`, silhouette lock run. What is still open is the *state* cell (no state below the chest
    has rendered a visible difference) and the light lock (saturation spreads 0.234–0.266 across
    cells that only move a face).
-7. **The wall.** It has been mapped, not moved. Everything above the shoulder/hem/sleeve register is
+7. **The POSE has become the fattest block.** 1820 chars on the s20 hero, 2103 on one candidate,
+   because `tilt`, `weight`, `twist`, `arms` and `feet` each write a whole clause. The new absolute cap
+   (`POSE 1600`) flags it; the fix is to dedupe the slot sentences, not to raise the cap.
+8. **The wall.** It has been mapped, not moved. Everything above the shoulder/hem/sleeve register is
    refused, and the only honest strategy left is texture, structure and acting.
 
 ---

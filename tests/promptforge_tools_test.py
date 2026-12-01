@@ -24,6 +24,9 @@ from tools.promptforge import corpus, squint  # noqa: E402
 import anatomy  # noqa: E402
 import attempts  # noqa: E402
 import cutout  # noqa: E402
+import heat  # noqa: E402
+import posekit  # noqa: E402
+import tropes  # noqa: E402
 import limbs  # noqa: E402
 import plate  # noqa: E402
 import blocks  # noqa: E402
@@ -1996,6 +1999,88 @@ class UnsureTests(unittest.TestCase):
     def test_the_render_says_how_many(self):
         recs = [{"label": "a", "verdict": "declined"}, {"label": "b", "verdict": "ok"}]
         self.assertIn("single-sample refusals: 1", attempts.render(attempts.stats(recs)))
+
+
+class HeatLadderTests(unittest.TestCase):
+    """s20: the sacrifice ladder is a statement about what a frame is for, so there are two of them."""
+
+    def _build(self, priority, devices, **over):
+        import recipe
+        kw = dict(wardrobe="swimsuit", heat="high", look="juicy", pose="kneel_tall", compact=True,
+                  brief=True, fabric="jersey", feet="soles_to_lens", foot_view="sole_to_lens",
+                  fetishes="thighhighs", leg_ledger=True, devices=devices, priority=priority)
+        kw.update(over)
+        return recipe.build(**kw)
+
+    def test_the_heat_ladder_buys_devices_the_feet_ladder_gives_away(self):
+        # the finding this test exists for: with the foot ladder, every ECCHI device on a hot
+        # candidate was dropped for the cloud limit, which made a heat round impossible to build
+        feet_l = self._build("feet", "sweat_run,grip_thigh")
+        heat_l = self._build("heat", "sweat_run,grip_thigh")
+        self.assertGreater(len(heat_l["devices"]["picked"]), len(feet_l["devices"]["picked"]))
+
+    def test_the_heat_ladder_keeps_the_count_line(self):
+        out = self._build("heat", "sweat_run,grip_thigh")
+        self.assertIn("COUNT:", out["text"])
+        self.assertIn("one head", out["text"])
+
+    def test_neither_ladder_leaves_an_empty_block(self):
+        for priority in ("feet", "heat"):
+            out = self._build(priority, "sweat_run,grip_thigh", fetishes="soles")
+            for part in out["text"].split("\n\n"):
+                self.assertTrue(part.split(":")[-1].strip(), f"empty block in {priority}: {part!r}")
+
+    def test_an_unknown_priority_is_refused(self):
+        with self.assertRaises(KeyError):
+            self._build("speed", None)
+
+    def test_a_conflicting_device_is_dropped_with_a_reason(self):
+        out = self._build("heat", "thigh_press,sweat_run")
+        self.assertNotIn("thigh_press", out["devices"]["picked"])
+        reasons = [r for name, r in out["devices"]["dropped"] if name == "thigh_press"]
+        self.assertTrue(reasons and "pose conflict" in reasons[0])
+
+    def test_thigh_press_survives_a_pose_that_can_hold_it(self):
+        out = self._build("heat", "thigh_press", feet="on_cushion")
+        self.assertIn("thigh_press", out["devices"]["picked"])
+
+    def test_a_device_that_owns_a_slot_writes_it_into_the_pose(self):
+        out = self._build("heat", "grip_thigh", feet="on_cushion")
+        pose = [p for p in out["text"].split("\n\n") if p.startswith("POSE")][0]
+        self.assertIn("knuckles pale", pose)
+        self.assertNotIn("hands lie along her own thighs", pose)
+
+    def test_the_grip_slot_does_not_dent_the_flesh(self):
+        # "the flesh dented where she holds it" painted two red patches on her knees, twice
+        self.assertNotIn("dent", posekit.ARMS["grip_own_thigh"].lower())
+
+
+class HeatAxisTests(unittest.TestCase):
+    """s20: the heat index had no way to see a foot, in a project whose subject is feet."""
+
+    def test_the_foot_blocks_are_in_the_corpus(self):
+        text = "POSE: nothing here.\n\nFEET: five toes overlapping at the base, the arch lifted."
+        self.assertGreater(heat.score(text)["axes"]["fetish"]["points"], 0)
+
+    def test_a_sole_to_the_lens_moves_the_fetish_axis(self):
+        plain = "POSE: she sits.\n\nFEET: the foot."
+        drawn = "POSE: she sits.\n\nFEET: the near sole turned to the lens, five toes, the arch."
+        self.assertGreater(heat.score(drawn)["axes"]["fetish"]["points"],
+                           heat.score(plain)["axes"]["fetish"]["points"])
+
+    def test_the_bands_match_the_new_maximum(self):
+        # the max moved 180 -> 198 in s20, so the rungs had to move with it or every score drifts
+        self.assertEqual(heat.MAX_TOTAL, 198)
+        hot = heat.score(Path("deliverables/day8/prompts/t8_s20_hero.txt").read_text(encoding="utf-8"))
+        self.assertGreaterEqual(hot["heat"], 60)
+        self.assertEqual(hot["verdict"], "hentai")
+
+    def test_the_ladder_from_before_this_round_still_reads_warm(self):
+        # s18_base scored 44 before the fetish axis existed and 46 after: the shift is small enough
+        # that the old band table is still readable, which is what makes the numbers comparable
+        old = heat.score(Path("deliverables/day8/prompts/t8_s18_base.txt").read_text(encoding="utf-8"))
+        self.assertLess(old["heat"], 60)
+        self.assertIn(old["verdict"], ("warm", "heated"))
 
 
 if __name__ == "__main__":
