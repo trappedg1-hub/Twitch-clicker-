@@ -404,3 +404,11 @@ for, and it comes out at text heat 82. What it also does is push the camera in: 
 back so the whole chair sits inside the frame with green above and below, a hand's width of green under the
 base* — and `os20_a` comes back 0.000 clean.
 
+### The reference frame
+
+`s3` was approved and named the heat reference (`os20_a_kneel_booty_framed`): text heat 82, framing 0.000
+clean, body canon `booty`, pose `kneel_over_seat_rock`, fan service as a rotation of the torso rather than a new
+pose, the camera line in LAYOUT, wetness in ECCHI only. The breakdown lives in `docs/s21-gold-frame.md`, and
+five `GoldFrameTests` pin the clauses that did the work — a shared block may still change, but it can no longer
+take the reference frame apart silently.
+

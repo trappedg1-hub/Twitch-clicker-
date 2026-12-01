@@ -1838,6 +1838,52 @@ class SetTests(unittest.TestCase):
         self.assertEqual(out["devices"]["picked"], ["flush_chest"])
 
 
+class GoldFrameTests(unittest.TestCase):
+    """s21q: the frame the user approved as s3 and called the reference for heat (`os20_a`).
+
+    The prompt is a file, and files drift. This pins the six clauses that did the work, so a later edit to a
+    shared block cannot quietly take the gold frame apart. See docs/s21-gold-frame.md.
+    """
+
+    GOLD = "deliverables/day9/prompts/os20_a.txt"
+
+    def setUp(self):
+        from pathlib import Path
+        self.text = Path(self.GOLD).read_text()
+
+    def test_the_gold_frame_fits_the_cloud_limit_and_is_hot(self):
+        import heat
+        self.assertLessEqual(len(self.text), 4000)
+        self.assertGreaterEqual(heat.score(self.text)["heat"], 60)
+
+    def test_the_gold_frame_keeps_the_booty_body_and_the_three_quarter_seat(self):
+        import recipe
+        self.assertIn("the pelvis tipped forward", self.text)
+        self.assertIn("the thighs widest under the pelvis", self.text)
+        self.assertIn("the seat turned three-quarter to the lens so the two masses read apart", self.text)
+        self.assertIn("kneels over the seat", self.text)
+        self.assertIn(recipe.BODY_BOOTY.split("below the ribs")[1][:40].strip(), self.text)
+
+    def test_the_gold_frame_keeps_the_camera_line(self):
+        # without this line the same content comes back cropped: os19_a cut the chair base at 0.165
+        self.assertIn("the camera pulled back so the whole chair sits inside the frame", self.text)
+        self.assertIn("a hand's width of green under the base", self.text)
+
+    def test_the_gold_frame_keeps_wet_in_the_ecchi_block_only(self):
+        # a soaked blouse open down the front was refused three times; the wet note lives in ECCHI
+        lines = self.text.split("\n")
+        outfit = [l for l in lines if l.startswith("OUTFIT")][0]
+        ecchi = [l for l in lines if l.startswith("ECCHI")][0]
+        for word in ("soaked", "drenched", "open down her front"):
+            self.assertNotIn(word, outfit)
+        self.assertIn("see-through where it is wet", ecchi)
+
+    def test_the_gold_frame_keeps_the_doll_guard_and_bare_feet(self):
+        self.assertIn("no doll face", self.text)
+        self.assertIn("Zero shoes", self.text)
+        self.assertNotIn("high heel", self.text)
+
+
 class LockTests(unittest.TestCase):
     """s18: the identity lock is a measurement, and a set can be beautiful and unusable."""
 
