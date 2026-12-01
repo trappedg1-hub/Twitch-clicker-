@@ -103,6 +103,30 @@ def run(text: str, wardrobe: str | None = None, day: str | None = None) -> dict:
         steps.append({"gate": "feet", "level": "ok",
                       "notes": [f"{foot_mentions} foot placements, guard line present"]})
 
+    # a fourth leg appears when the body has two different supports and only one of them is named:
+    # "her right knee on the seat" — and where is the left foot? The ledger forces both legs to be
+    # accounted for, which is the only prompt-level defence against a four-legged frame.
+    right = re.search(r"\bright (?:leg|thigh|knee|foot|shin)\b", pose_text, re.I)
+    left = re.search(r"\bleft (?:leg|thigh|knee|foot|shin)\b", pose_text, re.I)
+    ledger = bool(re.search(r"exactly two legs|one leg each", pose_text, re.I))
+    elevated = re.search(r"(foot|knee|shin|thigh)[^.;]{0,60}(on the (?:cushion|seat|armrest|backrest))",
+                         pose_text, re.I)
+    grounded = re.search(r"(foot|knee|shin)[^.;]{0,60}(on the floor|on the ground|on the green)", pose_text, re.I)
+    leg_notes, leg_level = [], "ok"
+    if not (right and left):
+        leg_level = "warn"
+        leg_notes.append("only one side of the body is named — a pose with one support and one "
+                         "unnamed leg is where the fourth leg comes from")
+    if not ledger:
+        leg_level = "warn"
+        leg_notes.append("no leg ledger: add 'exactly two legs — the right thigh, knee and foot and "
+                         "the left thigh, knee and foot' (stagekit writes it)")
+    if (elevated and not grounded) or (grounded and not elevated and not ledger):
+        leg_level = "warn"
+        leg_notes.append("a support is on the furniture and the other leg has no stated contact — "
+                         "say where the second foot is")
+    steps.append({"gate": "two legs", "level": leg_level, "notes": leg_notes})
+
     steps.append({"gate": "anatomy",
                   "level": "ok" if an.get("ok") else "block",
                   "notes": list(an.get("problems") or []) + [f"risk: {r}" for r in an.get("risks") or []]})

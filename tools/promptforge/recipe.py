@@ -40,6 +40,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import posekit  # noqa: E402
+import stagekit  # noqa: E402
 
 ROOT = HERE.parents[1]
 CLOUD_MAX = 4000
@@ -134,18 +135,29 @@ HEAT = {
 
 def build(wardrobe: str, heat: str, look: str, pose: str = "knees_up_open",
           camera: str | None = "below", mouth: str = "open_breath", arms: str = "on_thighs",
-          weight: str = "one_hip_trembling", face_extra: str = "", **slots) -> dict:
+          weight: str = "one_hip_trembling", face_extra: str = "", scene: str | None = None,
+          **slots) -> dict:
     for name, table, key in (("wardrobe", WARDROBE, wardrobe), ("heat", HEAT, heat),
                              ("look", LOOK, look), ("pose", posekit.PRESETS, pose),
                              ("camera", {"below": 1, "level": 1, "above": 1}, camera or "level")):
         if key not in table:
             raise KeyError(f"unknown {name} {key!r}")
 
-    pose_out = posekit.build(**{**posekit.PRESETS[pose], "camera": camera, "mouth": mouth,
-                                "arms": arms, "weight": weight, **slots})
+    if scene:
+        # a scene owns its own pose and its own chair sentence: she is not glued to the seat, and
+        # the chair still has to stand whole in the frame with five castors on it
+        pose_out = stagekit.build(scene, mouth="breath" if mouth in ("open", "open_breath") else "open")
+        # off the chair the layout has less to say: the chair sentence already carries the castors
+        layout = ("LAYOUT: the room is a flat chroma-key green with nothing on it; " +
+                  pose_out["chair"] + "; green at both "
+                  "sides of her, nothing else on the floor.")
+    else:
+        pose_out = posekit.build(**{**posekit.PRESETS[pose], "camera": camera, "mouth": mouth,
+                                    "arms": arms, "weight": weight, **slots})
+        layout = LAYOUT
     face = FACE_BASE[:-1] + (f"; {face_extra}" if face_extra else "") + "."
 
-    parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", LAYOUT), ("BODY", BODY),
+    parts = [("OPENING", OPENING), ("FORMAT", FORMAT), ("LAYOUT", layout), ("BODY", BODY),
              ("FACE", face), ("OUTFIT", WARDROBE[wardrobe]), ("POSE", pose_out["text"].rstrip()),
              ("LOOK", LOOK[look]), ("ANATOMY", ANATOMY), ("COUNT", COUNT), ("BACKGROUND", BACKGROUND), ("HEAT", HEAT[heat])]
     def clean(name: str, body: str) -> str:
@@ -172,6 +184,8 @@ def main() -> int:
     ap.add_argument("--heat", default="high", choices=sorted(HEAT))
     ap.add_argument("--look", default="juicy", choices=sorted(LOOK))
     ap.add_argument("--pose", default="knees_up_open", choices=sorted(posekit.PRESETS))
+    ap.add_argument("--scene", default=None, choices=sorted(stagekit.SCENES),
+                    help="off-chair staging: standing, leaning, kneeling, on the floor")
     ap.add_argument("--camera", default="below")
     ap.add_argument("--mouth", default="open_breath")
     ap.add_argument("--arms", default="on_thighs")
@@ -190,8 +204,9 @@ def main() -> int:
         return 0
 
     out = build(args.wardrobe, args.heat, args.look, args.pose, args.camera, args.mouth, args.arms,
-                args.weight, args.face_extra)
-    print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {out['pose']['risk']}")
+                args.weight, args.face_extra, scene=args.scene)
+    risk = out["pose"].get("risk", "-")
+    print(f"{out['chars']} chars, pose {out['pose']['chars']}, risk {risk}")
     for problem in out["problems"]:
         print("  !", problem)
     if args.out:

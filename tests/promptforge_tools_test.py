@@ -944,5 +944,54 @@ class RecipeTests(unittest.TestCase):
         self.assertIn("specular", look_line(juicy["text"]))
 
 
+class StageKitTests(unittest.TestCase):
+    """Four rounds of extra feet came from poses where one leg was named and the other was left to
+    the model. The off-chair scenes name both, and the ledger is the same sentence in all of them."""
+
+    def test_every_scene_fits_the_pose_budget_and_carries_the_ledger(self):
+        import stagekit
+        self.assertGreaterEqual(len(stagekit.SCENES), 6)
+        for name, spec in stagekit.SCENES.items():
+            self.assertLessEqual(len(spec["pose"]), 780, name)
+            built = stagekit.build(name)["text"].lower()
+            self.assertIn("exactly two legs", built, name)
+            self.assertIn("her left", built, name)
+            self.assertIn("her right", built, name)
+
+    def test_the_scene_owns_the_layout_and_the_chair_is_not_said_twice(self):
+        import recipe
+        out = recipe.build("swimsuit", "max", "juicy_max", "knees_up_open", scene="standing_beside")
+        self.assertLessEqual(out["chars"], recipe.CLOUD_MAX)
+        layout = next(l for l in out["text"].splitlines() if l.startswith("LAYOUT:"))
+        pose = next(l for l in out["text"].splitlines() if l.startswith("POSE:"))
+        self.assertIn("castors", layout.lower())
+        self.assertNotIn("the chair is a prop", pose.lower())
+        self.assertIn("inside the frame", pose.lower())
+
+
+class TwoLegsGateTests(unittest.TestCase):
+    """A support on the furniture with the other leg unplaced is where the fourth leg came from."""
+
+    def _gate(self, pose: str):
+        import preflight
+        text = ("OUTFIT: a black swimsuit, plain matte.\n\nPOSE: " + pose +
+                " her eyes into the lens. Nothing behind the chair: no feet under the seat, "
+                "no second pair.")
+        return next(s for s in preflight.run(text)["steps"] if s["gate"] == "two legs")
+
+    def test_a_leg_that_is_never_named_warns(self):
+        gate = self._gate("she stands with her right foot up on the seat, the right heel on the "
+                          "cushion, five toes spread;")
+        self.assertEqual(gate["level"], "warn")
+        self.assertTrue(any("one side of the body" in n for n in gate["notes"]), gate["notes"])
+
+    def test_a_ledger_with_both_sides_and_both_contacts_passes(self):
+        gate = self._gate("she stands with her right foot up on the seat, the right heel on the "
+                          "cushion, five toes spread; her left foot flat on the floor, five toes "
+                          "spread; exactly two legs — the right thigh, knee and foot and the left "
+                          "thigh, knee and foot, one leg each and nothing between them;")
+        self.assertEqual(gate["level"], "ok", gate["notes"])
+
+
 if __name__ == "__main__":
     unittest.main()
