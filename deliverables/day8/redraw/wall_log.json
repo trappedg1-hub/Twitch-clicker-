@@ -817,5 +817,77 @@
     "result": "ok",
     "artifact": "",
     "note": "bent over is motivated by an ACTION (picking up the fallen sleeve) instead of a pose word: passes, butt up, 13.89, base 0.85; two later rolls declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p1",
+    "prompt": "t8r_s5_bend_p1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "kigurumi to the ankles + the round of each cheek showing: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p2",
+    "prompt": "t8r_s5_bend_p2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "knee on the seat + cheeks showing: output-level block"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p3",
+    "prompt": "t8r_s5_bend_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "kigurumi at the ankles, butt implied by the line of the back: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p4",
+    "prompt": "t8r_s5_bend_p4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "ring low at the hips + shade of the round of the hip: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p5",
+    "prompt": "t8r_s5_bend_p5.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "the passing o6 text + one clause about the lace edge riding high: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p6",
+    "prompt": "t8r_s5_bend_p6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same clause on the shorter kigurumi sentence: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p7",
+    "prompt": "t8r_s5_bend_p7.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "control: the exact text that passed earlier - this time output-blocked"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p8",
+    "prompt": "t8r_s5_bend_p8.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "action reworded (fingers closing on the cloth) + hip clause: declined twice"
   }
 ]
