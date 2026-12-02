@@ -98,7 +98,9 @@
       "alternatives": [
         "t8r_s5_bend_o6a_848.png — 13.89 / base 0.85, the bend, strongest curve but the filter in this window refuses any re-roll",
         "t8r_s5_stand_l2e_848.png — 14.31 / base 0.54, same class, but the jersey ring hides the lace briefs"
-      ]
+      ],
+      "direction": "C — боком на краю сиденья (выбор пользователя, s21z67); кадр b2a принят как база, нужен более горячий рендер того же класса",
+      "base_candidate": "t8r_s5_stand_b2a_848.png"
     }
   },
   "candidates": {

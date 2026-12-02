@@ -1105,5 +1105,68 @@
     "result": "failed",
     "artifact": "",
     "note": "re-roll: tool failure"
+  },
+  {
+    "ts": "2026-12-02T13:26:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d1",
+    "prompt": "t8r_s5_stand_d1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class + upper knee lifted, eyes up: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d2",
+    "prompt": "t8r_s5_stand_d2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class leaning back on one arm: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e1",
+    "prompt": "t8r_s5_stand_e1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class + rim light down the thigh: tool fail, then declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e2",
+    "prompt": "t8r_s5_stand_e2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class, camera at knee height: declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2_roll3",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: the text that passed an hour ago - declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1_roll3",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: the 15.78 frame text - declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c3",
+    "prompt": "t8r_s5_stand_c3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "legs crossed at the knee, upper foot pointed: declined"
   }
 ]
