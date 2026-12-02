@@ -81,7 +81,11 @@ def drift(a: str, b: str) -> float:
 
 def style_of(text: str) -> str:
     """The style sentence a prompt actually carries, whatever words it used for it."""
-    m = re.search(r"((?:style|STYLE)[^.]*\.)", text)
+    m = re.search(r"(Style locked to reference 1[^.]*\.)", text)
+    if m:
+        return m.group(1).strip()
+    # old wording, before the lock existed: the first "thin …" sentence in the prompt
+    m = re.search(r"([^.]*\b(?:thin|lineart)\b[^.]*\.)", text)
     return m.group(1).strip() if m else ""
 
 
