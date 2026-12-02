@@ -574,5 +574,86 @@
     "result": "declined",
     "artifact": "",
     "note": "standard camera variant of v9: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_a",
+    "prompt": "t8r_s5_stand_a.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standing, kigurumi gone, hips back: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b",
+    "prompt": "t8r_s5_stand_b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standing wide, inside of the thigh named: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c",
+    "prompt": "t8r_s5_stand_c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "softer words, kigurumi folded on the chair: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d",
+    "prompt": "t8r_s5_stand_d.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kigurumi hanging from the far shoulder; foot thrust to the lens reads clunky (sole forward), detail 10.31"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e",
+    "prompt": "t8r_s5_stand_e.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "ring at the hips + hips carried back: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_f",
+    "prompt": "t8r_s5_stand_f.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "chair contact as anchor: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_g",
+    "prompt": "t8r_s5_stand_g.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "weight even, shoulders relaxed: passes; sheer full set, kigurumi off both shoulders; feet clunky, no chair, detail 10.46"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_g2",
+    "prompt": "t8r_s5_stand_g2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "chair base added to the passing text: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_h",
+    "prompt": "t8r_s5_stand_h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knee to the lens, foot hanging with toes pointed: declined"
   }
 ]

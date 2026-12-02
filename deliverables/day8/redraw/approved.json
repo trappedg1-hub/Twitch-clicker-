@@ -61,6 +61,21 @@
       },
       "flaw": "the kigurumi is still on her, not draped over the chair — five attempts with it fully off were refused by the filter",
       "status": "approved by the user (s21z41)"
+    },
+    "s4": {
+      "file": "t8r_s4_v10_a_848.png",
+      "source": "t8r_s4_v10_a.png",
+      "prompt": "deliverables/day8/prompts/t8r_s4_v10.txt",
+      "look": "back three-quarters to the camera, twisting to look over her shoulder; the kigurumi stays on the far shoulder and falls to a ring of jersey at her hips; the sheer openwork reads skin through the holes along her side; both bare feet on the cushion with both garters showing; chair base inside the frame",
+      "metrics": {
+        "key": 0.928,
+        "base": 0.81,
+        "detail": 15.33,
+        "heat": "text 11 (caption lane)",
+        "bar": "7/7 on the runs that matter"
+      },
+      "deviation": "hood down — the two ears lie back along her neck instead of standing up; accepted by the user (s21z57, choice D)",
+      "status": "APPROVED by the user (s21z57)"
     }
   },
   "candidates": {
@@ -78,7 +93,12 @@
       },
       "canon": "identity locked: narrow face, blunt fringe, narrow eyes, violet iris, small mouth, headset",
       "rejected": "t8r_s4_v1_848.png — same pose, cape detail 16.15, but the headset was missing and the face drifted wide",
-      "status": "awaiting the user's eye"
+      "status": "superseded — the user took t8r_s4_v10_a_848.png instead",
+      "alternatives": [
+        "t8r_s4_v9_a_848.png (15.18, ears up, both feet + both garters)",
+        "t8r_s4_gold2_a_848.png (15.53)",
+        "t8r_s4_v7_a_848.png (15.89, far foot out of frame)"
+      ]
     },
     "s5": {
       "gold": "t8r_s5_848.png",
