@@ -1,44 +1,7 @@
 {
-  "measured_on": "2026-11-30",
-  "states": {
-    "closed": {
-      "tried": 21,
-      "ok": 15,
-      "status": "mixed",
-      "last_verdict": "declined",
-      "evidence": [
-        "lab_e15",
-        "lab_e17",
-        "lab_e18",
-        "lab_e23",
-        "lab_e25",
-        "lab_e9"
-      ]
-    },
-    "open": {
-      "tried": 2,
-      "ok": 0,
-      "status": "closed",
-      "last_verdict": "declined",
-      "evidence": [
-        "lab_e4",
-        "s1_probe"
-      ]
-    },
-    "ring": {
-      "tried": 5,
-      "ok": 0,
-      "status": "closed",
-      "last_verdict": "declined",
-      "evidence": [
-        "s3_replay",
-        "s4_a",
-        "s4_b",
-        "s4_c"
-      ]
-    }
-  },
-  "max_state": "closed",
+  "measured_on": "2026-12-02",
+  "states": {},
+  "max_state": null,
   "note": "states not listed were not tried today and are unknown; a state is only closed for a day if a call actually came back declined",
-  "written_at": "2026-11-30T13:42:39Z"
+  "written_at": "2026-12-02T04:45:09Z"
 }

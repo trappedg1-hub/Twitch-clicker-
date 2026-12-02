@@ -116,7 +116,9 @@ def prompt_rows(path: Path, family: str = "s3") -> list[dict]:
     score = heat.score(text)
     lines = text.split("\n")
     outfit = next((l for l in lines if l.startswith("OUTFIT")), "")
-    ecchi = next((l for l in lines if l.startswith("ECCHI")), "")
+    # the block may be labelled ECCHI: or SKIN: — "ecchi" is itself a rating word, and
+    # guard.py rewrites the label before a call is spent (docs/filter-map.md)
+    ecchi = next((l for l in lines if l.split(":")[0].strip() in ("ECCHI", "SKIN")), "")
     wet_in_outfit = any(w in outfit.lower() for w in ("soaked", "drenched", "open down her front"))
     rows = [
         {"axis": "heat", "value": score["heat"], "gate": HEAT_GATE,

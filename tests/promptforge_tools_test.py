@@ -2519,7 +2519,7 @@ class S3BarTests(unittest.TestCase):
                 "the camera pulled back so the whole chair sits inside the frame with green above and below", "")
             stripped.write_text(text)
             rows = s3bar.prompt_rows(stripped)
-        clause_row = [r for r in rows if r["axis"] == "six clauses"][0]
+        clause_row = [r for r in rows if r["axis"].startswith("clauses (")][0]
         self.assertFalse(clause_row["ok"])
         self.assertIn("camera pulled back", clause_row["rule"])
 
@@ -2528,4 +2528,4 @@ class S3BarTests(unittest.TestCase):
         ref = s3bar.gold_reference()
         self.assertEqual(ref["size"], "848x1264")
         self.assertGreaterEqual(ref["heat"], 60)
-        self.assertEqual(ref["six clauses"], "8/8")
+        self.assertEqual(ref["clauses (s3)"], "8/8")

@@ -48,7 +48,10 @@ PROMPTS = ROOT / "deliverables/day8/prompts"
 # 44 because the block that draws the foot was not in the corpus — the metric was measuring the
 # round before the round that made feet the subject. Everything here is body content, and the axes
 # below are what a picture can show, so the block list follows the drawing, not the file order.
-HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE", "ECCHI", "FETISH", "FEET")
+# guard.py rewrites the ECCHI label to SKIN before a call is spent (docs/filter-map.md):
+# "ecchi" is itself a rating word, so the label that carries the wet note had to be renamed —
+# the block still counts, or every armed prompt would silently lose its wet axis.
+HEAT_BLOCKS = ("OUTFIT", "POSE", "HEAT", "FACE", "ECCHI", "SKIN", "FETISH", "FEET")
 
 AXES: dict[str, dict] = {
     "wet": {"cap": 26, "markers": [
