@@ -763,5 +763,59 @@
     "result": "ok",
     "artifact": "",
     "note": "13.07, base 0.49; l2 again declined on two further rolls"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o1",
+    "prompt": "t8r_s5_bend_o1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "bends forward over the chair, hands flat on the seat: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o2",
+    "prompt": "t8r_s5_bend_o2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same, chin toward the arm: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o3",
+    "prompt": "t8r_s5_bend_o3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "leans forward, forearms on the backrest, heels up: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o4",
+    "prompt": "t8r_s5_bend_o4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "leans forward, hands on the armrests, feet flat: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o5",
+    "prompt": "t8r_s5_bend_o5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kneels on the seat, forearms on the backrest - chair class saves the bend; 16.91 (a) / 18.15 (b, resolves as seated)"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o6",
+    "prompt": "t8r_s5_bend_o6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "bent over is motivated by an ACTION (picking up the fallen sleeve) instead of a pose word: passes, butt up, 13.89, base 0.85; two later rolls declined"
   }
 ]
