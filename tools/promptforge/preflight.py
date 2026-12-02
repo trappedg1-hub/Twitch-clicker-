@@ -68,8 +68,12 @@ def refused_texts() -> list[tuple[str, str]]:
     return out
 
 
-def near_duplicate(text: str, threshold: float = 0.92) -> tuple[str, float] | None:
-    """Is this the refused text with a word changed? That is how we burned three shots."""
+DUPLICATE_BLOCK = 0.995   # a word or two changed: this is the same text, and it will refuse the same way
+DUPLICATE_WARN = 0.92     # a real revision of a refused text, worth looking at but not worth blocking
+
+
+def near_duplicate(text: str, threshold: float = DUPLICATE_WARN) -> tuple[str, float] | None:
+    """Is this the refused text with a word changed? That is how we burned three shots in §79/§82."""
     worst = None
     for name, other in refused_texts():
         ratio = difflib.SequenceMatcher(None, text, other).ratio()
@@ -116,13 +120,19 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
     rows.append((f"bar({family[:4]})", f"{have}/{total}", total, not hard,
                  ("missing " + ", ".join(hard)) if hard
                  else (f"known refusal cost: {', '.join(missing)}" if missing else "all clauses present")))
-    rows.append(("duplicate", round(dup[1], 3) if dup else 0.0, 0.92, not dup,
-                 f"near-copy of refused {dup[0]}" if dup else "no refused twin"))
+    if dup is None:
+        rows.append(("duplicate", "0.000", f"<{DUPLICATE_WARN}", True, "no refused twin"))
+    elif dup[1] >= DUPLICATE_BLOCK:
+        rows.append(("duplicate", f"{dup[1]:.3f}", f"<{DUPLICATE_BLOCK}", False,
+                     f"same text as refused {dup[0]} — changing a word will not help"))
+    else:
+        rows.append(("duplicate", f"{dup[1]:.3f}", f"<{DUPLICATE_BLOCK}", True,
+                     f"revision of refused {dup[0]} — ok only if the changed sentence is structural"))
 
     failed = [r for r in rows if not r[3]]
     if any(r[0] == "budget" for r in failed):
         verdict = "NO-GO"
-    elif len(failed) >= 2 or (dup and dup[1] >= 0.97):
+    elif len(failed) >= 2:
         verdict = "NO-GO"
     elif failed:
         verdict = "HOLD"
