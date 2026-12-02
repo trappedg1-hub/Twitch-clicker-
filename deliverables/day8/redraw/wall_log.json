@@ -709,5 +709,59 @@
     "result": "failed",
     "artifact": "",
     "note": "kigurumi ring low at the thighs, lace whole: output-level block on the first roll, decline on the second"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l1",
+    "prompt": "t8r_s5_stand_l1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera behind her hip + round of the hip: declined"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same stance, chair set to her side so the base is unobstructed: 13.83, base 0.67, heels raised, lace across the cheek"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_m",
+    "prompt": "t8r_s5_stand_m.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hip-height camera behind her, openwork edge on the thigh: declined"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll4",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "output-level block on a straight re-roll of the best text"
+  },
+  {
+    "ts": "2026-12-02T12:23:23+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_n1",
+    "prompt": "t8r_s5_stand_n1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "foot on its toe coming to the lens, added to the passing stance: declined"
+  },
+  {
+    "ts": "2026-12-02T12:23:23+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2_roll2",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "13.07, base 0.49; l2 again declined on two further rolls"
   }
 ]
