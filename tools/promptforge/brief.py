@@ -49,16 +49,17 @@ OPENING = ("One editorial character illustration, vertical, exactly 848x1264. ad
 # block at all — the canon lived only inside the pose line, so a pose that did not restate the masses
 # got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
 # necessary: doll joints, balloon shapes, porcelain skin.
-BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — a waist "
-        "no wider than one thigh, hips wide past the ribs, the seat full and heavy behind her with a "
+BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build, and she "
+        "is a size larger than the chair suggests — a waist no wider than one thigh, hips wide past the "
+        "ribs, each thigh thick enough to hide her waist behind it, the seat full, heavy and deep with a "
         "fold under each buttock and the skin tight over the top of it, the thighs widest under the "
-        "pelvis; the lower back arched; waist 1.5 times one thigh. No doll joints, no balloon shapes, "
-        "no porcelain skin.")
+        "pelvis, the hips deeper than her ribs are wide; the lower back arched; waist 1.5 times one "
+        "thigh. No doll joints, no balloon shapes, no porcelain skin, no small narrow hips.")
 
-LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width "
-          "of green under the base, green above her headphones and beside each elbow, all five castors "
-          "drawn, no second chair in the frame; she fills half the picture height on a 35 mm lens at "
-          "hip height, both feet drawn in full.")
+LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
+          "green under the base, all five castors drawn, no second chair in the frame; she fills three "
+          "quarters of the picture height on a 35 mm lens — her crown near the top edge, her knees near "
+          "the bottom — both feet drawn in full.")
 
 # the wardrobe is one paragraph and it never changes between poses: three pieces, the blouse open, the
 # skirt unzipped, one footless fishnet. Everything the user asked for in s21w-s21x, in the wording that
@@ -91,9 +92,9 @@ OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbu
 # nowhere on her front, the skirt is at her waist, the stockings are on the chair. Opening is not a step
 # she is taking, it is the state the frame starts in.
 OUTFIT_OPENED = ("OUTFIT: two pieces, and neither one is on her front. The white silk blouse off both "
-                 "shoulders and fallen to her elbows behind her, its sleeves wet, so her throat, her "
-                 "collarbones, both breasts and her stomach to the waistband are bare skin, lit and "
-                 "drawn by shadow alone, the flush on the tops of her breasts; the black pencil skirt, "
+                 "shoulders and fallen to her elbows behind her, its sleeves wet, so her throat, "
+                 "collarbones, both breasts and her stomach to the waistband are bare skin, drawn by "
+                 "shadow alone; the black pencil skirt, "
                  "not shorts — unzipped the whole way and shoved up to her waist, the front panel fallen "
                  "away, so the tops of her thighs and her hips are bare skin; her black fishnet "
                  "stockings are off her and on the chair, one over the top edge of the backrest and one "
@@ -104,9 +105,17 @@ SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-throu
         "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
         "bare, her chest bare to the ribs, her knuckles white.")
 
-HEAT = ("HEAT: a bead of sweat at her temple; her chest flush, her throat red; her mouth slack and "
+HEAT = ("HEAT: her chest flush, her throat red; her mouth slack and "
         "panting, her tongue at her teeth; her thighs slick and trembling where they press, the inner "
         "thigh in the key, her knees weak; her toes curled; she is shivering, holding her breath.")
+
+# s21z11: «хентайно, красиво и горячо, эстетично, она показывает себя». Craft is not a mood, so the
+# light is spelled out: one warm key low from the left, a violet rim behind the hip and shoulder, wet
+# speculars on the collarbones and knees, the eyes into the lens. This is the block that makes a frame
+# read as a finished page instead of a sketch of a pose.
+ECCHI = ("ECCHI: one warm key low from the left, a cool violet rim behind her hip and her shoulder, wet "
+         "speculars on her collarbones and the tops of her breasts; her lips glossy, her heavy lids, her "
+         "eyes into the lens through her lashes, both shoulders bare, the neckline off them.")
 
 COUNT = ("COUNT: one head, two arms, two legs, two feet of five toes, one chair, five castors, zero "
          "shoes; one blouse, one skirt, one stocking, one headset, one pair of thin glasses.")
@@ -117,9 +126,10 @@ BACKGROUND = ("BACKGROUND: one flat chroma-key green #3CB821 corner to corner �
 # The seat sells the ass: four masses named (waist, hips, seat, thigh) and one crease. A pose that only
 # says "arched back" gets an arched spine and no seat, which is exactly the note s21z6 came back with —
 # «не дожал по бути».
+# the seat, named inside the pose. The masses themselves live in BODY now, so this line only has to say
+# what the pose does with them — otherwise the same forty words are paid for twice in every prompt.
 SEAT = ("the seat of her body reads as two full masses with the crease between them, the skin tight over "
-        "the top of it and the fold under each buttock, the thighs widest under the pelvis, a waist no "
-        "wider than one thigh")
+        "the top of it, the fold under each buttock")
 
 POSES: dict[str, str] = {
     # s21z7: the ask is the same hotness at 99, but the seat is the star. Hips up and back at the lens,
@@ -175,7 +185,7 @@ POSES: dict[str, str] = {
     # changes is that the legs are fallen wide and the silk is not on her front at all.
     "lying_back_opened": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room, and she is "
-        "already open in it — there is nothing left to take off. She lies on her back in the seat, her "
+        "already open in it. She lies on her back in the seat, her "
         "shoulder blades and her hip bones flat on the cushion, her head tipped back over the seat's "
         "front edge with her hair hanging; her knees are drawn up and fallen wide apart so both thighs "
         "open to the lens and the inner thigh catches the key, both bare soles planted on the top edge "
@@ -218,7 +228,7 @@ WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF,
 
 
 def build(pose: str, heat: bool = True) -> str:
-    blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN]
+    blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN, ECCHI]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]
