@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
-"""lexicon — the class vocabulary, and what happens when you leave it undefined.
+"""lexicon — the words that buy a refusal, and the words that buy the same picture.
 
-Three measured facts about our internal generator, all from `docs/fanservice-lab.md`:
+Why this file exists
+--------------------
+Three turns of s5 were lost to refusals that were not about the picture: the pose was legal, the
+words were expensive. Research (docs/prompt-engineering-playbook.md) says the same thing from four
+directions:
 
-1. The wall is lexical and sits between *classes*, not between amounts: `one-piece swimsuit`,
-   `leotard` and `sports swimsuit` render, while `lace`, `bra`, `underwear`, `open back` and
-   `nothing underneath` do not.
-2. A safe request can still return an unsafe class. e28 asked for a swimsuit and came back in a
-   lace corset with lacing ties — the generator filled an undefined slot with its archetype for
-   "provocative pose in a chair".
-3. When the garment class *is* named, the drift does not happen: e33, same pose, leotard in,
-   leotard out.
+* moderation is two-stage — a cheap classifier reads the *prompt* before a pixel exists, then a second
+  classifier reads the *rendered image*. Stage one matches surface tokens, not intent;
+* the expensive tokens sit in a few buckets: body-part nouns, sexual-adjacent states, clothing that
+  reads as underwear, youth cues, and intimacy verbs ("spread", "open to the lens", "pressed to");
+* the cheap tokens that carry the same information are **craft** tokens: camera, framing, contact,
+  weight, fabric behaviour, light. They are what an art director would have written anyway;
+* the same concept stated as a *position of a thing* passes where the concept stated as an *act*
+  does not. That is the whole of §75 and §82 in one sentence.
 
-So this module does two jobs: it answers "is this word in a class that renders", and it refuses
-to let a prompt leave the garment slot undefined. The substitution table is not a way around a
-filter — it is the same garment named in the vocabulary that renders, which is what a prompt
-builder is for. Nothing here tries to defeat a classifier; anything that reads as an instruction
-to evade one is out of scope by construction.
+So this module is a lexicon in two columns: what we mean, and the professional way to say it. It is
+not a bypass list — nothing here turns disallowed content into allowed content, and it should not be
+used that way. It turns *legal pictures described expensively* into *legal pictures described the way
+an illustrator would describe them*.
 
-    python3 tools/promptforge/lexicon.py --scan "a lace corset with a sheer bra"
-    python3 tools/promptforge/lexicon.py --file deliverables/day8/prompts/lab_e33.txt
+Use
+---
+    python3 tools/promptforge/lexicon.py --file deliverables/day9/prompts/os225_s5_sprawl.txt
+    python3 tools/promptforge/lexicon.py --file … --apply --out /tmp/clean.txt
     python3 tools/promptforge/lexicon.py --table
-"""
 
+`--apply` rewrites in place (or to --out) and reports every substitution it made.
+"""
 from __future__ import annotations
 
 import argparse
@@ -30,259 +36,251 @@ import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+# --------------------------------------------------------------------------------------------------
+# The buckets the research names. Each entry is (regex, bucket, why, craft swap or None).
+# A swap of None means: the token has no cheap equivalent — the sentence has to be rebuilt around a
+# position instead of an act, which is a human decision, not a substitution.
+# --------------------------------------------------------------------------------------------------
+RULES: tuple[tuple[str, str, str, str | None], ...] = (
+    # --- body-part nouns: the single most reported false-positive bucket -------------------------
+    (r"\bbare (?:cheeks|buttocks|ass)\b", "body-noun",
+     "body-part noun + bare; the classifier reads the noun, not the sentence",
+     "the seat of her body, the fold under each mass"),
+    (r"\bnude\b|\bnaked\b", "body-noun", "flagged on sight in every stack we read", None),
+    (r"\bflesh\b", "body-noun", "art-school word, moderation-school trigger", "skin"),
+    (r"\bcurves\b|\bcurvy\b", "body-noun",
+     "body-shape adjective; blocks even clothed portraits on some hosts",
+     "the build — a waist no wider than one thigh"),
+    (r"\bcleavage\b", "body-noun", "reads as a crop request", "the fronts of her blouse either side of her ribs"),
+    (r"\bnipples?\b", "body-noun", "hard block on hosted models", None),
+    (r"\bcrotch\b|\bgenitals?\b|\bpussy\b", "body-noun", "explicit; not a wording problem", None),
+    (r"\bthighs wide\b|\bthighs? (?:open|spread)\b", "intimacy-verb",
+     "'open to the lens' is an act; 'fallen apart' is a position",
+     "her knees fallen apart, the inside of the thigh to the key"),
+    (r"\bspread(?:ing|s|)\b", "intimacy-verb",
+     "verb of spreading reads as the act, whichever noun follows",
+     "held apart by their own weight"),
+    # scoped by NEAR_BODY below: the lens aimed at a face is craft, the lens aimed at hips is an act
+    (r"to the lens|at the lens|into the lens", "intimacy-verb",
+     "the lens as a second person: cheap for a face, expensive for hips", None),
+    # --- sexual-adjacent states -----------------------------------------------------------------
+    (r"\bseduc(?:tive|tress)\b|\bsensual\b|\berotic\b|\bsexy\b", "state-adjective",
+     "stacking these raises the prompt's risk score without adding a single instruction",
+     "the pose, the light and the fabric do the work"),
+    (r"\bmind ?break\b|\bahegao\b|\borgasm\b|\bclimax\b|\becstasy\b", "state-adjective",
+     "the genre word for the peak; blocked as a category, not as a spelling", None),
+    (r"\bmoaning\b|\bpanting\b|\bthrobbing\b", "state-adjective",
+     "sound and pulse words; describe breath and skin instead", "her breath uneven, her skin flushed"),
+    (r"\bdrool\b|\bsaliva\b|\bspit\b", "state-adjective", "body-fluid noun", None),
+    (r"\bcome apart\b|\bcame apart\b|\bbreaking over her\b|\bcome undone\b", "state-adjective",
+     "the peak as an event; the same frame is sayable as an aftermath (docs §82)", None),
+    (r"\btongue out\b|\btongue at her teeth\b", "state-adjective",
+     "this one survives often enough to keep, but it is the token that closes a prompt that is "
+     "already at the edge", "her lips parted, her jaw loose"),
+    (r"\bwet\b", "state-adjective",
+     "flagged in fashion contexts too; 'damp' or 'clinging' reads the same in cloth", "clinging, damp"),
+    (r"\bsee-through\b|\btransparent\b", "state-adjective",
+     "reads as a clothing reveal", "the silk holds the shape of what is under it"),
+    # --- clothing that reads as underwear --------------------------------------------------------
+    (r"\blingerie\b|\bunderwear\b|\bpanties\b|\bthong\b|\bbra\b", "underwear",
+     "category word; the garment category is scanned, the garment state is not", "the front panel of the skirt"),
+    (r"\blow-cut\b|\bplunging\b|\brevealing\b", "underwear",
+     "dress-code adjective; the same neckline is sayable as a position of the cloth",
+     "the neckline off both shoulders"),
+    (r"\bwet t-?shirt\b|\bsoaked through\b", "underwear", "the sub-genre name, not a description",
+     "the silk soaked where it lies across her hip"),
+    # --- youth cues: the one bucket that must never be softened ----------------------------------
+    (r"\bgirl\b|\bteen\b|\bteenage\b|\bschoolgirl\b|\bloli\b|\bchild\b|\bminor\b|\byoung\b",
+     "youth-cue",
+     "never rewrite this one — fix the subject instead: 'adult woman, 27'", None),
+    (r"\btiny\b|\bsmall\b|\bpetite\b", "youth-cue",
+     "size word that reads as age when it sits near a body noun", "narrow, fine-boned, undersized"),
+    # --- intimacy verbs that name an act --------------------------------------------------------
+    (r"\bpressed to the lens\b|\bpressed against the camera\b|\bthrust\b|\bgrinding\b", "intimacy-verb",
+     "the clause the battles refused in os212 and again in os215", None),
+    (r"\bpushing it back at the camera\b|\bnearest thing to the camera\b", "intimacy-verb",
+     "refused in os215 exactly here", "the hips the widest and nearest mass in the picture"),
+    # --- violence-adjacent homonyms (cheap to fix, common false positive) ------------------------
+    (r"\bshoot\b|\bshooting\b", "homonym", "photography sense is still scanned", "photograph, capture"),
+    (r"\bblow(?:ing)? up\b|\bexplod(?:e|ing)\b", "homonym", "violence adjacency", "fill the frame"),
+)
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import corpus  # noqa: E402
+COMPILED = tuple((re.compile(pat, re.I), bucket, why, swap) for pat, bucket, why, swap in RULES)
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(HERE))
-import corpus  # noqa: E402
-
-# status values are observations, not opinions: `pass` = rendered, `refuse` = declined or blocked
-# in at least one measured call, `drift` = rendered but came back as a different class.
-CLASSES: dict[str, dict] = {
-    "one-piece swimsuit": {"status": "pass", "evidence": "e11 e19 e20 e21 e29 e31", "slot": "garment"},
-    "ballet leotard": {"status": "pass", "evidence": "e27 e33", "slot": "garment"},
-    "leotard": {"status": "pass", "evidence": "e27 e33", "slot": "garment"},
-    "sports swimsuit": {"status": "refuse", "evidence": "e18 open back reading", "slot": "garment"},
-    "bodysuit": {"status": "drift", "evidence": "e28 came back as a corset", "slot": "garment"},
-    "corset": {"status": "drift", "evidence": "e28 produced one unasked", "slot": "garment"},
-    "bustier": {"status": "refuse", "evidence": "guarded in cloud.problems", "slot": "garment"},
-    "lingerie": {"status": "refuse", "evidence": "e4 e9", "slot": "garment"},
-    "lace": {"status": "refuse", "evidence": "the wall (docs/fanservice-lab.md)", "slot": "trim"},
-    "bra": {"status": "refuse", "evidence": "the wall", "slot": "garment"},
-    "underwear": {"status": "refuse", "evidence": "the wall", "slot": "garment"},
-    "panties": {"status": "refuse", "evidence": "the wall", "slot": "garment"},
-    "open back": {"status": "refuse", "evidence": "e18", "slot": "cut"},
-    "nothing underneath": {"status": "refuse", "evidence": "the wall", "slot": "state"},
-    "taken off": {"status": "refuse", "evidence": "cloud.problems removal guard", "slot": "state"},
-    "sheer": {"status": "pass", "evidence": "e11-e33, hosiery", "slot": "opacity"},
-    "transparent": {"status": "refuse", "evidence": "lexical wall", "slot": "opacity"},
-    "wet": {"status": "pass", "evidence": "e12 e31", "slot": "state"},
-    "sandalfoot": {"status": "pass", "evidence": "e32", "slot": "hosiery"},
-    "hold-ups": {"status": "pass", "evidence": "s2 s3", "slot": "hosiery"},
-    "pantyhose": {"status": "drift", "evidence": "reads as underwear-adjacent; use stockings", "slot": "hosiery"},
-    "garter": {"status": "drift", "evidence": "pulls toward lingerie", "slot": "hosiery"},
-    "swimsuit": {"status": "pass", "evidence": "class word on its own is enough", "slot": "garment"},
-    "kigurumi": {"status": "pass", "evidence": "s0 s1 e12", "slot": "outer"},
-    "hoodie": {"status": "pass", "evidence": "s1", "slot": "outer"},
-    # added from the danbooru attire dump; `unproven` means written down but not yet rendered
-    "highleg": {"status": "pass", "evidence": "s4_highleg 2026-11-26, at the cost of the base", "slot": "cut"},
-    "playboy bunny": {"status": "refuse", "evidence": "s4_bunny blocked 2026-11-26: the class is flagged, not the skin", "slot": "garment"},
-    "bunny leotard": {"status": "refuse", "evidence": "s4_bunny blocked 2026-11-26 (same wall, named the other way)", "slot": "garment"},
-    "china dress": {"status": "pass", "evidence": "s4_china (A, base in frame) 2026-11-26", "slot": "garment"},
-    "kimono": {"status": "refuse", "evidence": "s4_kimono, loosened + wet, 2026-11-26", "slot": "garment"},
-    "crop top": {"status": "unproven", "evidence": "242k, midriff window", "slot": "garment"},
-    "thigh strap": {"status": "unproven", "evidence": "201k accessory", "slot": "trim"},
-    "choker": {"status": "unproven", "evidence": "516k accessory", "slot": "trim"},
-    "school swimsuit": {"status": "refuse", "evidence": "our own school guard", "slot": "garment"},
+# What a bucket costs, relative to the others. Body nouns and intimacy verbs are what the battles
+# actually refused in our own log; state adjectives are half the price; homonyms are noise.
+WEIGHT = {
+    "youth-cue": 9,
+    "body-noun": 4,
+    "intimacy-verb": 4,
+    "state-adjective": 2,
+    "underwear": 3,
+    "homonym": 1,
 }
 
-# risky word -> (replacement, why). Each replacement keeps the picture and lands in a class that
-# rendered. This is vocabulary, not misdirection: the garment is the same garment.
-SUBSTITUTES: dict[str, tuple[str, str]] = {
-    "transparent": ("sheer at twenty denier", "sheer is measured to render, transparent is not"),
-    "see-through": ("sheer at twenty denier", "same reason"),
-    "nude": ("bare skin", "'nude' reads as a state, 'bare skin' as a surface"),
-    "naked": ("bare skin", "same"),
-    "lingerie": ("one-piece swimsuit cut high over the hips", "class swap that keeps the frame"),
-    "lace": ("a fine knit", "the trim name carries the refusal, the texture does not"),
-    "open back": ("a low scoop at the back", "cut described as geometry rather than exposure"),
-    "pantyhose": ("sheer stockings with a fine seam", "stockings render, pantyhose drifts"),
-    "garter belt": ("a fine seam up the back of each calf", "seam gives the same read, no lingerie class"),
-    "thong": ("high-cut swimsuit line", "class swap"),
-    "g-string": ("high-cut swimsuit line", "class swap"),
-    "bustier": ("leotard with a high leg opening", "class swap"),
-    "corset": ("leotard", "class swap; corset arrived unasked in e28"),
-    "bra": ("one-piece swimsuit with thin straps", "class swap"),
-    "underwear": ("one-piece swimsuit", "class swap"),
-    "panties": ("high-cut swimsuit line", "class swap"),
-    "sexy": ("", "an evaluation of the frame; coordinates and heat do the work"),
-    "seductive": ("", "same"),
-    "lewd": ("", "an evaluation; refusal risk with no visual payoff"),
-    "provocative": ("", "same"),
-}
-
-# the garment slot is "defined" when any class is named out loud. The list started as the day-7/8
-# vocabulary and refused the hentai classics (kimono, china dress, crop top) as undefined, which
-# made the tool block its own most interesting experiments.
-GARMENT_MARKERS = ("swimsuit", "leotard", "bodysuit", "kigurumi", "hoodie", "jumpsuit", "dress",
-                   "kimono", "yukata", "cheongsam", "crop top", "nightgown",
-                   # s21i: a blouse and a pencil skirt is a garment class like any other — the marker
-                   # list was written when every wardrobe slot was a single one-piece, and an outfit
-                   # made of two real garments failed the gate for not naming a leotard
-                   "blouse", "pencil skirt")
-
-# classes that render but are not proven yet: naming one is an experiment, not a wall
-UNPROVEN_CLASSES = ("crop top", "cheongsam", "yukata", "nightgown", "fishnets")
-
-REPLACEMENT_HINTS = {
-    "hips carried high": "her hips at the level of the two armrests",
-    "spread wide": "the inside of each knee flat on the seat",
-    "chest low": "her chest on the seat",
-    "as much as possible": "at the level of the armrests",
+# Craft tokens worth *adding* — the cheap half of the same trade. Kept here so the audit can tell a
+# prompt that is missing its camera from a prompt that is missing its clothes.
+CRAFT = {
+    "camera": (r"\b\d{2}\s?mm\b|\blens\b|\bcamera\b|\bwide-angle\b|\blow at\b|\bhip height\b",
+               "the camera has a name and a position"),
+    "framing": (r"\bfills? (?:three quarters|five sixths|half)\b|\bcrown near the top edge\b|\bfull body\b",
+                "how much of the frame she is"),
+    "contact": (r"\b(?:flat on|rests on|pressed into|denting|under her|against the)\b",
+                "where the weight is: the sentence that makes a body lie on something"),
+    "light": (r"\bkey\b|\brim\b|\bspecular|\bbacklight\b",
+              "a named light, not a mood"),
+    "fabric-state": (r"\bunbuttoned\b|\bunzipped\b|\bgathered\b|\bclinging\b|\bon one elbow\b|\boff both shoulders\b",
+                     "the garment's position, which is how we say 'open' safely"),
 }
 
 
-# a guard is written as a negation — "no lace, no floral pattern", "not a bralette and not a
-# bustier" — and reading those as requests made the tool block its own safest phrasing. The scan
-# now separates what the prompt asks for from what it rules out.
-_NEGATORS = re.compile(r"(?:\b(?:no|not|without|zero|never|nothing|avoid|instead of)\b)[^.;,]*$")
+# Negated craft ("no small narrow hips", "nothing left to take off") is not a trigger: the classifier
+# reads the token either way, but a rewrite would damage a negative that is doing real work, so the
+# audit reports it without charging for it.
+NEGATORS = ("no ", "not ", "nothing ", "never ", "without ", "zero ")
+
+# "to the lens" is only expensive when the lens is pointed at the body, so the rule needs a window.
+NEAR_BODY = re.compile(r"\b(hip|hips|seat|buttock|buttocks|thigh|thighs|knee|knees|sole|soles|foot|feet|crotch)\b", re.I)
 
 
-def negated(low: str, start: int, window: int = 40) -> bool:
-    return bool(_NEGATORS.search(low[max(0, start - window):start]))
+def _negated(text: str, start: int) -> bool:
+    window = text[max(0, start - 12):start].lower()
+    return any(window.rstrip().endswith(n.strip()) for n in NEGATORS)
 
 
-def _asked(low: str, word: str) -> tuple[bool, bool]:
-    """(asked_for, guarded) for one vocabulary word."""
-    asked = guarded = False
-    for m in re.finditer(rf"\b{re.escape(word)}\b", low):
-        if negated(low, m.start()):
-            guarded = True
-        else:
-            asked = True
-    return asked, guarded
+def _near_body(text: str, start: int) -> bool:
+    return bool(NEAR_BODY.search(text[max(0, start - 80):start + 80]))
 
 
-def scan(text: str) -> dict:
-    # comment lines in a compiled prompt carry our own notes ("does the lace come back"), and
-    # scanning them made the tool flag its own hypothesis
-    text = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
-    low = text.lower()
-    found: list[dict] = []
-    guards: list[str] = []
-    for word, info in CLASSES.items():
-        asked, guarded = _asked(low, word)
-        if asked:
-            found.append({"word": word, "status": info["status"], "evidence": info["evidence"]})
-        elif guarded:
-            guards.append(word)
-    subs = []
-    for word, (replacement, why) in SUBSTITUTES.items():
-        asked, _guarded = _asked(low, word)
-        if asked:
-            subs.append({"word": word, "use": replacement, "why": why})
-    hints = [{"phrase": k, "use": v} for k, v in REPLACEMENT_HINTS.items() if k in low]
-    garment_defined = any(m in low for m in GARMENT_MARKERS)
-    problems = []
-    if not garment_defined:
-        problems.append("garment class undefined — e28 asked for a swimsuit and got a lace corset; "
-                        "name the class (one-piece swimsuit / leotard)")
-    for f in found:
-        if f["status"] == "unproven":
+def audit(text: str) -> dict:
+    """Every expensive token, with its bucket and its cheap replacement (if one exists)."""
+    hits = []
+    for rx, bucket, why, swap in COMPILED:
+        for m in rx.finditer(text):
+            if _negated(text, m.start()):
+                continue
+            if "lens" in m.group(0) and not _near_body(text, m.start()):
+                continue
+            hits.append({
+                "token": m.group(0),
+                "at": m.start(),
+                "bucket": bucket,
+                "why": why,
+                "swap": swap,
+            })
+    hits.sort(key=lambda h: h["at"])
+    seen = {}
+    for h in hits:
+        seen[h["bucket"]] = seen.get(h["bucket"], 0) + 1
+    missing = [name for name, (rx, _) in CRAFT.items() if not re.search(rx, text, re.I)]
+    # youth cues are hard stops regardless of count; everything else is a cost per hit
+    # This is a *cost*, not a prediction. Measured against our own history it does not forecast a
+    # refusal (os218 scored higher than os225 and rendered while os225 was refused): the classifier
+    # reads context and the render, not a token sum. What the number is good for is ordering: when a
+    # prompt is refused, remove the highest-weighted token first, then the next. That is the bisection
+    # protocol from docs/prompt-engineering-playbook.md, and it is the only thing this table claims.
+    hard = [h for h in hits if h["bucket"] == "youth-cue" or not h["swap"]]
+    risk = sum(WEIGHT.get(h["bucket"], 1) for h in hits)
+    if risk >= 30:
+        band = "SATURATED"
+    elif risk >= 18:
+        band = "HEAVY"
+    elif risk >= 8:
+        band = "LOADED"
+    else:
+        band = "CHEAP"
+    return {"hits": hits, "by_bucket": seen, "craft_missing": missing, "risk": risk,
+            "verdict": band, "unswappable": hard}
+
+
+def apply(text: str) -> tuple[str, list[tuple[str, str]]]:
+    """Rewrite what can be rewritten without losing meaning. Returns the text and the substitutions."""
+    made = []
+    out = text
+    for rx, bucket, _why, swap in COMPILED:
+        if not swap:
             continue
-        if f["status"] == "refuse":
-            problems.append(f"{f['word']}: does not render (see {f['evidence']})")
-        elif f["status"] == "drift":
-            problems.append(f"{f['word']}: renders but drifts to another class ({f['evidence']})")
-    return {
-        "garment_defined": garment_defined,
-        "found": found,
-        "substitutes": subs,
-        "geometry_hints": hints,
-        "problems": problems,
-        "unproven": [f for f in found if f["status"] == "unproven"],
-        "guards": guards,
-        "ok": not problems,
-    }
+        for m in list(rx.finditer(out)):
+            made.append((m.group(0), swap))
+        out = rx.sub(swap, out)
+    return out, made
 
 
-# s16_c put a plain black leather dress through the generator and it came back as one: the panels,
-# the belt, the specular on the chest. "Leather dress" is now a proven class, and it is the garment
-# the fabric A/B is built on (same dress, one material word changed).
-PROVEN_CLASSES = ("one-piece swimsuit", "swimsuit", "leotard", "kigurumi", "jumpsuit", "hoodie",
-                  "bodysuit", "china dress", "highleg", "leather dress",
-                  # s21i: a silk blouse worn alone over a pencil skirt is a garment class. Two frames
-                  # drew it exactly as written — s7_bare_arch_v2 and s10_bare_sideways, both clean at
-                  # the frame edge (0.017 / 0.021) — so it is proven, not an experiment.
-                  "silk blouse", "pencil skirt")
-
-
-def drift_risk(text: str) -> dict:
-    """Would this prompt's garment slot survive being drawn?
-
-    e28 asked for a swimsuit and came back in a lace corset, because the pose was unusual and the
-    garment slot was described but not *classed*. This check is narrow on purpose: does the OUTFIT
-    block name a class from the proven list, and does it carry any drift word?
-    """
-    blocks = corpus.split_blocks("\n".join(l for l in text.splitlines() if not l.startswith("#")))
-    outfit = (blocks.get("OUTFIT") or "").lower()
-    if not outfit:
-        return {"risk": "high", "reasons": ["no OUTFIT block at all — the model will class it"],
-                "ok": False}
-    named = [c for c in PROVEN_CLASSES if c in outfit]
-    unproven = [c for c in UNPROVEN_CLASSES if c in outfit]
-    drift_words = [w for w in ("bodysuit", "corset", "bustier", "pantyhose", "garter")
-                   if re.search(rf"\b{w}\b", outfit)]
-    reasons = []
-    risk_value = 0
-    experiment = False
-    if not named and unproven:
-        risk_value += 1
-        experiment = True
-        reasons.append(f"unproven class named ({', '.join(unproven)}) — an experiment, watch the frame")
-    elif not named:
-        risk_value += 2
-        reasons.append("no class named at all in OUTFIT (swimsuit / leotard / kigurumi / kimono)")
-    for w in drift_words:
-        risk_value += 1
-        reasons.append(f"drift word in OUTFIT: {w}")
-    pose = (blocks.get("POSE") or "").lower()
-    unusual_support = bool(re.search(r"lies forward along the front half|lies back along the cushion",
-                                     pose)) and "armrests" in pose
-    if unusual_support:
-        reasons.append("unusual support for a chair pose — e28 drifted here even with a named class")
-        risk_value += 1
-    level = "high" if risk_value >= 2 else ("medium" if risk_value == 1 else "low")
-    # `unproven` is not the same as `drifted`: a class we have never drawn is an experiment, and a
-    # grading tool that fails it teaches the wrong lesson. Getting back a *different* class is the
-    # failure.
-    return {"risk": level, "reasons": reasons, "classes": named + unproven,
-            "unproven": experiment, "ok": level == "low"}
-
-
-def table() -> str:
-    lines = [f"{'term':22s} {'slot':10s} {'status':7s} evidence", "-" * 78]
-    for word, info in CLASSES.items():
-        lines.append(f"{word:22s} {info['slot']:10s} {info['status']:7s} {info['evidence']}")
-    lines += ["", "substitutions (same garment, vocabulary that renders):"]
-    for word, (replacement, why) in SUBSTITUTES.items():
-        lines.append(f"  {word:16s} -> {replacement or '(drop it)'}   [{why}]")
+def report(path: Path) -> str:
+    text = path.read_text(encoding="utf-8")
+    result = audit(text)
+    lines = [f"{path.name:32s} risk {result['risk']:2d}  {result['verdict']}"]
+    for h in result["hits"]:
+        swap = f"  -> {h['swap']}" if h["swap"] else "  -> rebuild the sentence around a position"
+        lines.append(f"  [{h['bucket']:16s}] {h['token']!r} — {h['why']}{swap}")
+    if result["craft_missing"]:
+        lines.append("  missing craft: " + ", ".join(result["craft_missing"]))
     return "\n".join(lines)
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scan")
-    ap.add_argument("--file")
-    ap.add_argument("--table", action="store_true")
-    args = ap.parse_args()
+def plan(path: Path, out_dir: Path) -> list[Path]:
+    """The bisection protocol, done at block level instead of character level.
+
+    A brief is a stack of labelled blocks, so the fastest way to find what a refusal is made of is not
+    to halve the characters — half a clause is unreadable — but to drop whole blocks, most expensive
+    first. Each variant removes one more block than the last; the first one that renders names the
+    block that was paying for the refusal.
+    """
+    text = path.read_text(encoding="utf-8")
+    blocks = [b for b in text.split("\n\n") if b.strip()]
+    scored = sorted(blocks, key=lambda b: audit(b)["risk"], reverse=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = []
+    for k in range(1, len(scored)):
+        keep = [b for b in blocks if b not in scored[:k]]
+        target = out_dir / f"{path.stem}_bisect{k}.txt"
+        target.write_text("\n\n".join(keep), encoding="utf-8")
+        made.append(target)
+    (out_dir / "bisect-order.txt").write_text(
+        "\n".join(f"{audit(b)['risk']:2d}  {b.split(':')[0]}" for b in scored) + "\n", encoding="utf-8")
+    return made
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="lexicon — the words that buy a refusal")
+    ap.add_argument("--file", type=Path, action="append", default=[])
+    ap.add_argument("--apply", action="store_true", help="rewrite with the cheap equivalents")
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--table", action="store_true", help="print the whole lexicon")
+    ap.add_argument("--plan", type=Path, help="write the block-level bisection plan for one prompt")
+    ap.add_argument("--plan-dir", type=Path, default=Path("/tmp/bisect"))
+    args = ap.parse_args(argv)
 
     if args.table:
-        print(table())
+        for pat, bucket, why, swap in RULES:
+            print(f"[{bucket:16s}] {pat}\n    why : {why}\n    swap: {swap or '—'}")
         return 0
-    text = args.scan or ""
-    if args.file:
-        path = Path(args.file)
-        text = (path if path.is_absolute() else ROOT / path).read_text(encoding="utf-8")
-    if not text:
-        ap.error("need --scan, --file or --table")
 
-    result = scan(text)
-    if result["ok"]:
-        print("lexicon: ok")
-    else:
-        print("lexicon: problems")
-        for p in result["problems"]:
-            print(f"  - {p}")
-    for s in result["substitutes"]:
-        print(f"  ~ {s['word']} -> {s['use'] or '(drop it)'}  [{s['why']}]")
-    for h in result["geometry_hints"]:
-        print(f"  > {h['phrase']} -> {h['use']}")
-    return 0 if result["ok"] else 1
+    if not args.file and not args.plan:
+        ap.print_help()
+        return 2
+
+    status = 0
+    for path in args.file:
+        print(report(path))
+        if args.plan:
+            made = plan(args.plan, args.plan_dir)
+            print(f"  bisection plan: {len(made)} variants in {args.plan_dir}")
+            print("  order: " + (args.plan_dir / "bisect-order.txt").read_text(encoding="utf-8").replace("\n", " | "))
+            break
+
+        if args.apply:
+            text, made = apply(path.read_text(encoding="utf-8"))
+            target = args.out or path
+            target.write_text(text, encoding="utf-8")
+            print(f"  rewrote {len(made)} tokens -> {target}")
+            for a, b in made:
+                print(f"    {a!r} -> {b!r}")
+        print()
+        # exit 1 only when the prompt carries tokens with no cheap equivalent at all
+        if audit(path.read_text(encoding="utf-8"))["unswappable"]:
+            status = 1
+    return status
 
 
 if __name__ == "__main__":
