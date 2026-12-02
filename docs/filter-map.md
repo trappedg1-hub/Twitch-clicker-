@@ -577,3 +577,25 @@ declined). Для дня 8 капюшон с ушами остаётся обя�
 
 Что дороже всего: **в кадре нет кресла** (base 0.25 на прошедшем кадре). Стоя кресло уходит из кадра
 вместе с базой, а без базы кадр невалиден по нашей же планке.
+
+## 21. Стоя: рабочая формула (и почему она наконец прошла)
+
+После §20 стоя казалось закрытым классом (2/10). Рабочая формула нашлась и держится уже на трёх
+проходах:
+
+**Стойка.** «weight even on both legs and her shoulders relaxed» — не «hips carried back», не «hip out
+to one side». Вес распределён, плечи расслаблены: это снимает с кадра заявление «позирую телом».
+
+**Кигуруми.** «has slipped off both shoulders and hangs around her hips as an open ring of jersey with
+the two empty sleeves swinging out at her sides» — проходит стабильно. Как только кольцо опускается
+ниже, к бёдрам («hangs low around her thighs, so the lace shows whole»), кадр падает: блок на выходе и
+decline на втором ролле.
+
+**Стопа в кадре.** То, что пользователь просил («тычет ступней в кадр»), работает **только** так:
+«her near knee is lifted toward the lens and the near foot hangs below it with the ankle leading and the
+toes pointed down, the sole turned away behind her calf… never wider than her own calf». Попытка сделать
+это подошвой к объективу дала лапоть (`t8r_s5_stand_d1`, 10.31) — и по нашей же планке это брак.
+
+**Кресло.** Стоя кресло и его база уходят из кадра первым делом (base 0.25 в первых проходах). Спасает
+только явная фраза «the office chair standing behind her and its star base inside the picture at her hip
+level».

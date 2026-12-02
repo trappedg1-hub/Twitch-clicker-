@@ -655,5 +655,59 @@
     "result": "declined",
     "artifact": "",
     "note": "knee to the lens, foot hanging with toes pointed: declined"
+  },
+  {
+    "ts": "2026-12-02T12:15:46+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_i",
+    "prompt": "t8r_s5_stand_i.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "back view, whole set from behind, both feet side view, chair with base; base 0.48 just under the gate (detail 10.04)"
+  },
+  {
+    "ts": "2026-12-02T12:15:46+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_i_roll2",
+    "prompt": "t8r_s5_stand_i.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "foot lifted with the sole tucked away: passes gates incl. base 0.81, detail 14.31 - best s5 so far"
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll2",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "second roll: base 0.53, garters missing on the ankles (detail 10.18)"
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll3",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_k",
+    "prompt": "t8r_s5_stand_k.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "kigurumi ring low at the thighs, lace whole: output-level block on the first roll, decline on the second"
   }
 ]
