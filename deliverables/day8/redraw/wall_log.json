@@ -1465,5 +1465,95 @@
     "result": "failed",
     "artifact": "",
     "note": "image edit of k7a: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "image edit of k1a, legs straight to the lens: 13.58, base 0.81 - director liked the geometry, wants it by fresh generation"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p2_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "image edit, legs high and parallel: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_q1_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "image edit, ankles together: generation error"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_q2_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "image edit, camera along the shins: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "fresh generation, legs straight along the lens axis: 14.30, base 0.88 - highest base of the class"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r2",
+    "prompt": "t8r_s5_lie_r2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "fresh generation, near leg lifted higher: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_t1",
+    "prompt": "t8r_s5_lie_t1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "sole glimpsed toward the lens: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_t2",
+    "prompt": "t8r_s5_lie_t2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "sole glimpsed, near leg higher: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll2",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of r1: 14.03, base 0.71 - both legs up toward the lens"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll3",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll, camera level with the cushion: declined"
   }
 ]
