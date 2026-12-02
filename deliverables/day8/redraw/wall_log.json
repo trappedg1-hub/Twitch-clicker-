@@ -1555,5 +1555,23 @@
     "result": "declined",
     "artifact": "",
     "note": "re-roll, camera level with the cushion: declined"
+  },
+  {
+    "ts": "2026-12-02T16:26:42+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll4",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll: declined"
+  },
+  {
+    "ts": "2026-12-02T16:26:42+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll5",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "fresh generation, camera low and close under the cushion: 16.14, base 0.81 - highest detail of the whole redraw"
   }
 ]
