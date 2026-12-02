@@ -585,7 +585,11 @@ export class UiController {
     } else {
       this.obsSubgoalEl.classList.add('completed');
       this.subgoalTargetNameEl.textContent =
-        state.streamDay === 6
+        state.streamDay === 9
+          ? `День 9: подошва в кадре — ${finaleTarget} сабов! ★`
+          : state.streamDay === 8
+          ? `День 8: пижама на одном бедре — ${finaleTarget} сабов! ★`
+          : state.streamDay === 6
           ? `День 6: урожай собран — ${finaleTarget} сабов! ★`
           : state.streamDay === 5
           ? `День 5: камера взяла всё, что обещала — ${finaleTarget} сабов! ★`

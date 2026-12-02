@@ -66,7 +66,24 @@ export const FACE_ANCHORS: Record<string, FaceAnchor> = {
   "heroine_t1_s2.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s3.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s4.webp": { x: 338, y: 61, w: 348, h: 397 },
+  // Days 8 and 9 are ten separately drawn frames, and every one of them paints its own face — the same
+  // reason Days 3-6 are patch-covered. The boxes below are the measured head caps (the detector's `face`
+  // box for the nine plates it could read, hand-measured for the three turned poses), and they exist for
+  // the debug overlay and for the blush anchors; the pasted day-1 patches stay off.
+  "heroine_t8_s0.webp": { x: 468, y: 180, w: 191, h: 167 },
+  "heroine_t8_s1.webp": { x: 478, y: 216, w: 185, h: 168 },
+  "heroine_t8_s2.webp": { x: 458, y: 140, w: 200, h: 170 },
+  "heroine_t8_s3.webp": { x: 410, y: 150, w: 250, h: 290 },
+  "heroine_t8_s4.webp": { x: 467, y: 182, w: 195, h: 168 },
+  "heroine_t8_s5.webp": { x: 260, y: 549, w: 133, h: 126 },
+  "heroine_t9_s0.webp": { x: 320, y: 243, w: 178, h: 177 },
+  "heroine_t9_s1.webp": { x: 657, y: 173, w: 146, h: 113 },
+  "heroine_t9_s2.webp": { x: 461, y: 293, w: 122, h: 104 },
+  "heroine_t9_s3.webp": { x: 720, y: 190, w: 220, h: 300 },
+  "heroine_t9_s4.webp": { x: 377, y: 147, w: 137, h: 114 },
+  "heroine_t9_s5.webp": { x: 130, y: 330, w: 250, h: 250 },
 };
+
 
 export function faceAnchorFor(plateUrl: string): FaceAnchor {
   const name = plateUrl.split('/').pop() ?? '';
@@ -82,6 +99,20 @@ export const FACE_PATCH_COVERED_PLATES: ReadonlySet<string> = new Set([
   "heroine_t3_s3.webp",
   "heroine_t3_s4.webp",
   "heroine_t3_flash.webp",
+  // Days 8 and 9 draw the expression into every frame too — and their heads are nowhere near the day-1
+  // box, so leaving the patches on would paste a day-1 face fragment onto her shoulder.
+  "heroine_t8_s0.webp",
+  "heroine_t8_s1.webp",
+  "heroine_t8_s2.webp",
+  "heroine_t8_s3.webp",
+  "heroine_t8_s4.webp",
+  "heroine_t8_s5.webp",
+  "heroine_t9_s0.webp",
+  "heroine_t9_s1.webp",
+  "heroine_t9_s2.webp",
+  "heroine_t9_s3.webp",
+  "heroine_t9_s4.webp",
+  "heroine_t9_s5.webp",
   // Day 4 draws the expression into every frame, so an overlaid blush/blink patch would double it.
   "heroine_t4_s0.webp",
   "heroine_t4_s1.webp",

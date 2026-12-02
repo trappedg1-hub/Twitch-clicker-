@@ -463,7 +463,11 @@ export async function bootstrapApp(): Promise<void> {
         isSystemHighlight: true,
       });
       ui.showSpeech(
-        state.streamDay === 6
+        state.streamDay === 9
+          ? 'Сто тридцать две тысячи, чат. Офисный день закрыт, и я даже не встала с кресла~'
+          : state.streamDay === 8
+          ? 'Сто тысяч, и пижама всё ещё на мне — только ниже, чем была. Финальная карточка ждёт~'
+          : state.streamDay === 6
           ? 'Шестьдесят восемь тысяч! Урожай собран, чат, финальная карточка ждёт~'
           : state.streamDay === 5
           ? 'Сорок семь тысяч, и я всё ещё в кадре, развернутая ровно так, как вы просили. Карточка в углу — переходи, когда решишь~'
@@ -1107,7 +1111,7 @@ export async function bootstrapApp(): Promise<void> {
     ui.pushChatMessage(createFarewellChatMessage(index, state.streamDay));
     // Which day is closing decides the beat count, the emotion curve and the last callout.
     const beats =
-      state.streamDay === 6
+      state.streamDay === 9
         ? DAY9_FAREWELL_LINES.length
         : state.streamDay === 8
         ? DAY8_FAREWELL_LINES.length
@@ -1835,7 +1839,11 @@ export async function bootstrapApp(): Promise<void> {
         });
       },
       farewellLineCount: () =>
-        state.streamDay === 6
+        state.streamDay === 9
+          ? DAY9_FAREWELL_LINES.length
+          : state.streamDay === 8
+          ? DAY8_FAREWELL_LINES.length
+          : state.streamDay === 6
           ? DAY6_FAREWELL_LINES.length
           : state.streamDay === 5
           ? DAY5_FAREWELL_LINES.length
