@@ -277,5 +277,68 @@
     "result": "ok",
     "artifact": "",
     "note": "clean limbs, whole chair in frame"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s1",
+    "scene": "ankles_crossed_elegant",
+    "prompt": "t8r_legs_s1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "dense FEET/LEGS blocks"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s1",
+    "scene": "ankles_crossed_lean",
+    "prompt": "t8r_legs_s1b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs, toes a little long"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "hand_on_ankle",
+    "prompt": "t8r_legs_s2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "heat stack"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "crossed_knee_no_colour",
+    "prompt": "t8r_legs_s2b.txt",
+    "result": "ok",
+    "artifact": "wardrobe_drift",
+    "note": "animal print invented: colour words missing"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "crossed_knee_black",
+    "prompt": "t8r_legs_s2c.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "canon colour restored, one foot cropped"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s3",
+    "scene": "ring_at_waist_3q",
+    "prompt": "t8r_legs_s3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "strong, hood down"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s3",
+    "scene": "ring_at_waist_hood_up",
+    "prompt": "t8r_legs_s3b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean, hood up, elegant feet"
   }
 ]

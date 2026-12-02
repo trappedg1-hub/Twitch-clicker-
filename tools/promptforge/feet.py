@@ -122,6 +122,51 @@ VIEWS = {
     ),
 }
 
+# s21z52: «красивые хентай ножки и ступни, не лапти». Разница между эстетичной стопой и лаптем — три
+# приёма, и они есть в любом разборе аниме-стопы:
+#   1. ВЫСОКИЙ ПОДЪЁМ: изящная стопа длинная и узкая, свод поднят и читается одной мягкой дугой, а не
+#      плоской подошвой к объективу;
+#   2. ПАЛЬЦЫ ОДНОЙ ГРУППОЙ: большой палец отдельной формой, остальные четыре — один сужающийся
+#      «боб» с двумя-тремя линиями; когда их рисуют по отдельности и растопыривают (spread toes), это
+#      и есть лапоть;
+#   3. ПОДОШВЕННОЕ СГИБАНИЕ (plantar flexion): стопа продолжает линию голени, носок вытянут, подъём
+#      натянут — балетная линия. Расслабленная свисающая стопа тоже читается, но «плоская подошва в
+#      камеру» убивает и ногу, и кадр.
+# Отсюда два блока вместо одного «sole_to_lens».
+VIEWS["elegant_point"] = (
+    "FEET: an elegant bare foot, slender and long, the arch lifted high so the sole reads as one soft "
+    "curve; the heel small with the ankle bone showing above it; the toes tapered and drawn as one group "
+    "with the big toe its own shape and three small lines parting the rest, the nails small and neat; the "
+    "foot extended in plantar flexion so it continues the line of her shin, the toes pointing away — a "
+    "dancer's line from the ankle to the toe tip.")
+
+VIEWS["elegant_crossed"] = (
+    "FEET: two elegant bare feet crossed at the ankles, slender and long with a high arched instep, the "
+    "inner ankle bone higher than the outer, the toes tapered as one group with the nails small and neat; "
+    "the near foot larger, the far one partly hidden behind it, both relaxed with the toes falling "
+    "naturally and softly separated.")
+
+ELEGANT_LEGS = (
+    "LEGS: one unbroken line from the outside of her thigh to the inside of her knee, the thigh full where "
+    "it leaves the pelvis, the knee small with the kneecap as two soft bumps, the calf filled high on the "
+    "outside and tapering to a narrow ankle; the near leg larger than the far one, both long and straight "
+    "because the whole leg is the subject.")
+
+# What makes a foot read as a clod instead of a leg: the words that flatten it. `feet.check` warns on
+# these before a shot is spent, because every one of them was in a frame we shipped and then did not use.
+CLUNKY = {
+    "individually drawn toes": r"(five|four) (separate )?toes (drawn|on each)|toes drawn individually",
+    "counted toes": r"\b(five|four) toes each\b|five toes drawn",
+    "spread toes": r"spread toes|toes (?:spread|splayed)",
+    "sole flat to the lens": r"sole (?:flat |turned )?(?:up )?(?:to|toward) the (?:lens|camera)",
+}
+
+
+def clunky(text: str) -> dict:
+    hits = [name for name, pat in CLUNKY.items() if re.search(pat, text, re.IGNORECASE)]
+    return {"hits": hits, "ok": not hits}
+
+
 # The leg is a flow, and the three places it can be got wrong are the hip, the knee and the ankle.
 LEGS = (
     "LEGS: one flow from the outside of her thigh to the inside of her knee; the thigh widest where "
