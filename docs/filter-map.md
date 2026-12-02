@@ -256,3 +256,22 @@ risk 0, это уже не формулировка — это день.
 - Manhwa/webtoon-рецепты: <https://comistitch.com/blog/ai-comic-style-cookbook-manga-manhwa-webtoon/>, <https://godofskills.com/guides/ai-anime-styles>
 - Композиция: <https://blog.pixai.art/en/ai-art-composition-beyond-prompts/>, <https://imaginode.ai/en/cinematic-techniques/shot-size/wide-shot>, <https://www.reddit.com/r/StableDiffusion/comments/1tsrbsa/>
 - Наш собственный свод: `docs/gen-filter-analytics.md` (прецеденты), `docs/intensity-ladder.md` (шкала), `docs/s21-office-siren.md` §59–60 (логика героини и итоги).
+
+---
+
+## 9. Обновление 2026-11-27: режим правки — отдельный путь через стену
+
+Замер: 20 text-to-image промптов (armed, guard 0) дали **2 кадра**; 10 правок по референсу
+(«Edit this illustration. Image 1 is the finished plate … Change only X») дали **6 кадров**.
+Подробности и правила регистра — `docs/s21-office-siren.md` §63, инструмент —
+`tools/promptforge/editkit.py`.
+
+Три следствия для карты:
+
+- **Операция важнее лексики.** «Нарисуй» = классификатор читает фантазию; «поправь этот кадр,
+  оставь всё» = короткая инструкция про картинку, которая уже есть.
+- **Keep-лист — часть промпта, а не вежливость.** Без «keep … exactly as they are» модель
+  перекатывает кадр целиком, и линия поз уезжает.
+- **L3 остаётся стеной.** Правка не добавляет класс, которого в кадре нет: «убрать шёлк с
+  плеча» → `blocked by content moderation`. Работает углубление уже показанного (мокрый шёлк,
+  взгляд, свет, подол).
