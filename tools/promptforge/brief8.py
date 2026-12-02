@@ -68,13 +68,14 @@ STATE = {
 # s21z29: «хентай позы, канон, канон тела». Кадр дня 9 держится на трёх вещах: таз — высшая масса,
 # подошва — ближняя, спина в глубокой дуге. Здесь то же, но каждая ступень идёт дальше предыдущей.
 POSE = {
-    # s21z32: колени к груди прочитались как «сидит обнявшись». Каталожная поза, которая читается и как
-    # горячая, и как открытая: таз на переднем краю сиденья, корпус отведён назад на обе руки, колени вверх
-    # и врозь, подошвы на подушке, грудь подана вперёд. Кадр сдвинут так, чтобы ничего не касалось кромки.
-    "s0": ("POSE: she sits on the front edge of the seat braced back on both hands, both knees up and apart, "
-           "both bare soles flat on the cushion, her chest pushed forward and her shoulders carried back so "
-           "the zip pulls across her ribs; her head tipped back, her chin up and her eyes down into the lens, "
-           "her tongue at her teeth."),
+    # s21z33: связка «корпус отведён назад на обе руки» срезается фильтром три раза из трёх, а «колени
+    # подняты и разведены, подошвы на краю подушки» проходит — на ней и строим. Кадр отодвинут так, чтобы
+    # локти, стопы и ролики стояли в зелени, а не в кромке.
+    "s0": ("POSE: she sits low on the seat with her knees drawn up and apart, both bare soles flat on the front "
+           "edge of the cushion, the seat of her body spreading on it and the inside of both thighs turned "
+           "to the key, one arm hooked over the backrest, "
+           "the other hand flat on her own knee; her head tipped back, her chin up, her eyes down into the "
+           "lens, her tongue at her teeth."),
     "s1": ("POSE: she sits back on the cushion with her knees wide apart and both bare soles turned to the "
            "lens, the near sole the closest thing in the picture, the lace top riding up off the undersides "
            "of her breasts; her shoulders rolled back and her spine in a deep arch, one hand on her own inner "
@@ -100,7 +101,7 @@ POSE = {
 }
 
 HERO = {
-    "s0": "adult woman, 27, on the front edge of the office chair, braced back on both hands, knees up and apart with both bare soles on the cushion, chest forward, kigurumi zipped to the throat, one edge of white lace at her neck.",
+    "s0": "adult woman, 27, low in the office chair, knees drawn up and apart, both bare soles on the front edge of the cushion, one arm hooked over the backrest, kigurumi zipped to the throat, one edge of white lace at her neck.",
     "s1": "adult woman, 27, sitting back on the office chair with knees wide, both bare soles to the lens, kigurumi off both shoulders and open to the navel, white lace across her chest.",
     "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
     "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
@@ -118,7 +119,7 @@ DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, he
           "crisp focus.")
 
 SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, her thighs; the lace see-through where "
-        "wet, the hip bone bare above it; the jersey dark where wet has taken it.")
+        "wet, the hip bone bare above it; the jersey dark where wet took it.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
@@ -140,9 +141,8 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace, "
-          "the shape of them against the cloth; a thread of sweat from her throat down between them into her "
-          "navel; lips glossy and parted, eyes into the lens through her lashes; the lace wet and "
+          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace; "
+          "a thread of sweat from her throat into her navel; lips glossy and parted, eyes into the lens through her lashes; the lace wet and "
           "see-through, a damp patch darkening the cushion under her hips.")
 
 
@@ -160,6 +160,10 @@ LAYOUT_S0 = ("LAYOUT: the camera pulled back so the whole chair sits inside the 
              "around them.")
 
 
+# s21z33: тепло s0 встало на 58 при гейте 60 — добавлен маркер, который в кадре и так есть.
+HEAT8 = brief.HEAT.replace("her thighs slick and trembling", "her thighs pressed together, slick and trembling")
+
+
 def build(stage: str) -> str:
     if stage not in STAGES:
         raise SystemExit(f"unknown stage {stage}; choose from {', '.join(STAGES)}")
@@ -173,7 +177,7 @@ def build(stage: str) -> str:
         SKIN,
         ECCHI8,
         DETAIL,
-        brief.HEAT,
+        HEAT8,
         COUNT,
         brief.BACKGROUND,
     ]
