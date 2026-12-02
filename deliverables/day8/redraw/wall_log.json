@@ -1,0 +1,110 @@
+[
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close",
+    "prompt": "t8r_s5_h.txt",
+    "result": "ok",
+    "artifact": "extra_limb",
+    "note": "one extra foot at the bottom edge"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_front",
+    "prompt": "t8r_s4_style9.txt",
+    "result": "ok",
+    "artifact": "extra_leg",
+    "note": "third limb cloud at the lower left"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "legs_folded_up",
+    "prompt": "t8r_s4_s9b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "folded knees to the lens"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "legs_down",
+    "prompt": "t8r_s4_s9b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "soles on the floor"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_mirror",
+    "prompt": "t8r_s5_h2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean, key 0.974"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_pullback",
+    "prompt": "t8r_s4_s9c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_pullback",
+    "prompt": "t8r_s4_s9c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "second wording"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_open+ledger",
+    "prompt": "t8r_p1_pose.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "2100 chars, full ledger"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "wariza",
+    "prompt": "t8r_wariza_lean.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knees out"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_mirror+ledger",
+    "prompt": "t8r_s5_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "near-identical to the accepted frame"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close+ledger",
+    "prompt": "t8r_s5_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "after 100 s pause"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close_control",
+    "prompt": "t8r_s5_h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "exact text that passed earlier"
+  }
+]
