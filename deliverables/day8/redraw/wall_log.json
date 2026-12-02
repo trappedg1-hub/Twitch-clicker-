@@ -196,5 +196,86 @@
     "result": "ok",
     "artifact": "",
     "note": "clean limbs, lace visible"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s4",
+    "scene": "ladder_zip_waist",
+    "prompt": "t8r_ladder4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "one variable up"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s3",
+    "scene": "kigurumi_off_both",
+    "prompt": "t8r_ladder4b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s4",
+    "scene": "hot_expression_closed",
+    "prompt": "t8r_hot_closed.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "arch + tongue + moisture"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "meta",
+    "scene": "control2_ankles_crossed",
+    "prompt": "t8r_ctrl2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "wall still open at low intensity"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s2",
+    "scene": "lean_forward_heat_words",
+    "prompt": "t8r_pose_lean.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "clothed, heat vocabulary"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s2",
+    "scene": "lean_forward_plain",
+    "prompt": "t8r_pose_lean2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same pose, heat words stripped"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s1",
+    "scene": "look_back_over_shoulder",
+    "prompt": "t8r_pose_lookback.txt",
+    "result": "ok",
+    "artifact": "extra_leg",
+    "note": "came back kneeling with a third leg"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s1",
+    "scene": "look_back_weight_on_cushion",
+    "prompt": "t8r_pose_lookback2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s2",
+    "scene": "look_back_kneeling_hips",
+    "prompt": "t8r_pose_lookback3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs, whole chair in frame"
   }
 ]
