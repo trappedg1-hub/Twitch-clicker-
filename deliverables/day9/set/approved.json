@@ -1,0 +1,19 @@
+{
+  "s4": {
+    "file": "deliverables/day9/lab/s4_r32_control208.png",
+    "webp": "public/day9/s4_r32_control208.webp",
+    "prompt": "deliverables/day9/prompts/os208_brief.txt",
+    "pose": "hips_up_three_quarter",
+    "bar": {
+      "frame": 0.0,
+      "key": 1.0,
+      "base": 0.62,
+      "detail": 10.44,
+      "heat": 70,
+      "chars": 3861,
+      "clauses": "9/9"
+    },
+    "approved_at": "2026-12-02",
+    "note": "rear three-quarter, seat round and full, chest hanging clear, stocking band high on the thigh, both bare soles up, face over the shoulder into the lens"
+  }
+}
