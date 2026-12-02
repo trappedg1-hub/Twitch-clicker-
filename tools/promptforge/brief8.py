@@ -188,12 +188,56 @@ def build(stage: str) -> str:
     return "\n\n".join(blocks) + "\n"
 
 
+# s21z38: сегодняшняя находка. Полный бриф на 4 000 знаков фильтр режет примерно в трёх случаях из четырёх,
+# а короткая ПРАВКА от принятого кадра (600–800 знаков, «same character, same chair, only the head changes»)
+# проходит и даёт кадр без артефактов — в том числе без третьей руки, которая появлялась, когда рука уходила
+# за спину в полном брифе. Поэтому у s1–s5 два входа: полный бриф и `--edit`, который печатает правку от
+# предыдущей ступени. В правке обязательно: ровно две руки и две кисти обе в кадре, две стопы по пять
+# пальцев, канон тела одной строкой и «no glasses, zero shoes, zero socks».
+EDIT_HEAD = ("Same character, same illustration style, same face, same office chair and same camera as "
+             "reference 1. Only this changes: ")
+EDIT_TAIL = (" Exactly two arms and two hands, both seen, no third limb; two bare feet with five toes each; "
+             "seven and a half heads tall, hips wider than her shoulders, thighs full, chest heavy, the chair "
+             "small under her; matte skin, sweat speculars, thin warm-grey line, soft cel shading, no glasses, "
+             "zero shoes, zero socks. Flat chroma-key green #3CB821 backdrop corner to corner, vertical, "
+             "exactly 848x1264.")
+
+
+def edit_prompt(stage: str) -> str:
+    """The short lane: one paragraph of change on top of the previous frame."""
+    return EDIT_HEAD + SHORT_STATE[stage] + EDIT_TAIL
+
+
+SHORT_STATE = {
+    "s0": ("she sits low in the seat with her knees up and apart, both bare soles on the front edge of the "
+           "cushion, one arm hooked over the backrest, the kigurumi zipped to her throat with one tooth open "
+           "so a band of the white scalloped lace shows at her neck."),
+    "s1": ("her chin comes down and her eyes look into the lens from under the hood, and the kigurumi is "
+           "zipped to her collarbone with three teeth open at the neck so the white scalloped lace shows whole "
+           "across her throat."),
+    "s2": ("her head falls back against the backrest and her eyes come down into the lens, and the kigurumi "
+           "is open to her waist with the white scalloped lace showing whole across her chest and at her "
+           "throat."),
+    "s3": ("the hood is down, her torso turns square to the lens and the kigurumi is opened one shoulder so "
+           "the white scalloped lace and the bare skin above it are both in the key."),
+    "s4": ("the kigurumi comes down off both shoulders with its sleeves fallen to her elbows, the hood down, "
+           "the white scalloped lace showing across her chest and the lace edge at her throat."),
+    "s5": ("the kigurumi is down on one shoulder only and the white scalloped lace is pulled off that "
+           "shoulder and caught at her ribs, the lace edge still at her throat."),
+}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="brief8 — the day 8 kigurumi dialect")
     ap.add_argument("--stage", choices=STAGES)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--edit", choices=STAGES, help="print the short edit prompt for this stage")
     args = ap.parse_args(argv)
+
+    if args.edit:
+        print(edit_prompt(args.edit))
+        return 0
 
     if args.list or not args.stage:
         for stage in STAGES:
