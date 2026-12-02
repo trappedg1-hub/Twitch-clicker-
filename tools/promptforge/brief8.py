@@ -38,68 +38,70 @@ STAGES = ("s0", "s1", "s2", "s3", "s4", "s5")
 KIGURUMI = ("the black kigurumi — rift jersey with a soft nap, a hood with two fallen ears, one long zip "
             "down the front, cut close so it follows her silhouette and rides on the hips")
 
-# Frozen underneath: white sheer nylon, short, minimal — the fabric of a stocking, not of a bra. Written as cut and fabric, never as a brand or a style.
-# s21z28: «бельё не фан-сервис, оно должно быть материалом как чулки, полупрозрачное». Сатин закрывал
-# тело — на кадре это читалось как «одета». Материал заменён на просвечивающий: сатин-стрейч, тонкий как
-# чулочное полотно, сквозь который видно кожу, тень соска и линию бедра. Крой и цвет те же — «мини»,
-# белый, без кружева и чашек.
-SATIN = ("the white mini set under it — a short top and matching briefs in satin-faced sheer nylon, thin "
-         "as stocking fabric, her skin and the line of her hip reading through it and the dark of each "
-         "nipple under the cloth; cut short and narrow, the top no wider than a hand across her, its band "
-         "cutting into her skin, the briefs cut high so the hip bone is bare; no lace, no cups, no wires")
+# Frozen underneath — s21z29: «бельё ажурное, не сатин». Кружево и есть тот материал, который показывает
+# тело сам по себе: дырка в узоре читается как кожа, поэтому кадр не зависит от того, намокло ли бельё.
+# Цвет остаётся белым — на чёрном рифт-джерси это единственный контраст, который читается в миниатюре.
+LINGERIE = ("the white openwork lace mini set under it — a short lace top and matching lace briefs in fine "
+            "floral openwork, the pattern open enough that her skin and the dark of each nipple show through "
+            "the holes, the edges scalloped and lying on her skin, the band biting a shallow groove into her "
+            "ribs and her hips, the briefs cut high so the hip bone is bare; no cups, no wires, no padding")
 
 STATE = {
     "s0": ("STATE: the kigurumi zipped to her throat, the hood up and both ears standing, her fingers on the "
-           "pull, one tooth of the zip open at the neck so a single edge of the white sheer shows there."),
+           "pull, one tooth of the zip open at the neck so a single edge of the white lace shows there."),
     "s1": ("STATE: the kigurumi unzipped to her navel and pulled off both shoulders, the sleeves fallen to "
-           "her elbows, the hood down behind her neck, so the white sheer shows across her chest and the "
+           "her elbows, the hood down behind her neck, so the white lace shows across her chest and the "
            "zip opens down the middle of her."),
     "s2": ("STATE: the kigurumi unzipped to her waist and slipping off one shoulder, one arm out of its "
-           "sleeve, the whole front hanging slack and open beside her ribs, so the sheer white and the bare skin "
+           "sleeve, the whole front hanging slack and open beside her ribs, so the white lace and the bare skin "
            "under it are in the key."),
     "s3": ("STATE: the kigurumi off her torso and gathered in a heavy ring of jersey around her hips, the "
-           "empty sleeves hanging down the seat, her body above it in the white sheer, the skin moving under it."),
+           "empty sleeves hanging down the seat, her body above it in the white lace, the skin moving under it."),
     "s4": ("STATE: the kigurumi dropped on the cushion under her with its sleeves knotted at one hip, the "
-           "hood over the armrest, so she is in the white sheer set alone with the jersey under her knees."),
+           "hood over the armrest, so she is in the white lace set alone with the jersey under her knees."),
     "s5": ("STATE: the kigurumi on one shoulder only, sliding down her back over the top edge of the "
-           "backrest, one empty sleeve hanging by the green, and the sheer top pulled off her near "
+           "backrest, one empty sleeve hanging by the green, and the lace top pulled off her near "
            "shoulder and caught at her ribs."),
 }
 
+# s21z29: «хентай позы, канон, канон тела». Кадр дня 9 держится на трёх вещах: таз — высшая масса,
+# подошва — ближняя, спина в глубокой дуге. Здесь то же, но каждая ступень идёт дальше предыдущей.
 POSE = {
-    "s0": ("POSE: she stands with one bare foot up on the seat, her weight on the other, its arch taut and "
-           "its heel lifted, the hip cocked so "
-           "the two masses read apart, one hand at the zip pull and the other hanging loose; her chin down "
-           "and her eyes up into the lens, her tongue at her teeth — she is deciding whether to open it."),
-    "s1": ("POSE: she sits back on the cushion with her knees apart and both bare soles turned to the lens, "
-           "the near sole the closest thing in the picture; her shoulders rolled back so the sheer lifts off "
-           "her chest, one hand on her own thigh, the other at the open zip; her mouth open on a breath, her "
-           "lids low and up."),
-    "s2": ("POSE: she leans back over the armrest, one arm still caught in the empty sleeve, her hips slipped "
-           "to the front edge of the seat and the hips the widest mass in the picture, one knee drawn up and "
-           "the other leg folded under it, the near sole turned to the lens; her back arched, her throat "
-           "long, her mouth slack."),
+    "s0": ("POSE: she stands with one bare foot up on the seat and her weight on the other, its arch taut and "
+           "its heel lifted, the hip cocked hard so the two masses read apart and the near one is closer to "
+           "the lens, one hand at the zip pull and the other hanging loose; her chin down and her eyes up "
+           "into the lens, her tongue at her teeth."),
+    "s1": ("POSE: she sits back on the cushion with her knees wide apart and both bare soles turned to the "
+           "lens, the near sole the closest thing in the picture, the lace top riding up off the undersides "
+           "of her breasts; her shoulders rolled back and her spine in a deep arch, one hand on her own inner "
+           "thigh, the other at the open zip, her mouth open and her tongue on her lip."),
+    "s2": ("POSE: she leans back over the armrest with her hips slipped to the front edge of the seat, the "
+           "hips the widest and nearest mass, one knee drawn up to her chest and the other leg folded under "
+           "it so the inside of both thighs turns to the key, the near sole to the lens; her back arched, her "
+           "throat long, her head fallen back, her mouth slack and her tongue showing."),
     "s3": ("POSE: she sits sideways on the cushion with both knees drawn to one side and her bare feet one "
            "over the other, then turns her torso square to the lens so her chest, her waist and the ring of "
-           "jersey at her hips are all in the key; one hand flat under her ribs, the other on the seat "
-           "behind her, her chin on her shoulder."),
-    "s4": ("POSE: she kneels on the cushion with her knees apart and her hips pushed back and up so the seat "
-           "of her body is the highest and nearest mass in the picture, her lower back arched, her chest "
-           "dropped low; both bare soles up behind her, the arches taut; her face over her shoulder into the "
+           "jersey at her hips are all in the key; the lace pulled aside at one hip, one hand flat under her "
+           "ribs and the other on the seat behind her, her chin on her shoulder and her eyes up into the "
            "lens."),
-    "s5": ("POSE: the scene is over: she has folded forward and stayed there, forehead on her forearm, "
-           "her back long, her hips pushed back and up so the seat of her body is the widest mass, one knee "
-           "under her, the other leg stretched back, the near sole filling the low corner; her free arm "
-           "hangs off the cushion, her mouth slack against her arm."),
+    "s4": ("POSE: she kneels on the cushion with her knees wide and her hips pushed back and up so the seat of "
+           "her body is the highest and nearest mass, the lace briefs drawn into the crease of each buttock, "
+           "her lower back arched deep and her chest dropped to the cushion; both bare soles up behind her, "
+           "the arches taut and the toes curled, the inner thigh in the key; her face over her shoulder into "
+           "the lens, her mouth open."),
+    "s5": ("POSE: the scene is over and she has folded forward with her forehead on her forearm: hips pushed "
+           "back and up as the widest mass, the lace briefs wet and pulled into the crease, one knee under "
+           "her, the other leg stretched back with the near sole filling the low corner, the toes still "
+           "curled; her free arm off the cushion, her mouth slack against her arm."),
 }
 
 HERO = {
-    "s0": "adult woman, 27, standing with one bare foot on the office chair seat, hip cocked, kigurumi zipped to the throat, hood and ears up, one edge of the white sheer showing at her neck.",
-    "s1": "adult woman, 27, sitting back on the office chair, knees apart, both bare soles to the lens, kigurumi off both shoulders and open to the navel, the white sheer across her chest, green key background.",
-    "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, the white sheer and the bare skin in the key, near sole to the lens, green key background.",
-    "s3": "adult woman, 27, seated sideways on the office chair, both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white sheer set, bare feet, green key background.",
-    "s4": "adult woman, 27, kneeling on the office chair with hips up and back, kigurumi dropped under her knees with its sleeves knotted at her hip, the white sheer set, both bare soles up, green key background.",
-    "s5": "adult woman, 27, folded forward over the office chair seat and spent, forehead on her forearm, hips up as the widest mass, kigurumi on one shoulder over the backrest, sheer off her near shoulder, green key background.",
+    "s0": "adult woman, 27, standing with one bare foot on the office chair seat, hip cocked, kigurumi zipped to the throat, hood and ears up, one edge of the white lace showing at her neck.",
+    "s1": "adult woman, 27, sitting back on the office chair with knees wide, both bare soles to the lens, kigurumi off both shoulders and open to the navel, white lace across her chest.",
+    "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
+    "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
+    "s4": "adult woman, 27, kneeling on the office chair with hips up and back, kigurumi dropped under her knees with its sleeves knotted at her hip, white lace set, both bare soles up.",
+    "s5": "adult woman, 27, folded forward over the office chair seat and spent, forehead on her forearm, hips up as the widest mass, kigurumi on one shoulder over the backrest, lace off her near shoulder.",
 }
 
 # the heat metric (§12 плейбука) считает оси, и у дня 8 в первой редакции провисали body и legs:
@@ -107,19 +109,19 @@ HERO = {
 # подвздошная кость над сатином и подошва, повёрнутая к объективу.
 # день 9 говорит про шёлк и сетку чулка; здесь ткани другие, и DETAIL обязан смениться вместе с ними,
 # иначе генератор дорисовывает шёлк и чулок, которых в кадре быть не должно.
-DETAIL = ("DETAIL: the jersey's nap and the stocking-thin sheer drawn thread by thread, her skin reading "
+DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading "
           "through it, the folded hood and the open zip drawn edge by edge, single hairs catching the rim, "
           "hard speculars, a crisp focal edge.")
 
-SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, the tops of her thighs; the sheer "
-        "clinging, see-through where wet, the hip bone bare above it; the jersey dark where "
+SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, the tops of her thighs; the lace "
+        "clinging and see-through where wet, the hip bone bare above it; the jersey dark where "
         "wet has taken it.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
 # героиня и уводила лицо от канона.
 COUNT = ("COUNT: one head, two arms, two legs, two feet of five toes, one chair, five castors, zero shoes, "
-         "zero socks, zero glasses; one kigurumi, one sheer top, one sheer briefs, one headset.")
+         "zero socks, zero glasses; one kigurumi, one lace top, one lace briefs, one headset.")
 
 
 # s21z26: первый кадр s0 встал так, что опорная нога ушла за нижнюю кромку (frame 0.183 BELOW — то же,
@@ -136,9 +138,9 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
           "so the undersides of her breasts and the fold of her seat are lit and both shapes read through the "
-          "sheer, the shape of them drawn against the cloth; a thread of sweat from her throat down between "
-          "them into her navel; lips glossy and parted, eyes into the lens through her lashes; the sheer "
-          "see-through where wet, a damp patch darkening the cushion under her hips.")
+          "lace, the shape of them drawn against the cloth; a thread of sweat from her throat down between "
+          "them into her navel; lips glossy and parted, eyes into the lens through her lashes; the lace "
+          "wet and see-through, a damp patch darkening the cushion under her hips.")
 
 
 # s21z27: в первом кадре грудь вышла мельче канона, хотя канон — это тяжёлая, осевшая на рёбра грудь.
@@ -155,7 +157,7 @@ def build(stage: str) -> str:
         "HERO: " + HERO[stage],
         BODY8,                      # the toushin block, unchanged: this is the fix for «она мелкая»
         POSE[stage],
-        "OUTFIT: " + KIGURUMI + "; " + SATIN + "; " + STATE[stage],
+        "OUTFIT: " + KIGURUMI + "; " + LINGERIE + "; " + STATE[stage],
         LAYOUT_STAND if stage == "s0" else brief.LAYOUT,
         SKIN,
         ECCHI8,

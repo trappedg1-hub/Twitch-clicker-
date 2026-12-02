@@ -82,7 +82,7 @@ FAMILIES: dict[str, tuple] = {
     "kigurumi": (
         ("toushin body", "the thighs widest under the pelvis"),
         ("kigurumi in frame", "the black kigurumi"),
-        ("satin set", "the white mini set"),
+        ("lace set", "the white openwork lace mini set"),
         ("bare feet", "Zero shoes"),
         ("camera pulled back", "the camera pulled back so the whole chair sits inside the frame"),
         ("green under the base", "a hand's width of green under the base"),
