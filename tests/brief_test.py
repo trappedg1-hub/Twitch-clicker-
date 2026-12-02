@@ -44,6 +44,32 @@ class WardrobeTests(unittest.TestCase):
         self.assertEqual(text.count("Zero shoes"), 1)
 
 
+class HeroTests(unittest.TestCase):
+    """s21z21: the first 75 tokens decide the frame, so the brief has to lead with the frame."""
+
+    def test_every_pose_has_a_hero_line(self):
+        for pose in brief.POSES:
+            self.assertIn(pose, brief.HERO, pose)
+
+    def test_the_hero_fits_the_clip_chunk(self):
+        for pose in brief.POSES:
+            words = len(brief.hero(pose).split())
+            self.assertLessEqual(words, 60, f"{pose} hero is {words} words — the anchor has to fit in 75 tokens")
+
+    def test_the_hero_carries_the_wardrobe_state(self):
+        for pose in brief.POSES:
+            text = brief.hero(pose).lower()
+            self.assertTrue("blouse" in text or "shirt" in text, pose)
+            self.assertTrue("skirt" in text, pose)
+
+    def test_the_hero_leads_the_brief(self):
+        text = brief.build("kneel_chest_to_lens")
+        blocks = [b.split(":")[0] for b in text.split("\n\n")]
+        self.assertEqual(blocks[1], "HERO")
+        self.assertEqual(blocks[2], "POSE")
+        self.assertEqual(blocks[3], "OUTFIT")
+
+
 class ClauseTests(unittest.TestCase):
     """The rows `s3bar.py` scores have to be present as text, or a frame cannot pass the bar."""
 

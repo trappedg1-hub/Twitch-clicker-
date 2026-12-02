@@ -49,19 +49,17 @@ OPENING = ("One editorial character illustration, vertical, exactly 848x1264. ad
 # block at all — the canon lived only inside the pose line, so a pose that did not restate the masses
 # got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
 # necessary: doll joints, balloon shapes, porcelain skin.
-BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — her head is "
-        "small against her body, one head fits eight times into her standing height, her neck long, her limbs "
-        "long, her hands and feet wide and fully drawn, her knees and elbows defined, a waist no wider than "
+BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — a "
+        "long-limbed adult figure, the legs half her height, her hands and feet wide and fully drawn, her "
+        "knees and elbows defined, a waist no wider than "
         "one thigh, hips wide past the ribs, each thigh thick enough to hide her waist behind it, the seat "
         "full, heavy and deep with a fold under each buttock and the skin tight over the top of it, the "
         "thighs widest under the pelvis, the hips deeper than her ribs are wide; the lower back arched; the "
-        "legs half her height. Not a doll: no joints, no balloon shapes, no porcelain skin, no small narrow "
-        "hips, no oversized head, no short limbs, no undersized hands or feet.")
+        "legs half her height. Not a doll: no joints, no balloon shapes, no porcelain skin, no narrow hips.")
 
 LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
-          "green under the base, all five castors drawn, no second chair in the frame; she fills three "
-          "quarters of the picture height on a 35 mm lens — her crown near the top edge, her knees near "
-          "the bottom — both feet drawn in full.")
+          "green under the base, no second chair in the frame; she fills three quarters of the picture "
+          "height, her crown near the top edge and her knees near the bottom, both feet drawn in full.")
 
 # the wardrobe is one paragraph and it never changes between poses: three pieces, the blouse open, the
 # skirt unzipped, one footless fishnet. Everything the user asked for in s21w-s21x, in the wording that
@@ -79,14 +77,13 @@ OUTFIT = ("OUTFIT: three pieces. The white silk blouse unbuttoned and almost off
 # wardrobe loses its stocking and gains a second garment state: the fishnets came off and are draped on
 # the chair, so the legs are bare skin from hip to toes and the only cloth on her is the open blouse and
 # the skirt shoved up over her hips.
-OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbuttoned and almost off "
-              "— off both shoulders, its fronts hanging open beside her ribs, its sleeves wet at her "
-              "elbows — so her collarbones, her back and her chest from the collarbone to the waist are "
-              "bare skin, drawn by shadow alone; the black pencil skirt, not shorts — unbuttoned "
-              "and unzipped, the waistband open and the skirt shoved up over her hips, the front panel "
-              "fallen away so her hips are bare skin; her black fishnet stockings are off her and on the "
-              "chair, one over the top edge of the backrest and one over the left armrest, her legs bare "
-              "skin from hip to toes, both feet bare. Zero shoes.")
+OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbuttoned and almost off — off "
+              "both shoulders, its fronts hanging open beside her ribs, its sleeves wet at her elbows — so "
+              "her collarbones, her back and her chest to the waist are bare skin, drawn by shadow alone; "
+              "the black pencil skirt, not shorts — unbuttoned and unzipped, the waistband open and the "
+              "skirt shoved up over her hips, the front panel fallen away so her hips are bare skin; her "
+              "black fishnet stockings are off her and on the chair, one over the backrest and one over "
+              "the armrest, her legs bare skin from hip to toes. Zero shoes.")
 
 # s21z9: «тема раскрытия нету, она же в предыдущих позах была более открыта». The lying rounds kept the
 # chest inside the silk because the wardrobe said "open" and the pose said "lying" — two states, no
@@ -130,8 +127,8 @@ BACKGROUND = ("BACKGROUND: one flat chroma-key green #3CB821 corner to corner �
 # «не дожал по бути».
 # the seat, named inside the pose. The masses themselves live in BODY now, so this line only has to say
 # what the pose does with them — otherwise the same forty words are paid for twice in every prompt.
-SEAT = ("the seat of her body reads as two full masses with the crease between them, the skin tight over "
-        "the top of it, the fold under each buttock")
+SEAT = ("the seat of her body reads as two full masses with the crease between them, the skin tight "
+        "over the top of it")
 
 POSES: dict[str, str] = {
     # s21z7: the ask is the same hotness at 99, but the seat is the star. Hips up and back at the lens,
@@ -208,6 +205,16 @@ POSES: dict[str, str] = {
         "the top edge. Her torso stays turned three-quarter to the lens so her chest hangs off her ribs, one "
         "breast clear of them, her left hand flat on the seat of her body. Her face squared over her left "
         "shoulder into the lens, her tongue at her teeth, her lids heavy and up."),
+    # s21z21: the one s5 composition that rendered (docs §83). It is written as an aftermath on purpose —
+    # the peak as an event refused three times — and it is now a pose in the dialect, not a one-off file.
+    "aftermath_collapsed": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room — and the scene "
+        "is over. She has folded forward over the cushion and stayed there: her forehead on her own forearm, "
+        "her back long, her hips pushed back and out so the two masses read apart, slipped to one side, the "
+        "pelvis tipped forward, the seat the widest and nearest mass in the picture, " + SEAT + "; one knee "
+        "under her, the other leg stretched back along the cushion, the near sole turned to the lens, the "
+        "toes loose; her other arm hangs off the cushion, fingers slack. Her cheek on her wrist, face to the "
+        "lens: her eyes almost closed, her mouth slack against her arm, sweat on her jaw."),
     # s21z11: «бути должно быть» + «прям хентай поза». Face down over the seat, hips up and back at the
     # lens, her own hand on her own cheek — the genre's most explicit presentation, and the seat is the
     # highest and nearest mass in it, which is what s4 asks for.
@@ -238,11 +245,66 @@ POSES: dict[str, str] = {
 # a pose names its wardrobe: the gold frame keeps the stocking on, the on-her-back frame has it off and
 # draped on the chair.
 WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF,
-                "lying_back_opened": OUTFIT_OPENED, "ass_up_face_down": OUTFIT_OFF}
+                "lying_back_opened": OUTFIT_OPENED, "ass_up_face_down": OUTFIT_OFF,
+                "aftermath_collapsed": OUTFIT_OFF}
 
 
-def build(pose: str, heat: bool = True) -> str:
+# --------------------------------------------------------------------------------------------------
+# s21z21: the hero line.
+#
+# Everything in docs/prompt-engineering-playbook.md §10 says the same thing from three directions: the
+# text encoder weights early tokens more heavily, mid-prompt content is the first thing to be ignored,
+# and the SD-family cuts hard at 75 tokens. Our brief is ~1000 tokens with POSE in fourth place — that
+# is exactly the "lost in the middle" shape. So every brief now opens with one sentence that contains
+# the only three facts the frame cannot get wrong: who it is, what the body is doing, and what state
+# the clothes are in. Everything after it is refinement, and refinement is allowed to lose.
+#
+# It is deliberately under 60 words: 75 words is the CLIP chunk, and the anchor has to fit inside it.
+HERO = {
+    "hips_up_rear": "adult woman, 27, kneeling on the office chair with her knees apart and her hips "
+                    "pushed back at the lens, seat up and full, blouse off both shoulders, skirt shoved "
+                    "up off it, one fishnet stocking, bare feet, green key background, full body.",
+    "hips_up_three_quarter": "adult woman, 27, kneeling on the office chair, hips back at the lens, seat "
+                             "up and full, torso turned three-quarter so one breast hangs clear, blouse "
+                             "off both shoulders, skirt shoved up off it, bare feet, green background.",
+    "ass_up_face_down": "adult woman, 27, face down over the office chair seat, knees under her and "
+                        "apart, hips up at the lens, seat the highest mass, blouse open, skirt up, bare "
+                        "feet, green key background, full body.",
+    "lying_back_open": "adult woman, 27, lying back along the office chair seat, head over the front "
+                       "edge, knees fallen wide, blouse off both shoulders and open, skirt up over her "
+                       "hips, stockings off on the chair, bare feet, green key background.",
+    "lying_back_sprawl": "adult woman, 27, lying back along the office chair seat, head over the front "
+                         "edge, knees up with both soles on the backrest, blouse open, skirt up, "
+                         "stockings off on the chair, green key background, full body.",
+    "lying_back_opened": "adult woman, 27, lying back along the office chair seat, head over the front "
+                         "edge, knees fallen wide, blouse off behind her, skirt up to her waist, "
+                         "stockings off on the chair, bare feet, green key background.",
+    "kneel_chest_to_lens": "adult woman, 27, kneeling on the office chair with her knees wide, hips "
+                           "back, seat up and full, chest turned to the lens, blouse off both "
+                           "shoulders, skirt open, one fishnet stocking, bare feet, green background.",
+    "aftermath_collapsed": "adult woman, 27, folded forward over the office chair seat and spent, "
+                           "forehead on her forearm, hips up with the seat still the highest mass, "
+                           "one leg stretched back, near sole to the lens, blouse off both shoulders, "
+                           "skirt shoved up, stockings off on the armrest, green key background.",
+    "ass_up_foot_to_lens": "adult woman, 27, kneeling on the office chair, hips up and back at the lens, "
+                           "seat the highest mass, one bare sole raised to the camera, blouse off both "
+                           "shoulders, skirt shoved up, bare feet, green key background.",
+}
+
+
+def hero(pose: str) -> str:
+    """The first 75 tokens: subject, pose, wardrobe state. Everything else in the brief is refinement."""
+    return "HERO: " + HERO[pose]
+
+
+def build(pose: str, heat: bool = True, lead: bool = True) -> str:
+    # Order is the whole point: the two facts that define the frame come before the frame is described.
+    # Style anchor first (it is short), then the hero line, then pose and wardrobe, and only then the
+    # craft blocks — layout, build, skin, light, heat, count, background.
     blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN, ECCHI]
+    if lead:
+        blocks = [OPENING, hero(pose), POSES[pose], WARDROBE_FOR.get(pose, OUTFIT),
+                  LAYOUT, BODY, SKIN, ECCHI]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]
