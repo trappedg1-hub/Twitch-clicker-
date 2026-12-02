@@ -44,8 +44,10 @@ KIGURUMI = ("the black kigurumi — rift jersey with a soft nap, a hood with two
 # Цвет остаётся белым — на чёрном рифт-джерси это единственный контраст, который читается в миниатюре.
 LINGERIE = ("the white openwork lace mini set under it — a short lace top and matching lace briefs in fine "
             "floral openwork, the pattern open enough that her skin and the dark of each nipple show through "
-            "the holes, the edges scalloped and lying on her skin, the band biting a shallow groove into her "
-            "ribs and her hips, the briefs cut high so the hip bone is bare; no cups, no wires, no padding")
+            "the holes, the band biting into her "
+            "ribs and her hips, the briefs cut high so the hip bone is bare; the scalloped edge of the top "
+            "rides high at her throat, so a band of lace shows at her neck wherever the zip is open; no cups, "
+            "no wires, no padding")
 
 STATE = {
     "s0": ("STATE: the kigurumi zipped to her throat, the hood up and both ears standing, her fingers on the "
@@ -76,9 +78,9 @@ POSE = {
            "arm hooked over the backrest, the other along her shin; her head fallen back, her chin up, her "
            "eyes down into the lens, her tongue at her teeth."),
     "s1": ("POSE: she sits back on the cushion with her knees wide apart and both bare soles turned to the "
-           "lens, the near sole the closest thing in the picture, the lace top riding up off the undersides "
-           "of her breasts; her shoulders rolled back and her spine in a deep arch, one hand on her own inner "
-           "thigh, the other at the open zip, her mouth open and her tongue on her lip."),
+           "lens, the near sole the closest thing in the picture, the lace top slipped down at the front; "
+           "her shoulders rolled back and her spine in a deep arch, one hand flat on her own thigh, the other "
+           "at the open zip, her mouth open and her tongue on her lip."),
     "s2": ("POSE: she leans back over the armrest with her hips slipped to the front edge of the seat, the "
            "hips the widest and nearest mass, one knee drawn up to her chest and the other leg folded under "
            "it so the inside of both thighs turns to the key, the near sole to the lens; her back arched, her "
@@ -140,8 +142,8 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace, "
-          "the shape of them against the cloth; a thread of sweat from her throat down between them into "
+          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace; "
+          "a thread of sweat from her throat down between them into "
           "her navel; lips glossy and parted, eyes into the lens through her lashes; the lace wet and "
           "see-through, a damp patch darkening the cushion under her hips.")
 

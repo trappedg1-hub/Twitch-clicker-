@@ -1,0 +1,21 @@
+{
+  "day": 8,
+  "stages": {
+    "s0": {
+      "file": "t8r_s0_848.png",
+      "source": "t8r_s0_v3.png",
+      "prompt": "deliverables/day8/prompts/t8r_s0.txt",
+      "look": "kigurumi cut wide, low in the seat, knees up and apart, both bare soles to the lens, openwork lace edge at the throat",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 11.45,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "deviation": "frame 0.092 above the 0.07 gate — the very bottom of the chair base is cut; accepted by the user (s21z35)",
+      "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage"
+    }
+  }
+}
