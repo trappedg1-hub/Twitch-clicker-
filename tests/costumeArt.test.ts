@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { DAY8_PLATE_URLS } from '../src/domain/day8Assets.ts';
 import { DAY9_PLATE_URLS } from '../src/domain/day9Assets.ts';
 import { COSTUMES } from '../src/domain/costume/costumes.ts';
 import { getSubGoalStagesForDay } from '../src/domain/subGoals.ts';
@@ -103,6 +104,9 @@ test('no plate on disk is worn by nobody', () => {
   // Day 9 ships as a plate set before it has a ladder in the engine (assets only, s21z24). Its register in
   // `src/domain/day9Assets.ts` is what "wears" those six plates until the day itself is wired.
   for (const url of DAY9_PLATE_URLS) claimed.add(plateKey(url));
+  // Day 8 is in the same position: the whole redraw shipped as a plate set first, and its register in
+  // `src/domain/day8Assets.ts` is what wears those six plates until the day itself is wired.
+  for (const url of DAY8_PLATE_URLS) claimed.add(plateKey(url));
   const orphans = Object.keys(manifest)
     .filter((key) => /^heroine_t\d_/.test(key))
     .filter((key) => !claimed.has(key))

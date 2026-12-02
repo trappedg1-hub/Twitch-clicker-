@@ -15,7 +15,8 @@
         "bar": "8/8"
       },
       "deviation": "frame 0.092 above the 0.07 gate — the very bottom of the chair base is cut; accepted by the user (s21z35)",
-      "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage"
+      "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage",
+      "plate": "public/art/heroine_t8_s0.webp"
     },
     "s1": {
       "file": "t8r_s1_848.png",
@@ -31,7 +32,8 @@
         "bar": "8/8"
       },
       "deviation": "frame 0.093 — the same sliver of the chair base as s0; accepted with s0",
-      "note": "first frame shot on the short edit lane; two arms, two hands, no artefacts"
+      "note": "first frame shot on the short edit lane; two arms, two hands, no artefacts",
+      "plate": "public/art/heroine_t8_s1.webp"
     },
     "s2": {
       "file": "t8r_s2_a_848.png",
@@ -46,7 +48,8 @@
         "bar": "8/8"
       },
       "flaw": "one hand is hidden behind the open jersey — the second hand is not drawn",
-      "status": "approved by the user (s21z40)"
+      "status": "approved by the user (s21z40)",
+      "plate": "public/art/heroine_t8_s2.webp"
     },
     "s3": {
       "file": "t8r_s3_a_848.png",
@@ -60,7 +63,8 @@
         "bar": "8/8"
       },
       "flaw": "the kigurumi is still on her, not draped over the chair — five attempts with it fully off were refused by the filter",
-      "status": "approved by the user (s21z41)"
+      "status": "approved by the user (s21z41)",
+      "plate": "public/art/heroine_t8_s3.webp"
     },
     "s4": {
       "file": "t8r_s4_v10_a_848.png",
@@ -75,7 +79,27 @@
         "bar": "7/7 on the runs that matter"
       },
       "deviation": "hood down — the two ears lie back along her neck instead of standing up; accepted by the user (s21z57, choice D)",
-      "status": "APPROVED by the user (s21z57)"
+      "status": "APPROVED by the user (s21z57)",
+      "plate": "public/art/heroine_t8_s4.webp"
+    },
+    "s5": {
+      "file": "t8r_s5_stand_s1a_848.png",
+      "source": "t8r_s5_stand_s1a.png",
+      "prompt": "deliverables/day8/prompts/t8r_s5_stand_s1.txt (one variable: the camera dropped to her hip height)",
+      "look": "back three-quarters to the camera; the kigurumi is a ring of jersey at her hips and the lace briefs read skin through the holes right where the jersey opens; both garters at the ankles; the chair stands a step to her side with its star base inside the frame; one hand on her own hip, the other loose, five fingers gathered",
+      "metrics": {
+        "base": 0.67,
+        "detail": 12.31,
+        "size": "848x1264",
+        "bar": "all gates pass"
+      },
+      "method": "the butt is carried by the camera and the lighting, not by any word about the body — eight attempts to do the same on the bend lost to the filter, one attempt on the standing class passed first try",
+      "status": "APPROVED by the art director (s21z63) as the closing frame of day 8",
+      "alternatives": [
+        "t8r_s5_bend_o6a_848.png — 13.89 / base 0.85, the bend, strongest curve but the filter in this window refuses any re-roll",
+        "t8r_s5_stand_l2e_848.png — 14.31 / base 0.54, same class, but the jersey ring hides the lace briefs"
+      ],
+      "plate": "public/art/heroine_t8_s5.webp"
     }
   },
   "candidates": {
@@ -123,6 +147,7 @@
       "two lace bands high on the upper arms",
       "two lace garters on the ankles"
     ],
-    "source": "s21z39 — the user asked for the whole set in the style of the neck band"
+    "source": "s21z39 — the user asked for the whole set in the style of the neck band",
+    "closing": "s5 closes the day: the wardrobe has left the body except for the lace, and the frame is built so the fanservice comes from the angle, not from a caption"
   }
 }
