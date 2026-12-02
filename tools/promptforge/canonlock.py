@@ -66,7 +66,7 @@ KEYS = {
     "iris": r"violet iris",
     "brows": r"thin brows",
     "nose": r"straight nose",
-    "mouth": r"neat mouth",
+    "mouth": r"(?:small|neat) mouth",
     "hair": r"violet-black hair",
     "headset": r"headset",
 }
