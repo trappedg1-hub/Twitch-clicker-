@@ -126,7 +126,7 @@ HERO = {
     "s1": "adult woman, 27, low in the office chair with her knees up and apart, both bare soles on the front edge of the cushion, kigurumi zipped to her collarbone with a panel of white lace open at her throat.",
     "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
     "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
-    "s4": "adult woman, 27, side-saddle in the office chair, legs folded left, near sole up, hood up with ears, kigurumi off both shoulders, white lace in the key.",
+    "s4": "adult woman, 27, side-saddle in the office chair, legs folded left, near sole up, hood up with ears, kigurumi off both shoulders, lace in the key.",
     "s5": "adult woman, 27, folded forward over the office chair seat and spent, forehead on her forearm, hips up as the widest mass, kigurumi on one shoulder over the backrest, lace off her near shoulder.",
 }
 
@@ -136,10 +136,10 @@ HERO = {
 # день 9 говорит про шёлк и сетку чулка; здесь ткани другие, и DETAIL обязан смениться вместе с ними,
 # иначе генератор дорисовывает шёлк и чулок, которых в кадре быть не должно.
 DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading through it, "
-          "the folded hood and the zip drawn edge by edge, single hairs catching the rim, hard speculars.")
+          "the zip drawn edge by edge, hard speculars.")
 
 SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, her thighs; the lace see-through where "
-        "wet; the jersey dark where wet has taken it.")
+        "wet; the jersey dark where wet took it.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
@@ -151,6 +151,11 @@ COUNT = ("COUNT: one head, two arms, two legs, two feet of five toes, one chair,
 # s21z26: первый кадр s0 встал так, что опорная нога ушла за нижнюю кромку (frame 0.183 BELOW — то же,
 # что резало s4_r24 в §80). Стоячей ступне нужна зелень под ней, и об этом надо сказать в LAYOUT.
 # Для сидячих поз это лишнее — там ступни и так на сиденье или в воздухе.
+# s21z46: бриф упирается в 4 000 знаков, потому что канонный замок стоит ~250. LAYOUT сжат до того же
+# смысла: база кресла в кадре, зелень под ней, ноги целиком.
+LAYOUT8 = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
+           "green under the base, no second chair in the frame; feet in full.")
+
 LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame, a hand's width "
                 "of green under the base, no second chair in the frame; she fills three quarters of the "
                 "height above the backrest, both feet and castors in frame; nothing touches an edge.")
@@ -161,17 +166,20 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace; a "
+          "on the undersides of her breasts and the fold of her seat; a "
           "thread of sweat from her throat down between them into her navel; the lace band cutting into her "
-          "ribs, cutting into her skin; lips glossy and parted, eyes into the lens through her lashes; the lace wet and see-through, "
-          "a damp patch darkening the cushion under her hips.")
+          "ribs, cutting into her skin; the inner thigh in the key, the hip bone bare; lips glossy and parted, "
+          "eyes into the lens "
+          "through her lashes; the lace wet "
+          "and see-through.")
 
 
 # s21z27: в первом кадре грудь вышла мельче канона, хотя канон — это тяжёлая, осевшая на рёбра грудь.
 # toushin этого не ловит: он про головы и бёдра. Строка про грудь стоит сразу после строки про бёдра.
-BODY8 = brief.BODY.replace(
+# s21z46: «reference 1 for the face» больше не нужно — лицо держит canonlock, и это дешевле по знакам.
+BODY8 = brief.BODY.replace("reference 1 for the face, hair and skin tones; ", "").replace(
     "the thighs widest under the pelvis;",
-    "the thighs widest under the pelvis, her chest full and heavy on her ribs with deep shadow under it;")
+    "the thighs widest under the pelvis, her chest full and heavy on her ribs;")
 
 # s21z32: два кадра подряд резались кромкой — генератор ставит фигуру «в кадр» и упирает локти и базу в
 # край. Для s0 камера отодвинута сильнее и зелень просится со всех четырёх сторон, а не только снизу.
@@ -180,21 +188,36 @@ LAYOUT_S0 = ("LAYOUT: the camera pulled back so the whole chair sits inside the 
              "frame; three quarters of the height, both feet drawn in full.")
 
 
+# s21z46: «Identity-Lock» — канонное лицо называется конкретными точками узнавания в начале промта и
+# повторяется в конце (два пика внимания). Без этого к s4 лицо уехало: шире, глаза крупнее, брови
+# толще, наушник пропал. Подробности и источники — docs/filter-map.md §8.
+def canon_open() -> str:
+    import canonlock  # noqa: PLC0415 — только когда собираем бриф
+    return canonlock.OPEN_MED.strip() + "\n"
+
+
+def canon_close() -> str:
+    import canonlock  # noqa: PLC0415
+    return canonlock.CLOSE_MED.strip() + "\n\n"
+
+
 def build(stage: str) -> str:
     if stage not in STAGES:
         raise SystemExit(f"unknown stage {stage}; choose from {', '.join(STAGES)}")
     blocks = [
         brief.OPENING,
+        canon_open(),
         "HERO: " + HERO[stage],
         BODY8,                      # the toushin block, unchanged: this is the fix for «она мелкая»
         POSE[stage],
         "OUTFIT: " + KIGURUMI + "; " + LINGERIE + "; " + STATE[stage],
-        LAYOUT_S0 if stage == "s0" else brief.LAYOUT,
+        LAYOUT_S0 if stage == "s0" else LAYOUT8,
         SKIN,
         ECCHI8,
         DETAIL,
         brief.HEAT,
         COUNT,
+        canon_close(),
         brief.BACKGROUND,
     ]
     return "\n\n".join(blocks) + "\n"

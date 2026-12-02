@@ -502,5 +502,19 @@
   "hits": [],
   "density": 14.3,
   "heat": 0
+ },
+ {
+  "at": "2026-12-02T10:36:33+00:00",
+  "stage": "s5",
+  "framing": "caption",
+  "outcome": "pass",
+  "control": false,
+  "note": "side-saddle, camera pushed in, canon lock on | detail 15.85",
+  "sha": "a2ec2768cfde",
+  "chars": 2013,
+  "verdict": "GO",
+  "hits": [],
+  "density": 8.1,
+  "heat": 18
  }
 ]

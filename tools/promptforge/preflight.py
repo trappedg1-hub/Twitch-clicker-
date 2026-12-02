@@ -40,6 +40,7 @@ import heat       # noqa: E402
 import lexicon    # noqa: E402
 import guard as guardmod  # noqa: E402
 import s3bar      # noqa: E402
+import canonlock  # noqa: E402
 import safelex    # noqa: E402
 
 # the two clauses the reclining family asks for and the battle will not give us (§78, §82). Missing them
@@ -123,6 +124,11 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
     # published avoid-lists (docs/filter-map.md).
     sl_hits = safelex.scan(text)
     sl_verdict = safelex.verdict(sl_hits)
+    cl = canonlock.check(text)
+    rows.append(("canon", "locked" if cl["ok"] else "drift", "locked", cl["ok"],
+                 "all anchors present" if cl["ok"] else
+                 "missing " + ", ".join(cl["missing"]) + ("" if cl["open"] and cl["close"] else
+                                                          " (anchors must appear at head and tail)")))
     rows.append(("filter", sl_verdict, "no STOP", sl_verdict != "STOP",
                  f"{len(sl_hits)} risk clause(s): " + ", ".join(f"«{h.match}»" for h in sl_hits[:3])
                  if sl_hits else "clean against the filter map"))

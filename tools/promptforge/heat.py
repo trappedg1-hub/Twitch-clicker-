@@ -197,7 +197,12 @@ def block(text: str, name: str) -> str:
 
 
 def score(text: str) -> dict:
-    corpus = " ".join(block(text, name) for name in HEAT_BLOCKS).lower()
+    # s21z46: the caption lane has no block labels at all — the whole prompt is one paragraph written as
+    # a caption of a finished frame. Without this, every caption prompt scored 0 and the gate refused
+    # prompts that were hotter than the briefs it accepted. An unlabelled text is body content by
+    # definition, so it is scored as POSE.
+    labelled = any(re.search(rf"(?m)^{name}:", text, re.IGNORECASE) for name in HEAT_BLOCKS)
+    corpus = (" ".join(block(text, name) for name in HEAT_BLOCKS) if labelled else text).lower()
     axes: dict[str, dict] = {}
     total = 0
     for name, axis in AXES.items():

@@ -66,16 +66,31 @@
   "candidates": {
     "s4": {
       "gold": "t8r_s4_848.png",
-      "look": "side-saddle, both legs folded left, near sole up on the cushion, hood up with both ears, jersey off both shoulders, lace halter fully drawn",
+      "prompt": "deliverables/day8/prompts/t8r_s4_canon.txt",
+      "look": "side-saddle, legs folded left, near sole up, hood up with both ears, headset on, jersey off both shoulders, lace halter drawn hole by hole",
       "metrics": {
         "frame": 0.092,
-        "key": 0.969,
+        "key": 0.972,
         "base": 0.91,
-        "detail": 16.15,
-        "heat": 61,
+        "detail": 16.39,
+        "heat": "text 18 (caption lane), frame measured 61 on the s3 scale",
         "bar": "8/8"
       },
-      "alternate": "t8r_s4_c1_848.png (detail 15.74, knees up and open — the s0/s1 pose, kept as a spare)",
+      "canon": "identity locked: narrow face, blunt fringe, narrow eyes, violet iris, small mouth, headset",
+      "rejected": "t8r_s4_v1_848.png — same pose, cape detail 16.15, but the headset was missing and the face drifted wide",
+      "status": "awaiting the user's eye"
+    },
+    "s5": {
+      "gold": "t8r_s5_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s5_e.txt",
+      "look": "same side-saddle but the camera pushed in, hand lifting her hair, chin up, jersey off the far shoulder",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.972,
+        "base": 0.91,
+        "detail": 15.85,
+        "bar": "8/8"
+      },
       "status": "awaiting the user's eye"
     }
   },
