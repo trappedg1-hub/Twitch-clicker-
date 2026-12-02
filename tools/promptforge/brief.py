@@ -49,25 +49,32 @@ OPENING = ("One editorial character illustration, vertical, exactly 848x1264. ad
 # block at all — the canon lived only inside the pose line, so a pose that did not restate the masses
 # got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
 # necessary: doll joints, balloon shapes, porcelain skin.
-BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — a "
-        "long-limbed adult figure, the legs half her height, her hands and feet wide and fully drawn, "
-        "a waist no wider than "
-        "one thigh, hips wide past the ribs, each thigh thick enough to hide her waist behind it, the seat "
-        "full, heavy and deep with a fold under each buttock, the "
-        "thighs widest under the pelvis, the hips deeper than her ribs are wide; the lower back arched; the "
-        "legs half her height. Not a doll: no joints, no balloon shapes, no porcelain skin, no narrow hips.")
+# s21z23: «она какая-то маленькая, формы в каноне пышнее». Это не придирка, а toushin: у аниме взрослая
+# женщина — 7–8 голов, у подростка 6–6.5, и кадр с «большой головой и коротким торсом» читается как девочка,
+# даже если лицо взрослое. Поэтому в блоке стоят числа и сравнения, а не прилагательные: сколько голов,
+# сколько голов от ключицы до таза, во сколько раз бедро толще талии, и насколько кресло меньше её —
+# масштаб читается только в сравнении с предметом (danbooru tall_female: «shown tall in comparison to things»).
+# Заодно блок переехал в третью позицию: механика внимания даёт ранним токенам больше веса, а масса — это
+# первое, что должно быть в кадре.
+BODY = ("BODY: seven and a half heads tall, her head narrow beside her shoulders; "
+        "reference 1 for the face, hair and skin tones; below the ribs the genre's build — a long-limbed "
+        "adult figure, the legs half her height, from her collarbone "
+        "to her hips twice the length of her head, a waist no wider than one thigh, hips at least as wide as "
+        "her shoulders, each thigh as wide as her waist, the seat full, heavy and deep with a fold under each "
+        "buttock, the thighs widest under the pelvis; the office chair is undersized under "
+        "her, its backrest no higher than her shoulder blade. Not a doll: no joints, no balloon shapes, no "
+        "porcelain skin, no short legs.")
 
 LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
           "green under the base, no second chair in the frame; she fills three quarters of the picture "
-          "height, her crown near the top edge and her knees near the bottom, both feet drawn in full.")
+          "height, both feet drawn in full.")
 
 # the wardrobe is one paragraph and it never changes between poses: three pieces, the blouse open, the
 # skirt unzipped, one footless fishnet. Everything the user asked for in s21w-s21x, in the wording that
 # rendered.
 OUTFIT = ("OUTFIT: three pieces. The white silk blouse unbuttoned and almost off — off both shoulders, "
-          "its fronts hanging open beside her ribs, its sleeves wet at her elbows — so her collarbones, "
-          "her back and her chest from the collarbone to the waist are bare skin, lit and drawn by "
-          "shadow alone; the black pencil skirt, not shorts — unbuttoned and unzipped, the waistband "
+          "its fronts hanging open beside her ribs — so her collarbones, "
+          "her back and her chest from the collarbone to the waist are bare skin; the black pencil skirt, not shorts — unbuttoned and unzipped, the waistband "
           "open over her right hip bone, the skirt pushed off that hip with the front panel fallen "
           "between her thighs; one black fishnet stocking on her left leg, its edge rolled a hand's "
           "width above her ankle, her ankle and foot bare skin — bare heel, bare arch, bare toes — her "
@@ -78,8 +85,8 @@ OUTFIT = ("OUTFIT: three pieces. The white silk blouse unbuttoned and almost off
 # the chair, so the legs are bare skin from hip to toes and the only cloth on her is the open blouse and
 # the skirt shoved up over her hips.
 OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbuttoned and almost off — off "
-              "both shoulders, its fronts hanging open beside her ribs, its sleeves wet at her elbows — so "
-              "her collarbones, her back and her chest to the waist are bare skin, drawn by shadow alone; "
+              "both shoulders, its fronts hanging open beside her ribs, so "
+              "her collarbones, her back and her chest to the waist are bare skin; "
               "the black pencil skirt, not shorts — unbuttoned and unzipped, the waistband open and the "
               "skirt shoved up over her hips, the front panel fallen away so her hips are bare skin; her "
               "black fishnet stocking is off her and on the chair, draped over the near armrest, her legs "
@@ -91,8 +98,8 @@ OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbu
 # nowhere on her front, the skirt is at her waist, the stockings are on the chair. Opening is not a step
 # she is taking, it is the state the frame starts in.
 OUTFIT_OPENED = ("OUTFIT: two pieces, neither on her front. The white silk blouse off both "
-                 "shoulders and fallen to her elbows behind her, its sleeves wet, so her throat, "
-                 "collarbones, both breasts and her stomach to the waistband are bare skin, drawn by "
+                 "shoulders and fallen to her elbows behind her, so her throat, "
+                 "collarbones, both breasts and her stomach are bare skin, drawn by "
                  "shadow alone; the black pencil skirt, "
                  "not shorts — unzipped the whole way and shoved up to her waist, the front panel fallen "
                  "away, so the tops of her thighs and her hips are bare skin; her black fishnet "
@@ -105,7 +112,7 @@ SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-throu
 
 HEAT = ("HEAT: her chest flush, her throat red; her mouth slack and "
         "panting, her tongue at her teeth; her thighs slick and trembling, the inner "
-        "thigh in the key, her knees weak; her toes curled; she is shivering, holding her breath.")
+        "thigh in the key, her knees weak; her toes curled; she is shivering.")
 
 # s21z11: «хентайно, красиво и горячо, эстетично, она показывает себя». Craft is not a mood, so the
 # light is spelled out: one warm key low from the left, a violet rim behind the hip and shoulder, wet
@@ -308,8 +315,10 @@ def build(pose: str, heat: bool = True, lead: bool = True) -> str:
     # craft blocks — layout, build, skin, light, heat, count, background.
     blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN, ECCHI, DETAIL]
     if lead:
-        blocks = [OPENING, hero(pose), POSES[pose], WARDROBE_FOR.get(pose, OUTFIT),
-                  LAYOUT, BODY, SKIN, ECCHI, DETAIL]
+        # s21z23: BODY moves to third. Attention weights early tokens most, and the frame's mass — how
+        # tall she is, how wide the hips, how small the chair — has to be read before the pose is placed.
+        blocks = [OPENING, hero(pose), BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT),
+                  LAYOUT, SKIN, ECCHI, DETAIL]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]

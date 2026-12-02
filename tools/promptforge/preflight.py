@@ -115,7 +115,7 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
     rows.append(("lexicon", lx["risk"], "cheap", lx["verdict"] != "SATURATED",
                  "; ".join(sorted({x["token"] for x in lx["hits"]}))[:90] or "clean"))
     rows.append(("guard", g.score, 15, g.score < 15,
-                 "PASS" if g.verdict == "PASS" else f"{g.verdict}: " + (g.fixes[0] if g.fixes else "")))
+                 "PASS" if g.verdict == "PASS" else f"{g.verdict}: " + g.render().splitlines()[-1].strip()))
     have, total, hard, missing = bar_rows(text, family)
     rows.append((f"bar({family[:4]})", f"{have}/{total}", total, not hard,
                  ("missing " + ", ".join(hard)) if hard
@@ -154,11 +154,11 @@ def show(result: dict) -> None:
             print(f"    - {name}: {note}")
 
 
-def rank() -> None:
+def rank(family: str = "standing") -> None:
     print(f"{'pose':24s} heat  cost  chars  verdict")
     scored = []
     for pose in brief.POSES:
-        result = check(brief.build(pose), pose, args.family)
+        result = check(brief.build(pose), pose, family)
         scored.append((result["heat"] - result["cost"] / 4, result))
     for _score, result in sorted(scored, key=lambda x: -x[0]):
         print(f"{result['name']:24s} {result['heat']:4d}  {result['cost']:4d}  {result['chars']:5d}  {result['verdict']}")
@@ -174,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     if args.rank:
-        rank()
+        rank(args.family)
         return 0
 
     if not args.pose and not args.file:

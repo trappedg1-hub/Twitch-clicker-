@@ -65,11 +65,26 @@ class HeroTests(unittest.TestCase):
             self.assertTrue("skirt" in text, pose)
 
     def test_the_hero_leads_the_brief(self):
+        # s21z23: BODY sits third, ahead of POSE — mass has to be read before the pose is placed
         text = brief.build("kneel_chest_to_lens")
         blocks = [b.split(":")[0] for b in text.split("\n\n")]
         self.assertEqual(blocks[1], "HERO")
-        self.assertEqual(blocks[2], "POSE")
-        self.assertEqual(blocks[3], "OUTFIT")
+        self.assertEqual(blocks[2], "BODY")
+        self.assertEqual(blocks[3], "POSE")
+        self.assertEqual(blocks[4], "OUTFIT")
+
+    def test_the_build_carries_anime_toushin_not_adjectives(self):
+        # toushin: an adult woman reads 7-8 heads; 6 puts her back in her teens. The numbers, not "curvy".
+        text = brief.build("aftermath_collapsed")
+        self.assertIn("seven and a half heads tall", text)
+        self.assertIn("hips at least as wide as her shoulders", text)
+        self.assertIn("each thigh as wide as her waist", text)
+        self.assertIn("no short legs", text)
+
+    def test_the_chair_is_smaller_than_she_is(self):
+        # danbooru tall_female: tall is shown *in comparison to things*, so the prop carries the scale
+        for pose in brief.POSES:
+            self.assertIn("the office chair is undersized under her", brief.build(pose), pose)
 
 
 class ClauseTests(unittest.TestCase):
