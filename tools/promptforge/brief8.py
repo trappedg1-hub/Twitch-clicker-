@@ -68,14 +68,13 @@ STATE = {
 # s21z29: «хентай позы, канон, канон тела». Кадр дня 9 держится на трёх вещах: таз — высшая масса,
 # подошва — ближняя, спина в глубокой дуге. Здесь то же, но каждая ступень идёт дальше предыдущей.
 POSE = {
-    # s21z31: «поза более фан-сервисная, из хентай каталога, главное со стулом» + «кигуруми жмёт, оно на три
-    # размера меньше». Поза — сползла по сиденью, колени вверх и врозь, обе подошвы на переднем краю
-    # подушки, таз низко: самый узнаваемый кадр каталога. Джерси при этом сидит свободно, а не в обтяжку.
-    "s0": ("POSE: she has slid down the seat with both knees drawn up and open wide, both bare soles planted "
-           "on the front edge of the cushion, her hips low and forward so the seat of her body spreads under "
-           "her and the inside of both thighs faces the lens, one arm hooked over the backrest, the other "
-           "along her shin; her head fallen back with her chin up and her eyes down into "
-           "the lens, her tongue at her teeth."),
+    # s21z32: колени к груди прочитались как «сидит обнявшись». Каталожная поза, которая читается и как
+    # горячая, и как открытая: таз на переднем краю сиденья, корпус отведён назад на обе руки, колени вверх
+    # и врозь, подошвы на подушке, грудь подана вперёд. Кадр сдвинут так, чтобы ничего не касалось кромки.
+    "s0": ("POSE: she sits on the front edge of the seat braced back on both hands, both knees up and apart, "
+           "both bare soles flat on the cushion, her chest pushed forward and her shoulders carried back so "
+           "the zip pulls across her ribs; her head tipped back, her chin up and her eyes down into the lens, "
+           "her tongue at her teeth."),
     "s1": ("POSE: she sits back on the cushion with her knees wide apart and both bare soles turned to the "
            "lens, the near sole the closest thing in the picture, the lace top riding up off the undersides "
            "of her breasts; her shoulders rolled back and her spine in a deep arch, one hand on her own inner "
@@ -101,7 +100,7 @@ POSE = {
 }
 
 HERO = {
-    "s0": "adult woman, 27, slid down the office chair with both knees up and open, both bare soles on the front edge of the cushion, hips low, one arm over the backrest, kigurumi zipped to the throat, one edge of white lace at her neck.",
+    "s0": "adult woman, 27, on the front edge of the office chair, braced back on both hands, knees up and apart with both bare soles on the cushion, chest forward, kigurumi zipped to the throat, one edge of white lace at her neck.",
     "s1": "adult woman, 27, sitting back on the office chair with knees wide, both bare soles to the lens, kigurumi off both shoulders and open to the navel, white lace across her chest.",
     "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
     "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
@@ -153,6 +152,14 @@ BODY8 = brief.BODY.replace(
     "the thighs widest under the pelvis;",
     "the thighs widest under the pelvis, her chest full and heavy on her ribs with deep shadow under it;")
 
+# s21z32: два кадра подряд резались кромкой — генератор ставит фигуру «в кадр» и упирает локти и базу в
+# край. Для s0 камера отодвинута сильнее и зелень просится со всех четырёх сторон, а не только снизу.
+LAYOUT_S0 = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
+             "green under the base and green on all four sides of her, no second chair in the frame; she fills "
+             "three quarters of the height, elbows, both feet and the castors drawn in full with green "
+             "around them.")
+
+
 def build(stage: str) -> str:
     if stage not in STAGES:
         raise SystemExit(f"unknown stage {stage}; choose from {', '.join(STAGES)}")
@@ -162,7 +169,7 @@ def build(stage: str) -> str:
         BODY8,                      # the toushin block, unchanged: this is the fix for «она мелкая»
         POSE[stage],
         "OUTFIT: " + KIGURUMI + "; " + LINGERIE + "; " + STATE[stage],
-        brief.LAYOUT,
+        LAYOUT_S0 if stage == "s0" else brief.LAYOUT,
         SKIN,
         ECCHI8,
         DETAIL,
