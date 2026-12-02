@@ -36,7 +36,8 @@ STAGES = ("s0", "s1", "s2", "s3", "s4", "s5")
 
 # The kigurumi itself never changes: black rift jersey, hood with two soft ears, one long zip, cut close.
 KIGURUMI = ("the black kigurumi — rift jersey with a soft nap, a hood with two fallen ears, one long zip "
-            "down the front, cut close so it follows her silhouette and rides on the hips")
+            "down the front, cut wide with room in the sleeve and the thigh, hanging off her rather than "
+            "pulling tight")
 
 # Frozen underneath — s21z29: «бельё ажурное, не сатин». Кружево и есть тот материал, который показывает
 # тело сам по себе: дырка в узоре читается как кожа, поэтому кадр не зависит от того, намокло ли бельё.
@@ -67,10 +68,14 @@ STATE = {
 # s21z29: «хентай позы, канон, канон тела». Кадр дня 9 держится на трёх вещах: таз — высшая масса,
 # подошва — ближняя, спина в глубокой дуге. Здесь то же, но каждая ступень идёт дальше предыдущей.
 POSE = {
-    "s0": ("POSE: she stands with one bare foot up on the seat and her weight on the other, its arch taut and "
-           "its heel lifted, the hip cocked hard so the two masses read apart and the near one is closer to "
-           "the lens, one hand at the zip pull and the other hanging loose; her chin down and her eyes up "
-           "into the lens, her tongue at her teeth."),
+    # s21z31: «поза более фан-сервисная, из хентай каталога, главное со стулом» + «кигуруми жмёт, оно на три
+    # размера меньше». Поза — сползла по сиденью, колени вверх и врозь, обе подошвы на переднем краю
+    # подушки, таз низко: самый узнаваемый кадр каталога. Джерси при этом сидит свободно, а не в обтяжку.
+    "s0": ("POSE: she has slid down the seat with both knees drawn up and open wide, both bare soles planted "
+           "on the front edge of the cushion, her hips low and forward so the seat of her body spreads under "
+           "her and the inside of both thighs faces the lens, one arm hooked over the backrest, the other "
+           "along her shin; her head fallen back with her chin up and her eyes down into "
+           "the lens, her tongue at her teeth."),
     "s1": ("POSE: she sits back on the cushion with her knees wide apart and both bare soles turned to the "
            "lens, the near sole the closest thing in the picture, the lace top riding up off the undersides "
            "of her breasts; her shoulders rolled back and her spine in a deep arch, one hand on her own inner "
@@ -82,8 +87,8 @@ POSE = {
     "s3": ("POSE: she sits sideways on the cushion with both knees drawn to one side and her bare feet one "
            "over the other, then turns her torso square to the lens so her chest, her waist and the ring of "
            "jersey at her hips are all in the key; the lace pulled aside at one hip, one hand flat under her "
-           "ribs and the other on the seat behind her, her chin on her shoulder and her eyes up into the "
-           "lens."),
+           "ribs and the other on the seat behind her, her thighs pressed together and slick, her chin on her "
+           "shoulder and her eyes up into the lens."),
     "s4": ("POSE: she kneels on the cushion with her knees wide and her hips pushed back and up so the seat of "
            "her body is the highest and nearest mass, the lace briefs drawn into the crease of each buttock, "
            "her lower back arched deep and her chest dropped to the cushion; both bare soles up behind her, "
@@ -96,7 +101,7 @@ POSE = {
 }
 
 HERO = {
-    "s0": "adult woman, 27, standing with one bare foot on the office chair seat, hip cocked, kigurumi zipped to the throat, hood and ears up, one edge of the white lace showing at her neck.",
+    "s0": "adult woman, 27, slid down the office chair with both knees up and open, both bare soles on the front edge of the cushion, hips low, one arm over the backrest, kigurumi zipped to the throat, one edge of white lace at her neck.",
     "s1": "adult woman, 27, sitting back on the office chair with knees wide, both bare soles to the lens, kigurumi off both shoulders and open to the navel, white lace across her chest.",
     "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
     "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
@@ -109,13 +114,12 @@ HERO = {
 # подвздошная кость над сатином и подошва, повёрнутая к объективу.
 # день 9 говорит про шёлк и сетку чулка; здесь ткани другие, и DETAIL обязан смениться вместе с ними,
 # иначе генератор дорисовывает шёлк и чулок, которых в кадре быть не должно.
-DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading "
-          "through it, the folded hood and the open zip drawn edge by edge, single hairs catching the rim, "
-          "hard speculars, a crisp focal edge.")
+DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading through it, "
+          "the folded hood and the zip drawn edge by edge, single hairs catching the rim, hard speculars, "
+          "crisp focus.")
 
-SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, the tops of her thighs; the lace "
-        "clinging and see-through where wet, the hip bone bare above it; the jersey dark where "
-        "wet has taken it.")
+SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, her thighs; the lace see-through where "
+        "wet, the hip bone bare above it; the jersey dark where wet has taken it.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
@@ -128,8 +132,8 @@ COUNT = ("COUNT: one head, two arms, two legs, two feet of five toes, one chair,
 # что резало s4_r24 в §80). Стоячей ступне нужна зелень под ней, и об этом надо сказать в LAYOUT.
 # Для сидячих поз это лишнее — там ступни и так на сиденье или в воздухе.
 LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame, a hand's width "
-                "of green under the base, no second chair in the frame; she stands beside it at two thirds "
-                "of the height, whole standing leg, ankle and five toes in frame; nothing touches an edge.")
+                "of green under the base, no second chair in the frame; she fills three quarters of the "
+                "height above the backrest, both feet and castors in frame; nothing touches an edge.")
 
 
 # s21z27: «фан сервис на максимум, от канона не уходи». Канон даёт блёклый румянец через нос и уши,
@@ -137,10 +141,10 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "so the undersides of her breasts and the fold of her seat are lit and both shapes read through the "
-          "lace, the shape of them drawn against the cloth; a thread of sweat from her throat down between "
-          "them into her navel; lips glossy and parted, eyes into the lens through her lashes; the lace "
-          "wet and see-through, a damp patch darkening the cushion under her hips.")
+          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace, "
+          "the shape of them against the cloth; a thread of sweat from her throat down between them into her "
+          "navel; lips glossy and parted, eyes into the lens through her lashes; the lace wet and "
+          "see-through, a damp patch darkening the cushion under her hips.")
 
 
 # s21z27: в первом кадре грудь вышла мельче канона, хотя канон — это тяжёлая, осевшая на рёбра грудь.
@@ -158,7 +162,7 @@ def build(stage: str) -> str:
         BODY8,                      # the toushin block, unchanged: this is the fix for «она мелкая»
         POSE[stage],
         "OUTFIT: " + KIGURUMI + "; " + LINGERIE + "; " + STATE[stage],
-        LAYOUT_STAND if stage == "s0" else brief.LAYOUT,
+        brief.LAYOUT,
         SKIN,
         ECCHI8,
         DETAIL,
