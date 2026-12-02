@@ -430,5 +430,50 @@
     "result": "ok",
     "artifact": "none",
     "note": "keep-the-drawing edit still re-rendered glossy: ref weight loses to the subject clause"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_norm1",
+    "prompt": "t8r_s4_norm1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "style-normalization pass: rerendered glossy from the source frame; one foot left the frame (detail 17.31)"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v5a",
+    "prompt": "t8r_s4_v5a.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "metonymic transparency with no sheer word: still glossy -> gloss comes from the reference set, not the wording (detail 16.98)"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v5b",
+    "prompt": "t8r_s4_v5b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "explicit short sheer + matte emphasis: declined first roll"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6",
+    "prompt": "t8r_s4_v6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knee-up framing: declined twice, open-leg pose is wall class"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6b",
+    "prompt": "t8r_s4_v6b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same pose as v5a, camera pulled back: both feet in frame, hood up, sheer dotted; kigurumi reads as a wrap, not a ring at the hips (detail 14.68)"
   }
 ]
