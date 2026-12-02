@@ -28,6 +28,10 @@ Rules, all empirical from our own run history:
       refused more often than not. Use the accepted frame, do not re-roll it.
   R4  Anatomy artifacts do not come from the filter. They come from an unexplained limb. Fix them with
       the ledger (poselib.COUNT), not by re-rolling.
+  R5  The wall closes per *intensity class*, not per text. Two prompts one clause apart behave
+      differently because one of them shows more body. The way back is a ladder that starts from a
+      frame that just passed and changes exactly one variable per rung — how much is open — never the
+      wording (s21z50: 8 refusals at the waist class, 4 clean frames up to the chest class).
 """
 
 from __future__ import annotations
