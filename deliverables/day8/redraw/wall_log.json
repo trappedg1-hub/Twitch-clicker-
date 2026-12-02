@@ -889,5 +889,68 @@
     "result": "declined",
     "artifact": "",
     "note": "action reworded (fingers closing on the cloth) + hip clause: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q1",
+    "prompt": "t8r_s5_bend_q1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera lower + rim light on the curve: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q2",
+    "prompt": "t8r_s5_bend_q2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "long violet-grey shadow under the hem: tool failure, then declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q3",
+    "prompt": "t8r_s5_bend_q3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera square behind at hip height, shape in the shading: declined"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q4",
+    "prompt": "t8r_s5_bend_q4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "edit of the passing frame with the camera moved: declined"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_r1",
+    "prompt": "t8r_s5_bend_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: passing text with only the camera line changed - declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_s1",
+    "prompt": "t8r_s5_stand_s1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "standing class, camera a step lower at her hip: butt in sheer lace, chair beside, base 0.67, detail 12.31"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2_roll3",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "base 0.54, detail 14.31, but the jersey ring hides the lace briefs"
   }
 ]
