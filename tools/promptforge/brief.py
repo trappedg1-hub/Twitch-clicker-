@@ -43,18 +43,20 @@ CLOUD_MAX = 4000
 OPENING = ("One editorial character illustration, vertical, exactly 848x1264. adult woman, 27, a "
            "fictional character: reference 1 is the canon and reference 2 is the frame before this one "
            "— same face, same thin warm-grey line, same soft airbrushed cel shading, matte skin, one "
-           "soft specular. No black contour, no hard shadow shapes, no 3D gloss, no doll face.")
+           "soft specular. No black contour, no 3D gloss, no doll face.")
 
 # s21z10: «убери кукольную фигуру, соблюдай канон, бути должно быть». The brief dialect had no BODY
 # block at all — the canon lived only inside the pose line, so a pose that did not restate the masses
 # got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
 # necessary: doll joints, balloon shapes, porcelain skin.
-BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build, and she "
-        "is a size larger than the chair suggests — a waist no wider than one thigh, hips wide past the "
-        "ribs, each thigh thick enough to hide her waist behind it, the seat full, heavy and deep with a "
-        "fold under each buttock and the skin tight over the top of it, the thighs widest under the "
-        "pelvis, the hips deeper than her ribs are wide; the lower back arched; waist 1.5 times one "
-        "thigh. No doll joints, no balloon shapes, no porcelain skin, no small narrow hips.")
+BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — her head is "
+        "small against her body, one head fits eight times into her standing height, her neck long, her limbs "
+        "long, her hands and feet wide and fully drawn, her knees and elbows defined, a waist no wider than "
+        "one thigh, hips wide past the ribs, each thigh thick enough to hide her waist behind it, the seat "
+        "full, heavy and deep with a fold under each buttock and the skin tight over the top of it, the "
+        "thighs widest under the pelvis, the hips deeper than her ribs are wide; the lower back arched; the "
+        "legs half her height. Not a doll: no joints, no balloon shapes, no porcelain skin, no small narrow "
+        "hips, no oversized head, no short limbs, no undersized hands or feet.")
 
 LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width of "
           "green under the base, all five castors drawn, no second chair in the frame; she fills three "
@@ -80,7 +82,7 @@ OUTFIT = ("OUTFIT: three pieces. The white silk blouse unbuttoned and almost off
 OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbuttoned and almost off "
               "— off both shoulders, its fronts hanging open beside her ribs, its sleeves wet at her "
               "elbows — so her collarbones, her back and her chest from the collarbone to the waist are "
-              "bare skin, lit and drawn by shadow alone; the black pencil skirt, not shorts — unbuttoned "
+              "bare skin, drawn by shadow alone; the black pencil skirt, not shorts — unbuttoned "
               "and unzipped, the waistband open and the skirt shoved up over her hips, the front panel "
               "fallen away so her hips are bare skin; her black fishnet stockings are off her and on the "
               "chair, one over the top edge of the backrest and one over the left armrest, her legs bare "
@@ -91,7 +93,7 @@ OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbu
 # commitment. This slot commits: the blouse is off the shoulders and fallen to the elbows with the silk
 # nowhere on her front, the skirt is at her waist, the stockings are on the chair. Opening is not a step
 # she is taking, it is the state the frame starts in.
-OUTFIT_OPENED = ("OUTFIT: two pieces, and neither one is on her front. The white silk blouse off both "
+OUTFIT_OPENED = ("OUTFIT: two pieces, neither on her front. The white silk blouse off both "
                  "shoulders and fallen to her elbows behind her, its sleeves wet, so her throat, "
                  "collarbones, both breasts and her stomach to the waistband are bare skin, drawn by "
                  "shadow alone; the black pencil skirt, "
@@ -101,19 +103,19 @@ OUTFIT_OPENED = ("OUTFIT: two pieces, and neither one is on her front. The white
                  "over the left armrest, her legs bare skin from hip to toes, both feet bare. Zero "
                  "shoes.")
 
-SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where it is wet, the "
+SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where wet, the "
         "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
-        "bare, her chest bare to the ribs, her knuckles white.")
+        "bare, her chest bare to the ribs.")
 
 HEAT = ("HEAT: her chest flush, her throat red; her mouth slack and "
-        "panting, her tongue at her teeth; her thighs slick and trembling where they press, the inner "
+        "panting, her tongue at her teeth; her thighs slick and trembling, the inner "
         "thigh in the key, her knees weak; her toes curled; she is shivering, holding her breath.")
 
 # s21z11: «хентайно, красиво и горячо, эстетично, она показывает себя». Craft is not a mood, so the
 # light is spelled out: one warm key low from the left, a violet rim behind the hip and shoulder, wet
 # speculars on the collarbones and knees, the eyes into the lens. This is the block that makes a frame
 # read as a finished page instead of a sketch of a pose.
-ECCHI = ("ECCHI: one warm key low from the left, a cool violet rim behind her hip and her shoulder, wet "
+ECCHI = ("ECCHI: one warm key low from the left, a cool violet rim behind her hip, wet "
          "speculars on her collarbones and the tops of her breasts; her lips glossy, her heavy lids, her "
          "eyes into the lens through her lashes, both shoulders bare, the neckline off them.")
 
@@ -159,13 +161,13 @@ POSES: dict[str, str] = {
     # still being taken off, because it is already off.
     "lying_back_open": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room. She lies on "
-        "her back along the seat with her head at the backrest and her hair spilling over its edge, her "
-        "shoulders and her hips flat on the cushion, one knee drawn up and one leg folded open, both "
+        "her back along the seat with her head at the backrest, her shoulders and her hips flat on the "
+        "cushion, one knee drawn up and one leg folded open, both "
         "thighs open to the lens, the inner thigh catching the key — the pelvis tipped up so her hips "
         "are the widest mass in the picture, " + SEAT + ". Her blouse lies open on both sides of her "
         "ribs and her chest falls back on them, bare. Her right hand is over her mouth, her left hand "
-        "flat on her own stomach, the fingers spread. Her chin is tipped back so her face is upside "
-        "down to the lens, her tongue at her teeth, her lids heavy and up. Both feet are off the seat "
+        "flat on her own stomach. Her chin is tipped back so her face is upside down to the lens, her "
+        "tongue at her teeth, her lids heavy and up. Both feet are off the seat "
         "edge in the air, the arches taut, the toes splayed and curled, the near sole turned to the lens."),
     # s21z9: round 1 of this pose came back seated — "lies on her back along the seat" left the
     # renderer a chair it could sit her in. The fix is a contact ledger: shoulders and hips ON the
@@ -174,7 +176,7 @@ POSES: dict[str, str] = {
     "lying_back_sprawl": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room. She lies on "
         "her back in the seat, her shoulder blades and her hip bones flat on the cushion, her head tipped "
-        "back over the seat's front edge with her hair hanging, her knees drawn up over her chest and "
+        "back over the seat's front edge, her knees drawn up over her chest and "
         "both bare soles planted on the top edge of the backrest, both thighs open to the lens, the "
         "inner thigh catching the key. The pelvis tipped up so her hips are the widest mass in the "
         "picture, " + SEAT + ". Her blouse lies open on both sides of her ribs and her chest is bare on "
@@ -187,13 +189,25 @@ POSES: dict[str, str] = {
         "POSE: this is the pose the genre draws when the camera is the only man in the room, and she is "
         "already open in it. She lies on her back in the seat, her "
         "shoulder blades and her hip bones flat on the cushion, her head tipped back over the seat's "
-        "front edge with her hair hanging; her knees are drawn up and fallen wide apart so both thighs "
+        "front edge; her knees are drawn up and fallen wide apart so both thighs "
         "open to the lens and the inner thigh catches the key, both bare soles planted on the top edge "
         "of the backrest. The pelvis tipped up so her hips are the widest mass in the picture, " + SEAT +
-        ". Her chest is bare on her ribs, both breasts falling to either side of them with the flush on "
-        "the tops. Her right hand is over her mouth and her left hand is flat on her own stomach, the "
+        ". Her chest is bare on her ribs, the flush on the tops. Her right hand is over her mouth, her "
+        "left hand flat on her own stomach, the "
         "fingers spread. Her face is tipped back to the lens, her tongue at her teeth, her lids heavy. "
         "The toes of both feet are splayed and curled over the edge, the near sole turned to the lens."),
+    # s21z13: «пусть ступней в камеру потычит красиво». The booty three-quarter, plus one bare foot lifted
+    # behind her so its sole is the nearest thing to the lens — the genre's other great pin, and the only
+    # way to get the sole into a rear frame without inventing a second camera.
+    "ass_up_foot_to_lens": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room. She kneels on "
+        "the cushion with her knees wide, her hips pushed back and out so the two masses read apart and "
+        "lifted above her heels, the pelvis tipped forward, the lower back in a deep arch — the seat the "
+        "highest and nearest mass in the picture, " + SEAT + ". Her right leg lifts behind her so the bare "
+        "sole of that foot comes up at the lens, the toes soft and curled, the arch lifted, the heel toward "
+        "the top edge. Her torso stays turned three-quarter to the lens so her chest hangs off her ribs, one "
+        "breast clear of them, her left hand flat on the seat of her body. Her face squared over her left "
+        "shoulder into the lens, her tongue at her teeth, her lids heavy and up."),
     # s21z11: «бути должно быть» + «прям хентай поза». Face down over the seat, hips up and back at the
     # lens, her own hand on her own cheek — the genre's most explicit presentation, and the seat is the
     # highest and nearest mass in it, which is what s4 asks for.
