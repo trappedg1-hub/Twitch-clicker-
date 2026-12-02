@@ -104,11 +104,14 @@ POSE = {
            "her torso square to the camera so her chest, waist and lace briefs are all in the key; one hand flat "
            "on the seat behind her hip, the other on her raised knee; her chin on her shoulder, eyes up into "
            "the lens, her tongue at her teeth."),
-    "s4": ("POSE: she kneels on the cushion with her knees wide and her hips pushed back and up so the seat of "
-           "her body is the highest and nearest mass, the lace briefs drawn into the crease of each buttock, "
-           "her lower back arched deep and her chest dropped to the cushion; both bare soles up behind her, "
-           "the arches taut and the toes curled, the inner thigh in the key; her face over her shoulder into "
-           "the lens, her mouth open."),
+    # s21z42: s4 — золото дня. Кадр, на котором день 9 держится: она встала на колени на подушке, таз
+    # отведён назад и вверх и он высшая и ближняя масса, обе босые подошвы развёрнуты к объективу, грудь
+    # опущена к сиденью, кигуруми в кольце на бёдрах, лицо через плечо в объектив.
+    "s4": ("POSE: she kneels on the cushion with her knees apart and her hips pushed back and up so the seat of "
+           "her body is the highest and nearest mass, her lower back arched deep and her chest dropped to the "
+           "cushion; both bare soles up behind her, the arches taut and the toes curled, the inside of both "
+           "thighs turned to the key; her face turned along her shoulder into the lens, her mouth open and her "
+           "tongue showing."),
     "s5": ("POSE: the scene is over and she has folded forward with her forehead on her forearm: hips pushed "
            "back and up as the widest mass, the lace briefs wet and pulled into the crease, one knee under "
            "her, the other leg stretched back with the near sole filling the low corner, the toes still "

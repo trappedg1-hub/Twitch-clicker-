@@ -47,9 +47,7 @@
       },
       "flaw": "one hand is hidden behind the open jersey — the second hand is not drawn",
       "status": "approved by the user (s21z40)"
-    }
-  },
-  "candidates": {
+    },
     "s3": {
       "file": "t8r_s3_a_848.png",
       "look": "new pose: sideways on the seat, one knee up, the other bare foot on the floor, chin on the shoulder, kigurumi fallen off both shoulders like a robe",
@@ -62,9 +60,10 @@
         "bar": "8/8"
       },
       "flaw": "the kigurumi is still on her, not draped over the chair — five attempts with it fully off were refused by the filter",
-      "status": "awaiting the user's eye"
+      "status": "approved by the user (s21z41)"
     }
   },
+  "candidates": {},
   "set": {
     "material": "white openwork lace, the same scalloped edge as the band at her throat",
     "pieces": [
