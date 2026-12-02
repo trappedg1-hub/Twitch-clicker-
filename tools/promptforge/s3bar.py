@@ -73,6 +73,21 @@ GOLD_CLAUSES = (
 # Each family gets the clauses that actually show in its own geometry; the frame rows stay identical.
 FAMILIES: dict[str, tuple] = {
     "s3": GOLD_CLAUSES,
+    # s21z8: the s4 frame lay down. The standing set asks for a rear three-quarter and a tipped pelvis,
+    # which a body flat on the seat cannot show; this family keeps every frame row and swaps those two
+    # clauses for the ones a reclining frame actually has to deliver — the seat as two masses and the
+    # thighs open to the lens.
+    "reclining": (
+        ("booty body", "the thighs widest under the pelvis"),
+        ("seat masses", "two full masses with the crease between them"),
+        ("thighs open", "both thighs open to the lens"),
+        ("camera pulled back", "the camera pulled back so the whole chair sits inside the frame"),
+        ("green under the base", "a hand's width of green under the base"),
+        ("one chair", "no second chair in the frame"),
+        ("office siren skirt", "pencil skirt, not shorts"),
+        ("doll guard", "no doll face"),
+        ("bare feet", "Zero shoes"),
+    ),
     "standing": (
         ("booty body", "the thighs widest under the pelvis"),
         ("pelvis tipped", "the pelvis tipped forward"),

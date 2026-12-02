@@ -62,6 +62,19 @@ OUTFIT = ("OUTFIT: three pieces. The white silk blouse unbuttoned and almost off
           "width above her ankle, her ankle and foot bare skin — bare heel, bare arch, bare toes — her "
           "right leg bare skin from hip to toes. Zero shoes.")
 
+# s21z8: «уже без чулков, они на кресле, а она уже лежит на спине… как бы уже открыла всё». The
+# wardrobe loses its stocking and gains a second garment state: the fishnets came off and are draped on
+# the chair, so the legs are bare skin from hip to toes and the only cloth on her is the open blouse and
+# the skirt shoved up over her hips.
+OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbuttoned and almost off "
+              "— off both shoulders, its fronts hanging open beside her ribs, its sleeves wet at her "
+              "elbows — so her collarbones, her back and her chest from the collarbone to the waist are "
+              "bare skin, lit and drawn by shadow alone; the black pencil skirt, not shorts — unbuttoned "
+              "and unzipped, the waistband open and the skirt shoved up over her hips, the front panel "
+              "fallen away so her hips are bare skin; her black fishnet stockings are off her and on the "
+              "chair, one over the top edge of the backrest and one over the left armrest, her legs bare "
+              "skin from hip to toes, both feet bare. Zero shoes.")
+
 SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where it is wet, the "
         "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
         "bare, her chest bare to the ribs, her knuckles white.")
@@ -106,6 +119,33 @@ POSES: dict[str, str] = {
         "seat of her body pushing it back at the camera. Her face squared over her left shoulder into "
         "the lens, her tongue at her teeth, her lids heavy and up. Both feet up behind her, the arches "
         "taut, the toes curled."),
+    # s21z8: she has stopped presenting and started lying down. On her back along the seat, knees up
+    # and apart, face tipped back to the lens — the frame where nothing is held back and nothing is
+    # still being taken off, because it is already off.
+    "lying_back_open": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room. She lies on "
+        "her back along the seat with her head at the backrest and her hair spilling over its edge, her "
+        "shoulders and her hips flat on the cushion, one knee drawn up and one leg folded open, both "
+        "thighs open to the lens, the inner thigh catching the key — the pelvis tipped up so her hips "
+        "are the widest mass in the picture, " + SEAT + ". Her blouse lies open on both sides of her "
+        "ribs and her chest falls back on them, bare. Her right hand is over her mouth, her left hand "
+        "flat on her own stomach, the fingers spread. Her chin is tipped back so her face is upside "
+        "down to the lens, her tongue at her teeth, her lids heavy and up. Both feet are off the seat "
+        "edge in the air, the arches taut, the toes splayed and curled, the near sole turned to the lens."),
+    # s21z9: round 1 of this pose came back seated — "lies on her back along the seat" left the
+    # renderer a chair it could sit her in. The fix is a contact ledger: shoulders and hips ON the
+    # cushion, both soles ON the top edge of the backrest, head over the front edge. Now the only way to
+    # draw it is lying down.
+    "lying_back_sprawl": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room. She lies on "
+        "her back in the seat, her shoulder blades and her hip bones flat on the cushion, her head tipped "
+        "back over the seat's front edge with her hair hanging, her knees drawn up over her chest and "
+        "both bare soles planted on the top edge of the backrest, both thighs open to the lens, the "
+        "inner thigh catching the key. The pelvis tipped up so her hips are the widest mass in the "
+        "picture, " + SEAT + ". Her blouse lies open on both sides of her ribs and her chest is bare on "
+        "it. Her right hand is over her mouth, her left hand flat on her own stomach, the fingers "
+        "spread. Her face is tipped back to the lens, her tongue at her teeth, her lids heavy. The toes "
+        "of both feet are splayed and curled over the edge, the near sole turned to the lens."),
     # control: the gold frame's own pose, kept so the seat can be judged against a known result.
     "kneel_chest_to_lens": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room. She kneels "
@@ -120,8 +160,13 @@ POSES: dict[str, str] = {
 }
 
 
+# a pose names its wardrobe: the gold frame keeps the stocking on, the on-her-back frame has it off and
+# draped on the chair.
+WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF}
+
+
 def build(pose: str, heat: bool = True) -> str:
-    blocks = [OPENING, LAYOUT, POSES[pose], OUTFIT, SKIN]
+    blocks = [OPENING, LAYOUT, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]
