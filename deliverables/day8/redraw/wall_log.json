@@ -1573,5 +1573,50 @@
     "result": "ok",
     "artifact": "",
     "note": "fresh generation, camera low and close under the cushion: 16.14, base 0.81 - highest detail of the whole redraw"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1b_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1c_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1d_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1f_edit",
+    "prompt": "-",
+    "result": "failed",
+    "artifact": "",
+    "note": "remaster of p1a from its own image: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1g_edit",
+    "prompt": "-",
+    "result": "declined",
+    "artifact": "",
+    "note": "remaster of p1a, short prompt: declined"
   }
 ]
