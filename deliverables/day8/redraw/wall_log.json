@@ -520,5 +520,59 @@
     "result": "ok",
     "artifact": "",
     "note": "same class as gold1, camera one step closer: detail 15.56, hottest passing frame so far, one foot leaves the frame"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6",
+    "prompt": "t8r_s4_v6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hood down variant of gold2: declined"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v7",
+    "prompt": "t8r_s4_v7.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "camera one step closer; detail 15.89 (best detail), but the far foot leaves the frame"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v8",
+    "prompt": "t8r_s4_v8.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "tool-level failure on the first roll (no image), then declined"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v9",
+    "prompt": "t8r_s4_v9.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "both feet named at the same near corner: both feet + both garters in frame, hood with ears, detail 15.18"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v10",
+    "prompt": "t8r_s4_v10.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "hood down variant of v9: both feet in frame, no ears, detail 15.33"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v11",
+    "prompt": "t8r_s4_v11.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standard camera variant of v9: declined"
   }
 ]
