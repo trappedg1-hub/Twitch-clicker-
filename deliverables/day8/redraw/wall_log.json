@@ -1618,5 +1618,41 @@
     "result": "declined",
     "artifact": "",
     "note": "remaster of p1a, short prompt: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1f",
+    "prompt": "t8r_s5_lie_r1f.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "camera just under the cushion edge: 15.57, base 0.81 - cat ears, one hand, p1a legs"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1g",
+    "prompt": "t8r_s5_lie_r1g.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera at the cushion height: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1h",
+    "prompt": "t8r_s5_lie_r1h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera to her far side: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1i",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "tilted up under the cushion, diagonal legs: 15.58, base 0.88 - two hands, off-canon"
   }
 ]
