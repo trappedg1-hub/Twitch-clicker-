@@ -63,7 +63,22 @@
       "status": "approved by the user (s21z41)"
     }
   },
-  "candidates": {},
+  "candidates": {
+    "s4": {
+      "gold": "t8r_s4_848.png",
+      "look": "side-saddle, both legs folded left, near sole up on the cushion, hood up with both ears, jersey off both shoulders, lace halter fully drawn",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.969,
+        "base": 0.91,
+        "detail": 16.15,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "alternate": "t8r_s4_c1_848.png (detail 15.74, knees up and open — the s0/s1 pose, kept as a spare)",
+      "status": "awaiting the user's eye"
+    }
+  },
   "set": {
     "material": "white openwork lace, the same scalloped edge as the band at her throat",
     "pieces": [

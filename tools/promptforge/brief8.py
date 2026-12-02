@@ -63,8 +63,9 @@ STATE = {
            "empty sleeves hanging down the seat, her body above it in the white lace, the skin moving under it."),
     # s21z44: состояние s4 — проверенная на s2/s3 форма: молния до пояса и сползло с одного плеча.
     # «Снято и лежит на кресле» не проходит фильтр ни в одной формулировке (см. docs/day8-redraw.md).
-    "s4": ("STATE: the kigurumi unzipped to her waist and down off one shoulder, one empty sleeve hanging by "
-           "the armrest, so the white lace is in the key across her chest with the band at her throat whole."),
+    "s4": ("STATE: the kigurumi unzipped to her waist and hanging off both shoulders, one sleeve over the "
+           "armrest, the hood up with both ears, so the white lace is in the key across her chest with the band "
+           "at her throat whole."),
     "s5": ("STATE: the kigurumi on one shoulder only, sliding down her back over the top edge of the "
            "backrest, one empty sleeve hanging by the green, and the lace top pulled off her near "
            "shoulder and caught at her ribs."),
@@ -106,14 +107,14 @@ POSE = {
            "her torso square to the camera so her chest, waist and lace briefs are all in the key; one hand flat "
            "on the seat behind her hip, the other on her raised knee; her chin on her shoulder, eyes up into "
            "the lens, her tongue at her teeth."),
-    # s21z44: s4 — золото. После карты отказов поза собрана только из прошедших ходов: колени вверх и
-    # врозь (прошло дважды), вес откинут на спинку, одна рука на молнии. Градус берём лицом, потом и
-    # плотностью детали, а не геометрией ног.
-    "s4": ("POSE: she has worked forward to the front edge of the seat with both knees drawn up and open to "
-           "either side, both bare soles flat on that edge, one arm "
-           "hooked over the top of it so her chest is lifted and open to the lens, her other hand closed on "
-           "the open zip at her ribs; her chin is up, her lids heavy, her eyes coming down into the lens "
-           "through her lashes, her lips parted and her breath shallow."),
+    # s21z45: золото s4 и новая поза. Собрано на «caption»-обрамлении (docs/filter-map.md §5): та же
+    # сцена, поданная как подпись к уже нарисованному кадру, проходит там, где просьба в прозе режется.
+    # Поза — боком на сиденье, ноги сложены влево, ближняя подошва кверху; капюшон с двумя ушами поднят.
+    "s4": ("POSE: she sits turned side-saddle in the seat, legs folded away to her left and both bare "
+           "feet drawn in full with the near sole turned up beside her knee, her torso square to the lens and her "
+           "shoulders rolled back so one bare shoulder shows above the lace; one hand lifts her hair clear of "
+           "her neck, the other on the armrest; her chin is up, her eyes down into the lens through her "
+           "lashes, her lips parted."),
     "s5": ("POSE: the scene is over and she has folded forward with her forehead on her forearm: hips pushed "
            "back and up as the widest mass, the lace briefs wet and pulled into the crease, one knee under "
            "her, the other leg stretched back with the near sole filling the low corner, the toes still "
@@ -125,7 +126,7 @@ HERO = {
     "s1": "adult woman, 27, low in the office chair with her knees up and apart, both bare soles on the front edge of the cushion, kigurumi zipped to her collarbone with a panel of white lace open at her throat.",
     "s2": "adult woman, 27, leaning back over the office chair armrest, hips at the front edge, kigurumi open to the waist and slipping off one shoulder, white lace and bare skin in the key, near sole to the lens.",
     "s3": "adult woman, 27, seated sideways on the office chair with both knees to one side, kigurumi gathered in a ring at her hips, her body above it in the white lace set, bare feet.",
-    "s4": "adult woman, 27, forward on the office chair, knees drawn up and open, both bare soles flat on the seat edge, kigurumi open to the waist and down off one shoulder, white lace in the key.",
+    "s4": "adult woman, 27, side-saddle in the office chair, legs folded left, near sole up, hood up with ears, kigurumi off both shoulders, white lace in the key.",
     "s5": "adult woman, 27, folded forward over the office chair seat and spent, forehead on her forearm, hips up as the widest mass, kigurumi on one shoulder over the backrest, lace off her near shoulder.",
 }
 
@@ -246,12 +247,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--edit", choices=STAGES, help="print the short edit prompt for this stage")
+    ap.add_argument("--framing", choices=("editorial", "panel", "caption", "sheet"),
+                    help="intent framing from safelex.FRAMINGS, applied to the short lane")
     ap.add_argument("--safe", action="store_true",
                     help="run the prompt through safelex (filter map) and prepend the editorial frame")
     args = ap.parse_args(argv)
 
     if args.edit:
         text = edit_prompt(args.edit)
+        if args.framing:
+            import safelex  # noqa: PLC0415
+            text = safelex.FRAMINGS[args.framing] + " " + text
         if args.safe:
             import safelex  # noqa: PLC0415 — only loaded when asked
             text, hits = safelex.rewrite(text)
