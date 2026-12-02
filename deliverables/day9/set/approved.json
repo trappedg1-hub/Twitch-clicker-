@@ -25,13 +25,14 @@
     },
     "s2": {
       "webp": "public/day9/s2.webp",
-      "source": "deliverables/day9/preview/s2_hips_off_edge.png",
-      "prompt": "os4_a",
+      "source": "deliverables/day9/lab/os5_a_hips_off_edge.png",
+      "prompt": "os5_a",
       "pose": "chair_hips_off_edge",
       "wardrobe": "office_siren_off2",
       "heat": 57,
       "plate": "public/art/heroine_t9_s2.webp",
-      "note": "s2: таз за краем сиденья, юбка спущена"
+      "note": "s2: таз за краем сиденья — она выгнулась с края подушки, лопатки на сиденье, оба колена в воздухе, обе подошвы в объектив, блузка открыта, юбка расстёгнута и сползает, сетка на одной ноге",
+      "source_note": "заменён по указанию пользователя (s21z25): ранее стоял os4_a"
     },
     "s3": {
       "webp": "public/day9/s3.webp",

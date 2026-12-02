@@ -55,6 +55,14 @@ test('the registry and the approved record agree on all six frames', () => {
   assert.equal(Object.keys(APPROVED.stages).length, 6);
 });
 
+test('s2 is the frame the user corrected it to', () => {
+  // os4_a and os5_a are the same pose drawn twice; the user picked os5_a (s21z25). The register must not
+  // drift back to the weaker take, and the source must be the bigger master, not the 848 render.
+  const s2 = APPROVED.stages.s2!;
+  assert.equal(s2.source, 'deliverables/day9/lab/os5_a_hips_off_edge.png');
+  assert.equal(getDay9PlateById('s2')?.pose, 'chair_hips_off_edge');
+});
+
 test('s3 stays the gold reference and s5 is the approved finale', () => {
   const gold = DAY9_PLATES.filter(p => p.gold);
   assert.deepEqual(gold.map(p => p.id), ['s3'], 'exactly one gold frame: s3');

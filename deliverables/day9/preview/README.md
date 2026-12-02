@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | `s0_bare_toes_on_seat.png` | база: босая ступня на сиденье | `n3` | `office_siren_barefoot` / `stand_bare_toes_on_seat` | 63 | `lab/n3_bare_toes_on_seat.png`, выбран из 2 |
 | `s1_legs_over_armrest.png` | s1: ноги через подлокотник | `os2_a` | `office_siren_off` / `chair_legs_over_armrest` | 55 | `lab/os2_a_legs_over_armrest.png` |
-| `s2_hips_off_edge.png` | s2: таз за краем сиденья, юбка спущена | `os4_a` | `office_siren_off2` / `chair_hips_off_edge` | 57 | `lab/os4_a_hips_off_edge.png`, ideogram-4.5, выбран из 2 |
+| `s2_hips_off_edge.png` | s2: таз за краем сиденья, обе подошвы в объектив | `os5_a` | `office_siren_off2` / `chair_hips_off_edge` | 57 | `lab/os5_a_hips_off_edge.png` — **верный s2** (указание пользователя, s21z25); ранее здесь стоял `os4_a` с той же позой, но слабее |
 
 `s0_s1_s2_sheet.png` — все три в одном листе для быстрого сравнения линии.
 

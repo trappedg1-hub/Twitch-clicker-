@@ -61,7 +61,7 @@ export const DAY9_PLATES: readonly Day9Plate[] = [
     plateUrl: "/art/heroine_t9_s2.webp",
     pose: "chair_hips_off_edge",
     wardrobe: "office_siren_off2",
-    note: "s2: таз за краем сиденья, юбка спущена, полотнище падает между бёдрами",
+    note: "s2: таз за краем сиденья — она выгнулась с края подушки, оба колена в воздухе, обе подошвы в объектив, блузка открыта, юбка расстёгнута",
     gold: false,
   },
   {

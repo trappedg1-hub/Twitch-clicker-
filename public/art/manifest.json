@@ -1287,11 +1287,11 @@
   ]
  },
  "heroine_t9_s2.webp": {
-  "alpha": 0.3596,
-  "bytes": 153636,
-  "detail": 0.259,
+  "alpha": 0.2594,
+  "bytes": 105834,
+  "detail": 0.23,
   "plate": true,
-  "sha256": "29a88a57f049dccfca885be2dab45b9d28e04979f927892a9134343ed0f04428",
+  "sha256": "a60a97579fa2c750ce150886ab27916a17bd7f7486fa3fe3b3400bc7163fbc18",
   "size": [
    1024,
    1526
