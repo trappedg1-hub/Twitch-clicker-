@@ -564,9 +564,12 @@ const TEMPLATE = `
       <div class="admin-sec">
         <div class="admin-label">День</div>
         <div class="admin-row">
-          ${Array.from({ length: ADMIN_MAX_DAY }, (_, i) =>
-            `<button class="admin-btn" type="button" data-day="${i + 1}">${i + 1}</button>`,
-          ).join('')}
+          ${/* 1..6 then 8, 9: Day 7 is a canon sheet for the art, not a stream, and a button for it would
+                jump into a ladder that does not exist. */ ''}
+          ${[1, 2, 3, 4, 5, 6, 8, 9]
+            .filter((day) => day <= ADMIN_MAX_DAY)
+            .map((day) => `<button class="admin-btn" type="button" data-day="${day}">${day}</button>`)
+            .join('')}
         </div>
       </div>
 

@@ -6,6 +6,8 @@ import {
   DAY4_FAREWELL_LINES,
   DAY5_FAREWELL_LINES,
   DAY6_FAREWELL_LINES,
+  DAY8_FAREWELL_LINES,
+  DAY9_FAREWELL_LINES,
   getStreamTitle,
 } from '../domain/dialogue.ts';
 import { STREAM_CHALLENGES } from '../domain/progression.ts';
@@ -17,6 +19,8 @@ import {
   isDay4Unlocked,
   isDay5Unlocked,
   isDay6Unlocked,
+  isDay8Unlocked,
+  isDay9Unlocked,
   SUB_GOAL_STAGES,
   getGiftSubPackCost,
   getSubGoalStagesForDay,
@@ -144,7 +148,8 @@ export class UiController {
   // Day 1 finale farewell state machine: Miya says good-bye before Day 2 unlocks.
   private farewellPhase: 'idle' | 'playing' | 'done' = 'idle';
   /** Which day's farewell is playing (1 = Day 1 -> Day 2, 2 = Day 2 -> Day 3). */
-  private farewellDay: 1 | 2 | 3 | 4 | 5 | 6 = 1;
+  /** The day whose finale is on screen. Days 8 and 9 close the same way the first six do. */
+  private farewellDay: 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 = 1;
   private farewellTimers: number[] = [];
 
   private activeTab: BottomTabId = 'stream';
@@ -315,6 +320,8 @@ export class UiController {
 
   /** The farewell belongs to whichever day just ended. */
   private farewellLines(): readonly string[] {
+    if (this.farewellDay === 9) return DAY9_FAREWELL_LINES;
+    if (this.farewellDay === 8) return DAY8_FAREWELL_LINES;
     if (this.farewellDay === 6) return DAY6_FAREWELL_LINES;
     if (this.farewellDay === 5) return DAY5_FAREWELL_LINES;
     if (this.farewellDay === 4) return DAY4_FAREWELL_LINES;
@@ -377,7 +384,11 @@ export class UiController {
     // The button leads to the NEXT day, so it lights up on that day's art gate. Day 5 is the last day
     // built so far, so its own card has nothing to hand the player to — the copy says so instead.
     this.startDay2BtnEl.disabled =
-      this.farewellDay === 5
+      this.farewellDay === 8
+        ? !isDay9Unlocked()
+        : this.farewellDay === 6
+        ? !isDay8Unlocked()
+        : this.farewellDay === 5
         ? !isDay6Unlocked()
         : this.farewellDay === 2
         ? !isDay3Unlocked()
@@ -407,6 +418,10 @@ export class UiController {
       state.streamDay === 6
         ? 'День 6 ★ ДЕРЕВНЯ'
         : state.streamDay === 5
+        ? 'День 9 ★ ОФИС'
+        : state.streamDay === 8
+        ? 'День 8 ★ КИГУРУМИ'
+        : state.streamDay === 5
         ? 'День 5 ★ БИКИНИ'
         : state.streamDay === 4
           ? 'День 4 ★ ЙОГА'
@@ -415,8 +430,12 @@ export class UiController {
           : state.streamDay === 2
             ? 'День 2 ★'
             : 'День 1';
-    const finaleDay: 1 | 2 | 3 | 4 | 5 | 6 =
-      state.streamDay === 6
+    const finaleDay: 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 =
+      state.streamDay === 9
+        ? 9
+        : state.streamDay === 8
+        ? 8
+        : state.streamDay === 6
         ? 6
         : state.streamDay === 5
         ? 5
@@ -428,14 +447,20 @@ export class UiController {
               ? 2
               : 1;
     const finaleTarget = dayFinaleSubs(finaleDay);
-    const isFinale = state.subscribers >= finaleTarget && state.streamDay <= 6;
+    // Every day has a finale, including the two newest ones: the card, the farewell and the CTA are the
+    // same machine, and the only thing that changes is which art gate the button waits for.
+    const isFinale = state.subscribers >= finaleTarget;
     if (isFinale && this.farewellDay !== finaleDay) {
       this.farewellDay = finaleDay;
       this.farewellPhase = 'idle';
     }
     if (isFinale) {
       this.finaleKickerEl.textContent =
-        finaleDay === 6
+        finaleDay === 9
+          ? '★ ФИНАЛ ОФИСНОГО ДНЯ ★'
+          : finaleDay === 8
+          ? '★ ФИНАЛ КИГУРУМИ-ДНЯ ★'
+          : finaleDay === 6
           ? '★ ФИНАЛ ДЕРЕВЕНСКОГО ДНЯ ★'
           : finaleDay === 5
           ? '★ ФИНАЛ БИКИНИ-ДНЯ: 5 БИКИНИ СТРИМ ★'
@@ -452,6 +477,10 @@ export class UiController {
           ? `Деревенский эфир закрыт: <strong>${finaleTarget} сабов</strong>. Урожай собран, чат доволен!`
           : finaleDay === 5
           ? `Бикини-эфир закрыт: <strong>${finaleTarget} сабов</strong>, четыре кадра и ни одна деталь не сдвинулась. Мия сама выбирала ракурс — и уже думает, что вы набьёте в следующий раз.`
+          : finaleDay === 9
+          ? `Офисный эфир закрыт: <strong>${finaleTarget} сабов</strong>, пять поз и ни одной снятой вещи. Мия так и осталась в блузке, юбке и одном чулке — босиком, как пришла.`
+          : finaleDay === 8
+          ? `Кигуруми-эфир закрыт: <strong>${finaleTarget} сабов</strong>, пять кадров и одна пижама, которая за весь день так и не покинула её тело.`
           : finaleDay === 4
           ? `Йога-эфир закрыт: <strong>${finaleTarget} сабов</strong>, четыре позы и ни одна снятая вещь. Мия осталась сидеть в кресле и думает, какой формат выбрать дальше.`
           : finaleDay === 3
@@ -463,8 +492,12 @@ export class UiController {
       // promises a ladder whose plates are not in the build. Day 5 is the last day with art today, so
       // its own card has nothing to hand the player to and stays a read-only goodbye.
       this.startDay2BtnEl.textContent =
-        finaleDay === 6
-          ? 'Деревенский день закрыт'
+        finaleDay === 9
+          ? 'Офисный день закрыт — это последний эфир сезона'
+          : finaleDay === 8
+          ? (isDay9Unlocked() ? 'Начать День 9 (офисная сирена) →' : 'Арты дня 9 ещё не загружены')
+          : finaleDay === 6
+          ? (isDay8Unlocked() ? 'Начать День 8 (кигуруми) →' : 'Арты дня 8 ещё не загружены')
           : finaleDay === 5
           ? (isDay6Unlocked() ? 'Начать День 6 (деревенская девочка) →' : 'Арты дня 6 ещё не загружены')
           : finaleDay === 4
@@ -482,7 +515,11 @@ export class UiController {
                 : 'Начать День 2 →';
       this.finaleOpenBtnEl.classList.remove('hidden');
       this.finaleOpenBtnEl.textContent =
-        finaleDay === 6
+        finaleDay === 9
+          ? '★ Офисный день закрыт — открыть финал'
+          : finaleDay === 8
+          ? '★ Кигуруми-день закрыт — открыть финал'
+          : finaleDay === 6
           ? '★ Деревенский день закрыт — открыть финал'
           : finaleDay === 5
           ? '★ Бикини-день закрыт — открыть финал'
@@ -503,8 +540,12 @@ export class UiController {
       // The Day-3 button re-checks the art probe on every render, so it lights up without a reload.
       if (this.farewellPhase === 'done') {
         this.startDay2BtnEl.disabled =
-          finaleDay === 6
+          finaleDay === 9
             ? true
+            : finaleDay === 8
+            ? !isDay9Unlocked()
+            : finaleDay === 6
+            ? !isDay8Unlocked()
             : finaleDay === 5
             ? !isDay6Unlocked()
             : finaleDay === 4

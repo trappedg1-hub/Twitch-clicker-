@@ -595,6 +595,21 @@ export const AMBIENT_DAY3_BY_STAGE: Record<SubGoalStageIndex, readonly string[]>
     'она сказала «бу» в последний раз, и у меня ком в горле. спокойной ночи, призрачиха :peepoShy:',
   ],
 };
+import {
+  AMBIENT_DAY8,
+  AMBIENT_DAY8_BY_STAGE,
+  AMBIENT_DAY9,
+  AMBIENT_DAY9_BY_STAGE,
+  DONATION_TTS_LINES_DAY8,
+  DONATION_TTS_LINES_DAY9,
+  FAREWELL_CHAT_DAY8,
+  FAREWELL_CHAT_DAY9,
+  VIRAL_CLIP_TITLES_DAY8,
+  VIRAL_CLIP_TITLES_DAY9,
+  ZONE_CHAT_REACTIONS_DAY8,
+  ZONE_CHAT_REACTIONS_DAY9,
+} from './day89Chat.ts';
+
 export function createAmbientChatMessage(
   _onlineViewers: number,
   displayedStage: SubGoalStageIndex = 0,
@@ -603,7 +618,11 @@ export function createAmbientChatMessage(
 ): ChatMessage {
   const viewer = VIEWER_NICKS[seed % VIEWER_NICKS.length]!;
   const pool =
-    streamDay === 6
+    streamDay === 8
+      ? [...AMBIENT_DAY8_BY_STAGE[displayedStage], ...AMBIENT_DAY8]
+      : streamDay === 9
+      ? [...AMBIENT_DAY9_BY_STAGE[displayedStage], ...AMBIENT_DAY9]
+      : streamDay === 6
       ? [...AMBIENT_DAY6_BY_STAGE[displayedStage], ...AMBIENT_DAY6]
       : streamDay === 5
       ? [
@@ -648,6 +667,13 @@ export function createZoneBurstMessage(
   streamDay = 1,
 ): ChatMessage {
   const viewer = VIEWER_NICKS[(seed * 3 + 2) % VIEWER_NICKS.length]!;
+  if (streamDay === 8 || streamDay === 9) {
+    // Both new days escalate the POSE, not the wardrobe, so a tap reaction is a reaction to what the
+    // plate shows: the lace in the key, the bare soles, the armrest. The generic Day-1/Day-2 pools
+    // below talk about things coming off and would describe a frame neither day has.
+    const pool = (streamDay === 8 ? ZONE_CHAT_REACTIONS_DAY8 : ZONE_CHAT_REACTIONS_DAY9)[zone];
+    return { id: nextMsgId(), author: viewer.name, color: viewer.color, badge: viewer.badge, text: pool[Math.abs(seed) % pool.length]! };
+  }
   if (streamDay === 6) {
     const pool = AMBIENT_DAY6_BY_STAGE[displayedStage];
     return { id: nextMsgId(), author: viewer.name, color: viewer.color, badge: viewer.badge, text: pool[Math.abs(seed) % pool.length]! };
@@ -762,7 +788,11 @@ export function createViralClipChatMessage(
   const clipper = VIEWER_NICKS[(seed * 5 + 3) % VIEWER_NICKS.length]!;
   // The clip title is the day's poster: on the yoga day it names the pose, not a strip.
   const titles =
-    streamDay === 6
+    streamDay === 8
+      ? VIRAL_CLIP_TITLES_DAY8[zone]
+      : streamDay === 9
+      ? VIRAL_CLIP_TITLES_DAY9[zone]
+      : streamDay === 6
       ? ['Деревенский эфир: заявка чата', 'Урожай по тарифу']
       : streamDay === 5
       ? VIRAL_CLIP_TITLES_DAY5[zone]
@@ -789,7 +819,11 @@ export function createDonationChatMessage(
 ): ChatMessage {
   const viewer = VIEWER_NICKS[(seed * 5 + 1) % VIEWER_NICKS.length]!;
   const pool =
-    streamDay === 6
+    streamDay === 8
+      ? DONATION_TTS_LINES_DAY8
+      : streamDay === 9
+      ? DONATION_TTS_LINES_DAY9
+      : streamDay === 6
       ? ['Аванс за эфир отправлен, чат требует продолжения!', 'Внесите подписку в накладную, пожалуйста!']
       : streamDay === 5
       ? DONATION_TTS_LINES_DAY5
@@ -1054,7 +1088,11 @@ const FAREWELL_CHAT_DAY4: readonly {
 /** The goodbye chat follows the day that just ended - no stale "500 subs" copy on Day 3. */
 export function createFarewellChatMessage(index: number, streamDay = 1): ChatMessage {
   const pool =
-    streamDay === 6
+    streamDay === 8
+      ? FAREWELL_CHAT_DAY8
+      : streamDay === 9
+      ? FAREWELL_CHAT_DAY9
+      : streamDay === 6
       ? FAREWELL_CHAT_DAY6
       : streamDay === 5
       ? FAREWELL_CHAT_DAY5
