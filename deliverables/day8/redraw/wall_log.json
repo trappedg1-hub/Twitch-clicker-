@@ -340,5 +340,95 @@
     "result": "ok",
     "artifact": "",
     "note": "clean, hood up, elegant feet"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_a",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "ok",
+    "artifact": "extra_limb",
+    "note": "1 ref only, style drifted to glossy; near thigh merges with far leg; sheer readable"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_b",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same text as a, second roll - the wall is per-sample, not per-word"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_c",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "legs-apart phrasing did not help the wall"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_d",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knees parted short prompt also declined"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v2a",
+    "prompt": "t8r_s4_sheer_v2a.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "output-level block: prompt passed, image blocked; explicit colour of the crest"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v2b",
+    "prompt": "t8r_s4_sheer_v2b.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "2 refs (canon+render); style close to canon, sheer works, but chair base missing and feet read big"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v3",
+    "prompt": "t8r_s4_sheer_v3.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "detail 16.67 best so far; hood lost, render glossy, feet splayed"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v4",
+    "prompt": "t8r_s4_sheer_v4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v4b",
+    "prompt": "t8r_s4_sheer_v4b.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "detail 17.14, sheer fully readable, chair base ok; render still glossy - cluster contamination from see-through"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_edit1",
+    "prompt": "t8r_s4_sheer_edit1.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "keep-the-drawing edit still re-rendered glossy: ref weight loses to the subject clause"
   }
 ]
