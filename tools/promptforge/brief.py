@@ -45,6 +45,16 @@ OPENING = ("One editorial character illustration, vertical, exactly 848x1264. ad
            "— same face, same thin warm-grey line, same soft airbrushed cel shading, matte skin, one "
            "soft specular. No black contour, no hard shadow shapes, no 3D gloss, no doll face.")
 
+# s21z10: «убери кукольную фигуру, соблюдай канон, бути должно быть». The brief dialect had no BODY
+# block at all — the canon lived only inside the pose line, so a pose that did not restate the masses
+# got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
+# necessary: doll joints, balloon shapes, porcelain skin.
+BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — a waist "
+        "no wider than one thigh, hips wide past the ribs, the seat full and heavy behind her with a "
+        "fold under each buttock and the skin tight over the top of it, the thighs widest under the "
+        "pelvis; the lower back arched; waist 1.5 times one thigh. No doll joints, no balloon shapes, "
+        "no porcelain skin.")
+
 LAYOUT = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width "
           "of green under the base, green above her headphones and beside each elbow, all five castors "
           "drawn, no second chair in the frame; she fills half the picture height on a 35 mm lens at "
@@ -174,6 +184,19 @@ POSES: dict[str, str] = {
         "the tops. Her right hand is over her mouth and her left hand is flat on her own stomach, the "
         "fingers spread. Her face is tipped back to the lens, her tongue at her teeth, her lids heavy. "
         "The toes of both feet are splayed and curled over the edge, the near sole turned to the lens."),
+    # s21z11: «бути должно быть» + «прям хентай поза». Face down over the seat, hips up and back at the
+    # lens, her own hand on her own cheek — the genre's most explicit presentation, and the seat is the
+    # highest and nearest mass in it, which is what s4 asks for.
+    "ass_up_face_down": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room. She is face "
+        "down over the seat, her cheek and her chest flat on the cushion, both knees drawn up under her "
+        "on the cushion, her hips pushed back and out so the two masses read apart and pushed up at the "
+        "lens so " + SEAT + " — the seat the highest and nearest mass in the picture, the pelvis tipped "
+        "forward, her lower back in a deep arch. Her right hand reaches back and lies flat on her own "
+        "cheek and her knees are wide on the cushion so both thighs open to the lens, her left hand "
+        "gripping the edge of the seat. Her face is turned along the cushion into "
+        "the lens, her tongue at her teeth, her lids heavy. Both bare feet are up behind her, the soles "
+        "turned up, the arches taut, the toes curled."),
     # control: the gold frame's own pose, kept so the seat can be judged against a known result.
     "kneel_chest_to_lens": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room. She kneels "
@@ -191,11 +214,11 @@ POSES: dict[str, str] = {
 # a pose names its wardrobe: the gold frame keeps the stocking on, the on-her-back frame has it off and
 # draped on the chair.
 WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF,
-                "lying_back_opened": OUTFIT_OPENED}
+                "lying_back_opened": OUTFIT_OPENED, "ass_up_face_down": OUTFIT_OFF}
 
 
 def build(pose: str, heat: bool = True) -> str:
-    blocks = [OPENING, LAYOUT, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN]
+    blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]

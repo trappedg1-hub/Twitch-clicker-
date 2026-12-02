@@ -22,7 +22,9 @@ class BudgetTests(unittest.TestCase):
         for pose in brief.POSES:
             text = brief.build(pose)
             self.assertLessEqual(len(text.rstrip("\n")), brief.CLOUD_MAX, pose)
-            self.assertLessEqual(len(text), 3400, f"{pose} drifted back toward the refused length")
+            # the refused prompts were 3990-4050 characters; the brief can carry the canon BODY block and
+            # still stay well under the shape that was refused
+            self.assertLessEqual(len(text), 3800, f"{pose} drifted back toward the refused length")
 
 
 class WardrobeTests(unittest.TestCase):
