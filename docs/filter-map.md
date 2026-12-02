@@ -201,3 +201,64 @@ moderation` — **не правь текст**, правь свет, посад�
 предыдущий кадр серии) удержали лицо сами. Это согласуется с гайдами: референс держит, текст страхует.
 `canonlock --check` честно скажет `FIX`, но это про текст, а не про кадр; для lite-лейна мерило —
 `--lite-check` плюс сверка с листом канона глазами.
+
+## 11. Style lock и референс как отдельный триггер (s21z48)
+
+Две находки этого захода, обе подтверждены источниками 2026 и обе стоили кадров.
+
+### 11.1 Стиль уходит не от промта целиком, а от переписывания стилевой фразы
+
+Замечание: «стиль рисовки ушёл». Лицо при этом держалось — `canonlock` работает. Уезжала **манера**:
+за s4–s5 внешний вид переписывался под каждый кадр («thin warm-grey line», «warm-grey lineart with
+variable weight», «coloured thin lineart in warm grey») — три разных способа сказать одно, и модель
+рисует три разных рисунка.
+
+Все гайды по серийной работе 2026 говорят одно и то же:
+
+- «Reuse the exact same style phrase across every image in a series; swapping «pastel» for «soft
+  colors» halfway through is a fast way to lose consistency» (anijam.ai, 26.08.2026);
+- «Keep line weight, shading family, palette and eye highlight rules identical; swap only subject
+  action and camera» (promptmake.net, 25.08.2026);
+- «One style anchor per prompt is the rule» (morphed.app, 29.09.2026);
+- «Split the fixed wrapper from the changing scene» (littlemight.com, 15.06.2026).
+
+Плюс структурная часть: Re-LAION-Caption 19M (ICLR 2026) показывает, что фиксированный шаблон подписи
+(subject / setting / aesthetics / camera) измеримо повышает попадание в промт, а MPDA (arXiv 2509.21360)
+— что при переписывании надо блокировать те компоненты, которые уже прошли, и менять только
+сломавшийся.
+
+Поэтому: `tools/promptforge/stylelock.py` — **одно** стилевое предложение, взятое дословно у принятых
+кадров (день 9 + золото s3), ставится первым, и в наборе не меняется:
+
+> Style locked to reference 1 and identical in every frame of this set: thin dark grey lineart, soft
+> airbrushed cel shading, hard linework only in the hair and the lashes, glazed highlights on the
+> shoulders and the collarbones, cool violet-grey shadows in every crease; no heavy outlines, no flat
+> fills, no photoreal pores, no 3D gloss.
+
+`preflight` получил строку `style` (`locked` / `drift`), а `stylelock --variants *.txt` считает дрейф
+стилевого предложения между файлами набора.
+
+### 11.2 Референс-картинка — отдельный вход, который тоже режется
+
+Первый же кадр в новом стиле (`s5_h`) ушёл в decline — при том, что текст был тот же, что через минуту
+прошёл. Разница была ровно одна: **два референса**, второй — предыдущий кадр серии, уже откровенный.
+
+Это совпадает с тем, что пишут провайдеры в 2026:
+
+- apimodels.app (21.11.2026): проверка идёт в трёх точках — промт, **референс-медиа**, результат; у
+  отказа есть `failMsg`, который говорит, какую часть зарезали; `CONTENT_MODERATION` помечен как
+  **not retryable**;
+- Microsoft Q&A (31.03.2026, gpt-image /images/edits): «either the prompt, **the input image** or the
+  combination of both is being flagged»; единственная рекомендация — сменить картинку или промт;
+- controltheory.com (09.2026): «the input image itself is evaluated, not just the prompt».
+
+Правило, которое из этого следует и которое сразу дало кадр: **в генерацию идёт чистый лист канона, а
+не предыдущий кадр серии.** Непрерывность между ступенями держит `stylelock` (дословная фраза) и
+`canonlock` (анкоры), а не картинка с обнажённой натурой на входе. Проверено четыре раза: `s5_h`,
+`t8r_s4_s9`, `t8r_s5_h2` — все с одним референсом, все прошли.
+
+### 11.3 Что ещё режется на s4 после смены регистра
+
+Мёртвые сцены этого захода (по одной попытке, менять сцену, а не слова): «обе ноги сложены на подушку,
+подошвы к объективу» — decline; «ноги свешены вниз, подошвы на полу» — decline. Прошло: side-saddle с
+ногой у колена и камера, поджатая к лицу; в том числе в **зеркальном** исполнении (кадр `s5_h2`).

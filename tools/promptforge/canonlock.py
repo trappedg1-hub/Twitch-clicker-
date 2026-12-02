@@ -145,6 +145,12 @@ def check(text: str) -> dict:
     missing = [name for name, pat in KEYS.items() if not re.search(pat, text, re.IGNORECASE)]
     core_missing = [name for name in missing if name in CORE]
     has_open = OPEN.split(":")[0].lower() in text.lower()
+    # s21z48: the style-locked lane leads with the *drawing* sentence (every 2026 series guide says the
+    # style goes first), so the identity block cannot own the head. In that form the head contract is
+    # satisfied by the anchors being named in the opening region and again at the tail.
+    if not has_open:
+        head = text[:900]
+        has_open = all(re.search(KEYS[c], head, re.IGNORECASE) for c in CORE)
     has_close = "identity restated" in text.lower()
     return {"missing": missing, "core_missing": core_missing, "open": has_open, "close": has_close,
             "ok": not core_missing and has_open and has_close}

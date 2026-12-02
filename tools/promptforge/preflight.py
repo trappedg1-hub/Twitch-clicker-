@@ -135,6 +135,13 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
                  ("render locked, face held by the two references" if lite_lane else
                   "missing " + ", ".join(cl["missing"]) + ("" if cl["open"] and cl["close"] else
                                                            " (anchors must appear at head and tail)"))))
+    # s21z48: the drawing drifts when the look is re-worded per shot, so the look is checked as a
+    # verbatim string, the same way the face is (docs/filter-map.md §11).
+    import stylelock  # noqa: PLC0415
+    stl = stylelock.check(text)
+    rows.append(("style", "locked" if stl["ok"] else "drift", "locked", stl["ok"],
+                 "the set's style sentence, verbatim" if stl["ok"] else
+                 "missing " + ", ".join(stl["missing"])))
     rows.append(("filter", sl_verdict, "no STOP", sl_verdict != "STOP",
                  f"{len(sl_hits)} risk clause(s): " + ", ".join(f"«{h.match}»" for h in sl_hits[:3])
                  if sl_hits else "clean against the filter map"))
