@@ -1042,5 +1042,68 @@
     "result": "declined",
     "artifact": "",
     "note": "diagonal pelvis + chin down: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "foot up on the seat, forearm on the knee: detail 15.78, base 0.82 - best detail of the day"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "sideways on the edge of the seat: 12.32, base 0.62, lace reads best"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o5_roll3",
+    "prompt": "t8r_s5_bend_o5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kneeling on the seat, back to camera: 13.51, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c2",
+    "prompt": "t8r_s5_stand_c2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "flamingo: tool failure x2, then declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p7_roll4",
+    "prompt": "t8r_s5_bend_p7.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "bend, fourth roll: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1_roll2",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll of the best frame: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2_roll2",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "re-roll: tool failure"
   }
 ]
