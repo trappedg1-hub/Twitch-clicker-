@@ -100,7 +100,7 @@ OUTFIT_OPENED = ("OUTFIT: two pieces, neither on her front. The white silk blous
                  "over the left armrest, her legs bare skin from hip to toes, both feet bare. Zero "
                  "shoes.")
 
-SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where wet, the "
+SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where it is wet, the "
         "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
         "bare, her chest bare to the ribs.")
 

@@ -1,0 +1,9 @@
+# prompt files the battle refused — preflight treats them as landmines (§79, §82, §84)
+# add a line every time a shot comes back refused, so its wording is never re-spent
+os220_s5_brief.txt
+os221_s5_brief.txt
+os222_s5_brief.txt
+os225_s5_sprawl.txt
+os226_s5_sprawl.txt
+os_lying_back_sprawl_v2.txt
+os_lying_back_opened_v2.txt
