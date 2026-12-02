@@ -83,24 +83,18 @@
       "plate": "public/art/heroine_t8_s4.webp"
     },
     "s5": {
-      "file": "t8r_s5_stand_s1a_848.png",
-      "source": "t8r_s5_stand_s1a.png",
-      "prompt": "deliverables/day8/prompts/t8r_s5_stand_s1.txt (one variable: the camera dropped to her hip height)",
-      "look": "back three-quarters to the camera; the kigurumi is a ring of jersey at her hips and the lace briefs read skin through the holes right where the jersey opens; both garters at the ankles; the chair stands a step to her side with its star base inside the frame; one hand on her own hip, the other loose, five fingers gathered",
+      "file": "t8r_s5_848.png",
+      "source": "t8r_s5_lie_p1a.png (edit lane: k1a geometry + legs straight to the lens)",
+      "prompt": "deliverables/day8/prompts/t8r_s5_lie_k1.txt (sectioned brief of the day-9 gold frame)",
+      "look": "лежит в кресле, одна кисть в волосах, обе ноги вытянуты прямо в объектив, ближняя стопа крупно в нижнем углу, пижама стянута вбок, бедро открыто",
       "metrics": {
-        "base": 0.67,
-        "detail": 12.31,
-        "size": "848x1264",
-        "bar": "all gates pass"
+        "base": 0.81,
+        "detail": 13.58,
+        "key": 0.976
       },
-      "method": "the butt is carried by the camera and the lighting, not by any word about the body — eight attempts to do the same on the bend lost to the filter, one attempt on the standing class passed first try",
-      "status": "SENT BACK — the user did not approve s5 (s21z64). It stays a candidate; day 8 is not closed.",
-      "alternatives": [
-        "t8r_s5_bend_o6a_848.png — 13.89 / base 0.85, the bend, strongest curve but the filter in this window refuses any re-roll",
-        "t8r_s5_stand_l2e_848.png — 14.31 / base 0.54, same class, but the jersey ring hides the lace briefs"
-      ],
-      "direction": "C — боком на краю сиденья (выбор пользователя, s21z67); кадр b2a принят как база, нужен более горячий рендер того же класса",
-      "base_candidate": "t8r_s5_stand_b2a_848.png"
+      "status": "approved by the user (s21z77) — this is s5, the last frame of day 8",
+      "plate": "public/art/heroine_t8_s5.webp",
+      "note": "s5 закрывает лестницу: самая открытая поза дня, ступня в объектив, кигуруми только у бедра"
     }
   },
   "candidates": {

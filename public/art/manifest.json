@@ -1320,11 +1320,11 @@
   ]
  },
  "heroine_t8_s5.webp": {
-  "alpha": 0.3388,
-  "bytes": 148080,
-  "detail": 0.2451,
+  "alpha": 0.5482,
+  "bytes": 233076,
+  "detail": 0.3048,
   "plate": true,
-  "sha256": "dd6315caa343521cd936ee49b156dc8092751fa6d1558ff824c367f9ea6f005f",
+  "sha256": "aee502f69c3ed282d74cc934ba69b96a832920661f03624e80d878e9abc87e97",
   "size": [
    1024,
    1526

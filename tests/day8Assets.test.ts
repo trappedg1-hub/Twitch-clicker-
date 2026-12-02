@@ -31,7 +31,7 @@ test('day 8 ladder is six plates, in order, s0..s5', () => {
   assert.deepEqual(DAY8_PLATES.map(p => p.id), ['s0', 's1', 's2', 's3', 's4', 's5']);
   assert.deepEqual(DAY8_PLATES.map(p => p.index), [0, 1, 2, 3, 4, 5]);
   assert.equal(getDay8Plate(4)?.id, 's4');
-  assert.equal(getDay8PlateById('s5')?.wardrobe, 'lace_only');
+  assert.equal(getDay8PlateById('s5')?.wardrobe, 'kigurumi_at_one_hip_legs_to_the_lens');
   assert.equal(getDay8Plate(8), undefined);
   assert.equal(new Set(DAY8_PLATE_URLS).size, 6, 'two stages share a plate url');
 });
@@ -62,13 +62,14 @@ test('the registry and the approved record agree on all six frames', () => {
   assert.equal(Object.keys(APPROVED.stages).length, 6);
 });
 
-test('s4 carries the gold frame of the day and s5 closes it with the lace alone', () => {
-  // Пользователь потребовал (s21z41), чтобы s4 был золотом. Cadre s5 — финал (s21z63): от кигуруми
-  // осталось кольцо, горячее берётся ракурсом, а не словами про тело (§25).
+test('s4 carries the gold frame of the day and s5 closes it with the legs to the lens', () => {
+  // Пользователь потребовал (s21z41), чтобы s4 был золотом. Финальный s5 утверждён в s21z77:
+  // она лежит в кресле, ноги вытянуты прямо в объектив, ближняя ступня крупнее второй (§112, §113).
   assert.equal(getDay8Gold().id, 's4');
   assert.equal(DAY8_PLATES.filter(p => p.gold).length, 1);
   assert.equal(getDay8PlateById('s5')?.gold, false);
-  assert.match(getDay8PlateById('s5')!.note, /ракурс/i);
+  assert.match(getDay8PlateById('s5')!.note, /объектив/i);
+  assert.match(getDay8PlateById('s5')!.light, /ступня/i);
 });
 
 test('day 8 never claims a hood it lost at s4', () => {
