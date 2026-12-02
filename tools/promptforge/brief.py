@@ -75,6 +75,21 @@ OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbu
               "chair, one over the top edge of the backrest and one over the left armrest, her legs bare "
               "skin from hip to toes, both feet bare. Zero shoes.")
 
+# s21z9: «тема раскрытия нету, она же в предыдущих позах была более открыта». The lying rounds kept the
+# chest inside the silk because the wardrobe said "open" and the pose said "lying" — two states, no
+# commitment. This slot commits: the blouse is off the shoulders and fallen to the elbows with the silk
+# nowhere on her front, the skirt is at her waist, the stockings are on the chair. Opening is not a step
+# she is taking, it is the state the frame starts in.
+OUTFIT_OPENED = ("OUTFIT: two pieces, and neither one is on her front. The white silk blouse off both "
+                 "shoulders and fallen to her elbows behind her, its sleeves wet, so her throat, her "
+                 "collarbones, both breasts and her stomach to the waistband are bare skin, lit and "
+                 "drawn by shadow alone, the flush on the tops of her breasts; the black pencil skirt, "
+                 "not shorts — unzipped the whole way and shoved up to her waist, the front panel fallen "
+                 "away, so the tops of her thighs and her hips are bare skin; her black fishnet "
+                 "stockings are off her and on the chair, one over the top edge of the backrest and one "
+                 "over the left armrest, her legs bare skin from hip to toes, both feet bare. Zero "
+                 "shoes.")
+
 SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where it is wet, the "
         "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
         "bare, her chest bare to the ribs, her knuckles white.")
@@ -146,6 +161,19 @@ POSES: dict[str, str] = {
         "it. Her right hand is over her mouth, her left hand flat on her own stomach, the fingers "
         "spread. Her face is tipped back to the lens, her tongue at her teeth, her lids heavy. The toes "
         "of both feet are splayed and curled over the edge, the near sole turned to the lens."),
+    # s21z9: lying and opened. The contact ledger stays (it is what stopped her sitting up); what
+    # changes is that the legs are fallen wide and the silk is not on her front at all.
+    "lying_back_opened": (
+        "POSE: this is the pose the genre draws when the camera is the only man in the room, and she is "
+        "already open in it — there is nothing left to take off. She lies on her back in the seat, her "
+        "shoulder blades and her hip bones flat on the cushion, her head tipped back over the seat's "
+        "front edge with her hair hanging; her knees are drawn up and fallen wide apart so both thighs "
+        "open to the lens and the inner thigh catches the key, both bare soles planted on the top edge "
+        "of the backrest. The pelvis tipped up so her hips are the widest mass in the picture, " + SEAT +
+        ". Her chest is bare on her ribs, both breasts falling to either side of them with the flush on "
+        "the tops. Her right hand is over her mouth and her left hand is flat on her own stomach, the "
+        "fingers spread. Her face is tipped back to the lens, her tongue at her teeth, her lids heavy. "
+        "The toes of both feet are splayed and curled over the edge, the near sole turned to the lens."),
     # control: the gold frame's own pose, kept so the seat can be judged against a known result.
     "kneel_chest_to_lens": (
         "POSE: this is the pose the genre draws when the camera is the only man in the room. She kneels "
@@ -162,7 +190,8 @@ POSES: dict[str, str] = {
 
 # a pose names its wardrobe: the gold frame keeps the stocking on, the on-her-back frame has it off and
 # draped on the chair.
-WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF}
+WARDROBE_FOR = {"lying_back_open": OUTFIT_OFF, "lying_back_sprawl": OUTFIT_OFF,
+                "lying_back_opened": OUTFIT_OPENED}
 
 
 def build(pose: str, heat: bool = True) -> str:
