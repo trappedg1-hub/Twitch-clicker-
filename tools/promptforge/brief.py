@@ -50,10 +50,10 @@ OPENING = ("One editorial character illustration, vertical, exactly 848x1264. ad
 # got a doll. This is `recipe.BODY_BOOTY` in the same words, plus the three refusals that made it
 # necessary: doll joints, balloon shapes, porcelain skin.
 BODY = ("BODY: reference 1 for the face, hair and skin tones; below the ribs the genre's build — a "
-        "long-limbed adult figure, the legs half her height, her hands and feet wide and fully drawn, her "
-        "knees and elbows defined, a waist no wider than "
+        "long-limbed adult figure, the legs half her height, her hands and feet wide and fully drawn, "
+        "a waist no wider than "
         "one thigh, hips wide past the ribs, each thigh thick enough to hide her waist behind it, the seat "
-        "full, heavy and deep with a fold under each buttock and the skin tight over the top of it, the "
+        "full, heavy and deep with a fold under each buttock, the "
         "thighs widest under the pelvis, the hips deeper than her ribs are wide; the lower back arched; the "
         "legs half her height. Not a doll: no joints, no balloon shapes, no porcelain skin, no narrow hips.")
 
@@ -82,8 +82,8 @@ OUTFIT_OFF = ("OUTFIT: two pieces, both already open. The white silk blouse unbu
               "her collarbones, her back and her chest to the waist are bare skin, drawn by shadow alone; "
               "the black pencil skirt, not shorts — unbuttoned and unzipped, the waistband open and the "
               "skirt shoved up over her hips, the front panel fallen away so her hips are bare skin; her "
-              "black fishnet stockings are off her and on the chair, one over the backrest and one over "
-              "the armrest, her legs bare skin from hip to toes. Zero shoes.")
+              "black fishnet stocking is off her and on the chair, draped over the near armrest, her legs "
+              "bare skin from hip to toes. Zero shoes.")
 
 # s21z9: «тема раскрытия нету, она же в предыдущих позах была более открыта». The lying rounds kept the
 # chest inside the silk because the wardrobe said "open" and the pose said "lying" — two states, no
@@ -100,9 +100,8 @@ OUTFIT_OPENED = ("OUTFIT: two pieces, neither on her front. The white silk blous
                  "over the left armrest, her legs bare skin from hip to toes, both feet bare. Zero "
                  "shoes.")
 
-SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where it is wet, the "
-        "crease of her seat in shadow; sweat as hard speculars on her chest and thigh; both shoulders "
-        "bare, her chest bare to the ribs.")
+SKIN = ("SKIN: the silk soaked where it lies across her hip and thigh, see-through where wet, the "
+        "crease of her seat in shadow; sweat as hard speculars on her chest and thigh.")
 
 HEAT = ("HEAT: her chest flush, her throat red; her mouth slack and "
         "panting, her tongue at her teeth; her thighs slick and trembling, the inner "
@@ -114,7 +113,13 @@ HEAT = ("HEAT: her chest flush, her throat red; her mouth slack and "
 # read as a finished page instead of a sketch of a pose.
 ECCHI = ("ECCHI: one warm key low from the left, a cool violet rim behind her hip, wet "
          "speculars on her collarbones and the tops of her breasts; her lips glossy, her heavy lids, her "
-         "eyes into the lens through her lashes, both shoulders bare, the neckline off them.")
+         "eyes into the lens through her lashes.")
+
+# s21z22: s5_r11 met every row s3 was accepted on except detail (10.62 vs s3's 13.1). Detail is local
+# contrast and line texture, so it is asked for concretely — weave, mesh, single strands, hard speculars —
+# and never in words that buy a refusal.
+DETAIL = ("DETAIL: the silk's weave and its wet cling thread by thread, the fishnet mesh strand by strand, "
+          "single hairs catching the rim, hard speculars, a crisp focal edge.")
 
 COUNT = ("COUNT: one head, two arms, two legs, two feet of five toes, one chair, five castors, zero "
          "shoes; one blouse, one skirt, one stocking, one headset, one pair of thin glasses.")
@@ -285,7 +290,7 @@ HERO = {
     "aftermath_collapsed": "adult woman, 27, folded forward over the office chair seat and spent, "
                            "forehead on her forearm, hips up with the seat still the highest mass, "
                            "one leg stretched back, near sole to the lens, blouse off both shoulders, "
-                           "skirt shoved up, stockings off on the armrest, green key background.",
+                           "skirt shoved up, stocking off on the armrest, green key background.",
     "ass_up_foot_to_lens": "adult woman, 27, kneeling on the office chair, hips up and back at the lens, "
                            "seat the highest mass, one bare sole raised to the camera, blouse off both "
                            "shoulders, skirt shoved up, bare feet, green key background.",
@@ -301,10 +306,10 @@ def build(pose: str, heat: bool = True, lead: bool = True) -> str:
     # Order is the whole point: the two facts that define the frame come before the frame is described.
     # Style anchor first (it is short), then the hero line, then pose and wardrobe, and only then the
     # craft blocks — layout, build, skin, light, heat, count, background.
-    blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN, ECCHI]
+    blocks = [OPENING, LAYOUT, BODY, POSES[pose], WARDROBE_FOR.get(pose, OUTFIT), SKIN, ECCHI, DETAIL]
     if lead:
         blocks = [OPENING, hero(pose), POSES[pose], WARDROBE_FOR.get(pose, OUTFIT),
-                  LAYOUT, BODY, SKIN, ECCHI]
+                  LAYOUT, BODY, SKIN, ECCHI, DETAIL]
     if heat:
         blocks.append(HEAT)
     blocks += [COUNT, BACKGROUND]

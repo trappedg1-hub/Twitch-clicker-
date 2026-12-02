@@ -103,7 +103,8 @@ def stats(records: list[dict]) -> dict:
         "verdicts": dict(verdicts),
         "survival": round(verdicts.get("ok", 0) / total, 3) if total else 0.0,
         "by_pose": {k: dict(v) for k, v in sorted(by_pose.items())},
-        "by_wardrobe": {k: dict(v) for k, v in sorted(by_wardrobe.items())},
+        # a refused call often has no wardrobe to name; sort it as a string, never as None
+    "by_wardrobe": {k: dict(v) for k, v in sorted(by_wardrobe.items(), key=lambda kv: str(kv[0]))},
         "repeat_failures": repeat_failures,
     }
 

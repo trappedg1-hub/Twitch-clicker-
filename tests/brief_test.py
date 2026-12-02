@@ -35,7 +35,9 @@ class WardrobeTests(unittest.TestCase):
     def test_stocking_off_her_and_on_the_chair_when_she_lies_down(self):
         for pose in ("lying_back_open", "lying_back_sprawl"):
             text = brief.build(pose)
-            self.assertIn("have been", text.replace("are off her and on the chair", "have been"))
+            # canon is ONE footless stocking (s21w: «один чулок»), so the chair holds one, not a pair
+            self.assertIn("stocking is off her and on the chair", text)
+            self.assertNotIn("stockings are off her", text)
             self.assertIn("her legs bare skin from hip to toes", text)
             self.assertNotIn("one black fishnet stocking on her left leg", text)
 

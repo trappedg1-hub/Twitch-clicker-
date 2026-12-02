@@ -141,7 +141,8 @@ def prompt_rows(path: Path, family: str = "s3") -> list[dict]:
         {"axis": "budget", "value": len(text), "gate": BUDGET_GATE,
          "ok": len(text) <= BUDGET_GATE, "rule": "fits the cloud character limit"},
         {"axis": "wet in ECCHI", "value": "no" if wet_in_outfit else "yes", "gate": "no wet in OUTFIT",
-         "ok": not wet_in_outfit and "see-through where it is wet" in ecchi,
+         "ok": not wet_in_outfit and ("see-through where it is wet" in ecchi
+                                                       or "see-through where wet" in ecchi),
          "rule": "the wet note lives in ECCHI only"},
     ]
     clauses = FAMILIES[family]

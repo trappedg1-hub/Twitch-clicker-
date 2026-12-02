@@ -7,3 +7,7 @@ os225_s5_sprawl.txt
 os226_s5_sprawl.txt
 os_lying_back_sprawl_v2.txt
 os_lying_back_opened_v2.txt
+os239_s5_low_camera.txt
+os240_s5_low_soft.txt
+os241_s5_threequarter.txt
+os243_s5_tq_gold.txt
