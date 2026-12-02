@@ -58,6 +58,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'Классика: наклон к линзе в микро-бикини, подбородок на груди, взгляд вверх. Не прожгите мне кожу глазами, чат~ ★ ♥',
     chatBurstDay5: 'НАКЛОН ВПЛОТНУЮ К ВЕБКЕ, БЛИЖЕ УЖЕ НЕКУДА!! :BOOBA: :AWOOGA: :ClipIt: САБЬТЕ, МНЕ НРАВИТСЯ :SubHype:',
+    reactionLineDay8:
+      'Наклон к линзе в расстёгнутой пижаме: ажур в ключе, подбородок на груди. Не прожгите мне кружево взглядом, чат~ ★ ♥',
+    chatBurstDay8: 'КРУЖЕВО ВПЛОТНУЮ К ЛИНЗЕ, ПИЖАМА НА ПОЯСЕ!! :BOOBA: :AWOOGA: :ClipIt: КИДАЕМ САБКИ :SubHype:',
+    reactionLineDay9:
+      'Наклон к линзе через подлокотник: блузка раскрыта, подбородок на груди, обе ступни в кадре~ ★ ♥',
+    chatBurstDay9: 'НАКЛОН ЧЕРЕЗ ПОДЛОКОТНИК, БЛУЗКА РАСКРЫТА!! :BOOBA: :AWOOGA: :ClipIt: КИДАЕМ САБКИ :SubHype:',
   },
   {
     id: 'pose_feet',
@@ -80,6 +86,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'Хи-хи, пальцы в прозрачной шпильке сжимаются и разжимаются — каприз на вашем кошельке, чат~ ♥',
     chatBurstDay5: 'СТУПНЯ ПРЯМО У ЛИНЗЫ, ПАЛЬЦЫ СЖИМАЮТСЯ В ШПИЛЬКЕ!! :AWOOGA: :Nosebleed: :Kreygasm: ДЕРЖИ ТАК ДОЛЬШЕ :SubHype:',
+    reactionLineDay8:
+      'Обе ступни босые, подвязки на лодыжках — медленно сжимаю пальцы прямо в линзу, чат~ ♥',
+    chatBurstDay8: 'БОСЫЕ ПАЛЬЦЫ В ПОДВЯЗКАХ НА КРУПНОМ ПЛАНЕ!! :AWOOGA: :Nosebleed: :Kreygasm: +САБКА :SubHype:',
+    reactionLineDay9:
+      'Обе подошвы босые прямо в линзу, пальцы сжимаются — обуви на мне нет весь эфир, чат~ ♥',
+    chatBurstDay9: 'ДВЕ БОСЫЕ ПОДОШВЫ В ОБЪЕКТИВ!! :AWOOGA: :Nosebleed: :Kreygasm: ДЕРЖИ ТАК ДОЛЬШЕ :SubHype:',
   },
   {
     id: 'tug_tee',
@@ -100,6 +112,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'Край я оттягивать не буду — он и так натянут до предела, а узелки держат вашу жадность, чат~ ♥',
     chatBurstDay5: 'ЕЙ НЕ НУЖНО НИЧЕГО ОТТЯГИВАТЬ, ОНА И ТАК ВСЁ ПОКАЗАЛА!! :BOOBA: :Overheat: :ClipIt: ЖМЁМ САБ ГОЛ :SubHype:',
+    reactionLineDay8:
+      'Пальчик оттянул край пижамы на бедре... дальше её спустит только ваша цифра, чат~ ♥',
+    chatBurstDay8: 'КРАЙ ПИЖАМЫ ПОЕХАЛ ПО БЕДРУ, И ОНА ЭТО ЗНАЕТ!! :BOOBA: :Overheat: :ClipIt: ЖМЁМ САБ ГОЛ :SubHype:',
+    reactionLineDay9:
+      'Край блузки оттянут на пару сантиметров... ниже уже юбка, и она на молнии, чат~ ♥',
+    chatBurstDay9: 'КРАЙ БЛУЗКИ ПОЕХАЛ, А ЮБКА ВСЁ ЕЩЁ НА НЕЙ!! :BOOBA: :Overheat: :ClipIt: ЖМЁМ САБ ГОЛ :SubHype:',
   },
   {
     id: 'asmr_tease',
@@ -120,6 +138,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'Ш-ш-ш, наушники плотнее... *чмок* — это за донат. За следующий саб я дышу в микрофон дольше, я торгуюсь честно~ ★ ♥',
     chatBurstDay5: 'ШЁПОТ ВПЛОТНУЮ К МИКРОФОНУ, И ОНА ТОРГУЕТСЯ!! :Nosebleed: :Kreygasm: :Overheat: Я РАСТАЯЛ :miyaLove:',
+    reactionLineDay8:
+      'Капюшон на голове, ушки почти касаются микрофона... *чмок* — это лично за твою щедрость, котик~ ★ ♥',
+    chatBurstDay8: 'УШКИ КАПЮШОНА У МЕМБРАНЫ, ЧМОК В НАУШНИКАХ!! :Nosebleed: :Kreygasm: :Overheat: Я РАСТАЯЛ :miyaLove:',
+    reactionLineDay9:
+      'Шёпот в микрофон с подлокотника... *чмок* — это за подписку, я торгуюсь честно~ ★ ♥',
+    chatBurstDay9: 'ШЁПОТ С ПОДЛОКОТНИКА, И ОНА ТОРГУЕТСЯ!! :Nosebleed: :Kreygasm: :Overheat: Я РАСТАЯЛ :miyaLove:',
   },
   {
     id: 'arch_stretch',
@@ -140,6 +164,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'А-ах, м-м-м... спина прогнута, лопатки сводит, неон натянут от плеча до бедра. Это мой любимый кадр, чат, и он ваш~ ★ ♥',
     chatBurstDay5: 'КАК ОНА ВЫГНУЛАСЬ В КРЕСЛЕ!! СПИНА 12/10 :BOOBA: :AWOOGA: :Nosebleed: :ClipIt:',
+    reactionLineDay8:
+      'Прогнулась в кресле: пижама кольцом на бёдрах, спина в дугу, подвязки натянулись — а-ах~ ★ ♥',
+    chatBurstDay8: 'ВЫГНУЛАСЬ В КРЕСЛЕ, ПИЖАМА ТОЛЬКО НА БЁДРАХ!! ФИЗИКА 12/10 :BOOBA: :AWOOGA: :ClipIt:',
+    reactionLineDay9:
+      'Коленки на сиденье, спина в дугу, лицо через плечо — кресло подо мной скрипит, а я держу~ ★ ♥',
+    chatBurstDay9: 'ВЫГНУЛАСЬ НА КОЛЕНЯХ, КРЕСЛО СКРИПИТ!! СПИНА 12/10 :BOOBA: :AWOOGA: :Nosebleed: :ClipIt:',
   },
   {
     id: 'garter_flash',
@@ -160,6 +190,12 @@ export const STREAM_CHALLENGES: readonly StreamChallengeDef[] = [
     reactionLineDay5:
       'Бёдра горят — от софитов и от ваших цифр. Веду ладошкой по своей же ноге вверх, а вы считайте сабы, чат~ ★ ♥',
     chatBurstDay5: 'ЛАДОШКА ПОДНИМАЕТСЯ ВЫШЕ, ОНА НЕ СТЕСНЯЕТСЯ — ОНА ТОРГУЕТСЯ :AWOOGA: :Overheat: :Kreygasm: :SubHype:',
+    reactionLineDay8:
+      'Ладошка от лодыжки вверх по подвязке, кожа горит от софитов... только не падайте, чат~ ★ ♥',
+    chatBurstDay8: 'ЛАДОШКА ПО ПОДВЯЗКЕ ВВЕРХ, ЧАТ В КОМЕ :AWOOGA: :Overheat: :Kreygasm: :SubHype:',
+    reactionLineDay9:
+      'Ладошка по чулку от лодыжки до бедра, вторая нога босая — считайте сабы, чат~ ★ ♥',
+    chatBurstDay9: 'ЛАДОШКА ПО ЧУЛКУ ВВЕРХ, ВТОРАЯ НОГА БОСАЯ :AWOOGA: :Overheat: :Kreygasm: :SubHype:',
   },
 ] as const;
 
@@ -311,9 +347,27 @@ export const DAY6_STORY_CHAPTERS: readonly StoryChapterDef[] = [
  {stage:4,minBoldness:88,badgeTitle:'День 6 • Финал',headline:'Ножки в масле и кукуруза',diaryThought:'«Урожай собран, премия выплачена, а чат просит продолжения.»'},
 ];
 
+export const DAY8_STORY_CHAPTERS: readonly StoryChapterDef[] = [
+ {stage:1,minBoldness:0,badgeTitle:'День 8 • Кигуруми',headline:'Капюшон поднят, молния на три зуба',diaryThought:'«Пижама с ушками — это не костюм, а разрешение быть мягкой. Дальше её спустит цифра, а не я.»'},
+ {stage:2,minBoldness:45,badgeTitle:'День 8 • Кружево в ключе',headline:'Молния до пояса, полный ажур в кадре',diaryThought:'«Я придерживаю полы сама — и в этом весь фокус: держу, чтобы было видно, а не чтобы скрыть.»'},
+ {stage:3,minBoldness:70,badgeTitle:'День 8 • Боком на сиденье',headline:'Пижама как роба, руки убраны назад',diaryThought:'«Руки за спиной — и кадр держится без меня. Оказывается, это и есть доверие к чату.»'},
+ {stage:4,minBoldness:88,badgeTitle:'День 8 • Ноги в объектив',headline:'Кольцо на бедре, обе ступни в линзу',diaryThought:'«Финал дня я выставила сама: ближняя стопа крупнее второй, вторая рука за головой. Снимать больше нечего — и не надо.»'},
+];
+
+export const DAY9_STORY_CHAPTERS: readonly StoryChapterDef[] = [
+ {stage:1,minBoldness:0,badgeTitle:'День 9 • Офисная сирена',headline:'Босая ступня на сиденье, блузка на одном боку',diaryThought:'«Я ушла из офиса без туфель и в этом же виде включила камеру. Дальше гардероб не меняется — меняется только поза.»'},
+ {stage:2,minBoldness:45,badgeTitle:'День 9 • Подлокотник',headline:'Ноги через подлокотник, обе ступни в кадре',diaryThought:'«Юбку я не поправила. Один чулок, вторая нога босая — и это весь мой реквизит на сегодня.»'},
+ {stage:3,minBoldness:70,badgeTitle:'День 9 • За краем',headline:'Таз за краем кресла, лопатки на сиденье',diaryThought:'«Держусь сама, без поддержек. Кресло скрипит, но я держу — и чат это слышит.»'},
+ {stage:4,minBoldness:88,badgeTitle:'День 9 • Подошва в углу',headline:'Колени на сиденье, подошва крупнее второй',diaryThought:'«Золото дня — это спина в дугу и лицо через плечо. Я не сказала ни слова, и этого хватило.»'},
+];
+
 export function getStoryChapter(boldness: number, streamDay = 1): StoryChapterDef {
   const chapters =
-    streamDay === 6
+    streamDay === 9
+      ? DAY9_STORY_CHAPTERS
+      : streamDay === 8
+      ? DAY8_STORY_CHAPTERS
+      : streamDay === 6
       ? DAY6_STORY_CHAPTERS
       : streamDay === 5
       ? DAY5_STORY_CHAPTERS

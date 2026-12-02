@@ -4,6 +4,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 
+import { DETAIL_FLOOR, SOFT_FLOOR, SOFT_PLATES, platePassesDetailGate } from '../src/domain/artGate.ts';
+
 /**
  * The gate in front of `public/art`.
  *
@@ -62,25 +64,6 @@ test('every shipped image is in the manifest, and every hash is the hash of the 
   }
 });
 
-/**
- * Frames that legitimately sit under the detail floor, with the reason attached.
- *
- * The floor was calibrated on the 5K-master pipeline: 848×1264 render → `upscale_5k.py` (AI ×4) →
- * master → plate. The day 8 redraw has no master: `models/` is empty and the upscale backend is a
- * docker service this sandbox cannot reach, so those six plates are keyed straight from the 848
- * render. Day 9 was made the same way and lands at 0.22–0.27 — right on the line. s0, s1 and s3 are
- * the three that fall under it, and they are also the three flattest frames of the set (the early
- * redraw pass, before the gold frame taught the lighting). They are not soft by accident and they
- * are not resaves: `--crisp` on `key_plate.py` is applied to them, and the tonal gap to s4 is real.
- *
- * Recording the reason here instead of lowering the floor keeps the floor a floor: a new plate that
- * lands at 0.18 without a line in this map still fails.
- */
-const SOFT_OK = new Map<string, string>([
-  ['heroine_t8_s0.webp', 'no 5K master — keyed from the 848 render; flattest frame of the day, accepted with s0 (s21z35)'],
-  ['heroine_t8_s1.webp', 'no 5K master — same early redraw pass as s0'],
-  ['heroine_t8_s3.webp', 'no 5K master — keyed at --crisp 120, still under the floor set by the master pipeline'],
-]);
 
 test('plates are the canvas the rigs are authored on, and nothing skipped the upscale', () => {
   const plates = Object.entries(manifest).filter(([, entry]) => entry.plate);
@@ -91,12 +74,14 @@ test('plates are the canvas the rigs are authored on, and nothing skipped the up
     assert.ok(name.startsWith('heroine_'), `${name} is listed as a plate but is not heroine art`);
     // The map's detail proxy. A plate that was resaved small or softened by a bad re-encode lands
     // under this; the real pipeline sits at 0.25–0.36.
-    if (SOFT_OK.has(name)) {
+    // The floor and its documented exceptions live in `src/domain/artGate.ts`, so this test and the
+    // costume↔art test cannot disagree about the same plate.
+    if (SOFT_PLATES.has(name)) {
       // The exception has to keep moving in the right direction: a frame named here may be under the
       // floor, but not by a lot, or it is a resave hiding behind a comment.
-      assert.ok(entry.detail >= 0.16, `${name} is 0.16-soft — that is a resave, not a master-less frame`);
+      assert.ok(entry.detail >= SOFT_FLOOR, `${name} is ${SOFT_FLOOR}-soft — that is a resave, not a master-less frame`);
     } else {
-      assert.ok(entry.detail >= 0.22, `${name} looks soft (detail ${entry.detail}) — did it skip the upscale?`);
+      assert.ok(entry.detail >= DETAIL_FLOOR, `${name} looks soft (detail ${entry.detail}) — did it skip the upscale?`);
     }
     assert.ok(entry.alpha >= 0 && entry.alpha <= 1);
     // A plate that is a few kilobytes is a placeholder, not a frame.
@@ -114,6 +99,6 @@ test('every rig points at art that is actually shipped', () => {
     // The stage loads images by these URLs; the manifest is keyed by path under `public/`.
     const name = plate.replace(/^\/?art\//, '').replace(/^public\/art\//, '');
     assert.ok(manifest[name], `${art} plays ${plate}, which the art manifest does not contain`);
-    assert.equal(manifest[name]!.detail >= 0.22, true, `${art}'s plate is soft`);
+    assert.equal(platePassesDetailGate(name, manifest[name]!.detail), true, `${art}'s plate is soft`);
   }
 });

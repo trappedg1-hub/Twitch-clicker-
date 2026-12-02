@@ -1,5 +1,5 @@
 /** Which day's plate ladder the rig is currently showing. */
-export type WardrobeDay = 1 | 2 | 3 | 4 | 5 | 6;
+export type WardrobeDay = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9;
 
 import {
   Container,
@@ -48,6 +48,10 @@ export interface HeroineTextures {
    */
   day5Stages?: Texture[];
   day6Stages?: Texture[];
+  /** Day 8 (кигуруми) plates: five frames, s1..s5 of the redraw. Optional until the ladder loads. */
+  day8Stages?: Texture[];
+  /** Day 9 (офисная сирена) plates: five frames, s1..s5. */
+  day9Stages?: Texture[];
 }
 
 interface EnvelopeState {
@@ -114,6 +118,8 @@ export class HeroineRig {
   /** Day 5 (bikini stream) plates; null until all four ship. No flash plate exists for this day. */
   private readonly day5Textures: Texture[] | null = null;
   private readonly day6Textures: Texture[] | null = null;
+  private readonly day8Textures: Texture[] | null = null;
+  private readonly day9Textures: Texture[] | null = null;
   private readonly reducedMotion = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -245,6 +251,12 @@ export class HeroineRig {
     this.day6Textures = textures.day6Stages && textures.day6Stages.length >= 4 ? [...textures.day6Stages] : null;
     this.day5Textures =
       textures.day5Stages && textures.day5Stages.length >= 4 ? [...textures.day5Stages] : null;
+    // Days 8 and 9 ship a FULL five-stage ladder (s1..s5), so the check is `>= 4` like the others and a
+    // short load falls back to Day 2 art rather than to a hole in the middle of a stream.
+    this.day8Textures =
+      textures.day8Stages && textures.day8Stages.length >= 4 ? [...textures.day8Stages] : null;
+    this.day9Textures =
+      textures.day9Stages && textures.day9Stages.length >= 4 ? [...textures.day9Stages] : null;
     this.ghostFlashTex = textures.ghostFlash && textures.ghostFlash.length > 0
       ? textures.ghostFlash[0]!
       : null;
@@ -416,6 +428,10 @@ export class HeroineRig {
     this.stageTextures =
       day === 1
         ? [...this.day1Stages]
+        : day === 9 && this.day9Textures
+          ? [...this.day9Textures]
+        : day === 8 && this.day8Textures
+          ? [...this.day8Textures]
         : day === 6 && this.day6Textures
           ? [...this.day6Textures]
         : day === 5 && this.day5Textures
@@ -430,7 +446,7 @@ export class HeroineRig {
       this.mesh.texture = nextTex;
       this.applyPosePatchGeometry();
       this.triggerEmotion(
-        day === 1 ? 'shy' : day === 3 || day === 4 || day === 5 || day === 6 ? 'bold' : 'fluster',
+        day === 1 ? 'shy' : day === 3 || day >= 4 ? 'bold' : 'fluster',
         2400,
       );
     }
@@ -449,7 +465,7 @@ export class HeroineRig {
   public triggerGhostBoo(durationMs = 520): boolean {
     // Day 5 has no flash plate at all (`DAY5_FLASH_PLATE === null`), so the crossfade machinery is not
     // borrowed this time: `false` tells the caller to skip the flash-specific callout and chat burst.
-    if (this.wardrobeDay === 5 || this.wardrobeDay === 6) return false;
+    if (this.wardrobeDay === 5 || this.wardrobeDay === 6 || this.wardrobeDay === 8 || this.wardrobeDay === 9) return false;
     // Day 4 owns the same crossfade machinery for its «Готово?» beat: one flash plate, one timer.
     if (this.wardrobeDay === 4) return this.flashTo(this.yogaFlashTex, durationMs);
     if (this.wardrobeDay !== 3 || !this.ghostFlashTex) return false;
@@ -494,7 +510,13 @@ export class HeroineRig {
   /** Which plate ladder is actually on screen (Day 3/4 = Day 2 art until their plates ship). */
   public hasDay6Plates(): boolean { return this.day6Textures !== null; }
 
-  public getPlateDay(): 1 | 2 | 3 | 4 | 5 | 6 {
+  public hasDay8Plates(): boolean { return this.day8Textures !== null; }
+
+  public hasDay9Plates(): boolean { return this.day9Textures !== null; }
+
+  public getPlateDay(): 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 {
+    if (this.wardrobeDay === 9 && !this.day9Textures) return 2;
+    if (this.wardrobeDay === 8 && !this.day8Textures) return 2;
     if (this.wardrobeDay === 6 && !this.day6Textures) return 2;
     if (this.wardrobeDay === 5 && !this.day5Textures) return 2;
     if (this.wardrobeDay === 4 && !this.day4Textures) return 2;

@@ -5,9 +5,9 @@ import { POSE_ANATOMY } from '../src/heroine/poseAnatomy.ts';
 import { createInitialState, deserializeState, serializeState } from '../src/domain/engine.ts';
 import type { SubGoalStageIndex } from '../src/domain/types.ts';
 
-test('all thirty frames have contained breathing and a stationary chair', () => {
-  assert.equal(BREATH_REGIONS.length, 6);
-  for (let day=1; day<=6; day++) for (let stage=0; stage<5; stage++) {
+test('every frame has contained breathing and a stationary chair', () => {
+  assert.equal(BREATH_REGIONS.length, 9);
+  for (let day=1; day<=9; day++) for (let stage=0; stage<5; stage++) {
     const s=stage as SubGoalStageIndex;
     const [cx,cy,rx,ry]=BREATH_REGIONS[day-1]![s]!;
     assert.notDeepEqual(poseBreathOffset(day,s,cx,cy,1),{x:0,y:0});
@@ -24,7 +24,7 @@ test('tap response is bounded, brief and stays within the breathing region', () 
   assert.ok(tapReactionWave(100) > 1);
   assert.ok(tapReactionWave(100, 6) > tapReactionWave(100, 1));
   for (let day = 1; day <= 6; day++) for (let ms = 0; ms <= 850; ms++) assert.ok(Math.abs(tapReactionWave(ms, day)) <= 6.4);
-  for (let day = 1; day <= 6; day++) for (let stage = 0; stage < 5; stage++) {
+  for (let day = 1; day <= 9; day++) for (let stage = 0; stage < 5; stage++) {
     assert.deepEqual(poseBreathOffset(day, stage as SubGoalStageIndex, 100, 1400, tapReactionWave(100)), {x: 0, y: 0});
   }
 });
@@ -34,8 +34,8 @@ test('tap regions follow first-day legs and the two rear-view bikini poses', () 
   assert.deepEqual(poseTapOffset(1, 0, 'chest', 245, 835, 1), {x: 0, y: 0});
   assert.notDeepEqual(poseTapOffset(5, 3, 'chest', 455, 840, 1), {x: 0, y: 0});
   assert.notDeepEqual(poseTapOffset(5, 4, 'chest', 420, 590, 1), {x: 0, y: 0});
-  assert.equal(POSE_ANATOMY.length, 6);
-  for (let day=1; day<=6; day++) for (let stage=0; stage<5; stage++) {
+  assert.equal(POSE_ANATOMY.length, 9);
+  for (let day=1; day<=9; day++) for (let stage=0; stage<5; stage++) {
     const s = stage as SubGoalStageIndex;
     const anatomy = POSE_ANATOMY[day-1]![stage]!;
     for (const [region, zone] of [[anatomy.torso, 'chest'], [anatomy.leg, 'legs']] as const) {
@@ -72,7 +72,7 @@ test('stronger chest tap is limited to front-facing chest, not idle, legs or cov
 test('the rear-view finale shifts her weight, and only inside her own body', () => {
   // Exactly one pose answers: the day-5 finale, the one plate that cannot carry the rig.
   const [upper, hips] = [[655, 395], [520, 620]] as const;
-  for (let day = 1; day <= 6; day++) for (let stage = 0; stage < 5; stage++) {
+  for (let day = 1; day <= 9; day++) for (let stage = 0; stage < 5; stage++) {
     const s = stage as SubGoalStageIndex;
     const hit = day === 5 && stage === 4;
     for (const [x, y] of [upper, hips]) {

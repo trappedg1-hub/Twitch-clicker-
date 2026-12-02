@@ -116,9 +116,11 @@ test('a seventh costume is data: it compiles, it is guarded, and the engine does
     strapsDown: false,
     midriff: true,
   });
-  // The shipped guard has never heard of day 7 — that is what "no engine edits" means.
+  // The shipped guard has never heard of day 7 — that is what "no engine edits" means. Days 8 and 9 are
+  // the two later costumes, and they arrived the way this test promised: a file, a row list, a registry
+  // entry, and no engine edit at all.
   const shipped = createGuard(COSTUMES);
-  assert.equal(shipped.costumes.length, 6);
+  assert.equal(shipped.costumes.length, 8);
   assert.equal(costumeFor(7).day, 1, "the shipped registry falls back rather than inventing a costume");
 
   // Registered as data, the same guard judges it: the costume's own rule, and the shared ones, in that order.

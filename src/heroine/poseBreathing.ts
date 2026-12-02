@@ -16,7 +16,9 @@ export function breathPhase(elapsedSec: number): number {
 // approximations, not an anatomical simulation or separately rigged body parts.
 export function tapReactionWave(elapsedMs: number, day = 1): number {
   if (elapsedMs < 0 || elapsedMs >= 800) return 0;
-  const intensity = [4.5, 5, 5.4, 5.8, 6.2, 6.4][Math.max(0, Math.min(5, day - 1))]!;
+  // Days 1-6 settle at 6.4; Days 8 and 9 are written a touch stronger because the later days are bolder, and
+  // the flinch is the same shared-plate warp either way. Index 6 (Day 7) never renders.
+  const intensity = [4.5, 5, 5.4, 5.8, 6.2, 6.4, 6.4, 6.8, 7.0][Math.max(0, Math.min(8, day - 1))]!;
   return Math.sin(Math.PI * elapsedMs / 400) * Math.exp(-elapsedMs / 340) * intensity;
 }
 

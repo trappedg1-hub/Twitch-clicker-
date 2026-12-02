@@ -1,4 +1,36 @@
 import type { SubGoalStageDef, SubGoalStageIndex } from "./types.ts";
+import {
+  DAY8_FINALE_SUBS,
+  DAY8_OPEN_PLATE,
+  DAY8_SHORT_STEP_LABELS,
+  DAY8_STEP_LABELS,
+  DAY8_SUB_GOAL_STAGES,
+} from "./day8Ladder.ts";
+import {
+  DAY9_FINALE_SUBS,
+  DAY9_OPEN_PLATE,
+  DAY9_SHORT_STEP_LABELS,
+  DAY9_STEP_LABELS,
+  DAY9_SUB_GOAL_STAGES,
+} from "./day9Ladder.ts";
+
+/**
+ * Days 8 and 9 ship their ladders from their own modules (`day8Ladder.ts`, `day9Ladder.ts`): the
+ * frames were drawn before the logic, so each ladder is written plate by plate and stays next to the
+ * registry that describes the art. Re-exported here so the engine keeps reading one module.
+ */
+export {
+  DAY8_FINALE_SUBS,
+  DAY8_OPEN_PLATE,
+  DAY8_SHORT_STEP_LABELS,
+  DAY8_STEP_LABELS,
+  DAY8_SUB_GOAL_STAGES,
+  DAY9_FINALE_SUBS,
+  DAY9_OPEN_PLATE,
+  DAY9_SHORT_STEP_LABELS,
+  DAY9_STEP_LABELS,
+  DAY9_SUB_GOAL_STAGES,
+};
 
 export const SUB_GOAL_STAGES: readonly SubGoalStageDef[] = [
   {
@@ -1648,9 +1680,73 @@ export async function probeDay6Art(): Promise<boolean> {
   return day6ArtProbe;
 }
 
+/**
+ * Day 8 (кигуруми) and Day 9 (офисная сирена) follow the rule the late days have always followed: the
+ * day is locked until **every** plate of its ladder really answers as an image, so nobody can walk into
+ * a half-drawn ladder. Their six frames each (opener + five steps) are checked in one HEAD pass, and
+ * `window.__day8Unlocked` / `__day9Unlocked` override it for QA and for the debug panel.
+ */
+let day8ArtProbe = false;
+let day9ArtProbe = false;
+
+export function isDay8Unlocked(): boolean {
+  try {
+    const forced = (window as unknown as { __day8Unlocked?: boolean }).__day8Unlocked;
+    if (forced === true || forced === false) return forced;
+  } catch {
+    /* no window during tests */
+  }
+  return day8ArtProbe;
+}
+
+export function isDay9Unlocked(): boolean {
+  try {
+    const forced = (window as unknown as { __day9Unlocked?: boolean }).__day9Unlocked;
+    if (forced === true || forced === false) return forced;
+  } catch {
+    /* no window during tests */
+  }
+  return day9ArtProbe;
+}
+
+async function probePlates(files: readonly string[]): Promise<boolean> {
+  if (typeof window === "undefined") return false;
+  try {
+    const checks = await Promise.all(
+      files.map((url) =>
+        fetch(url, { method: "HEAD" })
+          .then((res) => res.ok && (res.headers.get("content-type") ?? "").startsWith("image/"))
+          .catch(() => false),
+      ),
+    );
+    return checks.length > 0 && checks.every(Boolean);
+  } catch {
+    return false;
+  }
+}
+
+/** Six files: the opener card plus the five ladder plates. */
+export async function probeDay8Art(): Promise<boolean> {
+  day8ArtProbe = await probePlates([
+    DAY8_OPEN_PLATE,
+    ...DAY8_SUB_GOAL_STAGES.map((def) => def.plateUrl),
+  ]);
+  return day8ArtProbe;
+}
+
+export async function probeDay9Art(): Promise<boolean> {
+  day9ArtProbe = await probePlates([
+    DAY9_OPEN_PLATE,
+    ...DAY9_SUB_GOAL_STAGES.map((def) => def.plateUrl),
+  ]);
+  return day9ArtProbe;
+}
+
 /** Day 2 runs on its own ladder: Day 1 goals are already paid off, so the bar is 10x higher. */
 /** Step labels follow the live day, so the OBS ladder never shows Day 1 wording on Day 3. */
 export function getStepLabelsForDay(streamDay: number): readonly string[] {
+  if (streamDay === 9) return DAY9_STEP_LABELS;
+  if (streamDay === 8) return DAY8_STEP_LABELS;
   if (streamDay === 6) return DAY6_STEP_LABELS;
   if (streamDay === 5) return DAY5_STEP_LABELS;
   if (streamDay === 4) return DAY4_STEP_LABELS;
@@ -1660,6 +1756,8 @@ export function getStepLabelsForDay(streamDay: number): readonly string[] {
 }
 
 export function getShortStepLabelsForDay(streamDay: number): readonly string[] {
+  if (streamDay === 9) return DAY9_SHORT_STEP_LABELS;
+  if (streamDay === 8) return DAY8_SHORT_STEP_LABELS;
   if (streamDay === 6) return DAY6_SHORT_STEP_LABELS;
   if (streamDay === 5) return DAY5_SHORT_STEP_LABELS;
   if (streamDay === 4) return DAY4_SHORT_STEP_LABELS;
@@ -1671,6 +1769,8 @@ export function getShortStepLabelsForDay(streamDay: number): readonly string[] {
 export function getSubGoalStagesForDay(
   streamDay: number,
 ): readonly SubGoalStageDef[] {
+  if (streamDay === 9) return DAY9_SUB_GOAL_STAGES;
+  if (streamDay === 8) return DAY8_SUB_GOAL_STAGES;
   if (streamDay === 6) return DAY6_SUB_GOAL_STAGES;
   if (streamDay === 5) return DAY5_SUB_GOAL_STAGES;
   if (streamDay === 4) return DAY4_SUB_GOAL_STAGES;
@@ -1748,7 +1848,18 @@ export function getGiftSubUnitCost(currentSubs: number): number {
   // a sub bought at the top of Day 5 must stay cheaper than one bought at the bottom of Day 6.
   if (currentSubs < 61000) return 1820;
   if (currentSubs < 68000) return 2060;
-  return 2320;
+  // Day 8 (кигуруми) runs 76000 / 84000 / 92000 / 100000, Day 9 (офисная сирена) 108000 … 132000.
+  // Same rule as every other day: a sub bought at the top of the previous day stays cheaper than the
+  // cheapest one of the next day.
+  if (currentSubs < 76000) return 2320;
+  if (currentSubs < 84000) return 2560;
+  if (currentSubs < 92000) return 2820;
+  if (currentSubs < 100000) return 3080;
+  if (currentSubs < 108000) return 3360;
+  if (currentSubs < 116000) return 3660;
+  if (currentSubs < 124000) return 3980;
+  if (currentSubs < 132000) return 4320;
+  return 4680;
 }
 
 export function getGiftSubPackCost(currentSubs: number, count: number): number {

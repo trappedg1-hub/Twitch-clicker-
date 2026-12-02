@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { platePassesDetailGate } from '../src/domain/artGate.ts';
 import { DAY8_PLATE_URLS } from '../src/domain/day8Assets.ts';
 import { DAY9_PLATE_URLS } from '../src/domain/day9Assets.ts';
 import { COSTUMES } from '../src/domain/costume/costumes.ts';
@@ -38,8 +39,6 @@ const manifest: Record<string, ManifestEntry> = JSON.parse(
 );
 
 const PLATE = { width: 1024, height: 1526 };
-/** The minimum detail proxy set by `scripts/art_manifest.py`: below this a "plate" is a gradient, not a drawing. */
-const DETAIL_FLOOR = 0.22;
 
 /**
  * Plates that belong to a day without being one of its ladder steps.
@@ -76,7 +75,13 @@ test('every stage of every costume has its plate on disk', () => {
       assert.ok(entry, `day ${def.day} stage plate ${key} is not in the art manifest — regenerate it with npm run art:manifest`);
       assert.deepEqual(entry.size, [PLATE.width, PLATE.height], `${key} is not a ${PLATE.width}×${PLATE.height} plate`);
       assert.equal(entry.plate, true, `${key} is not flagged as a plate`);
-      assert.ok(entry.detail >= DETAIL_FLOOR, `${key} detail ${entry.detail} is under ${DETAIL_FLOOR} — that is a fill, not a drawing`);
+      // The floor and its exceptions are shared with `tests/artManifest.test.ts` (`src/domain/artGate.ts`),
+      // so a plate cannot pass one gate and fail the other — which is exactly what happened when Day 8
+      // shipped without a 5K master.
+      assert.ok(
+        platePassesDetailGate(key, entry.detail),
+        `${key} detail ${entry.detail} is under the floor with no recorded reason — that is a fill, not a drawing`,
+      );
       assert.ok(entry.bytes > 40_000, `${key} is ${entry.bytes} bytes — too small to be a finished frame`);
     }
   }

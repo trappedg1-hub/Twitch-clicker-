@@ -223,7 +223,7 @@ export class StreamStage {
     // One loader for both late days: Day 3 (cosplay) and Day 4 (yoga) are cut after the boot ladder and
     // may legitimately not exist yet - in that case the rig keeps the Day 2 art instead of 404-ing.
     const loadLadder = async (
-      day: 3 | 4 | 5 | 6,
+      day: 3 | 4 | 5 | 6 | 8 | 9,
       flashPlate: string | null,
     ): Promise<{ stages?: Texture[]; flash?: Texture }> => {
       const defs = getSubGoalStagesForDay(day);
@@ -248,11 +248,16 @@ export class StreamStage {
         return {}; // decode failed - the Day 2 ladder keeps the rig alive
       }
     };
-    const [ghostLadder, yogaLadder, bikiniLadder, villageLadder] = await Promise.all([
+    // Days 8 and 9 are full five-stage ladders like Days 2 and 6, and both opt out of the flash frame
+    // (`null`): their reveal is the ladder itself, exactly like Day 5. Both loads are probed, so a build
+    // that is missing the art keeps the Day 2 plates instead of 404-ing into a blank heroine.
+    const [ghostLadder, yogaLadder, bikiniLadder, villageLadder, kigurumiLadder, officeLadder] = await Promise.all([
       loadLadder(3, DAY3_FLASH_PLATE),
       loadLadder(4, DAY4_FLASH_PLATE),
       loadLadder(5, DAY5_FLASH_PLATE),
       loadLadder(6, DAY6_FLASH_PLATE),
+      loadLadder(8, null),
+      loadLadder(9, null),
     ]);
     const day3StagesTex = ghostLadder.stages;
     const ghostFlashTex = ghostLadder.flash;
@@ -321,6 +326,8 @@ export class StreamStage {
       yogaFlash: yogaFlashTex ? [yogaFlashTex] : undefined,
       day5Stages: day5StagesTex,
       day6Stages: villageLadder.stages,
+      day8Stages: kigurumiLadder.stages,
+      day9Stages: officeLadder.stages,
     });
     // The heroine is the product: she takes the full stage height with a hair of margin.
     // 724/768 was 94% of the frame; this is 98.4%, and the 6px offset keeps her head off the edge.
@@ -605,7 +612,7 @@ export class StreamStage {
     return played;
   }
 
-  public setWardrobeDay(day: 1 | 2 | 3 | 4 | 5 | 6): void {
+  public setWardrobeDay(day: 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9): void {
     this.rig?.setWardrobeDay(day);
     this.rig?.setFaceAnchorFor(this.getActivePlateName());
     void this.syncLiveHeroine();

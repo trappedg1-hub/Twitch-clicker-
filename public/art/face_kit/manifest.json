@@ -1192,7 +1192,7 @@
    842,
    953
   ],
-  "skip": "back view — her face is turned away from camera, there is no face to animate"
+  "skip": "back view \u2014 her face is turned away from camera, there is no face to animate"
  },
  "heroine_t5_start": {
   "eyes": [
@@ -1539,6 +1539,357 @@
    }
   }
  },
+ "heroine_t8_s0": {
+  "eyes": [
+   [
+    480,
+    196,
+    546,
+    225
+   ],
+   [
+    588,
+    224,
+    647,
+    250
+   ]
+  ],
+  "mouth": [
+   511,
+   284,
+   640,
+   335
+  ],
+  "face": [
+   468,
+   180,
+   659,
+   347
+  ],
+  "skip": "Day 8 opening card \u2014 flat plate on purpose: no face-kit patch frames were generated for this art yet, so her breathing comes from the shared-plate warp (poseAnatomy day 8)."
+ },
+ "heroine_t8_s1": {
+  "eyes": [
+   [
+    490,
+    232,
+    532,
+    272
+   ],
+   [
+    586,
+    249,
+    651,
+    284
+   ]
+  ],
+  "mouth": [
+   510,
+   319,
+   640,
+   372
+  ],
+  "face": [
+   478,
+   216,
+   663,
+   384
+  ],
+  "skip": "Day 8 stage 1 \u2014 same as t8_s0: no eyes-closed / mouth-open generations for this art yet, shared-plate breathing only."
+ },
+ "heroine_t8_s2": {
+  "eyes": [
+   [
+    470,
+    156,
+    529,
+    183
+   ],
+   [
+    581,
+    173,
+    646,
+    203
+   ]
+  ],
+  "mouth": [
+   498,
+   243,
+   637,
+   298
+  ],
+  "face": [
+   458,
+   140,
+   658,
+   310
+  ],
+  "skip": "Day 8 stage 2 \u2014 no face-kit patches yet; the lace key and the open jersey are the motion, the plate breathing carries the rest."
+ },
+ "heroine_t8_s3": {
+  "eyes": [
+   [
+    337,
+    416,
+    600,
+    690
+   ],
+   [
+    604,
+    416,
+    867,
+    690
+   ]
+  ],
+  "mouth": [
+   364,
+   849,
+   999,
+   1104
+  ],
+  "face": [
+   325,
+   400,
+   879,
+   1116
+  ],
+  "fallback": true,
+  "skip": "Day 8 stage 3 \u2014 head is turned and the hood shades the eyes; the eye line cannot place a skeleton reliably, so the plate stays flat with shared-plate breathing."
+ },
+ "heroine_t8_s4": {
+  "eyes": [
+   [
+    479,
+    198,
+    548,
+    226
+   ],
+   [
+    589,
+    224,
+    650,
+    253
+   ]
+  ],
+  "mouth": [
+   511,
+   286,
+   642,
+   338
+  ],
+  "face": [
+   467,
+   182,
+   662,
+   350
+  ],
+  "skip": "Day 8 stage 4 (gold) \u2014 no face-kit patches yet; headphones cover the ear line, and a swapped eye band would cut into them."
+ },
+ "heroine_t8_s5": {
+  "eyes": [
+   [
+    272,
+    565,
+    298,
+    626
+   ],
+   [
+    321,
+    563,
+    381,
+    625
+   ]
+  ],
+  "mouth": [
+   284,
+   631,
+   364,
+   663
+  ],
+  "face": [
+   260,
+   549,
+   393,
+   675
+  ],
+  "skip": "Day 8 finale \u2014 the near sole owns the bottom of the plate and the head is small and tilted; a rig would place the hips off the plate."
+ },
+ "heroine_t9_s0": {
+  "eyes": [
+   [
+    332,
+    259,
+    407,
+    333
+   ],
+   [
+    438,
+    277,
+    486,
+    367
+   ]
+  ],
+  "mouth": [
+   367,
+   362,
+   483,
+   408
+  ],
+  "face": [
+   320,
+   243,
+   498,
+   420
+  ],
+  "skip": "Day 9 opening card \u2014 no face-kit patches yet, shared-plate breathing only (poseAnatomy day 9)."
+ },
+ "heroine_t9_s1": {
+  "eyes": [
+   [
+    669,
+    189,
+    702,
+    208
+   ],
+   [
+    738,
+    174,
+    791,
+    193
+   ]
+  ],
+  "mouth": [
+   684,
+   236,
+   781,
+   274
+  ],
+  "face": [
+   657,
+   173,
+   803,
+   286
+  ],
+  "skip": "Day 9 stage 1 \u2014 reclined with the head turned; the eye line is unreliable and no patches exist for this art."
+ },
+ "heroine_t9_s2": {
+  "eyes": [
+   [
+    473,
+    309,
+    514,
+    328
+   ],
+   [
+    539,
+    313,
+    571,
+    334
+   ]
+  ],
+  "mouth": [
+   493,
+   355,
+   567,
+   385
+  ],
+  "face": [
+   461,
+   293,
+   583,
+   397
+  ],
+  "skip": "Day 9 stage 2 \u2014 both soles at the top of the plate; a skeleton placed by the eye line would fold the legs the wrong way."
+ },
+ "heroine_t9_s3": {
+  "eyes": [
+   [
+    177,
+    380,
+    455,
+    642
+   ],
+   [
+    459,
+    380,
+    737,
+    642
+   ]
+  ],
+  "mouth": [
+   205,
+   824,
+   876,
+   1092
+  ],
+  "face": [
+   165,
+   364,
+   749,
+   1104
+  ],
+  "fallback": true,
+  "skip": "Day 9 stage 3 (gold) \u2014 leaning into the lens, head tilted; no patches and the perspective would fight a bone head."
+ },
+ "heroine_t9_s4": {
+  "eyes": [
+   [
+    389,
+    163,
+    431,
+    185
+   ],
+   [
+    458,
+    166,
+    502,
+    191
+   ]
+  ],
+  "mouth": [
+   409,
+   215,
+   494,
+   249
+  ],
+  "face": [
+   377,
+   147,
+   514,
+   261
+  ],
+  "skip": "Day 9 stage 4 \u2014 back view with the face over the shoulder, same case as t5_s3: no face to animate, plate breathing only."
+ },
+ "heroine_t9_s5": {
+  "eyes": [
+   [
+    190,
+    532,
+    504,
+    751
+   ],
+   [
+    508,
+    532,
+    822,
+    751
+   ]
+  ],
+  "mouth": [
+   222,
+   995,
+   980,
+   1298
+  ],
+  "face": [
+   178,
+   516,
+   834,
+   1310
+  ],
+  "fallback": true,
+  "skip": "Day 9 finale \u2014 lying across the chair, head on the armrest; the eye line puts the hips 200 px off the plate."
+ },
  "heroine_transparent_s0": {
   "eyes": [
    [
@@ -1686,41 +2037,5 @@
     "w": 223
    }
   }
- },
- "heroine_t9_s0": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t9_s1": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t9_s2": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t9_s3": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t9_s4": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t9_s5": {
-  "skip": "day 9 ships as a plate set first: no rig yet by directive (assets only, s21z24). The plate is in the day 9 register, src/domain/day9Assets.ts"
- },
- "heroine_t8_s0": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
- },
- "heroine_t8_s1": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
- },
- "heroine_t8_s2": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
- },
- "heroine_t8_s3": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
- },
- "heroine_t8_s4": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
- },
- "heroine_t8_s5": {
-  "skip": "day 8 ships as a plate set first: no rig yet by directive (assets only, as day 9, s21z24). The plate is in the day 8 register, src/domain/day8Assets.ts"
  }
 }
