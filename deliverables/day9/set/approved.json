@@ -1,4 +1,70 @@
 {
+  "day": 9,
+  "title": "День 9 — офисная сирена",
+  "approved_at": "2026-12-02",
+  "stages": {
+    "s0": {
+      "webp": "public/day9/s0.webp",
+      "source": "deliverables/day9/preview/s0_bare_toes_on_seat.png",
+      "prompt": "n3",
+      "pose": "stand_bare_toes_on_seat",
+      "wardrobe": "office_siren_barefoot",
+      "heat": 63,
+      "plate": "public/art/heroine_t9_s0.webp",
+      "note": "база дня: босая ступня на сиденье, блузка снята с одного бока, сетка на одной ноге, обуви нет"
+    },
+    "s1": {
+      "webp": "public/day9/s1.webp",
+      "source": "deliverables/day9/preview/s1_legs_over_armrest.png",
+      "prompt": "os2_a",
+      "pose": "chair_legs_over_armrest",
+      "wardrobe": "office_siren_off",
+      "heat": 55,
+      "plate": "public/art/heroine_t9_s1.webp",
+      "note": "s1: ноги через подлокотник, обе ступни в кадре"
+    },
+    "s2": {
+      "webp": "public/day9/s2.webp",
+      "source": "deliverables/day9/preview/s2_hips_off_edge.png",
+      "prompt": "os4_a",
+      "pose": "chair_hips_off_edge",
+      "wardrobe": "office_siren_off2",
+      "heat": 57,
+      "plate": "public/art/heroine_t9_s2.webp",
+      "note": "s2: таз за краем сиденья, юбка спущена"
+    },
+    "s3": {
+      "webp": "public/day9/s3.webp",
+      "source": "deliverables/day9/canon/s3_reference.png",
+      "prompt": "os20_a",
+      "pose": "kneel_over_seat_rock",
+      "wardrobe": "office_siren_off2",
+      "heat": 82,
+      "plate": "public/art/heroine_t9_s3.webp",
+      "gold": true,
+      "note": "s3 — золотой кадр: колени на сиденье, бёдра на пятках, эталон открытости"
+    },
+    "s4": {
+      "webp": "public/day9/s4_r32_control208.webp",
+      "source": "deliverables/day9/lab/s4_r32_control208.png",
+      "prompt": "os208_brief",
+      "pose": "hips_up_three_quarter",
+      "wardrobe": "stockings_on",
+      "heat": 70,
+      "plate": "public/art/heroine_t9_s4.webp",
+      "note": "s4: задний три-четверти, таз — высшая масса, обе подошвы вверх, лицо через плечо"
+    },
+    "s5": {
+      "webp": "public/day9/s5_r21_sole_corner.webp",
+      "source": "deliverables/day9/lab/s5_r21_sole_corner.png",
+      "prompt": "os248_s5_sole_corner",
+      "pose": "aftermath_collapsed",
+      "wardrobe": "skirt_shoved",
+      "heat": 68,
+      "plate": "public/art/heroine_t9_s5.webp",
+      "note": "s5 утверждён: кульминация, таз — самая широкая масса, ближняя подошва крупно в нижнем углу, чулок на подлокотнике"
+    }
+  },
   "s4": {
     "file": "deliverables/day9/lab/s4_r32_control208.png",
     "webp": "public/day9/s4_r32_control208.webp",
@@ -15,5 +81,22 @@
     },
     "approved_at": "2026-12-02",
     "note": "rear three-quarter, seat round and full, chest hanging clear, stocking band high on the thigh, both bare soles up, face over the shoulder into the lens"
+  },
+  "s5": {
+    "file": "deliverables/day9/lab/s5_r21_sole_corner.png",
+    "webp": "public/day9/s5_r21_sole_corner.webp",
+    "prompt": "deliverables/day9/prompts/os248_s5_sole_corner.txt",
+    "pose": "aftermath_collapsed",
+    "bar": {
+      "frame": 0.0,
+      "key": 1.0,
+      "base": 0.84,
+      "detail": 14.02,
+      "heat": 68,
+      "chars": 3891,
+      "clauses": "9/9"
+    },
+    "approved_at": "2026-12-02",
+    "note": "s5 утверждён пользователем: кульминация после «пробития», таз — самая широкая масса кадра, ближняя подошва крупно в нижнем углу, бедро над юбкой голое, чулок на подлокотнике; detail 14.02 — выше s3 (13.1)"
   }
 }

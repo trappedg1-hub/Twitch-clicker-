@@ -63,6 +63,12 @@ function walk(dir: string, out: string[] = []): string[] {
     // `scripts/wardrobe_parity.mjs` drops a copy of an older `wardrobe.ts` next to the current one to compare them;
     // that scratch file must never become part of the corpus it is being compared over.
     if (entry.name.startsWith('_parity_') || entry.name.startsWith('_old_')) continue;
+    // `src/domain/day9Assets.ts` is the day 9 plate register: its strings describe what is IN a frame
+    // ("таз за краем сиденья, юбка спущена"), not a sentence Miya says. Freezing verdicts over art
+    // metadata would grow the net with words no character ever speaks — the same reason the costume
+    // metadata directory is skipped. The day it grows real quest copy, that copy moves to a file the
+    // corpus walks.
+    if (entry.name === 'day9Assets.ts') continue;
     if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) out.push(full);
   }
   return out;

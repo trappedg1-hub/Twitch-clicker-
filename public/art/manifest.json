@@ -1264,6 +1264,72 @@
    1526
   ]
  },
+ "heroine_t9_s0.webp": {
+  "alpha": 0.3604,
+  "bytes": 189590,
+  "detail": 0.2486,
+  "plate": true,
+  "sha256": "fc493db6e6e659e28fdbf88f36d3d1d2e2acaeba678881cc813def3d0bc28968",
+  "size": [
+   1024,
+   1526
+  ]
+ },
+ "heroine_t9_s1.webp": {
+  "alpha": 0.4923,
+  "bytes": 196022,
+  "detail": 0.2583,
+  "plate": true,
+  "sha256": "3d2d9c5b9d4dee0874a597e44f0c8eb77d0177f36f6df2a0a325c19b837379b7",
+  "size": [
+   1024,
+   1526
+  ]
+ },
+ "heroine_t9_s2.webp": {
+  "alpha": 0.3596,
+  "bytes": 153636,
+  "detail": 0.259,
+  "plate": true,
+  "sha256": "29a88a57f049dccfca885be2dab45b9d28e04979f927892a9134343ed0f04428",
+  "size": [
+   1024,
+   1526
+  ]
+ },
+ "heroine_t9_s3.webp": {
+  "alpha": 0.4845,
+  "bytes": 187606,
+  "detail": 0.2506,
+  "plate": true,
+  "sha256": "abdab34e41e4d23043c3882847221faf41d0e8d6f004522d93055f5b978ce7eb",
+  "size": [
+   1024,
+   1526
+  ]
+ },
+ "heroine_t9_s4.webp": {
+  "alpha": 0.3543,
+  "bytes": 123430,
+  "detail": 0.2217,
+  "plate": true,
+  "sha256": "cb6c03fd1099597f210460d44eb6ee202a757cf9bf0fffeb4e1e5656683943c8",
+  "size": [
+   1024,
+   1526
+  ]
+ },
+ "heroine_t9_s5.webp": {
+  "alpha": 0.4553,
+  "bytes": 173322,
+  "detail": 0.2729,
+  "plate": true,
+  "sha256": "032d3f87c72dcb1caeb04c83a16e39af8c7a26e6ff2576e2229cd67a62adfef1",
+  "size": [
+   1024,
+   1526
+  ]
+ },
  "heroine_transparent_s0.webp": {
   "alpha": 0.0,
   "bytes": 127820,
