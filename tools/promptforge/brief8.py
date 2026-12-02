@@ -42,12 +42,11 @@ KIGURUMI = ("the black kigurumi — rift jersey with a soft nap, a hood with two
 # Frozen underneath — s21z29: «бельё ажурное, не сатин». Кружево и есть тот материал, который показывает
 # тело сам по себе: дырка в узоре читается как кожа, поэтому кадр не зависит от того, намокло ли бельё.
 # Цвет остаётся белым — на чёрном рифт-джерси это единственный контраст, который читается в миниатюре.
-LINGERIE = ("the white openwork lace mini set under it — a short lace top and matching lace briefs in fine "
-            "floral openwork, the pattern open enough that her skin and the dark of each nipple show through "
-            "the holes, the band biting into her "
-            "ribs and her hips, the briefs cut high so the hip bone is bare; the scalloped edge of the top "
-            "rides high at her throat, so a band of lace shows at her neck wherever the zip is open; no cups, "
-            "no wires, no padding")
+LINGERIE = ("the white openwork lace mini set under it — a short lace top and briefs in fine floral "
+            "openwork, the pattern open enough that her skin shows through the holes, the band biting into "
+            "her ribs and her hips, the briefs cut high so the hip bone is bare; the scalloped edge of the "
+            "top rides high at her throat; no cups, no wires, no padding; two matching lace bands high on her "
+            "upper arms and two on her ankles, the same edge")
 
 STATE = {
     "s0": ("STATE: the kigurumi zipped to her throat, the hood up and both ears standing, her fingers on the "
@@ -58,9 +57,8 @@ STATE = {
     "s1": ("STATE: the kigurumi zipped to her collarbone with three teeth of the zip open at the neck, the hood "
            "down behind her neck, her hand still on the pull, so the white lace shows in a narrow panel at her "
            "throat and between her ribs."),
-    "s2": ("STATE: the kigurumi unzipped to her waist and slipping off one shoulder, one arm out of its "
-           "sleeve, the whole front hanging slack and open beside her ribs, so the white lace and the bare skin "
-           "under it are in the key."),
+    "s2": ("STATE: the kigurumi unzipped to her waist and pushed down off one shoulder, one arm out of its "
+           "sleeve, hanging slack at her ribs, so the white lace — top, briefs and arm bands — is in the key."),
     "s3": ("STATE: the kigurumi off her torso and gathered in a heavy ring of jersey around her hips, the "
            "empty sleeves hanging down the seat, her body above it in the white lace, the skin moving under it."),
     "s4": ("STATE: the kigurumi dropped on the cushion under her with its sleeves knotted at one hip, the "
@@ -88,10 +86,13 @@ POSE = {
            "edge of the cushion, her hips low and forward and the inside of both thighs turned to the lens, "
            "one arm hooked over the backrest, the other falling back to the seat behind her; her head fallen "
            "back with her chin up and her eyes down into the lens, her tongue at her teeth."),
-    "s2": ("POSE: she leans back over the armrest with her hips slipped to the front edge of the seat, the "
-           "hips the widest and nearest mass, one knee drawn up to her chest and the other leg folded under "
-           "it so the inside of both thighs turns to the key, the near sole to the lens; her back arched, her "
-           "throat long, her head fallen back, her mouth slack and her tongue showing."),
+    # s21z39: «повышай градус, пусть показывает все, снимает». s2 — середина лестницы: кигуруми спущено
+    # до пояса и висит на одном плече, весь комплект в ключе, включая подвязки на руках и лодыжках.
+    "s2": ("POSE: she leans back over the armrest with her hips slipped to the front edge of the seat, the hips "
+           "the widest and nearest mass, one knee drawn up and the other leg folded under it so the lace garter "
+           "on her ankle shows, the near sole to the lens; one hand dragging the kigurumi off her shoulder, "
+           "the other on the backrest; her back arched, her head fallen back, her mouth slack "
+           "and her tongue showing."),
     "s3": ("POSE: she sits sideways on the cushion with both knees drawn to one side and her bare feet one "
            "over the other, then turns her torso square to the lens so her chest, her waist and the ring of "
            "jersey at her hips are all in the key; the lace pulled aside at one hip, one hand flat under her "
@@ -123,11 +124,10 @@ HERO = {
 # день 9 говорит про шёлк и сетку чулка; здесь ткани другие, и DETAIL обязан смениться вместе с ними,
 # иначе генератор дорисовывает шёлк и чулок, которых в кадре быть не должно.
 DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading through it, "
-          "the folded hood and the zip drawn edge by edge, single hairs catching the rim, hard speculars, "
-          "crisp focus.")
+          "the folded hood and the zip drawn edge by edge, single hairs catching the rim, hard speculars.")
 
 SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, her thighs; the lace see-through where "
-        "wet, the hip bone bare above it; the jersey dark where wet has taken it.")
+        "wet; the jersey dark where wet has taken it.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
@@ -149,10 +149,10 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
 ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace; "
-          "a thread of sweat from her throat down between them into "
-          "her navel; lips glossy and parted, eyes into the lens through her lashes; the lace wet and "
-          "see-through, a damp patch darkening the cushion under her hips.")
+          "on the undersides of her breasts and the fold of her seat, both shapes reading through the lace; a "
+          "thread of sweat from her throat down between them into her navel; the lace band cutting into her "
+          "ribs, cutting into her skin; lips glossy and parted, eyes into the lens through her lashes; the lace wet and see-through, "
+          "a damp patch darkening the cushion under her hips.")
 
 
 # s21z27: в первом кадре грудь вышла мельче канона, хотя канон — это тяжёлая, осевшая на рёбра грудь.
@@ -165,7 +165,7 @@ BODY8 = brief.BODY.replace(
 # край. Для s0 камера отодвинута сильнее и зелень просится со всех четырёх сторон, а не только снизу.
 LAYOUT_S0 = ("LAYOUT: the camera pulled back so the whole chair sits inside the frame with a hand's width "
              "of green under the base, green above her ears and below the castors, no second chair in the "
-             "frame; she fills three quarters of the picture height, both feet drawn in full.")
+             "frame; three quarters of the height, both feet drawn in full.")
 
 
 def build(stage: str) -> str:
@@ -196,7 +196,9 @@ def build(stage: str) -> str:
 # пальцев, канон тела одной строкой и «no glasses, zero shoes, zero socks».
 EDIT_HEAD = ("Same character, same illustration style, same face, same office chair and same camera as "
              "reference 1. Only this changes: ")
-EDIT_TAIL = (" Exactly two arms and two hands, both seen, no third limb; two bare feet with five toes each; "
+EDIT_TAIL = (" The white scalloped lace set is on her: the top, the briefs, and two lace bands high on her "
+             "upper arms and two on her ankles, all in the same openwork as the band at her throat."
+             " Exactly two arms and two hands, both seen, no third limb; two bare feet with five toes each; "
              "seven and a half heads tall, hips wider than her shoulders, thighs full, chest heavy, the chair "
              "small under her; matte skin, sweat speculars, thin warm-grey line, soft cel shading, no glasses, "
              "zero shoes, zero socks. Flat chroma-key green #3CB821 backdrop corner to corner, vertical, "

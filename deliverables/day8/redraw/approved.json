@@ -16,23 +16,50 @@
       },
       "deviation": "frame 0.092 above the 0.07 gate — the very bottom of the chair base is cut; accepted by the user (s21z35)",
       "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage"
+    },
+    "s1": {
+      "file": "t8r_s1_848.png",
+      "source": "t8r_s1_c.png",
+      "prompt": "deliverables/day8/prompts/t8r_s1.txt (short edit lane: brief8.py --edit s1)",
+      "look": "hood up, chin down, eyes into the lens from under the hood, three zip teeth open, scalloped lace collar whole at her throat",
+      "metrics": {
+        "frame": 0.093,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 11.85,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "deviation": "frame 0.093 — the same sliver of the chair base as s0; accepted with s0",
+      "note": "first frame shot on the short edit lane; two arms, two hands, no artefacts"
     }
   },
   "candidates": {
-    "s1": {
-      "option_c": {
-        "file": "t8r_s1_c_848.png",
-        "frame": 0.093,
-        "detail": 11.85,
-        "look": "hand at her cheek, hand at the zip, eyes into the lens, lace collar whole at the throat"
+    "s2": {
+      "file": "t8r_s2_a_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s2.txt (short edit lane)",
+      "look": "kigurumi unzipped to her waist and open, the full lace set in the key — top, throat band, arm bands, ankle garters",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 14.09,
+        "heat": 68,
+        "bar": "8/8"
       },
-      "option_d": {
-        "file": "t8r_s1_d_848.png",
-        "frame": 0.093,
-        "detail": 12.02,
-        "look": "head tipped back, eyes down into the lens, lace collar whole at the throat"
-      },
-      "status": "two clean frames, no artefacts — awaiting the user's pick"
+      "flaw": "one hand is hidden behind the open jersey — the second hand is not drawn",
+      "status": "awaiting the user's eye"
     }
+  },
+  "set": {
+    "material": "white openwork lace, the same scalloped edge as the band at her throat",
+    "pieces": [
+      "short lace top",
+      "lace briefs",
+      "band at the throat",
+      "two lace bands high on the upper arms",
+      "two lace garters on the ankles"
+    ],
+    "source": "s21z39 — the user asked for the whole set in the style of the neck band"
   }
 }
