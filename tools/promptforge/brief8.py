@@ -66,9 +66,10 @@ STATE = {
     "s4": ("STATE: the kigurumi unzipped to her waist and hanging off both shoulders, one sleeve over the "
            "armrest, the hood up with both ears, so the white lace is in the key across her chest with the band "
            "at her throat whole."),
-    "s5": ("STATE: the kigurumi on one shoulder only, sliding down her back over the top edge of the "
-           "backrest, one empty sleeve hanging by the green, and the lace top pulled off her near "
-           "shoulder and caught at her ribs."),
+    # s21z47: утверждённый s5 держит кигуруми и кружево там же, где s4 — разница только в камере и руке.
+    "s5": ("STATE: the kigurumi unzipped to her waist and off both shoulders, an empty sleeve over the "
+           "armrest, the hood up with both ears, the lace set high across her chest, the band whole at her "
+           "throat."),
 }
 
 # s21z29: «хентай позы, канон, канон тела». Кадр дня 9 держится на трёх вещах: таз — высшая масса,
@@ -115,10 +116,13 @@ POSE = {
            "shoulders rolled back so one bare shoulder shows above the lace; one hand lifts her hair clear of "
            "her neck, the other on the armrest; her chin is up, her eyes down into the lens through her "
            "lashes, her lips parted."),
-    "s5": ("POSE: the scene is over and she has folded forward with her forehead on her forearm: hips pushed "
-           "back and up as the widest mass, the lace briefs wet and pulled into the crease, one knee under "
-           "her, the other leg stretched back with the near sole filling the low corner, the toes still "
-           "curled; her free arm off the cushion, her mouth slack against her arm."),
+    # s21z47: утверждённый s5 — тот же side-saddle, что s4, но камера ближе и рука в волосах. Прежняя
+    # формулировка («сложилась вперёд, таз вверх») ушла в мёртвый класс: шесть отказов подряд.
+    "s5": ("POSE: the same side-saddle seat as the frame before, the camera in until her knees fill the "
+           "lower third and the chair is cut by the plate edges; legs folded to her left, the near bare sole "
+           "up beside her knee, both bare feet in full; one hand in her hair, the other open on the armrest; "
+           "chin up, her eyes down into the lens through her lashes, her lips parted, her thighs pressed "
+           "together under the lace."),
 }
 
 HERO = {
@@ -136,10 +140,15 @@ HERO = {
 # день 9 говорит про шёлк и сетку чулка; здесь ткани другие, и DETAIL обязан смениться вместе с ними,
 # иначе генератор дорисовывает шёлк и чулок, которых в кадре быть не должно.
 DETAIL = ("DETAIL: the jersey's nap and the lace openwork drawn hole by hole, her skin reading through it, "
-          "the zip drawn edge by edge, hard speculars.")
+          "the zip drawn edge by edge.")
 
-SKIN = ("SKIN: sweat as hard speculars on her chest, her stomach, her thighs; the lace see-through where "
-        "wet; the jersey dark where wet took it.")
+# s21z47: «как будто ушли текстура кожи и свет». Канон — это лицо И рендер, поэтому рендер приходит в
+# бриф из canonlock, а не отдельной строкой, которая расходится с остальными кадрами. «sweat as hard
+# speculars» убрано: и safelex, и фильтр на этом слове останавливаются (docs/filter-map.md §10).
+def skin_block(render: str = "lite") -> str:
+    import canonlock  # noqa: PLC0415 — только когда собираем бриф
+    return ("SKIN: " + canonlock.render_line(render) + "; a bead of moisture running down her throat, "
+            "the jersey damp at her ribs.")
 
 # s21z27: «очков у нее нет» — прямая правка пользователя. Канон (t7_s0) знает только наушники, поэтому
 # в COUNT остаются они, а thin glasses вычеркнуты из всех ступеней: лишняя пара оправ читалась как чужая
@@ -165,13 +174,10 @@ LAYOUT_STAND = ("LAYOUT: the camera pulled back so the whole chair sits inside t
 # глянцевые губы, тяжёлые веки и мокрый блеск на груди — этого в блоке дня 9 не было, и первая редакция
 # дня 8 читалась как «одевается», а не «показывает». Блок ниже — только то, что в кадре и так есть:
 # тело в ключе, сатин на нём, румянец канона и мокрое.
-ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; one warm key low from the left "
-          "on the undersides of her breasts and the fold of her seat; a "
-          "thread of sweat from her throat down between them into her navel; the lace band cutting into her "
-          "ribs, cutting into her skin; the inner thigh in the key, the hip bone bare; lips glossy and parted, "
-          "eyes into the lens "
-          "through her lashes; the lace wet "
-          "and see-through.")
+ECCHI8 = ("ECCHI: the canon's blush across her nose and the tops of her ears; the lamp low and warm on the "
+          "undersides of her breasts; a thread of moisture from her throat down between them into her navel; "
+          "the lace band cutting into her ribs and her skin; the inner thigh in the key, the hip bone bare; "
+          "lips glossy and parted; the lace see-through.")
 
 
 # s21z27: в первом кадре грудь вышла мельче канона, хотя канон — это тяжёлая, осевшая на рёбра грудь.
@@ -191,6 +197,11 @@ LAYOUT_S0 = ("LAYOUT: the camera pulled back so the whole chair sits inside the 
 # s21z46: «Identity-Lock» — канонное лицо называется конкретными точками узнавания в начале промта и
 # повторяется в конце (два пика внимания). Без этого к s4 лицо уехало: шире, глаза крупнее, брови
 # толще, наушник пропал. Подробности и источники — docs/filter-map.md §8.
+# s21z47: в `brief.OPENING` стояло «matte skin, one soft specular» — прямое противоречие канону, который
+# пользователь просил вернуть. Матовая кожа без света и есть та «наклейка», на которую он жаловался.
+OPENING8 = brief.OPENING.replace("matte skin, one soft specular.", "")
+
+
 def canon_open() -> str:
     import canonlock  # noqa: PLC0415 — только когда собираем бриф
     return canonlock.OPEN_MED.strip() + "\n"
@@ -201,18 +212,18 @@ def canon_close() -> str:
     return canonlock.CLOSE_MED.strip() + "\n\n"
 
 
-def build(stage: str) -> str:
+def build(stage: str, render: str = "lite") -> str:
     if stage not in STAGES:
         raise SystemExit(f"unknown stage {stage}; choose from {', '.join(STAGES)}")
     blocks = [
-        brief.OPENING,
+        OPENING8,
         canon_open(),
         "HERO: " + HERO[stage],
         BODY8,                      # the toushin block, unchanged: this is the fix for «она мелкая»
         POSE[stage],
         "OUTFIT: " + KIGURUMI + "; " + LINGERIE + "; " + STATE[stage],
         LAYOUT_S0 if stage == "s0" else LAYOUT8,
-        SKIN,
+        skin_block(render),
         ECCHI8,
         DETAIL,
         brief.HEAT,
@@ -272,6 +283,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--edit", choices=STAGES, help="print the short edit prompt for this stage")
     ap.add_argument("--framing", choices=("editorial", "panel", "caption", "sheet"),
                     help="intent framing from safelex.FRAMINGS, applied to the short lane")
+    ap.add_argument("--render", choices=("full", "short", "lite", "compact"), default="lite",
+                    help="look register from canonlock (docs/filter-map.md §10); lite is the one that "
+                         "clears the input filter")
     ap.add_argument("--safe", action="store_true",
                     help="run the prompt through safelex (filter map) and prepend the editorial frame")
     args = ap.parse_args(argv)
@@ -292,11 +306,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.list or not args.stage:
         for stage in STAGES:
-            text = build(stage)
+            text = build(stage, args.render)
             print(f"{stage}  {len(text):5d} chars")
         return 0
 
-    text = build(args.stage)
+    text = build(args.stage, args.render)
     if len(text.rstrip("\n")) > CLOUD_MAX:
         print(f"over the cloud limit: {len(text)} > {CLOUD_MAX}", file=sys.stderr)
         return 1

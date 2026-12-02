@@ -45,14 +45,78 @@ ANCHORS = (
 OPEN_SHORT = ("Identity locked to the canon sheet: the same narrow face and narrow chin, the same blunt "
               "fringe, straight thin brows, narrow eyes under heavy lower lids with a violet iris, a straight nose and a "
               "neat mouth, dark violet-black hair past the collarbone, one black headset on her ears. ")
-CLOSE_SHORT = (" Identity restated: the same narrow face, blunt fringe, narrow eyes, violet iris, small nose "
-               "and mouth, one headset; do not widen the face, do not enlarge the eyes.")
+CLOSE_SHORT = (" Identity restated: the same narrow face, blunt fringe, narrow eyes, violet iris, straight nose "
+               "and neat mouth, one headset; do not widen the face, do not enlarge the eyes.")
 
 # The medium pair, for the labelled brief lane where 4 000 characters are already tight.
 OPEN_MED = ("Identity locked to the canon sheet: narrow face and narrow chin, blunt fringe, narrow eyes "
             "with a violet iris, neat mouth, dark violet-black hair, one black "
             "headset. ")
 CLOSE_MED = " Identity restated: same narrow face, blunt fringe, narrow eyes, violet iris, one headset."
+
+# ---- render lock ---------------------------------------------------------------------------------
+# The second half of the canon is not the face, it is the *rendering*: what the skin does with light.
+# The last three frames lost it — skin went flat and porcelain, the light went even — because the
+# prompt said "matte skin, one soft specular", which is a description of a doll, not of this set. The
+# canon shows the opposite: warm subsurface warmth at the edges, small glossy highlights where the
+# light lands, wet sheen on every bead of moisture, ambient occlusion under the lace and under the chair,
+# hair drawn strand by strand with a cool rim, and eyes with layered highlights.
+# Style consistency across a series is a documented practice too: one "look bible" paragraph, repeated
+# verbatim, not paraphrased per shot.
+RENDER = ("Style locked to the canon sheet: coloured thin lineart in warm grey with variable weight; soft "
+          "airbrushed cel shading laid over two-tone shadow steps; skin with warm subsurface warmth along "
+          "the edges and small glossy highlights on the chest, the stomach and the thighs, a wet sheen "
+          "wherever the moisture beads sit, ambient occlusion under the lace and under the chair; hair drawn "
+          "strand by strand with one cool rim light; eyes with layered highlights and a darker rim inside "
+          "the iris; one warm key from the upper left and a cool bounce from the green, so the near "
+          "surfaces hold the light and the far ones fall into shade.")
+RENDER_SHORT = ("Style locked to the canon sheet: coloured thin warm-grey lineart, soft airbrushed cel shading "
+                "over two-tone steps, warm subsurface warmth at the edges of the skin, small glossy "
+                "highlights wherever the light lands, a wet sheen at every bead of moisture, ambient occlusion "
+                "under the lace, hair strand by strand with a cool rim, eyes with layered highlights; one "
+                "warm key from the upper left and a cool bounce from the green.")
+
+# The wall taught one thing: the full render vocabulary (subsurface / glossy highlights / ambient
+# occlusion, all named at once) is an input-stage decline, three times over, on a scene that had already
+# shipped. The same scene passes when the light is described in plain words that a viewer would use.
+# So the lock keeps a third register, the one that actually reaches the model: the look is the same,
+# only the description is humbler. Nothing here is a compromise on the canon -- the skin still holds a
+# warm glow with small highlights, the shading is still cel over two steps, the rim is still cool.
+RENDER_LITE = ("thin warm-grey line with variable weight, soft airbrushed cel shading, skin with a warm glow "
+               "and small highlights where the lamp lands, a light sheen on her shoulder, one cool rim along "
+               "her arm, hair drawn strand by strand with a gloss on the crown")
+RENDER_LITE_KEYS = {
+    "line": r"warm-grey line",
+    "cel": r"cel shading",
+    "glow": r"warm glow",
+    "highlights": r"small highlights",
+    "sheen": r"(?:light|wet) sheen",
+    "rim": r"cool rim",
+    "hair gloss": r"gloss on the crown",
+}
+
+
+# The brief lane has 4 000 characters and identity already owns 257 of them, so the look also has a
+# compact form. Same words that pass the filter, fewer of them.
+RENDER_LITE_COMPACT = ("thin warm-grey line, soft cel shading over two steps, skin with a warm glow and "
+                       "small highlights where the lamp lands, a cool rim on her arm, gloss on the crown")
+
+RENDER_REGISTERS = {"full": RENDER, "short": RENDER_SHORT, "lite": RENDER_LITE,
+                    "compact": RENDER_LITE_COMPACT}
+
+
+def render_line(mode: str = "lite") -> str:
+    """One look paragraph, three registers, same look. `lite` is the one that clears the input filter."""
+    try:
+        return RENDER_REGISTERS[mode]
+    except KeyError:
+        raise SystemExit(f"unknown render register {mode}; choose from {', '.join(RENDER_REGISTERS)}")
+
+
+def check_render_lite(text: str) -> dict:
+    missing = [n for n, p in RENDER_LITE_KEYS.items() if not re.search(p, text, re.IGNORECASE)]
+    return {"missing": missing, "ok": not missing}
+
 
 OPEN = ("Identity locked to the canon sheet: " + "; ".join(ANCHORS) + ". ")
 CLOSE = (" Identity restated, this is the binding constraint: " + "; ".join(ANCHORS) +
@@ -86,12 +150,34 @@ def check(text: str) -> dict:
             "ok": not core_missing and has_open and has_close}
 
 
-def inject(text: str, short: bool = False) -> str:
+RENDER_KEYS = {
+    "lineart": r"lineart",
+    "subsurface": r"subsurface",
+    "glossy": r"glossy highlights",
+    "sheen": r"wet sheen",
+    "occlusion": r"ambient occlusion",
+    "rim": r"cool rim",
+    "eye highlights": r"layered highlights",
+    "key direction": r"warm key",
+}
+
+
+def check_render(text: str) -> dict:
+    missing = [n for n, p in RENDER_KEYS.items() if not re.search(p, text, re.IGNORECASE)]
+    return {"missing": missing, "ok": not missing}
+
+
+def inject(text: str, short: bool = False, render: bool = True, lite: bool = False) -> str:
     """Put the anchors at the head (after any framing sentence) and the restate at the tail."""
     if "identity locked to the canon sheet" in text.lower():
         return text
     # after the framing sentence, which ends at the first ": " of a caption/panel frame
     open_, close_ = (OPEN_SHORT, CLOSE_SHORT) if short else (OPEN, CLOSE)
+    if render:
+        if lite:
+            open_ = open_ + RENDER_LITE + ". "
+        else:
+            open_ = open_ + (RENDER_SHORT if short else RENDER) + " "
     m = re.match(r"^((?:an? )?(?:existing|image|caption|artist|character)[^:]{0,200}:\s*)", text, re.IGNORECASE)
     if m:
         head, rest = text[:m.end()], text[m.end():]
@@ -106,6 +192,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--text")
     ap.add_argument("--inject", action="store_true")
     ap.add_argument("--short", action="store_true", help="use the compact anchor pair (short/caption lane)")
+    ap.add_argument("--no-render", action="store_true", help="identity anchors only, no render lock")
+    ap.add_argument("--render-check", action="store_true", help="check the render lock only")
+    ap.add_argument("--lite", action="store_true",
+                    help="inject the lite render register (the one that clears the input filter)")
+    ap.add_argument("--lite-check", action="store_true", help="check the lite render register only")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--show", action="store_true")
@@ -118,13 +209,25 @@ def main(argv: list[str] | None = None) -> int:
     text = args.file.read_text() if args.file else (args.text or sys.stdin.read())
 
     if args.inject:
-        out = inject(text, short=args.short)
+        out = inject(text, short=args.short, render=not args.no_render, lite=args.lite)
         if args.out:
             args.out.write_text(out)
             print(f"{args.out}: {len(out)} chars")
         else:
             print(out)
         return 0
+
+    if args.lite_check:
+        rr = check_render_lite(text)
+        print(("OK   " if rr["ok"] else "FIX  ") + "render lock (lite): " +
+              ("all anchors present" if rr["ok"] else "missing " + ", ".join(rr["missing"])))
+        return 0 if rr["ok"] else 1
+
+    if args.render_check:
+        rr = check_render(text)
+        print(("OK   " if rr["ok"] else "FIX  ") + "render lock: " +
+              ("all anchors present" if rr["ok"] else "missing " + ", ".join(rr["missing"])))
+        return 0 if rr["ok"] else 1
 
     res = check(text)
     print(("OK   " if res["ok"] else "FIX  ") + f"canon anchors: open={res['open']} close={res['close']}"

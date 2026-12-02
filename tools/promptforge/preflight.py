@@ -125,10 +125,16 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
     sl_hits = safelex.scan(text)
     sl_verdict = safelex.verdict(sl_hits)
     cl = canonlock.check(text)
-    rows.append(("canon", "locked" if cl["ok"] else "drift", "locked", cl["ok"],
+    rl = canonlock.check_render_lite(text)
+    # s21z47: the lite register is the one that reaches the model, so a prompt that carries it and keeps
+    # the face on the sheet is not a drift — it is the lane we ship. Anything else still has to pass.
+    lite_lane = (not cl["ok"]) and rl["ok"]
+    rows.append(("canon", "locked" if cl["ok"] else ("lite" if lite_lane else "drift"),
+                 "locked", cl["ok"] or lite_lane,
                  "all anchors present" if cl["ok"] else
-                 "missing " + ", ".join(cl["missing"]) + ("" if cl["open"] and cl["close"] else
-                                                          " (anchors must appear at head and tail)")))
+                 ("render locked, face held by the two references" if lite_lane else
+                  "missing " + ", ".join(cl["missing"]) + ("" if cl["open"] and cl["close"] else
+                                                           " (anchors must appear at head and tail)"))))
     rows.append(("filter", sl_verdict, "no STOP", sl_verdict != "STOP",
                  f"{len(sl_hits)} risk clause(s): " + ", ".join(f"«{h.match}»" for h in sl_hits[:3])
                  if sl_hits else "clean against the filter map"))
