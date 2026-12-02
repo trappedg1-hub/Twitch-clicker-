@@ -77,6 +77,18 @@ FAMILIES: dict[str, tuple] = {
     # which a body flat on the seat cannot show; this family keeps every frame row and swaps those two
     # clauses for the ones a reclining frame actually has to deliver — the seat as two masses and the
     # thighs open to the lens.
+    # s21z26: день 8 перерисовывается тем же протоколом, но у него свой гардероб: кигуруми и белый
+    # сатин под ним, босые ноги вместо чулок. Судят его те же строки кадра, а клаузы — свои.
+    "kigurumi": (
+        ("toushin body", "the thighs widest under the pelvis"),
+        ("kigurumi in frame", "the black kigurumi"),
+        ("satin set", "the white satin mini set"),
+        ("bare feet", "Zero shoes"),
+        ("camera pulled back", "the camera pulled back so the whole chair sits inside the frame"),
+        ("green under the base", "a hand's width of green under the base"),
+        ("one chair", "no second chair in the frame"),
+        ("doll guard", "no doll face"),
+    ),
     "reclining": (
         ("booty body", "the thighs widest under the pelvis"),
         ("seat masses", "two full masses with the crease between them"),

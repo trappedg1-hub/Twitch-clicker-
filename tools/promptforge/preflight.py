@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pose", action="extend", nargs="+", default=[])
     ap.add_argument("--file", type=Path, action="extend", nargs="+", default=[])
     ap.add_argument("--rank", action="store_true")
-    ap.add_argument("--family", default="standing", choices=["standing", "reclining", "s3"],
+    ap.add_argument("--family", default="standing", choices=["standing", "reclining", "s3", "kigurumi"],
                     help="the s3bar family whose clauses the prompt must carry")
     args = ap.parse_args(argv)
 
