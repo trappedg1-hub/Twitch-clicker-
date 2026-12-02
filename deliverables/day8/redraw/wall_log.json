@@ -1258,5 +1258,122 @@
     "result": "ok",
     "artifact": "",
     "note": "re-roll of p3: 15.03, base 0.90"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l1",
+    "prompt": "t8r_s5_lie_l1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "reclining, one leg to the lens: 16.31, base 0.86"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l2",
+    "prompt": "t8r_s5_lie_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "low camera up the legs, near sole large: 15.53, base 0.77 - director's pick of the reclining class"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l3",
+    "prompt": "t8r_s5_lie_l3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "ankles crossed, soles small: 16.50, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l4",
+    "prompt": "t8r_s5_lie_l4.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "knees drawn up and open: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m1",
+    "prompt": "t8r_s5_lie_m1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "legs parallel + jersey to the calves: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m3",
+    "prompt": "t8r_s5_lie_m3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "one hand, cat ears, foot fix: 13.21, base 0.78 - sole still a paddle"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m4",
+    "prompt": "t8r_s5_lie_m4.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same, camera a little higher: 13.43, base 0.73"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n1",
+    "prompt": "t8r_s5_lie_n1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "foot turned to the outside edge: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n2",
+    "prompt": "t8r_s5_lie_n2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "both feet in profile, cat ears, one hand: 14.44, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n3",
+    "prompt": "t8r_s5_lie_n3.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "jersey hanging off the cushion: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n4",
+    "prompt": "t8r_s5_lie_n4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "near leg stretched further: declined"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n5",
+    "prompt": "t8r_s5_lie_n5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "feet stacked one above the other: 13.76, base 0.81 - best leg line"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n2_roll2",
+    "prompt": "t8r_s5_lie_n2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of the n2 formula: 14.15, base 0.81 - cat ears on the hood, one hand, pretty feet"
   }
 ]
