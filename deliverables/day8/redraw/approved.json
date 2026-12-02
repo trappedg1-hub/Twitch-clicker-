@@ -17,5 +17,21 @@
       "deviation": "frame 0.092 above the 0.07 gate — the very bottom of the chair base is cut; accepted by the user (s21z35)",
       "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage"
     }
+  },
+  "candidates": {
+    "s1": {
+      "file": "t8r_s1_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s1.txt",
+      "look": "same chair and camera as s0, hood down, three zip teeth open, lace panel at her throat, both soles to the lens",
+      "metrics": {
+        "frame": 0.093,
+        "key": 0.975,
+        "base": 0.9,
+        "detail": 12.84,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "status": "awaiting the user's eye"
+    }
   }
 }
