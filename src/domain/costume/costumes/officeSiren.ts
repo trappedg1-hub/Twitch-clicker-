@@ -22,7 +22,7 @@ export const officeRule: CostumeGuard = (line, _w, ctx): string | null => {
     /дальше|следующ|будет|будем|будут|станет|станут|потом|скоро|обеща|до финал|ждём|ждите|если добь|когда добьёте|завтра|в другой стрим/i.test(
       line,
     );
-  const negation = /(ни разу|ни одной|не снял|не снимал|не снята|босиком|без обуви|не обувал|разута)/i.test(line);
+  const negation = /(ни разу|ни одной|не снял|не снимал|не снята|босиком|без обуви|не обувал|разута|не надева)/i.test(line);
   if (!negation && /туфл|шпильк|босоножк|кроссовк|каблук|обулась|на каблуках/i.test(line)) {
     return "names footwear on a day whose every plate is barefoot — she left the office without shoes";
   }

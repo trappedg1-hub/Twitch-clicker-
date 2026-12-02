@@ -177,7 +177,7 @@ export const DAY8_SUB_GOAL_STAGES: readonly SubGoalStageDef[] = [
         author: "cosplay_anon",
         color: "#00e5ff",
         badge: "VIP",
-        text: "колени к груди, пижама поперёк, капюшон на голове. восемь дней назад она краснела из-за носочков :LUL: :SubHype:",
+        text: "колени к груди, пижама поперёк, капюшон на голове. восемь дней назад она краснела от первого же взгляда в вебку :LUL: :SubHype:",
       },
     ],
   },
