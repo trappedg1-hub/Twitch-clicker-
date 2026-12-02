@@ -97,3 +97,17 @@ npm run art:check      # exit 1, если манифест разошёлся с
 Гейт проверен с обратной стороны: если убрать одну плиту из `public/art`, тест падает с
 `heroine_t1_s0.webp is in the manifest but not on disk — regenerate the manifest`. Гейт, который
 никогда не падал, — это комментарий.
+
+## День 9: записан как ассеты, без логики дня
+
+Шесть утверждённых кадров дня 9 (`s0`–`s5`) прошли `key_plate.py` и лежат в `public/art/heroine_t9_sN.webp`
+(1024×1526 RGBA), зарегистрированы в `public/art/manifest.json` и в реестре `src/domain/day9Assets.ts`.
+
+Дня 9 в движке пока нет: ни лестницы, ни саб-целей, ни диалогов, ни ригов (в `face_kit/manifest.json`
+шесть записей `skip` с причиной). Это осознанный порядок — сначала ассеты, потом логика.
+
+Проверка ассетов дня отдельно от игры:
+
+```bash
+node --experimental-strip-types --test tests/day9Assets.test.ts
+```
