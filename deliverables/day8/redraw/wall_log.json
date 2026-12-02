@@ -1168,5 +1168,95 @@
     "result": "declined",
     "artifact": "",
     "note": "legs crossed at the knee, upper foot pointed: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p1",
+    "prompt": "t8r_s5_gold_brief_p1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "day 9 s5 brief transposed: kigurumi off the body - declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p2",
+    "prompt": "t8r_s5_gold_brief_p2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "folded forward, kigurumi bunched like a skirt: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p3",
+    "prompt": "t8r_s5_gold_brief_p3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "day 9 s3-gold geometry transposed: 16.11, base 0.81 - first frame of the sectioned-brief lane"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p4",
+    "prompt": "t8r_s5_gold_brief_p4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "rearranged back three-quarter, soles up: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p5",
+    "prompt": "t8r_s5_gold_brief_p5.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "camera at the cushion: output-level block"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p6",
+    "prompt": "t8r_s5_gold_brief_p6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "one shoulder out of the jersey: 15.33, base 0.91 - highest base of the redraw"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_q1",
+    "prompt": "t8r_s5_gold_brief_q1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "cheek on shoulder + low camera: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_q2",
+    "prompt": "t8r_s5_gold_brief_q2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "lace strap slipped to the elbow: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p6_roll2",
+    "prompt": "t8r_s5_gold_brief_p6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of the p6 formula: 15.10, base 0.89"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p3_roll2",
+    "prompt": "t8r_s5_gold_brief_p3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of p3: 15.03, base 0.90"
   }
 ]
