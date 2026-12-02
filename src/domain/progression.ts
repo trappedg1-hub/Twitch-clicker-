@@ -347,6 +347,34 @@ export const DAY6_STORY_CHAPTERS: readonly StoryChapterDef[] = [
  {stage:4,minBoldness:88,badgeTitle:'День 6 • Финал',headline:'Ножки в масле и кукуруза',diaryThought:'«Урожай собран, премия выплачена, а чат просит продолжения.»'},
 ];
 
+/**
+ * The day badge in the HUD: one place, one answer per day.
+ *
+ * It used to be a chain of ternaries inside `UiController.render`, and when Day 9 was added the chain grew a
+ * second `streamDay === 5` branch: Day 5 started reading "День 9 ★ ОФИС" while Day 9 fell through to "День 1".
+ * A pure function with a test is the fix — the UI keeps drawing, the labels keep being data.
+ */
+export function getDayBadge(streamDay: number): string {
+  switch (streamDay) {
+    case 9:
+      return 'День 9 ★ ОФИС';
+    case 8:
+      return 'День 8 ★ КИГУРУМИ';
+    case 6:
+      return 'День 6 ★ ДЕРЕВНЯ';
+    case 5:
+      return 'День 5 ★ БИКИНИ';
+    case 4:
+      return 'День 4 ★ ЙОГА';
+    case 3:
+      return 'День 3 ★ ПРИЗРАК';
+    case 2:
+      return 'День 2 ★';
+    default:
+      return 'День 1';
+  }
+}
+
 export const DAY8_STORY_CHAPTERS: readonly StoryChapterDef[] = [
  {stage:1,minBoldness:0,badgeTitle:'День 8 • Кигуруми',headline:'Капюшон поднят, молния на три зуба',diaryThought:'«Пижама с ушками — это не костюм, а разрешение быть мягкой. Дальше её спустит цифра, а не я.»'},
  {stage:2,minBoldness:45,badgeTitle:'День 8 • Кружево в ключе',headline:'Молния до пояса, полный ажур в кадре',diaryThought:'«Я придерживаю полы сама — и в этом весь фокус: держу, чтобы было видно, а не чтобы скрыть.»'},

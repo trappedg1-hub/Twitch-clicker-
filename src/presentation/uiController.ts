@@ -10,7 +10,7 @@ import {
   DAY9_FAREWELL_LINES,
   getStreamTitle,
 } from '../domain/dialogue.ts';
-import { STREAM_CHALLENGES } from '../domain/progression.ts';
+import { getDayBadge, STREAM_CHALLENGES } from '../domain/progression.ts';
 import {
   dayFinaleSubs,
   getShortStepLabelsForDay,
@@ -381,8 +381,8 @@ export class UiController {
     this.farewellPhase = 'done';
     this.skipFarewellBtnEl.classList.add('hidden');
     this.finaleCardEl.classList.add('finale-ready');
-    // The button leads to the NEXT day, so it lights up on that day's art gate. Day 5 is the last day
-    // built so far, so its own card has nothing to hand the player to — the copy says so instead.
+    // The button leads to the NEXT day, so it lights up on that day's art gate: 5 → 6, 6 → 8 (there is no
+    // seventh stream), 8 → 9. Day 9 closes the season, so its card keeps the button disabled and says so.
     this.startDay2BtnEl.disabled =
       this.farewellDay === 8
         ? !isDay9Unlocked()
@@ -414,22 +414,7 @@ export class UiController {
   }
 
   public render(state: GameState, stats: ComputedStats, nowMs = Date.now()): void {
-    this.dayBadgeEl.textContent =
-      state.streamDay === 6
-        ? 'День 6 ★ ДЕРЕВНЯ'
-        : state.streamDay === 5
-        ? 'День 9 ★ ОФИС'
-        : state.streamDay === 8
-        ? 'День 8 ★ КИГУРУМИ'
-        : state.streamDay === 5
-        ? 'День 5 ★ БИКИНИ'
-        : state.streamDay === 4
-          ? 'День 4 ★ ЙОГА'
-        : state.streamDay === 3
-          ? 'День 3 ★ ПРИЗРАК'
-          : state.streamDay === 2
-            ? 'День 2 ★'
-            : 'День 1';
+    this.dayBadgeEl.textContent = getDayBadge(state.streamDay);
     const finaleDay: 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 =
       state.streamDay === 9
         ? 9

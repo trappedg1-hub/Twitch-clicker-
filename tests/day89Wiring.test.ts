@@ -26,7 +26,7 @@ import {
   pickIdleTeaseLine,
   pickStageTapLine,
 } from '../src/domain/dialogue.ts';
-import { getStoryChapter } from '../src/domain/progression.ts';
+import { getDayBadge, getStoryChapter } from '../src/domain/progression.ts';
 import {
   AMBIENT_DAY8,
   AMBIENT_DAY8_BY_STAGE,
@@ -183,6 +183,25 @@ test('the title and the diary chapter follow the day', () => {
   }
   assert.match(getStoryChapter(0, 8).badgeTitle, /День 8/);
   assert.match(getStoryChapter(0, 9).badgeTitle, /День 9/);
+});
+
+test('the HUD badge names the right day, once per day', () => {
+  // The badge used to be a ternary chain inside the UI, and adding Day 9 there produced two `=== 5` branches:
+  // Day 5 read "День 9" and Day 9 fell through to "День 1". This is that bug, pinned.
+  const badges = [1, 2, 3, 4, 5, 6, 8, 9].map(getDayBadge);
+  assert.deepEqual(badges, [
+    'День 1',
+    'День 2 ★',
+    'День 3 ★ ПРИЗРАК',
+    'День 4 ★ ЙОГА',
+    'День 5 ★ БИКИНИ',
+    'День 6 ★ ДЕРЕВНЯ',
+    'День 8 ★ КИГУРУМИ',
+    'День 9 ★ ОФИС',
+  ]);
+  assert.equal(new Set(badges).size, badges.length, 'two days share a badge');
+  // There is no seventh stream, and an unknown day must not borrow someone else's name.
+  assert.equal(getDayBadge(7), 'День 1');
 });
 
 test('the engine opens 8 off 6 and 9 off 8, and refuses otherwise', () => {
