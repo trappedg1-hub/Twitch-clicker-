@@ -2529,3 +2529,47 @@ class S3BarTests(unittest.TestCase):
         self.assertEqual(ref["size"], "848x1264")
         self.assertGreaterEqual(ref["heat"], 60)
         self.assertEqual(ref["clauses (s3)"], "8/8")
+
+
+class SafelexTest(unittest.TestCase):
+    """The filter map: the module has to catch what the filter has actually refused.
+
+    Every case below is a construction that cost a real shot on day 8 (s21z42–s21z44). If a rule is
+    deleted the test fails, which is the point: the map is the expensive thing, not the code.
+    """
+
+    def setUp(self) -> None:
+        import safelex
+        self.safelex = safelex
+
+    def test_hard_pose_names_stop(self) -> None:
+        for text in ("she is on all fours on the seat",
+                     "her legs spread over the cushion",
+                     "she sits in a V-sit on the chair"):
+            hits = self.safelex.scan(text)
+            self.assertEqual(self.safelex.verdict(hits), "STOP", text)
+
+    def test_soft_words_only_tilt(self) -> None:
+        hits = self.safelex.scan("the white lace briefs and a fine sweat on her thigh")
+        self.assertEqual(self.safelex.verdict(hits), "TILT")
+        self.assertTrue(hits)
+
+    def test_clean_prompt_is_go(self) -> None:
+        self.assertEqual(self.safelex.verdict(self.safelex.scan("she sits on the office chair")), "GO")
+
+    def test_rewrite_removes_the_refused_construction(self) -> None:
+        out, hits = self.safelex.rewrite("she is on all fours, legs apart, taking it off")
+        self.assertTrue(hits)
+        self.assertNotIn("all fours", out.lower())
+        self.assertNotIn("legs apart", out.lower())
+        self.assertEqual(self.safelex.verdict(self.safelex.scan(out)), "GO")
+
+    def test_tidy_collapses_the_stutter_a_blind_rewrite_leaves(self) -> None:
+        self.assertEqual(self.safelex.tidy("with her her back and the the zip"), "with her back and the zip")
+
+    def test_heat_rescue_lands_in_a_block_heat_reads(self) -> None:
+        text = "POSE: she sits low, chin up.\n\nHEAT: her chest flush."
+        out, added = self.safelex.rescue_heat(text, target=99)
+        self.assertTrue(added)
+        heat_line = [ln for ln in out.splitlines() if ln.startswith("HEAT:")][0]
+        self.assertIn(added[0], heat_line)

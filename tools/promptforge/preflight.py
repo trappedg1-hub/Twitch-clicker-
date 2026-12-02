@@ -40,6 +40,7 @@ import heat       # noqa: E402
 import lexicon    # noqa: E402
 import guard as guardmod  # noqa: E402
 import s3bar      # noqa: E402
+import safelex    # noqa: E402
 
 # the two clauses the reclining family asks for and the battle will not give us (§78, §82). Missing them
 # is a known cost of the pose, not a new defect — so they warn instead of blocking.
@@ -117,6 +118,14 @@ def check(text: str, name: str = "prompt", family: str = "standing") -> dict:
     rows.append(("guard", g.score, 15, g.score < 15,
                  "PASS" if g.verdict == "PASS" else f"{g.verdict}: " + g.render().splitlines()[-1].strip()))
     have, total, hard, missing = bar_rows(text, family)
+    # safelex: the filter map. A hard rule here is cheaper to fix than a wasted shot — a STOP row means
+    # the prompt carries a construction that has already been refused in this project or is on the
+    # published avoid-lists (docs/filter-map.md).
+    sl_hits = safelex.scan(text)
+    sl_verdict = safelex.verdict(sl_hits)
+    rows.append(("filter", sl_verdict, "no STOP", sl_verdict != "STOP",
+                 f"{len(sl_hits)} risk clause(s): " + ", ".join(f"«{h.match}»" for h in sl_hits[:3])
+                 if sl_hits else "clean against the filter map"))
     rows.append((f"bar({family[:4]})", f"{have}/{total}", total, not hard,
                  ("missing " + ", ".join(hard)) if hard
                  else (f"known refusal cost: {', '.join(missing)}" if missing else "all clauses present")))
