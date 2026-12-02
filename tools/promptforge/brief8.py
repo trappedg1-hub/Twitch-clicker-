@@ -93,11 +93,17 @@ POSE = {
            "on her ankle shows, the near sole to the lens; one hand dragging the kigurumi off her shoulder, "
            "the other on the backrest; her back arched, her head fallen back, her mouth slack "
            "and her tongue showing."),
-    "s3": ("POSE: she sits sideways on the cushion with both knees drawn to one side and her bare feet one "
-           "over the other, then turns her torso square to the lens so her chest, her waist and the ring of "
-           "jersey at her hips are all in the key; the lace pulled aside at one hip, one hand flat under her "
-           "ribs and the other on the seat behind her, her thighs pressed together and slick, her chin on her "
-           "shoulder and her eyes up into the lens."),
+    # s21z40: кигуруми снято совсем — оно висит на спинке. Поза новая, не как в s0–s2: она сидит на
+    # кресле вполоборота, одна нога поднята коленом на сиденье, вторая опущена и стоит носком на полу,
+    # торс квадратом к объективу, рука на сиденье позади, вторая на поднятом колене.
+    # s21z40: кигуруми снято совсем — оно висит на спинке. Поза новая, не как в s0–s2: она сидит на
+    # кресле вполоборота, одна нога поднята коленом на сиденье, вторая опущена и стоит на полу,
+    # торс квадратом к объективу, внутренняя сторона поднятого бедра к объективу.
+    "s3": ("POSE: she sits on the seat turned three-quarter to the lens, one knee up on the cushion with the "
+           "inside of that thigh turned to the key, the other leg down with that bare foot flat on the floor, "
+           "her torso square to the camera so her chest, waist and lace briefs are all in the key; one hand flat "
+           "on the seat behind her hip, the other on her raised knee; her chin on her shoulder, eyes up into "
+           "the lens, her tongue at her teeth."),
     "s4": ("POSE: she kneels on the cushion with her knees wide and her hips pushed back and up so the seat of "
            "her body is the highest and nearest mass, the lace briefs drawn into the crease of each buttock, "
            "her lower back arched deep and her chest dropped to the cushion; both bare soles up behind her, "

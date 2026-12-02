@@ -32,9 +32,7 @@
       },
       "deviation": "frame 0.093 — the same sliver of the chair base as s0; accepted with s0",
       "note": "first frame shot on the short edit lane; two arms, two hands, no artefacts"
-    }
-  },
-  "candidates": {
+    },
     "s2": {
       "file": "t8r_s2_a_848.png",
       "prompt": "deliverables/day8/prompts/t8r_s2.txt (short edit lane)",
@@ -48,6 +46,22 @@
         "bar": "8/8"
       },
       "flaw": "one hand is hidden behind the open jersey — the second hand is not drawn",
+      "status": "approved by the user (s21z40)"
+    }
+  },
+  "candidates": {
+    "s3": {
+      "file": "t8r_s3_a_848.png",
+      "look": "new pose: sideways on the seat, one knee up, the other bare foot on the floor, chin on the shoulder, kigurumi fallen off both shoulders like a robe",
+      "metrics": {
+        "frame": 0.093,
+        "key": 0.974,
+        "base": 0.81,
+        "detail": 13.7,
+        "heat": 62,
+        "bar": "8/8"
+      },
+      "flaw": "the kigurumi is still on her, not draped over the chair — five attempts with it fully off were refused by the filter",
       "status": "awaiting the user's eye"
     }
   },
