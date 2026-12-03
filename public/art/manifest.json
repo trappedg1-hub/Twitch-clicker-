@@ -868,6 +868,28 @@
    98
   ]
  },
+ "face_kit/t8_s3_eyes_closed.webp": {
+  "alpha": 0.4467,
+  "bytes": 11322,
+  "detail": 0.3096,
+  "plate": false,
+  "sha256": "c42f578b58beb9ba0d11a8c47ac01852a3ccd8daae1dd487f16af3a5e0aee8b0",
+  "size": [
+   206,
+   121
+  ]
+ },
+ "face_kit/t8_s3_mouth_open.webp": {
+  "alpha": 0.7122,
+  "bytes": 4796,
+  "detail": 0.2199,
+  "plate": false,
+  "sha256": "a0c3e4587a31777900c4f0e6a1518e2a50e8cfb6fb74fa9f239e7c3a8496f6f1",
+  "size": [
+   118,
+   76
+  ]
+ },
  "face_kit/t8_s4_eyes_closed.webp": {
   "alpha": 0.5339,
   "bytes": 11596,
@@ -910,6 +932,72 @@
   "size": [
    126,
    72
+  ]
+ },
+ "face_kit/t9_s0_eyes_closed.webp": {
+  "alpha": 0.6927,
+  "bytes": 7012,
+  "detail": 0.2243,
+  "plate": false,
+  "sha256": "2de909861b5b19470b0cbd0812f69d428478b4889cf3da11abac6fe3cb52dd66",
+  "size": [
+   144,
+   79
+  ]
+ },
+ "face_kit/t9_s0_mouth_open.webp": {
+  "alpha": 0.6879,
+  "bytes": 3686,
+  "detail": 0.1805,
+  "plate": false,
+  "sha256": "9c25e64db39eef7365756ff0808c1d210aed184b18961bf35497b8a5b4226835",
+  "size": [
+   84,
+   75
+  ]
+ },
+ "face_kit/t9_s1_eyes_closed.webp": {
+  "alpha": 0.689,
+  "bytes": 9380,
+  "detail": 0.2296,
+  "plate": false,
+  "sha256": "1c625b4bcd1aa73068bb5fe71e41c824dee43537300154e81cac3322fb7121e5",
+  "size": [
+   216,
+   99
+  ]
+ },
+ "face_kit/t9_s1_mouth_open.webp": {
+  "alpha": 0.7181,
+  "bytes": 4436,
+  "detail": 0.1785,
+  "plate": false,
+  "sha256": "c3b3c0cf15104f3aee3c77b4f71461d2acfeca2e1bb909dc4e743a91c0a890f7",
+  "size": [
+   109,
+   102
+  ]
+ },
+ "face_kit/t9_s2_eyes_closed.webp": {
+  "alpha": 0.6914,
+  "bytes": 7880,
+  "detail": 0.2669,
+  "plate": false,
+  "sha256": "1acfdbccbd7e1dac7269b5169f0a0671b3692f83f5ef974eadce70aa234dac97",
+  "size": [
+   187,
+   81
+  ]
+ },
+ "face_kit/t9_s2_mouth_open.webp": {
+  "alpha": 0.7131,
+  "bytes": 4160,
+  "detail": 0.2339,
+  "plate": false,
+  "sha256": "4a56a7164e534abf9bc6fe13250860fc89d62dbf3029cc3812de795e994e5ea5",
+  "size": [
+   98,
+   80
   ]
  },
  "face_kit/transparent_s0_eyes_closed.webp": {

@@ -1192,7 +1192,7 @@
    842,
    953
   ],
-  "skip": "back view — her face is turned away from camera, there is no face to animate"
+  "skip": "back view \u2014 her face is turned away from camera, there is no face to animate"
  },
  "heroine_t5_start": {
   "eyes": [
@@ -1695,7 +1695,21 @@
    650,
    380
   ],
-  "skip": "Day 8 stage 3 — head is turned and the hood shades the eyes; the eye line cannot place a skeleton reliably, so the plate stays flat with shared-plate breathing."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 517.0,
+    "cy": 238.5,
+    "w": 206,
+    "h": 121
+   },
+   "mouth_open": {
+    "cx": 546.0,
+    "cy": 323.0,
+    "w": 118,
+    "h": 76
+   }
+  }
  },
  "heroine_t8_s4": {
   "eyes": [
@@ -1810,7 +1824,21 @@
    720,
    300
   ],
-  "skip": "Day 9 opening card — no face-kit patches yet, shared-plate breathing only (poseAnatomy day 9)."
+  "motion": 0.92,
+  "patches": {
+   "eyes_closed": {
+    "cx": 608.0,
+    "cy": 181.5,
+    "w": 144,
+    "h": 79
+   },
+   "mouth_open": {
+    "cx": 595.0,
+    "cy": 227.5,
+    "w": 84,
+    "h": 75
+   }
+  }
  },
  "heroine_t9_s1": {
   "eyes": [
@@ -1839,7 +1867,21 @@
    840,
    310
   ],
-  "skip": "Day 9 stage 1 — reclined with the head turned; the eye line is unreliable and no patches exist for this art."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 740.0,
+    "cy": 193.5,
+    "w": 216,
+    "h": 99
+   },
+   "mouth_open": {
+    "cx": 718.5,
+    "cy": 252.0,
+    "w": 109,
+    "h": 102
+   }
+  }
  },
  "heroine_t9_s2": {
   "eyes": [
@@ -1868,7 +1910,21 @@
    625,
    425
   ],
-  "skip": "Day 9 stage 2 — both soles at the top of the plate; a skeleton placed by the eye line would fold the legs the wrong way."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 533.5,
+    "cy": 326.5,
+    "w": 187,
+    "h": 81
+   },
+   "mouth_open": {
+    "cx": 526.0,
+    "cy": 371.0,
+    "w": 98,
+    "h": 80
+   }
+  }
  },
  "heroine_t9_s3": {
   "eyes": [
@@ -1897,7 +1953,7 @@
    930,
    420
   ],
-  "skip": "Day 9 stage 3 (gold) — leaning into the lens, head tilted; no patches and the perspective would fight a bone head."
+  "skip": "Day 9 stage 3 (gold) \u2014 leaning into the lens, head tilted; no patches and the perspective would fight a bone head."
  },
  "heroine_t9_s4": {
   "eyes": [
@@ -1926,7 +1982,7 @@
    540,
    275
   ],
-  "skip": "Day 9 stage 4 — back view with the face over the shoulder, same case as t5_s3: no face to animate, plate breathing only."
+  "skip": "Day 9 stage 4 \u2014 back view with the face over the shoulder, same case as t5_s3: no face to animate, plate breathing only."
  },
  "heroine_t9_s5": {
   "eyes": [
@@ -1955,7 +2011,7 @@
    330,
    530
   ],
-  "skip": "Day 9 finale — lying across the chair, head on the armrest; the eye line puts the hips 200 px off the plate."
+  "skip": "Day 9 finale \u2014 lying across the chair, head on the armrest; the eye line puts the hips 200 px off the plate."
  },
  "heroine_transparent_s0": {
   "eyes": [
