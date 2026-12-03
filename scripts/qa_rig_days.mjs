@@ -67,7 +67,12 @@ const snap = async (day, stage) => {
   rows.push({ day, stage, ...info, file });
 };
 
-for (const day of [1, 2, 3, 4, 5, 6]) {
+// Days 8 and 9 ship their own start hooks (`startDay8`/`startDay9`), and they are gated off the day-6
+// finale, so they are jumped the same way the admin panel does it rather than by faking a save.
+// `QA_DAYS=8,9` narrows the ride while iterating on one day — but 8 and 9 are gated off the day-6
+// finale, so a narrowed ride refuses them; run the whole thing to reach them.
+const days = (process.env.QA_DAYS ?? '1,2,3,4,5,6,8,9').split(',').map((d) => Number(d)).filter(Boolean);
+for (const day of days) {
   const started = await page.evaluate((d) => {
     const fn = window.__qaScene[`startDay${d}`];
     // Day 1 is the boot state, not a jump: there is nothing to start.
@@ -78,6 +83,9 @@ for (const day of [1, 2, 3, 4, 5, 6]) {
     rows.push({ day, stage: -1, plate: '—', flat: true, note: 'day refused' });
     continue;
   }
+  // Stage -1 is the day's opening card (t8_s0 / t9_s0): it is on screen before any sub-goal, so it
+  // never shows up in the 0..4 loop above, and for days 8/9 it is a plate of its own.
+  await snap(day, -1);
   for (let stage = 0; stage <= 4; stage += 1) {
     const ok = await page.evaluate((st) => window.__qaScene.setSubStage(st), stage);
     if (!ok) {

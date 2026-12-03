@@ -1566,7 +1566,21 @@
    700,
    370
   ],
-  "skip": "Day 8 opening card — flat plate on purpose: no face-kit patch frames were generated for this art yet, so her breathing comes from the shared-plate warp (poseAnatomy day 8)."
+  "patches": {
+   "eyes_closed": {
+    "cx": 581.0,
+    "cy": 235.0,
+    "w": 256,
+    "h": 114
+   },
+   "mouth_open": {
+    "cx": 571.0,
+    "cy": 313.5,
+    "w": 156,
+    "h": 109
+   }
+  },
+  "motion": 0.68
  },
  "heroine_t8_s1": {
   "eyes": [

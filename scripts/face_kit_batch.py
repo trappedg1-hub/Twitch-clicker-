@@ -70,7 +70,9 @@ def build_one(plate: Path, art_key: str, state: str, boxes: dict, gen: Path) -> 
     w, h = (int(v) for v in parts[0].split("x"))
     x0, y0 = (int(v) for v in parts[2].strip("()").split(","))
     print(f"  {art_key} {state}: {w}x{h} at ({x0},{y0})")
-    return {"w": w, "h": h, "cx": x0 + w / 2, "cy": y0 + h / 2}
+    # Same key order the manifest already uses (cx, cy, w, h): a rebuild then shows up as a real
+    # geometry change in `git diff` instead of three reordered lines per patch.
+    return {"cx": x0 + w / 2, "cy": y0 + h / 2, "w": w, "h": h}
 
 
 def main(argv: list[str]) -> int:
