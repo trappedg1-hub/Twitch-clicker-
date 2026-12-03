@@ -1652,7 +1652,21 @@
    700,
    315
   ],
-  "skip": "Day 8 stage 2 — no face-kit patches yet; the lace key and the open jersey are the motion, the plate breathing carries the rest."
+  "patches": {
+   "eyes_closed": {
+    "cx": 564.0,
+    "cy": 180.0,
+    "w": 252,
+    "h": 110
+   },
+   "mouth_open": {
+    "cx": 554.0,
+    "cy": 253.0,
+    "w": 156,
+    "h": 98
+   }
+  },
+  "motion": 0.68
  },
  "heroine_t8_s3": {
   "eyes": [
@@ -1710,7 +1724,21 @@
    695,
    360
   ],
-  "skip": "Day 8 stage 4 (gold) — no face-kit patches yet; headphones cover the ear line, and a swapped eye band would cut into them."
+  "patches": {
+   "eyes_closed": {
+    "cx": 568.5,
+    "cy": 245.5,
+    "w": 267,
+    "h": 117
+   },
+   "mouth_open": {
+    "cx": 551.0,
+    "cy": 313.5,
+    "w": 144,
+    "h": 97
+   }
+  },
+  "motion": 0.68
  },
  "heroine_t8_s5": {
   "eyes": [
