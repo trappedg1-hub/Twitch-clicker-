@@ -890,6 +890,28 @@
    97
   ]
  },
+ "face_kit/t8_s5_eyes_closed.webp": {
+  "alpha": 0.5143,
+  "bytes": 10662,
+  "detail": 0.2978,
+  "plate": false,
+  "sha256": "77aa5fb9eb90736c06b9c9ab532d14fb1b25ae31117a05d1585b5af386dbe2fd",
+  "size": [
+   220,
+   107
+  ]
+ },
+ "face_kit/t8_s5_mouth_open.webp": {
+  "alpha": 0.7135,
+  "bytes": 3858,
+  "detail": 0.1602,
+  "plate": false,
+  "sha256": "f7df3aa7b26ed7e098673830dfab8e25191329e703a61996e245d7be13600304",
+  "size": [
+   126,
+   72
+  ]
+ },
  "face_kit/transparent_s0_eyes_closed.webp": {
   "alpha": 0.598,
   "bytes": 15558,

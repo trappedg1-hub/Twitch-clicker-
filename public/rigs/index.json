@@ -1043,6 +1043,33 @@
   "breathSec": 4,
   "bytes": 356919
  },
+ "t8_s5": {
+  "file": "/rigs/t8_s5.obonb",
+  "plate": "/art/heroine_t8_s5.webp",
+  "animations": [
+   "idle",
+   "breath",
+   "sway",
+   "turn",
+   "shake",
+   "tap",
+   "blink",
+   "idle_talk",
+   "talk",
+   "gasp",
+   "giggle",
+   "lean_in",
+   "hair_flip",
+   "arch",
+   "shy_tuck",
+   "shiver",
+   "settle"
+  ],
+  "hasMouth": true,
+  "bones": 12,
+  "breathSec": 4,
+  "bytes": 345871
+ },
  "transparent_s0": {
   "file": "/rigs/transparent_s0.obonb",
   "plate": "/art/heroine_transparent_s0.webp",

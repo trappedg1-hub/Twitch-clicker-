@@ -1767,7 +1767,21 @@
    700,
    345
   ],
-  "skip": "Day 8 finale — the near sole owns the bottom of the plate and the head is small and tilted; a rig would place the hips off the plate."
+  "patches": {
+   "eyes_closed": {
+    "cx": 565.0,
+    "cy": 224.5,
+    "w": 220,
+    "h": 107
+   },
+   "mouth_open": {
+    "cx": 556.0,
+    "cy": 300.0,
+    "w": 126,
+    "h": 72
+   }
+  },
+  "motion": 0.68
  },
  "heroine_t9_s0": {
   "eyes": [
