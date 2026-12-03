@@ -5,6 +5,11 @@ The canon block is written once and pasted into every stage: the body is the thi
 first when a new costume arrives (a school uniform pulls the generator toward a generic anime
 schoolgirl, which is a different body altogether), so the body, the face and the feet are stated
 identically on all six plates and only OUTFIT, POSE and FACE-mood change.
+
+The stockings are described by COVERAGE, not by what is on them. The first version of this file said
+«rolled into thick rings below the knee», and the generator dutifully drew rings: a cuff, a garter,
+a bare shin. See `docs/day10-webcam.md`, §12 — a garment is described by how much of the body it
+covers, never by the ribbon on it.
 """
 from pathlib import Path
 
@@ -23,7 +28,7 @@ FACE: exactly the face of reference 1 — slim oval, small pointed chin, heavy h
 FEET: black nail polish on every toe, the arch high, the instep catching the key.
 """
 
-WARDROBE = """a white cotton blouse with a navy sailor collar edged in two white stripes, a short navy neckerchief, short sleeves with a white stripe at the cuff; a black pleated skirt cut very short, the hem right at the top of her thighs, the pleats as flat knife folds, the waistband sitting on the hip bone; short black matte stockings with a narrow elastic ring at the top; black low-heeled shoes with a rounded toe and a strap across the instep."""
+WARDROBE = """a white cotton blouse with a navy sailor collar edged in two white stripes, a short navy neckerchief, short sleeves with a white stripe at the cuff; a black pleated skirt cut very short, the hem right at the top of her thighs, the pleats as flat knife folds, the waistband sitting on the hip bone; black stockings that cover each leg completely — from just below the knee down over the shin, the ankle and the whole foot to the toes, one continuous piece of matte dense cloth on each leg, never a band, a cuff or a garter; black low-heeled shoes with a rounded toe and a strap across the instep."""
 
 STAGES = {
  0: ("камера включилась", """OUTFIT: {w} Both shoes are off and lie side by side on the floor beside a castor.
