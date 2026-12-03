@@ -848,7 +848,7 @@ def finish(x: float, y: float, world: dict[str, tuple[float, float]], parts: lis
     return out
 
 
-def apply_motion_scale(doc: dict, factor: float) -> None:
+def apply_motion_scale(doc: dict, factor: float, per_bone: dict | None = None) -> None:
     """Shrink every rotation key by a per-art factor — the motion budget is in pixels.
 
     A rotation is authored in degrees, so the pixels it throws depend on the length of the bone
@@ -860,13 +860,23 @@ def apply_motion_scale(doc: dict, factor: float) -> None:
     hair length differs by art, not only the scale), so the factor is an explicit per-art number
     in the manifest. Translations are untouched: bone `y` keys are absolute positions.
     """
-    if factor >= 0.999:
+    # `motion_bones` (optional) overrides the factor for named bones only. Two Day 9 plates need
+    # opposite corrections from the same pose family, and one number cannot serve both: `t9_s0` has
+    # a small head high on the canvas, so its tap measured 6.5 px against an 8 px floor and the
+    # whole rig needed more travel (`motion 0.92`); `t9_s5` has a large head close to the lens,
+    # where the *torso* rotations of `sway` stretched the face 0.36 % against a 0.25 % limit. Cutting
+    # the head alone did not help there (0.36 % → 0.35 %, and the tap fell to 5.6 px) — the smear
+    # comes through the chest, so the chest is what gets the smaller number.
+    per_bone = dict(per_bone or {})
+    factor = factor if factor < 0.999 else 1.0
+    if factor >= 0.999 and not per_bone:
         return
     for anim in doc["animations"]:
         for tl in anim["timelines"]:
             if tl["target"] == "bone" and tl["property"] == "rotation":
+                f = per_bone.get(tl["id"], factor)
                 for key in tl["keys"]:
-                    key["value"] = round(key["value"] * factor, 4)
+                    key["value"] = round(key["value"] * f, 4)
 
 
 def assert_neutral_start(doc: dict) -> None:
@@ -1950,7 +1960,11 @@ def main(argv: list[str] | None = None) -> int:
 
     PATCHES = face_patches(ART_KEY)
     doc = build()
-    apply_motion_scale(doc, float(entry.get("motion", 1.0)))
+    apply_motion_scale(
+        doc,
+        float(entry.get("motion", 1.0)),
+        {k: float(v) for k, v in (entry.get("motion_bones") or {}).items()},
+    )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
     mesh = doc["skeleton"]["skins"][0]["attachments"]["slot_body"]["miya_body"]

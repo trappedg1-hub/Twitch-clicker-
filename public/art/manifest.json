@@ -1000,6 +1000,50 @@
    80
   ]
  },
+ "face_kit/t9_s3_eyes_closed.webp": {
+  "alpha": 0.4345,
+  "bytes": 10460,
+  "detail": 0.2001,
+  "plate": false,
+  "sha256": "834a79cd4c82fcce1800b9d3fb769eb148f9d89513189af0b55b09a9af501360",
+  "size": [
+   215,
+   140
+  ]
+ },
+ "face_kit/t9_s4_eyes_closed.webp": {
+  "alpha": 0.6883,
+  "bytes": 9416,
+  "detail": 0.2537,
+  "plate": false,
+  "sha256": "2215b923dacfc08564afcb911f438b3a11aa7a71275d79487b2af603d79b5c9a",
+  "size": [
+   217,
+   96
+  ]
+ },
+ "face_kit/t9_s4_mouth_open.webp": {
+  "alpha": 0.7187,
+  "bytes": 6014,
+  "detail": 0.2427,
+  "plate": false,
+  "sha256": "398372e78a06e6614d3f622d2dfe4787ac97373df31cf915fc5e7ae3cd666cc3",
+  "size": [
+   126,
+   97
+  ]
+ },
+ "face_kit/t9_s5_eyes_closed.webp": {
+  "alpha": 0.697,
+  "bytes": 7530,
+  "detail": 0.221,
+  "plate": false,
+  "sha256": "3d64c58996f070f1709a338d3b93ea400f59d0bc1a0b3e1193371c47a42d0300",
+  "size": [
+   112,
+   130
+  ]
+ },
  "face_kit/transparent_s0_eyes_closed.webp": {
   "alpha": 0.598,
   "bytes": 15558,

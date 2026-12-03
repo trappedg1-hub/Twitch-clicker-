@@ -1192,7 +1192,7 @@
    842,
    953
   ],
-  "skip": "back view \u2014 her face is turned away from camera, there is no face to animate"
+  "skip": "back view — her face is turned away from camera, there is no face to animate"
  },
  "heroine_t5_start": {
   "eyes": [
@@ -1953,7 +1953,15 @@
    930,
    420
   ],
-  "skip": "Day 9 stage 3 (gold) \u2014 leaning into the lens, head tilted; no patches and the perspective would fight a bone head."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 825.5,
+    "cy": 303.0,
+    "w": 215,
+    "h": 140
+   }
+  }
  },
  "heroine_t9_s4": {
   "eyes": [
@@ -1982,7 +1990,21 @@
    540,
    275
   ],
-  "skip": "Day 9 stage 4 \u2014 back view with the face over the shoulder, same case as t5_s3: no face to animate, plate breathing only."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 459.5,
+    "cy": 175.0,
+    "w": 217,
+    "h": 96
+   },
+   "mouth_open": {
+    "cx": 441.0,
+    "cy": 233.5,
+    "w": 126,
+    "h": 97
+   }
+  }
  },
  "heroine_t9_s5": {
   "eyes": [
@@ -2011,7 +2033,15 @@
    330,
    530
   ],
-  "skip": "Day 9 finale \u2014 lying across the chair, head on the armrest; the eye line puts the hips 200 px off the plate."
+  "motion": 0.68,
+  "patches": {
+   "eyes_closed": {
+    "cx": 187.0,
+    "cy": 458.0,
+    "w": 112,
+    "h": 130
+   }
+  }
  },
  "heroine_transparent_s0": {
   "eyes": [

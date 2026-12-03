@@ -83,10 +83,27 @@ function facePoints(art: string): Record<'eye' | 'chin' | 'crown', [number, numb
   );
   const mid: [number, number] = [(eyes[0]![0] + eyes[1]![0]) / 2, (eyes[0]![1] + eyes[1]![1]) / 2];
   const span = dist(eyes[0]!, eyes[1]!);
+  // The chin is *down the face*, which is perpendicular to the eye line — not straight down the
+  // canvas. On the frontal plates those are the same direction (eye line horizontal, mouth below
+  // the eyes) and the probe never needed to know. On the lying plates of Day 9 they are forty-five
+  // degrees apart, and a chin probed straight down landed on her shoulder: two grid vertices bound
+  // to different bones, so `sway` reported a 0.36 % stretch on a face that does not stretch at all.
+  // The sign comes from the mouth box in the manifest, so the probe follows the pose instead of
+  // assuming one.
+  const dx = (eyes[1]![0] - eyes[0]![0]) / span;
+  const dy = (eyes[1]![1] - eyes[0]![1]) / span;
+  let nx = -dy;
+  let ny = dx;
+  const mouth = MANIFEST[`heroine_${art}`]!.mouth!;
+  const mouthMid: [number, number] = [(mouth[0]! + mouth[2]!) / 2, (mouth[1]! + mouth[3]!) / 2];
+  if ((mouthMid[0] - mid[0]) * nx + (mouthMid[1] - mid[1]) * ny < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
   return {
     eye: eyes[0]!,
-    chin: [mid[0], mid[1] + 1.2 * span],
-    crown: [mid[0], mid[1] - 1.5 * span],
+    chin: [mid[0] + 1.2 * span * nx, mid[1] + 1.2 * span * ny],
+    crown: [mid[0] - 1.5 * span * nx, mid[1] - 1.5 * span * ny],
   };
 }
 
