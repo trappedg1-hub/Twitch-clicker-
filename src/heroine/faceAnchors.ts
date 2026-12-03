@@ -66,22 +66,24 @@ export const FACE_ANCHORS: Record<string, FaceAnchor> = {
   "heroine_t1_s2.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s3.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s4.webp": { x: 338, y: 61, w: 348, h: 397 },
-  // Days 8 and 9 are ten separately drawn frames, and every one of them paints its own face — the same
-  // reason Days 3-6 are patch-covered. The boxes below are the measured head caps (the detector's `face`
-  // box for the nine plates it could read, hand-measured for the three turned poses), and they exist for
-  // the debug overlay and for the blush anchors; the pasted day-1 patches stay off.
-  "heroine_t8_s0.webp": { x: 468, y: 180, w: 191, h: 167 },
-  "heroine_t8_s1.webp": { x: 478, y: 216, w: 185, h: 168 },
-  "heroine_t8_s2.webp": { x: 458, y: 140, w: 200, h: 170 },
-  "heroine_t8_s3.webp": { x: 410, y: 150, w: 250, h: 290 },
-  "heroine_t8_s4.webp": { x: 467, y: 182, w: 195, h: 168 },
-  "heroine_t8_s5.webp": { x: 260, y: 549, w: 133, h: 126 },
-  "heroine_t9_s0.webp": { x: 320, y: 243, w: 178, h: 177 },
-  "heroine_t9_s1.webp": { x: 657, y: 173, w: 146, h: 113 },
-  "heroine_t9_s2.webp": { x: 461, y: 293, w: 122, h: 104 },
-  "heroine_t9_s3.webp": { x: 720, y: 190, w: 220, h: 300 },
-  "heroine_t9_s4.webp": { x: 377, y: 147, w: 137, h: 114 },
-  "heroine_t9_s5.webp": { x: 130, y: 330, w: 250, h: 250 },
+  // Days 8 and 9 are twelve separately drawn frames, and every one of them paints its own face — the same
+  // reason Days 3-6 are patch-covered. The boxes below are hand-measured off a 50 px grid overlay, one
+  // plate at a time, because `detect_face.py` mis-reads tilted and lying poses: two of the old entries
+  // pointed at lace and at a shoulder (t8_s5 sat on the chair's lace, t9_s0 on her sleeve), which is worse
+  // than no box at all — the blush anchor and the face patch both landed 200+ px away. They exist for the
+  // debug overlay, the blush anchors and the face kit; the pasted day-1 patches stay off.
+  "heroine_t8_s0.webp": { x: 455, y: 175, w: 245, h: 195 },
+  "heroine_t8_s1.webp": { x: 455, y: 205, w: 245, h: 175 },
+  "heroine_t8_s2.webp": { x: 440, y: 120, w: 260, h: 195 },
+  "heroine_t8_s3.webp": { x: 410, y: 180, w: 240, h: 205 },
+  "heroine_t8_s4.webp": { x: 445, y: 190, w: 250, h: 170 },
+  "heroine_t8_s5.webp": { x: 430, y: 125, w: 270, h: 265 },
+  "heroine_t9_s0.webp": { x: 490, y: 115, w: 250, h: 175 },
+  "heroine_t9_s1.webp": { x: 640, y: 155, w: 200, h: 155 },
+  "heroine_t9_s2.webp": { x: 445, y: 285, w: 180, h: 140 },
+  "heroine_t9_s3.webp": { x: 720, y: 245, w: 210, h: 175 },
+  "heroine_t9_s4.webp": { x: 360, y: 135, w: 180, h: 140 },
+  "heroine_t9_s5.webp": { x: 155, y: 395, w: 175, h: 135 },
 };
 
 
