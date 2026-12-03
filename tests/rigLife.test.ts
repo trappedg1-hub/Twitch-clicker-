@@ -31,7 +31,7 @@ import { IDLE_QUIRKS } from '../src/heroine/LiveHeroine.ts';
 const RIGS = join(import.meta.dirname, '..', 'public', 'rigs');
 const MANIFEST = JSON.parse(
   readFileSync(join(import.meta.dirname, '..', 'public', 'art', 'face_kit', 'manifest.json'), 'utf8'),
-) as Record<string, { eyes: number[][] }>;
+) as Record<string, { eyes: number[][]; mouth: number[]; face?: number[] }>;
 const ARTS = Object.keys(
   JSON.parse(readFileSync(join(RIGS, 'index.json'), 'utf8')) as Record<string, unknown>,
 );
@@ -94,11 +94,13 @@ function facePoints(art: string): Record<'eye' | 'chin' | 'crown', [number, numb
   const dy = (eyes[1]![1] - eyes[0]![1]) / span;
   let nx = -dy;
   let ny = dx;
-  const mouth = MANIFEST[`heroine_${art}`]!.mouth!;
-  const mouthMid: [number, number] = [(mouth[0]! + mouth[2]!) / 2, (mouth[1]! + mouth[3]!) / 2];
-  if ((mouthMid[0] - mid[0]) * nx + (mouthMid[1] - mid[1]) * ny < 0) {
-    nx = -nx;
-    ny = -ny;
+  const mouth = MANIFEST[`heroine_${art}`]!.mouth;
+  if (mouth) {
+    const mouthMid: [number, number] = [(mouth[0]! + mouth[2]!) / 2, (mouth[1]! + mouth[3]!) / 2];
+    if ((mouthMid[0] - mid[0]) * nx + (mouthMid[1] - mid[1]) * ny < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
   }
   return {
     eye: eyes[0]!,
