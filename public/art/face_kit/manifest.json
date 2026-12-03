@@ -1609,7 +1609,21 @@
    700,
    380
   ],
-  "skip": "Day 8 stage 1 — same as t8_s0: no eyes-closed / mouth-open generations for this art yet, shared-plate breathing only."
+  "patches": {
+   "eyes_closed": {
+    "cx": 566.5,
+    "cy": 265.0,
+    "w": 237,
+    "h": 114
+   },
+   "mouth_open": {
+    "cx": 556.0,
+    "cy": 333.5,
+    "w": 156,
+    "h": 89
+   }
+  },
+  "motion": 0.68
  },
  "heroine_t8_s2": {
   "eyes": [
