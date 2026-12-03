@@ -1961,7 +1961,8 @@
     "w": 215,
     "h": 140
    }
-  }
+  },
+  "mouth_skip": "Day 9 stage 3: the plate's mouth is already open and the lip crop was refused three times (literal, asleep, wide). Blink only — 15 animations, no talk."
  },
  "heroine_t9_s4": {
   "eyes": [
@@ -2041,7 +2042,8 @@
     "w": 112,
     "h": 130
    }
-  }
+  },
+  "mouth_skip": "Day 9 finale: lying pose, lip crop refused three times (literal, asleep, wide). The plate's mouth is already open. Blink only — 15 animations, no talk."
  },
  "heroine_transparent_s0": {
   "eyes": [

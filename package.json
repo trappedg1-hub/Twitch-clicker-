@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "upscale": "python3 scripts/upscale_5k.py",
+    "upscale:check": "python3 scripts/check_5k.py",
     "keyplate": "python3 scripts/key_plate.py",
     "art:manifest": "python3 scripts/art_manifest.py",
     "art:check": "python3 scripts/art_manifest.py --check",

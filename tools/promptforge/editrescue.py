@@ -62,39 +62,36 @@ MOUTH_MIN = (168, 108)
 FACE_MIN = (260, 165)
 
 # Rungs, cheapest first. `cost` is one generation slot, and a refusal costs the same as a success —
-# that is the whole reason a ladder exists instead of a retry.
-LADDER = (
-    {
-        "rung": 0,
-        "crop": "eyes",
-        "phrase": "literal",
-        "why": "the request said plainly, on the tightest crop that still reads as a face",
-    },
-    {
-        "rung": 1,
-        "crop": "eyes",
-        "phrase": "sleep",
-        "why": "same crop, the state described instead of the act — the leap that carried t8_s3",
-    },
-    {
-        "rung": 2,
-        "crop": "one_eye",
-        "phrase": "sleep",
-        "why": "one eye per crop; on t8_s3 a single-eye crop closed both, so this may finish the plate",
-    },
-    {
-        "rung": 3,
-        "crop": "face",
-        "phrase": "sleep",
-        "why": "wider context sometimes passes where the tight crop does not — the last cheap idea",
-    },
-    {
-        "rung": 4,
-        "crop": "none",
-        "phrase": "none",
-        "why": "stop: shoot a control frame of an already-accepted state before spending another slot",
-    },
-)
+# that is the whole reason a ladder exists instead of a retry. The crop is always of the *thing being
+# changed*: escalating to a wider crop of the same feature, never to a different one. An earlier
+# version of this ladder reused the eye rungs for the mouth state and planned a "one eye" crop for a
+# pair of lips — the kind of mistake a tool exists to prevent.
+LADDER = {
+    "eyes": (
+        {"rung": 0, "crop": "tight", "phrase": "literal",
+         "why": "the request said plainly, on the tightest crop that still reads as a face"},
+        {"rung": 1, "crop": "tight", "phrase": "sleep",
+         "why": "same crop, the state described instead of the act — the leap that carried t8_s3"},
+        {"rung": 2, "crop": "single", "phrase": "sleep",
+         "why": "one eye per crop; on t8_s3 a single-eye crop closed both, so this may finish the plate"},
+        {"rung": 3, "crop": "face", "phrase": "sleep",
+         "why": "wider context sometimes passes where the tight crop does not — the last cheap idea"},
+        {"rung": 4, "crop": "none", "phrase": "none",
+         "why": "stop: shoot a control frame of an already-accepted state before spending another slot"},
+    ),
+    "mouth": (
+        {"rung": 0, "crop": "tight", "phrase": "literal",
+         "why": "the lip crop, plainly asked; 5 of 7 attempts landed here"},
+        {"rung": 1, "crop": "tight", "phrase": "sleep",
+         "why": "same crop, the mouth described as a state — talking in her sleep, not opening"},
+        {"rung": 2, "crop": "wide", "phrase": "sleep",
+         "why": "wider crop: the tight one sometimes drags the light chin in and the model answers on it"},
+        {"rung": 3, "crop": "face", "phrase": "sleep",
+         "why": "the whole face as context — last cheap idea before stopping"},
+        {"rung": 4, "crop": "none", "phrase": "none",
+         "why": "stop: shoot a control frame of an already-accepted state before spending another slot"},
+    ),
+}
 
 PHRASES = {
     "eyes": {
@@ -156,30 +153,31 @@ def clamp(box, w: int, h: int):
 def crop_for(art: str, data: dict, state: str, kind: str, side: str = "L"):
     """The crop box and paste window for one rung. Returns (crop, centre, radius, label)."""
     eyes, mouth, face = boxes(art, data)
-    if state == "eyes":
-        if kind == "eyes":
+    if kind == "none":
+        raise SystemExit("the stop rung has no crop")
+    if kind == "face":
+        crop = window([face], FACE_MIN, 0)
+    elif state == "eyes":
+        if kind == "tight":
             crop = window(eyes, EYES_MIN, 18)
-            group = eyes
-        elif kind == "one_eye":
-            one = eyes[0] if side == "L" else eyes[1]
-            crop = window([one], EYES_ONE_MIN, 45)
-            group = [one]
-        elif kind == "face":
-            crop = window([face], FACE_MIN, 0)
-            group = eyes
+        elif kind == "single":
+            crop = window([eyes[0] if side == "L" else eyes[1]], EYES_ONE_MIN, 45)
         else:
-            raise SystemExit(f"unknown crop kind {kind!r}")
-        cx = (min(b[0] for b in group) + max(b[2] for b in group)) / 2
-        cy = (min(b[1] for b in group) + max(b[3] for b in group)) / 2
+            raise SystemExit(f"unknown eyes crop kind {kind!r}")
+    else:
+        pad = 18 if kind == "tight" else 38
+        crop = window([mouth], (MOUTH_MIN[0] + 2 * (pad - 18), MOUTH_MIN[1] + 2 * (pad - 18)), pad)
+
+    group = [eyes[0] if side == "L" else eyes[1]] if kind == "single" else (eyes if state == "eyes" else [mouth])
+    cx = (min(b[0] for b in group) + max(b[2] for b in group)) / 2
+    cy = (min(b[1] for b in group) + max(b[3] for b in group)) / 2
+    if state == "eyes":
         rx = (max(b[2] for b in group) - min(b[0] for b in group)) / 2 + 18
         ry = (max(b[3] for b in group) - min(b[1] for b in group)) / 2 + 16
     else:
-        crop = window([mouth], MOUTH_MIN, 18) if kind != "face" else window([face], FACE_MIN, 0)
-        cx = (mouth[0] + mouth[2]) / 2
-        cy = (mouth[1] + mouth[3]) / 2
         rx = (mouth[2] - mouth[0]) / 2 + 14
         ry = (mouth[3] - mouth[1]) / 2 + 12
-    label = f"{art}_{state}_{kind}" + (f"_{side}" if kind == "one_eye" else "")
+    label = f"{art}_{state}" + ("" if kind == "tight" else f"_{kind}") + (f"_{side}" if kind == "single" else "")
     return crop, (round(cx), round(cy)), (round(rx), round(ry)), label
 
 
@@ -207,8 +205,9 @@ def rung_score(records: list[dict], state: str, rung: int) -> tuple[int, int]:
 def order(records: list[dict], art: str, state: str) -> list[dict]:
     """Rungs for this art, cheapest-first, minus the ones this plate has already spent."""
     spent = {(r.get("rung")) for r in records if r.get("art") == art and r.get("state") == state}
-    fresh = [r for r in LADDER if r["rung"] not in spent]
-    return fresh or [LADDER[-1]]
+    ladder = LADDER[state]
+    fresh = [r for r in ladder if r["rung"] not in spent]
+    return fresh or [ladder[-1]]
 
 
 def cmd_plan(art: str, state: str, write_crops: bool) -> int:
@@ -230,13 +229,15 @@ def cmd_plan(art: str, state: str, write_crops: bool) -> int:
             path = CROPS / f"{label}.png"
             if write_crops:
                 cut(art, data, state, spec["crop"], side or "L")
+            out_png = path.with_name(f"out_{label}.png")
             print(
                 f"\nrung {spec['rung']}  crop={spec['crop']}{('/' + side) if side else ''}  "
                 f"({rate}) — {spec['why']}\n"
                 f"  crop   {','.join(map(str, crop))}   file {path}\n"
                 f"  prompt {PHRASES[state][spec['phrase']]}\n"
+                f"  save   generation output to {out_png}\n"
                 f"  paste  python3 scripts/patch_face_window.py --plate public/art/heroine_{art}.webp "
-                f"--gen {path} --crop {','.join(map(str, crop))} --center {centre[0]},{centre[1]} "
+                f"--gen {out_png} --crop {','.join(map(str, crop))} --center {centre[0]},{centre[1]} "
                 f"--radius {radius[0]},{radius[1]} --scale-min 1.0 --scale-max 1.0 --shift-max 0 "
                 f"--out deliverables/concept/face_kit/gen/{art}_{'closed' if state == 'eyes' else 'mouth_open'}_raw.png"
             )
@@ -255,7 +256,8 @@ def cmd_next(art: str, state: str) -> int:
     print(json.dumps({
         "art": art, "state": state, "rung": spec["rung"], "crop_kind": spec["crop"],
         "crop": list(crop), "centre": list(centre), "radius": list(radius),
-        "file": str(path), "prompt": PHRASES[state][spec["phrase"]],
+        "file": str(path), "save_to": str(path.with_name(f"out_{label}.png")),
+        "prompt": PHRASES[state][spec["phrase"]],
     }, ensure_ascii=False, indent=1))
     return 0
 
@@ -264,8 +266,8 @@ def cmd_log(art: str, state: str, rung: int, verdict: str, note: str | None,
             crop: str | None, phrase: str | None) -> int:
     record = {
         "art": art, "state": state, "rung": rung, "verdict": verdict,
-        "crop": crop or next((r["crop"] for r in LADDER if r["rung"] == rung), "?"),
-        "phrase": phrase or next((r["phrase"] for r in LADDER if r["rung"] == rung), "?"),
+        "crop": crop or next((r["crop"] for r in LADDER[state] if r["rung"] == rung), "?"),
+        "phrase": phrase or next((r["phrase"] for r in LADDER[state] if r["rung"] == rung), "?"),
     }
     if note:
         record["note"] = note
