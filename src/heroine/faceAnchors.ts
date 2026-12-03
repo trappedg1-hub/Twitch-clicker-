@@ -75,15 +75,15 @@ export const FACE_ANCHORS: Record<string, FaceAnchor> = {
   "heroine_t8_s0.webp": { x: 455, y: 175, w: 245, h: 195 },
   "heroine_t8_s1.webp": { x: 455, y: 205, w: 245, h: 175 },
   "heroine_t8_s2.webp": { x: 440, y: 120, w: 260, h: 195 },
-  "heroine_t8_s3.webp": { x: 410, y: 180, w: 240, h: 205 },
+  "heroine_t8_s3.webp": { x: 425, y: 180, w: 225, h: 200 },
   "heroine_t8_s4.webp": { x: 445, y: 190, w: 250, h: 170 },
-  "heroine_t8_s5.webp": { x: 430, y: 125, w: 270, h: 265 },
-  "heroine_t9_s0.webp": { x: 490, y: 115, w: 250, h: 175 },
+  "heroine_t8_s5.webp": { x: 460, y: 170, w: 240, h: 175 },
+  "heroine_t9_s0.webp": { x: 520, y: 130, w: 200, h: 170 },
   "heroine_t9_s1.webp": { x: 640, y: 155, w: 200, h: 155 },
   "heroine_t9_s2.webp": { x: 445, y: 285, w: 180, h: 140 },
   "heroine_t9_s3.webp": { x: 720, y: 245, w: 210, h: 175 },
   "heroine_t9_s4.webp": { x: 360, y: 135, w: 180, h: 140 },
-  "heroine_t9_s5.webp": { x: 155, y: 395, w: 175, h: 135 },
+  "heroine_t9_s5.webp": { x: 150, y: 410, w: 125, h: 100 },
 };
 
 
