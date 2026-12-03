@@ -349,3 +349,43 @@ reflection, no mannequin`, а на приёмке кадр с ландшафтн
 слишком близкой рамке. Брак: лист из двух фигур (`t10_p13`), ландшафтный крупный портрет (`t10_p14`)
 — в вертикальную плашку не встаёт без полей.
 
+## 22. Игровая рамка: как у всех дней
+
+Плашка дня 10 встаёт на сцену по тому же закону, что дни 7–9, и это проверено по файлам:
+`public/art/heroine_t9_s0.webp` — 1024×1526, фигура со стулом занимает 96 % высоты (макушка на y≈39,
+касторы на y≈1506); `t8_s0` — 98 %. Значит для дня 10 в промпт идёт:
+
+* `STAGE FRAMING — FULL FIGURE shot with the whole office chair; crown just below the top edge,
+  five castors just above the bottom edge, subject fills ~95 % of the height`;
+* вертикаль 2:3, `FULL-BLEED`, без каймы;
+* одна фигура, одна панель.
+
+## 23. Правило «артефактов нет» в промпте
+
+К тексту кадра добавлен отдельный блок, и именно он закрыл треть брака:
+
+```
+CLEAN ANATOMY: one head, one neck, two shoulders, two arms, two hands with four fingers and
+one thumb each, two legs, two feet with five toes each; the chair has exactly four legs and
+five castors; nothing merges, nothing floats, no extra limb, no missing limb, no duplicated
+foot, no stray hand.
+```
+
+Плюс то, чему научились раньше: покрытие вместо украшения (гетры), никаких «второй девушки» и
+панелей, вписывать кадр, а не обрезать.
+
+## 24. Чем кончился заход и что добавлено в стоп-лист
+
+10 вызовов → 9 картинок → **4 плашки** (`t10_stage1` стойка ¾ со спины, `t10_stage4` сидит, руки за
+голову, носки на щиколотках, `t10_stage5` ступня на сиденье и подбородок на запястье, `t10_stage7`
+спина и лицо через плечо).
+
+Пять кадров ушли в брак **не по фильтру, а по канону**: когда она сидит или поднимает подол, генератор
+сам задирает юбку и открывает седалище — это уже нагота, а не фан-сервис. В стоп-лист добавлена
+строка для следующего захода:
+
+```
+THE SKIRT STAYS DOWN: the hem covers her hips and her seat completely in this pose; the skirt does
+not ride up, does not part, does not lift.
+```
+
