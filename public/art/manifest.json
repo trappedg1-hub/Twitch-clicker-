@@ -1343,10 +1343,10 @@
  },
  "heroine_t9_s1.webp": {
   "alpha": 0.4923,
-  "bytes": 196022,
-  "detail": 0.2583,
+  "bytes": 202060,
+  "detail": 0.2584,
   "plate": true,
-  "sha256": "3d2d9c5b9d4dee0874a597e44f0c8eb77d0177f36f6df2a0a325c19b837379b7",
+  "sha256": "b05bec289a7fd32183111c332117ed36b66667e7587235c8ac009145122a6788",
   "size": [
    1024,
    1526
@@ -1354,10 +1354,10 @@
  },
  "heroine_t9_s2.webp": {
   "alpha": 0.2594,
-  "bytes": 105834,
-  "detail": 0.23,
+  "bytes": 111162,
+  "detail": 0.2301,
   "plate": true,
-  "sha256": "a60a97579fa2c750ce150886ab27916a17bd7f7486fa3fe3b3400bc7163fbc18",
+  "sha256": "e16dbbc1ff9e91c7a9aef4b0a5c4c6739ee853ba655b058288068896b835af90",
   "size": [
    1024,
    1526

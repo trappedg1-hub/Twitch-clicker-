@@ -26,3 +26,12 @@ deliverables/day7/explore/
 
 # Day-8 exploration: rejected frames and the dropped guest lineup stay local.
 deliverables/day8/explore/
+
+# 5K masters and the AI-downscaled game plates: ~1.4 MB each, rebuilt by
+# `upscale_5k.py --backend ncnn`. The JSON report per plate stays tracked — that is the gate proof.
+deliverables/5k/*.webp
+deliverables/5k/game/
+
+# Day-9 glasses removal: the eyes crops and the generator output are working material. The recipe
+# (crop, window, radius) lives in docs/day89-live.md §8 and the result is baked into the plate.
+deliverables/day9/glasses/
