@@ -34,72 +34,106 @@ import intensity as int_mod  # noqa: E402
 BASE = ROOT / "deliverables/day10/prompts/t10_s0.txt"
 BUDGET = 4000
 
-KNIT_SLEEVES = ("the sleeves still on both arms, the cuffs at her wrists, nothing under the knit, "
-                "the cloth see-through where it pulls and clinging, her shape showing through it")
+KNIT_SLEEVES = ("sleeves still on both arms, cuffs at her wrists, the cloth clinging where it pulls, "
+                "her shape showing through it")
 
-FEET = ("both soles turned square to the lens with the toes spread and the arch taut, the pantyhose "
-        "thin and see-through over the ball of the foot")
+FEET = ("both shoes off and out of frame, the pantyhose taut over her bare soles, the soles turned "
+        "square to the lens, the toes spread, the arch taut")
+
+# the drift guard: on `s1` the knit came back as a boat-neck band and the skirt lost its zip tape,
+# i.e. a different costume with the same palette. s0 is the reference for the clothes, so every rung
+# above it names the same two pieces before it changes their state.
+FRAMING_RUNG = ("the whole figure in frame — green above her crown, both soles fully inside the "
+                "bottom edge with green under the castors")
+
+BODY_RUNG = ("exactly the build of reference 1 — full chest, a waist barely wider than one thigh, "
+             "hips wide past the frame line, the seat full and heavy with a fold under each buttock, "
+             "two clear masses and the crease between them, full thighs and calves")
+
+MOOD_RUNG = ("her half-lowered lids on the lens, then shut, her mouth open and gasping, her lip "
+             "caught between her teeth, holding her breath, flushed red to the ears, the heat in her "
+             "cheeks, a bead of sweat running down the throat")
+
+SAME_CLOTHES = ("the same two pieces as the reference — the turtleneck with its collar round her "
+                "throat, sleeves to the wrists, the same wool skirt with its zip tape and slit, only "
+                "their state changes, the knit three sizes too small")
 
 SIT = ("she sits back on the seat with her weight on her tailbone, both legs folded up and pulled in, "
        + FEET)
 
-TAIL = ("her ribcage turned to the lens, her back arched and her head dropped back so the throat is "
-        "one lit line, her chest lifted to the lens and open, no arm across it, both hands at the edge "
-        "of the seat behind her with the knuckles pale, her thighs pressed hard together, her breath "
-        "caught, her mouth open and panting, her heel lifted, a strip of bare skin at the hip, her "
-       "toes curled, flushed to the ears")
+TAIL = ("her ribcage turned to the lens, her back arched and her head dropped back, her eyes into the "
+        "lens, her chest lifted to the lens and open, no arm across it, gripping the edge of the seat "
+        "behind her, the knuckles pale, her thighs pressed hard together so the inner thigh flattens "
+        "against the other, her breath caught, her mouth open and panting, a strip of bare skin at the "
+        "hip, her toes curled, flushed to the ears")
 
-SKIRT_ON_HIP = ("the skirt unzipped and hanging open, sliding down over one hip, still on, its "
-                "waistband riding at the top of her thigh and the elastic biting into the flesh, the "
-                "slit gaping open to the hip")
+SKIRT_ON_HIP = ("the skirt unzipped and hanging open over one hip, still on, its waistband at the "
+                "top of her thigh, the elastic biting into the flesh, the slit gaping to the hip")
 
-SKIRT_LOWER = ("the skirt pushed down over her hips and hanging off one thigh, still on, the "
-               "waistband at the top of the thigh and the elastic biting into the flesh, the slit "
-               "gaping to the hip")
+SKIRT_LOWER = ("the skirt pushed down over her hips, still on, the "
+               "waistband at the top of the thigh, the elastic biting into the flesh, the slit gaping "
+               "to the hip")
 
 RUNGS: dict[str, dict] = {
     "s0": {},
     "s1": {
         "camera": ("camera low at the level of the seat, very close, the lens a forearm from her "
                    "soles, tilted steeply up"),
-        "pose": SIT + ", " + TAIL + ", one shoulder completely bare, her thighs trembling",
-        "state": ("the knit three sizes too small, worn off both shoulders and rolled down to her "
-                  "chest as a band, nothing under it, " + KNIT_SLEEVES + ", " + SKIRT_ON_HIP +
-                  ", sheer pantyhose unbroken to the toes, both shoes on, each strap buckled"),
-        "heat": ("her soles to the lens with the inner thigh flattened against the other, the seat "
-                 "full behind her in two clear masses with the fold under each buttock, sweat beads "
-                 "at the temple and the throat, the damp patch at the collar darker where it meets "
-                 "the skin"),
+        "pose": SIT + ", " + TAIL + ", her heel lifted, one shoulder completely bare, her thighs trembling",
+        "state": (SAME_CLOTHES + ", worn off both shoulders and rolled down to her chest as a band, "
+                  "nothing under it, " + KNIT_SLEEVES + ", " + SKIRT_ON_HIP +
+                  ", sheer pantyhose unbroken to the toes"),
+        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
+                  "chair, nothing on her head but her hair — no headphones, no glasses"),
+        "framing": FRAMING_RUNG,
+        "mood": MOOD_RUNG,
+        "body": BODY_RUNG,
+        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
+                  "and the shin, sweat at the throat"),
+        "heat": ("her soles to the lens with the inner thigh flattened against the other, her chest "
+                 "flushed, the seat full behind her in two clear masses with the fold under each "
+                 "buttock, sweat beads at the temple, the collar soaked and see-through at the throat"),
     },
     "s2": {
         "camera": ("camera low at the level of the seat, very close, the lens a forearm from her "
                    "soles, tilted steeply up"),
-        "pose": SIT + ", " + TAIL + ", one shoulder completely bare, her thighs trembling, "
-                 "shivering, her eyes through her lashes",
-        "state": ("the knit three sizes too small, worn off both shoulders and rolled down to her "
-                  "waist and worn there as a band round her middle, nothing under it, " +
-                  KNIT_SLEEVES + ", " + SKIRT_LOWER +
-                  ", sheer pantyhose unbroken to the toes, both shoes on, each strap buckled"),
-        "heat": ("her soles to the lens with the inner thigh flattened and the flesh of one "
-                 "compressing on the other, the seat in two clear masses with the fold under each "
-                 "buttock, sweat beads at the temple and the throat, sweat running down the throat, "
-                 "the damp patch at the collar"),
+        "pose": SIT + ", " + TAIL + ", her heel lifted, one shoulder completely bare, her thighs "
+                 "trembling, her eyes through her lashes",
+        "state": (SAME_CLOTHES + ", worn off both shoulders and rolled to her waist as a band under "
+                  "her breast, sleeves on both arms, cuffs at her wrists, the cloth clinging where it "
+                  "pulls, her shape showing through it, " + SKIRT_LOWER +
+                  ", sheer pantyhose unbroken to the toes"),
+        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
+                  "chair, nothing on her head but her hair — no headphones, no glasses"),
+        "framing": FRAMING_RUNG,
+        "mood": MOOD_RUNG,
+        "body": BODY_RUNG,
+        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
+                  "and the shin, sweat at the throat"),
+        "heat": ("her soles to the lens, the flesh of one thigh compressing on the other, the inner "
+                 "thigh flattened, her chest flushed, the seat full behind her, two clear masses, "
+                 "sweat beads at the temple, the collar soaked and see-through at the throat"),
     },
+
     "s3": {
         "camera": ("camera low at the level of the seat, very close, the lens a hand's width from "
                    "the sole of her near foot, tilted steeply up"),
-        "pose": (SIT + ", " + TAIL +
-                 ", gripping the seat edge, one shoulder completely bare, shivering, her thighs "
-                 "trembling, her eyes through her lashes"),
-        "state": ("the knit three sizes too small, worn off both shoulders and rolled down to her "
-''                  "waist as a band, nothing under it, the sleeves still on both arms, the cloth "
-                  "soaked and see-through where it pulls, clinging, her shape showing through, "
-                  + SKIRT_LOWER +
-                  ", sheer pantyhose unbroken to the toes, both shoes on, each strap buckled"),
+        "pose": (SIT + ", " + TAIL + ", one shoulder completely bare, her thighs trembling, her eyes "
+                 "through her lashes, her heel lifted"),
+        "state": (SAME_CLOTHES + ", worn off both shoulders and rolled to her waist as a band, "
+                  "sleeves on both arms, soaked and see-through where it pulls, clinging, " + SKIRT_LOWER +
+                  ", sheer pantyhose unbroken to the toes"),
+        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
+                  "chair, nothing on her head but her hair — no headphones, no glasses"),
+        "framing": FRAMING_RUNG,
+        "mood": MOOD_RUNG,
+        "body": BODY_RUNG,
+        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
+                  "and the shin, sweat at the throat"),
         "heat": ("her near sole filling the corner of the frame, the skin reading through the "
                  "pantyhose, the inner thigh and the fold under each buttock, the seat in two clear "
-                 "masses, her toes curled with the arch taut, sweat beads at the temple, the damp "
-                 "patch at the collar darker where it meets the skin"),
+                 "masses, her toes curled with the arch taut, her chest flushed, sweat beads at the "
+                 "temple, the damp patch at the collar"),
     },
 }
 
@@ -127,11 +161,18 @@ def build(rung: str, base: Path = BASE) -> str:
         if name == "":
             parts.append(body.rstrip() + "\n")
             continue
-        key = {"CAMERA": "camera", "POSE": "pose", "STATE": "state", "HEAT": "heat"}.get(name)
+        key = {"CAMERA": "camera", "POSE": "pose", "STATE": "state", "HEAT": "heat",
+               "COUNT": "count", "LIGHT": "light", "MOOD": "mood", "BODY": "body",
+               "FRAMING": "framing"}.get(name)
         if key and key in patch:
             body = patch[key]
         parts.append(f"\n{name}: {body}.")
     text = "".join(parts)
+    if rung != "s0":
+        # the shoes come off on this ladder: leaving the heels in OUTFIT and "no shoes in frame" in
+        # COUNT put two contradictions in one prompt, and the frame obeyed the OUTFIT line
+        text = text.replace("black pointed-toe kitten heels with a strap across each instep",
+                            "her feet out of the kitten heels, the shoes out of frame")
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
 

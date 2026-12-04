@@ -1028,3 +1028,40 @@ Jack утвердил `j19` как **s0** новой лестницы («s0 ут
 `a strip of bare skin`. То есть отказ даёт не поза ступней, а перечисление того, чего под вещью нет.
 
 Леджер: 194 попытки.
+
+## §50 — костюм прибит к s0, туфли сняты
+
+Jack: «как будто бы одежда отличается от s0, где все эти детали». Так и было: `STATE` описывал
+состояние, но не называл **те же две вещи**, и модель каждый раз рисовала новый костюм — вместо
+водолазки с воротом выходил широкий band, у юбки пропадала молния. Лечение — не прилагательное, а
+ссылка на референс, первым делом в `STATE`:
+
+> the same two pieces as the reference — the turtleneck with its collar round her throat, sleeves to
+> the wrists, the same wool skirt with its zip tape and slit, only their state changes …
+
+и **снятые туфли** вместо «обе туфли на месте»:
+
+> both shoes off and out of frame, the pantyhose taut over her bare soles
+> OUTFIT: her feet out of the kitten heels, the shoes out of frame
+> COUNT: … no shoes in frame, one chair, nothing on her head but her hair — no headphones, no glasses
+
+Последнее — по браку `s1_e`: модель надела на неё наушники, которых не было в тексте, и срезала
+каблуки нижней кромкой. Рамка тоже переписана: «green above her crown, both soles fully inside the
+bottom edge with green under the castors».
+
+**Лестница** (все ≤4000, `--selftest` и `ThermoLadderTests` зелёные):
+
+| ступень | heat | intensity | симв. |
+|---|---|---|---|
+| `s0` (`j19`) | 86 | 3.3 caught | 3959 |
+| `s1` | 88 | 6.4 top | 3962 |
+| `s2` | 93 | 6.4 top | 3958 |
+| `s3` | 95 | 6.4 top | 3965 |
+
+**Стоит**: `plate/t10_s1_1024.webp` (`s1_f`) — туфель нет, обе подошвы в чулке квадратом в объектив,
+пальцы разведены, кресло целиком, касторы в кадре с зелёным под ними, кресло не срезано, наушников
+нет, водолазка с воротом и те же длинные рукава, юбка с молнией висит на бедре.
+
+Фильтр за заход: `s1_d`, `s2_a`, `s2_b` отбиты; `s1_e` прошёл, но с наушниками и срезом.
+
+Леджер: 200 попыток.
