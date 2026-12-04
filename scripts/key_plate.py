@@ -130,14 +130,22 @@ def main(argv: list[str]) -> int:
     ap.add_argument("source")
     ap.add_argument("out_webp")
     ap.add_argument("--preview", default=None)
+    ap.add_argument(
+        "--native",
+        action="store_true",
+        help="Pinup cut-in: keep source aspect/size without the 1024x1526 seat fit_box",
+    )
     args = ap.parse_args(argv)
 
     img = Image.open(args.source).convert("RGB")
     keyed = despill(img).convert("RGBA")
     keyed.putalpha(build_matte(img))
 
-    plate = fit_box(keyed)
-    plate.save(args.out_webp, "WEBP", quality=92, method=6, exact=True)
+    plate = keyed if args.native else fit_box(keyed)
+    if str(args.out_webp).lower().endswith(".png"):
+        plate.save(args.out_webp, "PNG")
+    else:
+        plate.save(args.out_webp, "WEBP", quality=92, method=6, exact=True)
 
     if args.preview:
         bg = Image.new("RGBA", plate.size, (11, 11, 13, 255))

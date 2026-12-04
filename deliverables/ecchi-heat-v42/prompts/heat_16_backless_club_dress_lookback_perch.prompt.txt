@@ -1,0 +1,36 @@
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); rear three-quarter medium-full shot framed from the top of her head down to just below the seat cushion and upper thighs on a solid opaque black PU-leather gaming chair (only the padded backrest and seat cushion appear; no chair base or wheels required), camera at 1.6 metres at shoulder height showing her entire bare back from nape to sacral dimples, the curve of her hip on the cushion and her face turned back over her shoulder: her seated figure fills about 82% of the canvas height so her face over her shoulder, the full back line and the open-back silhouette read crisply; her complete head, hair, any headband ears, shoulders, elbows and hands stay fully inside the frame with at least 5% flat green margin above the highest point and along both sides (never crop her head, ears, hair, elbows or hands); legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large and unobstructed in the upper quarter, vertical 2:3 composition.
+
+COSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult midnight-violet bias-cut satin halter mini-dress fastened at a high black choker collar in front, with a completely open bare back plunging from the nape down past the waist to the upper sacral dimples, opaque structured front bodice panels wrapping the ribs, a short flared satin skirt hem tailored over opaque fitted black dance shorts, opaque black thigh-high stockings with a slim o-ring strap around the back of one upper thigh, and heeled black ankle boots; HERO SILHOUETTE: seen from behind at three-quarters, the smooth outer contour of her bust extends clearly past the silhouette line of her bare back and upper arm, cupped in front by the opaque halter bodice so only the smooth side contour breaks the silhouette; cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face; the open halter back exposes the full expanse from the nape and shoulder blades down the clean groove of her spine to the low backless hem at her sacral dimples; two symmetrical dimples of Venus shadow the bare lower back just above the low backless hem of the halter dress where her spine line widens into the curve of her hips.
+
+FABRIC PHYSICS: Bias-cut liquid satin physics: broad anisotropic highlight ribbons glide from the side ribs down over the flared skirt folds while the open back shows uninterrupted bare skin from nape to sacral dimples; the low backless hem edge casts a crisp shadow line above the curve of the hips; turning the shoulders toward the backrest twists the side bodice into one diagonal satin fold while the back draws a soft groove along the spine down to the sacral dimples.
+
+POSE: seated sideways on the chair cushion turned toward the solid backrest in a rear three-quarter view, both forearms resting along the top of the opaque padded backrest, hips angled away from the camera with knees pressed together to one side and heeled feet tucked neatly beside the chair column, lengthening her back from the bare waist up to the shoulder blades as she turns her face back over her bare shoulder to lock eyes directly with the viewer, with one long side lock drawn back, the pale curve of her neck below the hairline and the warm pink rim of her ear are left exposed against the jet-black hair, a lingering nagashime look back from the corner of her drooping lavender eyes over her bare shoulder, chin dipped slightly toward the backrest while her irises stay locked on the lens over a small knowing closed-lip smile.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space around her silhouette and between her arms, hair and torso; solid opaque black PU-leather upper chair backrest and seat cushion only, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; at least five percent flat green margin above her head/ears and along both sides so no hair, ears, shoulders or elbows touch the image border.

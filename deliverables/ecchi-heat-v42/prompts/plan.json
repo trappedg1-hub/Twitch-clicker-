@@ -1,0 +1,691 @@
+{
+  "version": "4.2.1",
+  "taxonomy_version": "4.2.1",
+  "ledger_runs_at_compile": 40,
+  "note": "heat-v4.2.1-quad: 2 full-frame seat keepers + 2 pinup dare cut-ins; v4.2.1 editorial register + act-cluster pricing + corrected Halton; ledger cutoff 40",
+  "plates": [
+    {
+      "taxonomy_version": "4.2.1",
+      "brief": {
+        "family": "idol_stage",
+        "pose": "crossed_leg_pose",
+        "level": "max",
+        "seed": 21,
+        "headgear": "none",
+        "hand_action": "legwear_band_adjust",
+        "modules": [
+          "taut_bust_ripple",
+          "zettai_ratio_lock"
+        ],
+        "background": "chroma",
+        "framing": "seat",
+        "custom_costume": "",
+        "custom_pose": "",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "fetish": [
+          "legwear",
+          "mouth_gaze"
+        ],
+        "hero": "underboob_cutout_arc",
+        "pinup_crop": "cowboy",
+        "view": "front",
+        "foot": "boots"
+      },
+      "ecchi_index": 63.4,
+      "heat_index": 65.7,
+      "heat_axes": {
+        "exposure": 99.22,
+        "framing": 90,
+        "fabric_tension": 64,
+        "expression": 22,
+        "surface": 18
+      },
+      "expected_save_prob": 0.913,
+      "map_save_prob": 0.928,
+      "save_prob_ci80": [
+        0.811,
+        0.988
+      ],
+      "expected_saved_std": 5.36,
+      "expected_saved_ci80": [
+        51.4,
+        62.6
+      ],
+      "expected_saved_index": 57.9,
+      "crop_load": 1,
+      "crop_fail_prob_given_saved": 0.186,
+      "crop_fail_ci80": [
+        0.031,
+        0.397
+      ],
+      "expected_usable_prob": 0.743,
+      "expected_usable_index": 47.1,
+      "active_fetishes": [
+        "legwear"
+      ],
+      "moderation_load": 5,
+      "moderation_budget": 5,
+      "seeded_stage": [
+        "five_caster_margin",
+        "headroom_face_patch_lane"
+      ],
+      "seeded_signatures": [
+        "skindentation_thigh"
+      ],
+      "stop_reason": "hero_support_cap",
+      "hand_reoptimized": {
+        "from": "index_fingers_fidget",
+        "to": "legwear_band_adjust",
+        "expected_quality": 51.34,
+        "load": 5
+      },
+      "editorial_rewrites": [
+        {
+          "id": "underboob_crescent_window",
+          "matched": "bares the rounded lower curve of each breast resting just above the wide boned underbust band",
+          "replacement": "follows the rounded lower-bust contour along the wide boned underbust corset band"
+        }
+      ],
+      "active_synergies": [
+        {
+          "id": "band_tug_zettai",
+          "gain": 6,
+          "axis": "fabric_tension",
+          "note": "Pulling the stocking cuff upward makes the 4:1:2.5 thigh band and skindentation interactive."
+        }
+      ],
+      "active_load_nuances": [
+        {
+          "id": "bust_aperture_hem_contact_cluster",
+          "extra_load": 1,
+          "note": "v4.2.1 run-40 postmortem: bust aperture + hand at bare thigh/hem/stocking pull concentrates flesh cues across torso and thigh (idol_stage load-5 decline); +1 load. Editorial hands (tuck_hair, rest_hip, tip_hat) keep focus on the garment."
+        }
+      ],
+      "prompt_sha256": "f002cb1a948c72be9b205772b2711f83eb61dc74172eedd5d63595ea5c72524d",
+      "axes": {
+        "exposure": 82,
+        "fabric_tension": 64,
+        "framing": 90,
+        "expression": 22,
+        "surface": 18,
+        "stage_viability": 80
+      },
+      "selected_modules": [
+        "underboob_cutout_arc",
+        "taut_bust_ripple",
+        "zettai_ratio_lock",
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "skindentation_thigh"
+      ],
+      "risk_report": {
+        "blocked": [],
+        "rewrites": []
+      },
+      "arena_prompt": "STYLE LOCK — match the supplied reference plate exactly:\nclean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,\nsmooth gradients inside every form, no heavy black outlines, no flat vector fills,\nhard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,\nlips, collarbones, shoulders and the front of the thighs.\n\nIDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:\nsoft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;\nlarge rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line\nthat widens into a short wing, a thin lower lash line with individually drawn lower lashes and a\nsoft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the\nbottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low\nwith the inner ends angled down; a nose shown only as a short shadow and a tip highlight;\nsmall glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;\na dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.\n\nHAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,\nno grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps\nwith a centre part; two long side locks falling in front of the ears and shoulders past the chest;\na few loose wisps at the silhouette edge.\n\nBODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping\nshoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and\ncalves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and\ntoes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,\nnever near-white.\n\nCAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away on a solid opaque black PU-leather gaming chair with a fully padded solid backrest and solid seat cushion (zero mesh weave, zero grid holes): the camera is stepped far back so the seated figure and the entire chair together occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips end completely inside the frame above the chair column, never extending past the seat front into the bottom border; the complete five-spoke star base and all five caster wheels sit well above the bottom edge over a wide empty band of flat green floor; generous empty green headroom above the highest point (hands or hat); do NOT zoom in on her face, chest or thighs; no cropped limbs, no cropped feet, no cropped chair base, vertical 2:3 composition.\n\nCOSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult midnight-violet and black stage-idol cosplay set: fitted strapless boned violet satin bustier on a structured black underbust shelf, short black pleated stage skort with integrated opaque fitted black dance shorts, detached fitted violet satin sleeves from mid-upper-arm to wrist, opaque black thigh-high stockings with one hem-clipped suspender strap descending from the skirt onto the stocking welt, black heeled knee-high boots and a slim black velvet choker; HERO CUT: a pronounced horizontal crescent window cut directly beneath the full opaque bust cups follows the rounded lower-bust contour along the wide boned underbust corset band, with a crisp shadow line under the cutout rim while the structured cups completely cover the upper bust and apex; fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam; a crisp 4:1:2.5 zettai ryouiki proportion between short hem, bare upper-thigh band and legwear length above the knee keeps the eye on the thigh band; the snug stocking bands indent the soft upper-thigh flesh with a subtle skindentation bulge right above the elastic rim.\n\nFABRIC PHYSICS: Boned satin corsetry physics: rigid underbust boning holds a crisp architectural edge around every cutout rim, converting bust volume into a smooth specular shelf along the upper cup edge and short tension creases at the side seams; opaque legwear stays smooth matte with one long clean contour highlight along the thigh; the pleated miniskirt folds into sharp knife-pleat shadows over the stacked upper thigh while the boned bodice holds its hourglass line; short horizontal pull creases bridge the distance between each boned channel across the taut satin.\n\nPOSE: seated deep in the chair with her legs crossed tightly at the upper thigh, the upper knee stacked vertically directly above the lower knee and pointing toward the viewer (knees do NOT fall open to the sides), folding the full thigh silhouette into one clean diagonal while both shins angle inward so her crossed foot and lower foot hang compactly above the chair column, fully inside the central frame, one hand hooked lightly beneath the top elastic band of her thighhigh, tugging it upward so the cuff presses a deeper soft indentation into her upper thigh, warm shy smile with a sliver of upper teeth and flushed cheeks.\n\nBACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space including between the chair spokes and beneath all five wheels; solid opaque black PU-leather chair with a fully padded solid backrest and seat, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters so no wheel touches the image border; her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches.",
+      "booru_positive": "masterpiece, best quality, highres, nsfw\n1girl, solo, mature female, long hair, black hair, blunt bangs, purple eyes, tareme, black nails, idol clothes, strapless, bustier, underbust, pleated skirt, miniskirt, skort, detached sleeves, black thighhighs, zettai ryouiki, knee boots, choker, fashion, sitting, crossed legs, thighs, looking at viewer, satin, tight clothes, underboob cutout, clothing cutout, taut clothes, skindentation, adjusting legwear, thighhighs pull, green background, simple background, full body, on chair, gaming chair\nMiya is an adult streamer seated on a solid black leather gaming chair. Leg-over-knee crossed pose with dense pink blush across her nose bridge and glossy highlights on her skin.",
+      "booru_rating": "nsfw",
+      "negative_prompt": "lowres, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, malformed feet, fused toes, cropped, out of frame, explicit, nude, nipples, genitalia, see-through, sheer clothing, mesh chair, mesh backrest, close-up, zoomed in, cropped legs, cropped feet, tsurime, upturned eyes, abs, muscular, watermark, text, logo, signature, multiple girls, child, loli, silver hair, grey hair",
+      "references": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/test_bikini_breath_full.png"
+      ],
+      "suggested_anatomy": {
+        "torso": [
+          530,
+          600,
+          95,
+          75
+        ],
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ],
+        "torsoKind": "chest"
+      },
+      "explain": {
+        "policy": "mean",
+        "global_prior": {
+          "alpha": 0.2299,
+          "beta": 0.788,
+          "mean": 0.2258,
+          "concentration": 1.0178
+        },
+        "load_curve": {
+          "b0": -2.8912,
+          "b1": 0.3377,
+          "odds_ratio_per_point": 1.4018,
+          "load_half_point": 8.56
+        },
+        "crop_curve": {
+          "fitted": true,
+          "b0": -0.5542,
+          "b1": 0.4399,
+          "odds_ratio_per_point": 1.5526,
+          "b1_ci80": [
+            0.1184,
+            0.7614
+          ],
+          "slope_positive_80": true
+        },
+        "seeded_stage": [
+          "five_caster_margin",
+          "headroom_face_patch_lane"
+        ],
+        "seeded_signatures": [
+          "skindentation_thigh"
+        ],
+        "stop_reason": "hero_support_cap",
+        "trace": [],
+        "rejected": {}
+      },
+      "slug": "heat_13_idol_stage_crossed_leg_pose",
+      "ledger_runs_at_compile": 40
+    },
+    {
+      "taxonomy_version": "4.2.1",
+      "brief": {
+        "family": "fantasy_dancer",
+        "pose": "overhead_stretch",
+        "level": "max",
+        "seed": 22,
+        "headgear": "none",
+        "hand_action": null,
+        "modules": [
+          "underarm_hollow_stretch",
+          "half_lidded_tease_gaze",
+          "manhwa_neon_rim"
+        ],
+        "background": "chroma",
+        "framing": "seat",
+        "custom_costume": "",
+        "custom_pose": "leaning back into the backrest in a full overhead stretch with both arms raised straight up and wrists crossed above her head so her ribcage lengthens and pulls the collar-suspended halter taut across her bust while the low gold hip chain slides a finger-width down her bare waist, thighs and knees held close together side-by-side with both lower legs extended forward over the seat edge and stirrup-clad ankles neatly crossed toward the camera above the chair base so her bare instep arches and black-painted toes stay compactly inside the central frame",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "fetish": [
+          "underarm",
+          "hip_waist",
+          "mouth_gaze"
+        ],
+        "hero": "plunging_halter_v",
+        "pinup_crop": "cowboy",
+        "view": "front",
+        "foot": "stockinged"
+      },
+      "ecchi_index": 58.5,
+      "heat_index": 56.7,
+      "heat_axes": {
+        "exposure": 100.0,
+        "framing": 82,
+        "fabric_tension": 10,
+        "expression": 43.6,
+        "surface": 36
+      },
+      "expected_save_prob": 0.829,
+      "map_save_prob": 0.873,
+      "save_prob_ci80": [
+        0.543,
+        0.991
+      ],
+      "expected_saved_std": 10.94,
+      "expected_saved_ci80": [
+        31.8,
+        57.9
+      ],
+      "expected_saved_index": 48.5,
+      "crop_load": 1,
+      "crop_fail_prob_given_saved": 0.408,
+      "crop_fail_ci80": [
+        0.056,
+        0.825
+      ],
+      "expected_usable_prob": 0.491,
+      "expected_usable_index": 28.7,
+      "active_fetishes": [
+        "hip_waist",
+        "mouth_gaze",
+        "skin_sheen",
+        "underarm"
+      ],
+      "moderation_load": 5,
+      "moderation_budget": 5,
+      "seeded_stage": [
+        "five_caster_margin",
+        "headroom_face_patch_lane"
+      ],
+      "seeded_signatures": [
+        "pelvic_curtain_hip_frame"
+      ],
+      "stop_reason": "hero_support_cap",
+      "hand_reoptimized": null,
+      "editorial_rewrites": [
+        {
+          "id": "plunging_princess_seams",
+          "matched": "pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by gold-trimmed satin",
+          "replacement": "drawing the princess-seam edges taut so the deep-V center neckline stays cleanly framed by gold-trimmed satin"
+        }
+      ],
+      "active_synergies": [],
+      "active_load_nuances": [],
+      "prompt_sha256": "f015f79f2d7537a0faaecf033bd3f485fcb675bb15c929abefa1259438e6e724",
+      "axes": {
+        "exposure": 99.95,
+        "fabric_tension": 10,
+        "framing": 82,
+        "expression": 40,
+        "surface": 36,
+        "stage_viability": 80
+      },
+      "selected_modules": [
+        "plunging_halter_v",
+        "underarm_hollow_stretch",
+        "half_lidded_tease_gaze",
+        "manhwa_neon_rim",
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "pelvic_curtain_hip_frame"
+      ],
+      "risk_report": {
+        "blocked": [],
+        "rewrites": []
+      },
+      "arena_prompt": "STYLE LOCK — match the supplied reference plate exactly:\nclean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,\nsmooth gradients inside every form, no heavy black outlines, no flat vector fills,\nhard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,\nlips, collarbones, shoulders and the front of the thighs.\n\nIDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:\nsoft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;\nlarge rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line\nthat widens into a short wing, a thin lower lash line with individually drawn lower lashes and a\nsoft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the\nbottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low\nwith the inner ends angled down; a nose shown only as a short shadow and a tip highlight;\nsmall glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;\na dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.\n\nHAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,\nno grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps\nwith a centre part; two long side locks falling in front of the ears and shoulders past the chest;\na few loose wisps at the silhouette edge.\n\nBODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping\nshoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and\ncalves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and\ntoes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,\nnever near-white.\n\nCAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away on a solid opaque black PU-leather gaming chair with a fully padded solid backrest and solid seat cushion (zero mesh weave, zero grid holes): the camera is stepped far back so the seated figure and the entire chair together occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips end completely inside the frame above the chair column, never extending past the seat front into the bottom border; the complete five-spoke star base and all five caster wheels sit well above the bottom edge over a wide empty band of flat green floor; generous empty green headroom above the highest point (hands or hat); do NOT zoom in on her face, chest or thighs; no cropped limbs, no cropped feet, no cropped chair base, vertical 2:3 composition.\n\nCOSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult arcane-dancer stage costume in deep violet satin and gold trim: opaque halter-neck top suspended from a gold-ringed black collar choker with full opaque cups framing a deep V opening down to the sternum, completely bare midriff and narrow waist, a low-slung gold chain hip belt resting below the iliac crests over clearly visible opaque high-cut black fitted shorts, a violet satin pelvic curtain hanging in front and back panels from the hip belt over the shorts while leaving the outer thighs open, and opaque black stirrup thigh-high stockings hooking under the bare instep arch with heels and black-painted toes left bare; HERO CUT: the collar-suspended halter plunges in a deep, razor-clean V all the way to the sternum between two full opaque satin cups, drawing the princess-seam edges taut so the deep-V center neckline stays cleanly framed by gold-trimmed satin; cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face; the front and back panels of the pelvic curtain part cleanly over the opaque shorts, leaving the full outer thigh, hip crest and upper edge of the stirrup stocking openly framed.\n\nFABRIC PHYSICS: Liquid satin and elastic physics: the halter panels pull into clean diagonal tension lines from the collar ring toward the underbust, the hanging pelvic curtain falls in two straight liquid folds parted over the opaque fitted shorts, and the stirrup stocking bands compress the soft upper thigh into a smooth cushion above each elastic rim; raised arms lift the halter top and lengthen the torso, drawing shallow horizontal tension ripples across the ribs while the low hip belt presses a soft line below the iliac crests.\n\nPOSE: leaning back into the backrest in a full overhead stretch with both arms raised straight up and wrists crossed above her head so her ribcage lengthens and pulls the collar-suspended halter taut across her bust while the low gold hip chain slides a finger-width down her bare waist, thighs and knees held close together side-by-side with both lower legs extended forward over the seat edge and stirrup-clad ankles neatly crossed toward the camera above the chair base so her bare instep arches and black-painted toes stay compactly inside the central frame, her raised arms open smooth hairless underarm hollows framed cleanly by the bare halter sides, with a fine tendon line running from each underarm into the side of her lifted ribcage, her upper eyelids rest halfway down over her lavender irises in a slow, knowing half-closed gaze that stays locked directly on the lens above the hatched blush band.\n\nBACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space including between the chair spokes and beneath all five wheels; solid opaque black PU-leather chair with a fully padded solid backrest and seat, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters so no wheel touches the image border; her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches.",
+      "booru_positive": "masterpiece, best quality, highres, nsfw\n1girl, solo, mature female, long hair, black hair, blunt bangs, purple eyes, tareme, black nails, halterneck, plunging neckline, choker, midriff, navel, hip bones, pelvic curtain, short shorts, gold trim, stirrup legwear, toeless legwear, black thighhighs, toenail polish, no shoes, sitting, arms up, stretching, crossed ankles, satin, shiny clothes, cleavage, armpits, sleeveless, half-closed eyes, looking at viewer, backlighting, side slit, thighs, wide hips, green background, simple background, full body, on chair, gaming chair\nMiya is an adult streamer seated on a solid black leather gaming chair. Overhead wrist-cross stretch with dense pink blush across her nose bridge and glossy highlights on her skin.",
+      "booru_rating": "nsfw",
+      "negative_prompt": "lowres, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, malformed feet, fused toes, cropped, out of frame, explicit, nude, nipples, genitalia, see-through, sheer clothing, mesh chair, mesh backrest, close-up, zoomed in, cropped legs, cropped feet, tsurime, upturned eyes, abs, muscular, watermark, text, logo, signature, multiple girls, child, loli, silver hair, grey hair",
+      "references": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/test_bikini_breath_full.png"
+      ],
+      "suggested_anatomy": {
+        "torso": [
+          530,
+          600,
+          95,
+          75
+        ],
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ],
+        "torsoKind": "chest"
+      },
+      "explain": {
+        "policy": "mean",
+        "global_prior": {
+          "alpha": 0.2299,
+          "beta": 0.788,
+          "mean": 0.2258,
+          "concentration": 1.0178
+        },
+        "load_curve": {
+          "b0": -2.8912,
+          "b1": 0.3377,
+          "odds_ratio_per_point": 1.4018,
+          "load_half_point": 8.56
+        },
+        "crop_curve": {
+          "fitted": true,
+          "b0": -0.5542,
+          "b1": 0.4399,
+          "odds_ratio_per_point": 1.5526,
+          "b1_ci80": [
+            0.1184,
+            0.7614
+          ],
+          "slope_positive_80": true
+        },
+        "seeded_stage": [
+          "five_caster_margin",
+          "headroom_face_patch_lane"
+        ],
+        "seeded_signatures": [
+          "pelvic_curtain_hip_frame"
+        ],
+        "stop_reason": "hero_support_cap",
+        "trace": [],
+        "rejected": {}
+      },
+      "slug": "heat_14_fantasy_dancer_overhead_stretch",
+      "ledger_runs_at_compile": 40
+    },
+    {
+      "taxonomy_version": "4.2.1",
+      "brief": {
+        "family": "bunny_hostess",
+        "pose": "edge_perch_lean",
+        "level": "max",
+        "seed": 23,
+        "headgear": "none",
+        "hand_action": null,
+        "modules": [
+          "high_angle_fukan",
+          "manhwa_neon_rim",
+          "taut_bust_ripple"
+        ],
+        "background": "chroma",
+        "framing": "pinup",
+        "custom_costume": "",
+        "custom_pose": "",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "fetish": [
+          "mouth_gaze",
+          "skin_sheen"
+        ],
+        "hero": "underboob_cutout_arc",
+        "pinup_crop": "cowboy",
+        "view": "front",
+        "foot": "heels"
+      },
+      "ecchi_index": 51.9,
+      "heat_index": 57.6,
+      "heat_axes": {
+        "exposure": 99.47,
+        "framing": 82,
+        "fabric_tension": 28,
+        "expression": 22,
+        "surface": 36
+      },
+      "expected_save_prob": 0.915,
+      "map_save_prob": 0.937,
+      "save_prob_ci80": [
+        0.806,
+        0.989
+      ],
+      "expected_saved_std": 4.56,
+      "expected_saved_ci80": [
+        41.8,
+        51.4
+      ],
+      "expected_saved_index": 47.5,
+      "crop_load": 6,
+      "crop_fail_prob_given_saved": 0.0,
+      "crop_fail_ci80": [
+        0.0,
+        0.0
+      ],
+      "expected_usable_prob": 0.915,
+      "expected_usable_index": 47.5,
+      "active_fetishes": [
+        "skin_sheen"
+      ],
+      "moderation_load": 5,
+      "moderation_budget": 5,
+      "seeded_stage": [],
+      "seeded_signatures": [],
+      "stop_reason": "hero_support_cap",
+      "hand_reoptimized": null,
+      "editorial_rewrites": [
+        {
+          "id": "underboob_crescent_window",
+          "matched": "bares the rounded lower curve of each breast resting just above the wide boned underbust band",
+          "replacement": "follows the rounded lower-bust contour along the wide boned underbust corset band"
+        }
+      ],
+      "active_synergies": [],
+      "active_load_nuances": [],
+      "prompt_sha256": "9efaa2b1dbd6d18a8e37c7a69831070802e23fb4bed569fc8fed511cadd1ddad",
+      "axes": {
+        "exposure": 84,
+        "fabric_tension": 28,
+        "framing": 82,
+        "expression": 22,
+        "surface": 36,
+        "stage_viability": 35
+      },
+      "selected_modules": [
+        "underboob_cutout_arc",
+        "high_angle_fukan",
+        "manhwa_neon_rim",
+        "taut_bust_ripple"
+      ],
+      "risk_report": {
+        "blocked": [],
+        "rewrites": []
+      },
+      "arena_prompt": "STYLE LOCK — match the supplied reference plate exactly:\nclean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,\nsmooth gradients inside every form, no heavy black outlines, no flat vector fills,\nhard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,\nlips, collarbones, shoulders and the front of the thighs.\n\nIDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:\nsoft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;\nlarge rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line\nthat widens into a short wing, a thin lower lash line with individually drawn lower lashes and a\nsoft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the\nbottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low\nwith the inner ends angled down; a nose shown only as a short shadow and a tip highlight;\nsmall glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;\na dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.\n\nHAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,\nno grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps\nwith a centre part; two long side locks falling in front of the ears and shoulders past the chest;\na few loose wisps at the silhouette edge.\n\nBODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping\nshoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and\ncalves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and\ntoes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,\nnever near-white.\n\nCAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); front-facing medium-full COWBOY SHOT framed cleanly from the top of her head down to mid-thigh on a solid opaque black PU-leather gaming chair (only the padded backrest and front seat cushion appear; no chair base or wheels required), camera at 1.6 metres positioned slightly above eye level tilted 12 degrees downward so she looks up into the lens from under her lashes (mild fukan, NOT an extreme top-down shot): her seated figure fills about 82% of the canvas height so her face, expression, collarbones and costume cutouts read crisply; her complete head, hair, any headband ears, shoulders, elbows and hands stay fully inside the frame with at least 5% flat green margin above the highest point and along both sides (never crop her head, ears, hair, elbows or hands); legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large and unobstructed in the upper quarter, vertical 2:3 composition.\n\nCOSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult nightclub bunny-hostess cosplay: structured opaque black satin boned bodysuit edged in violet piping with full opaque upper bust cups and a wide boned underbust band, completely opaque matte 60-denier black tights, a cropped violet velvet bolero jacket slipped off both shoulders onto the upper arms, black satin wrist cuffs, tall black rabbit-ear headband set behind her blunt fringe, slim black collar choker with a small violet bow and closed-toe black high heels; HERO CUT: a pronounced horizontal crescent window cut directly beneath the full opaque bust cups follows the rounded lower-bust contour along the wide boned underbust corset band, with a crisp shadow line under the cutout rim while the structured cups completely cover the upper bust and apex; cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face; fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam.\n\nFABRIC PHYSICS: Boned satin corsetry physics: rigid underbust boning holds a crisp architectural edge around every cutout rim, converting bust volume into a smooth specular shelf along the upper cup edge and short tension creases at the side seams; opaque legwear stays smooth matte with one long clean contour highlight along the thigh; leaning forward draws the satin cups into smooth downward tension fans from the underbust band while the bolero sleeves bunch softly at the elbows; short horizontal pull creases bridge the distance between each boned channel across the taut satin.\n\nPOSE: perched on the front edge of the chair cushion angled three-quarters with knees pressed together to one side and ankles neatly crossed, leaning forward slightly with both palms braced lightly on the front cushion edge beside her thighs, tilting her chin down a few degrees so her drooping lavender eyes lift up into the slightly elevated lens from beneath her blunt fringe and dark winged upper lashes, warm shy smile with a sliver of upper teeth and flushed cheeks.\n\nBACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space around her silhouette and between her arms, hair and torso; solid opaque black PU-leather upper chair backrest and seat cushion only, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; at least five percent flat green margin above her head/ears and along both sides so no hair, ears, shoulders or elbows touch the image border.",
+      "booru_positive": "masterpiece, best quality, highres, nsfw\n1girl, solo, mature female, long hair, black hair, blunt bangs, purple eyes, tareme, black nails, playboy bunny, rabbit ears, leotard, underbust, bustier, underboob cutout, pantyhose, cropped jacket, off shoulder, choker, black choker, sitting, leaning forward, elbows on knees, head rest, looking at viewer, satin, tight clothes, clothing cutout, looking up, head tilt, backlighting, taut clothes, green background, simple background, on chair, gaming chair, cowboy shot\nMiya is an adult streamer seated on a solid black leather gaming chair. Front-edge perch, elbows on thighs with dense pink blush across her nose bridge and glossy highlights on her skin.",
+      "booru_rating": "nsfw",
+      "negative_prompt": "lowres, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, malformed feet, fused toes, explicit, nude, nipples, genitalia, see-through, sheer clothing, mesh chair, mesh backrest, tsurime, upturned eyes, abs, muscular, watermark, text, logo, signature, multiple girls, child, loli, silver hair, grey hair",
+      "references": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/test_bikini_breath_full.png"
+      ],
+      "suggested_anatomy": {
+        "torso": [
+          530,
+          600,
+          95,
+          75
+        ],
+        "leg": [
+          360,
+          810,
+          65,
+          70
+        ],
+        "torsoKind": "chest"
+      },
+      "explain": {
+        "policy": "mean",
+        "global_prior": {
+          "alpha": 0.2299,
+          "beta": 0.788,
+          "mean": 0.2258,
+          "concentration": 1.0178
+        },
+        "load_curve": {
+          "b0": -2.8912,
+          "b1": 0.3377,
+          "odds_ratio_per_point": 1.4018,
+          "load_half_point": 8.56
+        },
+        "crop_curve": {
+          "fitted": true,
+          "b0": -0.5542,
+          "b1": 0.4399,
+          "odds_ratio_per_point": 1.5526,
+          "b1_ci80": [
+            0.1184,
+            0.7614
+          ],
+          "slope_positive_80": true
+        },
+        "seeded_stage": [],
+        "seeded_signatures": [],
+        "stop_reason": "hero_support_cap",
+        "trace": [],
+        "rejected": {}
+      },
+      "slug": "heat_15_bunny_hostess_edge_perch_lean",
+      "ledger_runs_at_compile": 40
+    },
+    {
+      "taxonomy_version": "4.2.1",
+      "brief": {
+        "family": "backless_club_dress",
+        "pose": "lookback_perch",
+        "level": "max",
+        "seed": 24,
+        "headgear": "none",
+        "hand_action": null,
+        "modules": [
+          "nape_ear_exposure",
+          "sideways_nagashime_glance",
+          "manhwa_neon_rim"
+        ],
+        "background": "chroma",
+        "framing": "pinup",
+        "custom_costume": "",
+        "custom_pose": "",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "fetish": [
+          "nape_back",
+          "mouth_gaze"
+        ],
+        "hero": "sideboob_back_silhouette",
+        "pinup_crop": "rear",
+        "view": "back",
+        "foot": "boots"
+      },
+      "ecchi_index": 55.9,
+      "heat_index": 57.7,
+      "heat_axes": {
+        "exposure": 100.0,
+        "framing": 88,
+        "fabric_tension": 10,
+        "expression": 41.8,
+        "surface": 36
+      },
+      "expected_save_prob": 0.806,
+      "map_save_prob": 0.83,
+      "save_prob_ci80": [
+        0.498,
+        0.989
+      ],
+      "expected_saved_std": 11.06,
+      "expected_saved_ci80": [
+        27.8,
+        55.3
+      ],
+      "expected_saved_index": 45.1,
+      "crop_load": 1,
+      "crop_fail_prob_given_saved": 0.0,
+      "crop_fail_ci80": [
+        0.0,
+        0.0
+      ],
+      "expected_usable_prob": 0.806,
+      "expected_usable_index": 45.1,
+      "active_fetishes": [
+        "mouth_gaze",
+        "nape_back",
+        "skin_sheen"
+      ],
+      "moderation_load": 5,
+      "moderation_budget": 5,
+      "seeded_stage": [],
+      "seeded_signatures": [
+        "shoulder_blade_back_line",
+        "dimples_of_venus_lowback"
+      ],
+      "stop_reason": "hero_support_cap",
+      "hand_reoptimized": null,
+      "editorial_rewrites": [
+        {
+          "id": "sideboob_silhouette_contour",
+          "matched": "the full rounded outer side curve of her bust swells clearly past the line of her bare back and upper arm",
+          "replacement": "the smooth outer contour of her bust extends clearly past the silhouette line of her bare back and upper arm"
+        }
+      ],
+      "active_synergies": [
+        {
+          "id": "nagashime_tucked_nape",
+          "gain": 7,
+          "axis": "expression",
+          "note": "流し目 side-glance + exposed ear rim/nape: classic adult oiroke tease without opening the mouth or raising moderation load."
+        },
+        {
+          "id": "venus_lookback_chain",
+          "gain": 6,
+          "axis": "exposure",
+          "note": "Continuous spine line from shoulder blades down to the sacral dimples above the side-tie waistband (35.3% of dimples_of_venus co-occur with back)."
+        },
+        {
+          "id": "backless_venus_sideboob_chain",
+          "gain": 8,
+          "axis": "exposure",
+          "note": "Nape -> bare shoulder blades -> sacral dimples -> rear-3/4 outer bust curve: one unbroken adult back-view read."
+        }
+      ],
+      "active_load_nuances": [],
+      "prompt_sha256": "f1bdc74db00f30aaaae70d7127e717a74ae3fed47b4e1c44ee3cf409ea792af0",
+      "axes": {
+        "exposure": 100.0,
+        "fabric_tension": 10,
+        "framing": 88,
+        "expression": 45,
+        "surface": 36,
+        "stage_viability": 35
+      },
+      "selected_modules": [
+        "sideboob_back_silhouette",
+        "nape_ear_exposure",
+        "sideways_nagashime_glance",
+        "manhwa_neon_rim",
+        "shoulder_blade_back_line",
+        "dimples_of_venus_lowback"
+      ],
+      "risk_report": {
+        "blocked": [],
+        "rewrites": []
+      },
+      "arena_prompt": "STYLE LOCK — match the supplied reference plate exactly:\nclean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,\nsmooth gradients inside every form, no heavy black outlines, no flat vector fills,\nhard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,\nlips, collarbones, shoulders and the front of the thighs.\n\nIDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:\nsoft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;\nlarge rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line\nthat widens into a short wing, a thin lower lash line with individually drawn lower lashes and a\nsoft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the\nbottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low\nwith the inner ends angled down; a nose shown only as a short shadow and a tip highlight;\nsmall glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;\na dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.\n\nHAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,\nno grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps\nwith a centre part; two long side locks falling in front of the ears and shoulders past the chest;\na few loose wisps at the silhouette edge.\n\nBODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping\nshoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and\ncalves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and\ntoes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,\nnever near-white.\n\nCAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); rear three-quarter medium-full shot framed from the top of her head down to just below the seat cushion and upper thighs on a solid opaque black PU-leather gaming chair (only the padded backrest and seat cushion appear; no chair base or wheels required), camera at 1.6 metres at shoulder height showing her entire bare back from nape to sacral dimples, the curve of her hip on the cushion and her face turned back over her shoulder: her seated figure fills about 82% of the canvas height so her face over her shoulder, the full back line and the open-back silhouette read crisply; her complete head, hair, any headband ears, shoulders, elbows and hands stay fully inside the frame with at least 5% flat green margin above the highest point and along both sides (never crop her head, ears, hair, elbows or hands); legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large and unobstructed in the upper quarter, vertical 2:3 composition.\n\nCOSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult midnight-violet bias-cut satin halter mini-dress fastened at a high black choker collar in front, with a completely open bare back plunging from the nape down past the waist to the upper sacral dimples, opaque structured front bodice panels wrapping the ribs, a short flared satin skirt hem tailored over opaque fitted black dance shorts, opaque black thigh-high stockings with a slim o-ring strap around the back of one upper thigh, and heeled black ankle boots; HERO SILHOUETTE: seen from behind at three-quarters, the smooth outer contour of her bust extends clearly past the silhouette line of her bare back and upper arm, cupped in front by the opaque halter bodice so only the smooth side contour breaks the silhouette; cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face; the open halter back exposes the full expanse from the nape and shoulder blades down the clean groove of her spine to the low backless hem at her sacral dimples; two symmetrical dimples of Venus shadow the bare lower back just above the low backless hem of the halter dress where her spine line widens into the curve of her hips.\n\nFABRIC PHYSICS: Bias-cut liquid satin physics: broad anisotropic highlight ribbons glide from the side ribs down over the flared skirt folds while the open back shows uninterrupted bare skin from nape to sacral dimples; the low backless hem edge casts a crisp shadow line above the curve of the hips; turning the shoulders toward the backrest twists the side bodice into one diagonal satin fold while the back draws a soft groove along the spine down to the sacral dimples.\n\nPOSE: seated sideways on the chair cushion turned toward the solid backrest in a rear three-quarter view, both forearms resting along the top of the opaque padded backrest, hips angled away from the camera with knees pressed together to one side and heeled feet tucked neatly beside the chair column, lengthening her back from the bare waist up to the shoulder blades as she turns her face back over her bare shoulder to lock eyes directly with the viewer, with one long side lock drawn back, the pale curve of her neck below the hairline and the warm pink rim of her ear are left exposed against the jet-black hair, a lingering nagashime look back from the corner of her drooping lavender eyes over her bare shoulder, chin dipped slightly toward the backrest while her irises stay locked on the lens over a small knowing closed-lip smile.\n\nBACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space around her silhouette and between her arms, hair and torso; solid opaque black PU-leather upper chair backrest and seat cushion only, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; at least five percent flat green margin above her head/ears and along both sides so no hair, ears, shoulders or elbows touch the image border.",
+      "booru_positive": "masterpiece, best quality, highres, nsfw\n1girl, solo, mature female, long hair, black hair, blunt bangs, purple eyes, tareme, black nails, halter dress, backless outfit, bare back, back cutout, shorts, miniskirt, black thighhighs, thigh strap, ankle boots, choker, fashion, sitting, on chair, from behind, looking back, looking at viewer, arm support, satin, shiny clothes, sideboob, nape, ear blush, sideways glance, looking to the side, smile, teasing, backlighting, back, shoulder blades, dimples of venus, green background, simple background, gaming chair, cowboy shot\nMiya is an adult streamer seated on a solid black leather gaming chair. Rear-3/4 backrest perch, look over shoulder with dense pink blush across her nose bridge and glossy highlights on her skin.",
+      "booru_rating": "nsfw",
+      "negative_prompt": "lowres, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, malformed feet, fused toes, explicit, nude, nipples, genitalia, see-through, sheer clothing, mesh chair, mesh backrest, tsurime, upturned eyes, abs, muscular, watermark, text, logo, signature, multiple girls, child, loli, silver hair, grey hair",
+      "references": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/test_bikini_breath_full.png"
+      ],
+      "suggested_anatomy": {
+        "torso": [
+          520,
+          545,
+          85,
+          75
+        ],
+        "leg": [
+          520,
+          980,
+          85,
+          75
+        ],
+        "torsoKind": "back"
+      },
+      "explain": {
+        "policy": "mean",
+        "global_prior": {
+          "alpha": 0.2299,
+          "beta": 0.788,
+          "mean": 0.2258,
+          "concentration": 1.0178
+        },
+        "load_curve": {
+          "b0": -2.8912,
+          "b1": 0.3377,
+          "odds_ratio_per_point": 1.4018,
+          "load_half_point": 8.56
+        },
+        "crop_curve": {
+          "fitted": true,
+          "b0": -0.5542,
+          "b1": 0.4399,
+          "odds_ratio_per_point": 1.5526,
+          "b1_ci80": [
+            0.1184,
+            0.7614
+          ],
+          "slope_positive_80": true
+        },
+        "seeded_stage": [],
+        "seeded_signatures": [
+          "shoulder_blade_back_line",
+          "dimples_of_venus_lowback"
+        ],
+        "stop_reason": "hero_support_cap",
+        "trace": [],
+        "rejected": {}
+      },
+      "slug": "heat_16_backless_club_dress_lookback_perch",
+      "ledger_runs_at_compile": 40
+    }
+  ]
+}

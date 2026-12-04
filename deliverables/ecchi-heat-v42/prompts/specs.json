@@ -1,0 +1,100 @@
+{
+  "note": "heat-v4.2.1-quad: 2 full-frame seat keepers + 2 pinup dare cut-ins; v4.2.1 editorial register + act-cluster pricing + corrected Halton; ledger cutoff 40",
+  "plates": [
+    {
+      "slug": "heat_13_idol_stage_crossed_leg_pose",
+      "brief": {
+        "family": "idol_stage",
+        "pose": "crossed_leg_pose",
+        "framing": "seat",
+        "level": "max",
+        "seed": 21,
+        "policy": "mean",
+        "moderation_budget": 5,
+        "hero": "underboob_cutout_arc",
+        "modules": [
+          "taut_bust_ripple",
+          "zettai_ratio_lock"
+        ],
+        "hand_action": null,
+        "fetish": [
+          "legwear",
+          "mouth_gaze"
+        ]
+      }
+    },
+    {
+      "slug": "heat_14_fantasy_dancer_overhead_stretch",
+      "brief": {
+        "family": "fantasy_dancer",
+        "pose": "overhead_stretch",
+        "framing": "seat",
+        "level": "max",
+        "seed": 22,
+        "policy": "mean",
+        "moderation_budget": 5,
+        "hero": "plunging_halter_v",
+        "modules": [
+          "underarm_hollow_stretch",
+          "half_lidded_tease_gaze",
+          "manhwa_neon_rim"
+        ],
+        "hand_action": null,
+        "fetish": [
+          "underarm",
+          "hip_waist",
+          "mouth_gaze"
+        ],
+        "custom_pose": "leaning back into the backrest in a full overhead stretch with both arms raised straight up and wrists crossed above her head so her ribcage lengthens and pulls the collar-suspended halter taut across her bust while the low gold hip chain slides a finger-width down her bare waist, thighs and knees held close together side-by-side with both lower legs extended forward over the seat edge and stirrup-clad ankles neatly crossed toward the camera above the chair base so her bare instep arches and black-painted toes stay compactly inside the central frame"
+      }
+    },
+    {
+      "slug": "heat_15_bunny_hostess_edge_perch_lean",
+      "brief": {
+        "family": "bunny_hostess",
+        "pose": "edge_perch_lean",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "level": "max",
+        "seed": 23,
+        "policy": "mean",
+        "moderation_budget": 5,
+        "hero": "underboob_cutout_arc",
+        "modules": [
+          "high_angle_fukan",
+          "manhwa_neon_rim",
+          "taut_bust_ripple"
+        ],
+        "hand_action": null,
+        "fetish": [
+          "mouth_gaze",
+          "skin_sheen"
+        ]
+      }
+    },
+    {
+      "slug": "heat_16_backless_club_dress_lookback_perch",
+      "brief": {
+        "family": "backless_club_dress",
+        "pose": "lookback_perch",
+        "framing": "pinup",
+        "pinup_crop": "rear",
+        "level": "max",
+        "seed": 24,
+        "policy": "mean",
+        "moderation_budget": 5,
+        "hero": "sideboob_back_silhouette",
+        "modules": [
+          "nape_ear_exposure",
+          "sideways_nagashime_glance",
+          "manhwa_neon_rim"
+        ],
+        "hand_action": null,
+        "fetish": [
+          "nape_back",
+          "mouth_gaze"
+        ]
+      }
+    }
+  ]
+}

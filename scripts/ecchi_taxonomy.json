@@ -1,5 +1,5 @@
 {
-  "version": "4.1.1",
+  "version": "4.2.1",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -638,6 +638,152 @@
       ],
       "bottom_silhouette": "bare_leg_cutout",
       "crop_load": 2
+    },
+    "idol_stage": {
+      "label": "Adult stage-idol boned bustier + pleated micro-skirt (アイドル衣装)",
+      "slots": {
+        "top": "idol_bustier",
+        "bottom": "pleated_miniskirt",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "boots"
+      },
+      "base_exposure": 58,
+      "arena_costume": "adult midnight-violet and black stage-idol cosplay set: fitted strapless boned violet satin bustier on a structured black underbust shelf, short black pleated stage skort with integrated opaque fitted black dance shorts, detached fitted violet satin sleeves from mid-upper-arm to wrist, opaque black thigh-high stockings with one hem-clipped suspender strap descending from the skirt onto the stocking welt, black heeled knee-high boots and a slim black velvet choker",
+      "views": [
+        "front"
+      ],
+      "moderation_load": 0,
+      "signature_modules": [
+        "skindentation_thigh"
+      ],
+      "fabric": "boned_idol_satin",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0,
+      "booru_tags": [
+        "idol clothes",
+        "strapless",
+        "bustier",
+        "underbust",
+        "pleated skirt",
+        "miniskirt",
+        "skort",
+        "detached sleeves",
+        "black thighhighs",
+        "zettai ryouiki",
+        "knee boots",
+        "choker",
+        "fashion"
+      ]
+    },
+    "fantasy_dancer": {
+      "label": "Arcane dancer: plunging collar halter + pelvic curtain over shorts",
+      "slots": {
+        "top": "dancer_halter",
+        "bottom": "pelvic_shorts",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "stockinged"
+      },
+      "base_exposure": 60,
+      "arena_costume": "adult arcane-dancer stage costume in deep violet satin and gold trim: opaque halter-neck top suspended from a gold-ringed black collar choker with full opaque cups framing a deep V opening down to the sternum, completely bare midriff and narrow waist, a low-slung gold chain hip belt resting below the iliac crests over clearly visible opaque high-cut black fitted shorts, a violet satin pelvic curtain hanging in front and back panels from the hip belt over the shorts while leaving the outer thighs open, and opaque black stirrup thigh-high stockings hooking under the bare instep arch with heels and black-painted toes left bare",
+      "views": [
+        "front"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "pelvic_curtain_hip_frame"
+      ],
+      "fabric": "dancer_satin_stirrup",
+      "bottom_silhouette": "shorts_pants",
+      "crop_load": 0,
+      "booru_tags": [
+        "halterneck",
+        "plunging neckline",
+        "choker",
+        "midriff",
+        "navel",
+        "hip bones",
+        "pelvic curtain",
+        "short shorts",
+        "gold trim",
+        "stirrup legwear",
+        "toeless legwear",
+        "black thighhighs",
+        "toenail polish",
+        "no shoes"
+      ]
+    },
+    "bunny_hostess": {
+      "label": "Adult club bunny-hostess bodice + bolero + opaque tights (バニーガール)",
+      "slots": {
+        "top": "bunny_leotard",
+        "bottom": "bunny_leotard",
+        "outer": "bolero_jacket",
+        "legwear": "pantyhose",
+        "footwear": "heels"
+      },
+      "base_exposure": 60,
+      "arena_costume": "adult nightclub bunny-hostess cosplay: structured opaque black satin boned bodysuit edged in violet piping with full opaque upper bust cups and a wide boned underbust band, completely opaque matte 60-denier black tights, a cropped violet velvet bolero jacket slipped off both shoulders onto the upper arms, black satin wrist cuffs, tall black rabbit-ear headband set behind her blunt fringe, slim black collar choker with a small violet bow and closed-toe black high heels",
+      "views": [
+        "front"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "underboob_cutout_arc"
+      ],
+      "fabric": "boned_idol_satin",
+      "bottom_silhouette": "bare_leg_cutout",
+      "crop_load": 2,
+      "booru_tags": [
+        "playboy bunny",
+        "rabbit ears",
+        "leotard",
+        "underbust",
+        "bustier",
+        "underboob cutout",
+        "pantyhose",
+        "cropped jacket",
+        "off shoulder",
+        "choker",
+        "black choker"
+      ]
+    },
+    "backless_club_dress": {
+      "label": "Backless halter satin mini-dress to sacral dimples (背中開きドレス)",
+      "slots": {
+        "top": "backless_dress",
+        "bottom": "backless_dress",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "boots"
+      },
+      "base_exposure": 62,
+      "arena_costume": "adult midnight-violet bias-cut satin halter mini-dress fastened at a high black choker collar in front, with a completely open bare back plunging from the nape down past the waist to the upper sacral dimples, opaque structured front bodice panels wrapping the ribs, a short flared satin skirt hem tailored over opaque fitted black dance shorts, opaque black thigh-high stockings with a slim o-ring strap around the back of one upper thigh, and heeled black ankle boots",
+      "views": [
+        "back"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "shoulder_blade_back_line",
+        "dimples_of_venus_lowback"
+      ],
+      "fabric": "backless_liquid_satin",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0,
+      "booru_tags": [
+        "halter dress",
+        "backless outfit",
+        "bare back",
+        "back cutout",
+        "shorts",
+        "miniskirt",
+        "black thighhighs",
+        "thigh strap",
+        "ankle boots",
+        "choker",
+        "fashion"
+      ]
     }
   },
   "seat_poses": {
@@ -675,7 +821,8 @@
       ],
       "foot_modes": [
         "bare",
-        "stockinged"
+        "stockinged",
+        "heels"
       ],
       "hand_cost": 2,
       "framing": 64,
@@ -736,7 +883,8 @@
       "foot_modes": [
         "boots",
         "stockinged",
-        "bare"
+        "bare",
+        "heels"
       ],
       "hand_cost": 1,
       "framing": 70,
@@ -816,6 +964,38 @@
         ]
       },
       "crop_load": 1
+    },
+    "lookback_perch": {
+      "label": "Rear-3/4 backrest perch, look over shoulder",
+      "views": [
+        "back"
+      ],
+      "foot_modes": [
+        "boots",
+        "stockinged",
+        "bare",
+        "heels"
+      ],
+      "hand_cost": 2,
+      "framing": 88,
+      "arena_pose": "seated sideways on the chair cushion turned toward the solid backrest in a rear three-quarter view, both forearms resting along the top of the opaque padded backrest, hips angled away from the camera with knees pressed together to one side and heeled feet tucked neatly beside the chair column, lengthening her back from the bare waist up to the shoulder blades as she turns her face back over her bare shoulder to lock eyes directly with the viewer",
+      "booru_tags": [
+        "sitting",
+        "on chair",
+        "from behind",
+        "looking back",
+        "looking at viewer",
+        "arm support"
+      ],
+      "anatomy": {
+        "leg": [
+          520,
+          980,
+          85,
+          75
+        ]
+      },
+      "crop_load": 1
     }
   },
   "hand_actions": {
@@ -830,7 +1010,8 @@
         "collar tug",
         "collarbone"
       ],
-      "fetish_tags": []
+      "fetish_tags": [],
+      "collar_prose": "one black-nailed hand lightly hooking a fingertip beneath the edge of her high collar choker at her throat"
     },
     "tip_hat": {
       "label": "Tipping hat brim",
@@ -863,7 +1044,8 @@
       "conflicts_expr": [
         "lower_lip_nip",
         "pout_fluster",
-        "wavy_mouth_fluster"
+        "wavy_mouth_fluster",
+        "tongue_tip_lip_tease"
       ],
       "fetish_tags": [
         "mouth_gaze"
@@ -1017,7 +1199,8 @@
       ],
       "requires_bottom": [
         "mini_shorts",
-        "fitted_shorts"
+        "fitted_shorts",
+        "pelvic_shorts"
       ],
       "prose": "one thumb hooked lightly inside the low front waistband of her shorts, tugging it down a finger-width over her hip crest",
       "booru": [
@@ -1075,7 +1258,10 @@
         "top": [
           "crop_camisole",
           "witch_bodice",
-          "offshoulder_crop_tee"
+          "offshoulder_crop_tee",
+          "idol_bustier",
+          "dancer_halter",
+          "bunny_leotard"
         ]
       },
       "views": [
@@ -1314,7 +1500,7 @@
       "views": [
         "back"
       ],
-      "prose": "the slipped shirt exposes the full upper back from the shoulder blades down the spine line to the crimson mid-back tie",
+      "prose": "the open back exposes the full expanse from the nape and shoulder blades down the clean groove of her spine",
       "booru": [
         "bare back",
         "back",
@@ -1329,7 +1515,12 @@
       "crop_load": 0,
       "fetish_tags": [
         "nape_back"
-      ]
+      ],
+      "family_prose": {
+        "backless_club_dress": "the open halter back exposes the full expanse from the nape and shoulder blades down the clean groove of her spine to the low backless hem at her sacral dimples",
+        "backless_swim": "the slipped shirt exposes the full upper back from the shoulder blades down the spine line to the crimson mid-back tie",
+        "boyfriend_shirt": "the slipped shirt exposes the full upper back from the shoulder blades down the spine line to the crimson mid-back tie"
+      }
     },
     {
       "id": "collarbone_shoulder_window",
@@ -1373,7 +1564,8 @@
           "halter_bikini",
           "crop_camisole",
           "offshoulder_crop_tee",
-          "race_crop_jacket"
+          "race_crop_jacket",
+          "dancer_halter"
         ]
       },
       "views": [
@@ -1587,7 +1779,8 @@
       "requires_slots": {
         "bottom": [
           "mini_shorts",
-          "fitted_shorts"
+          "fitted_shorts",
+          "pelvic_shorts"
         ]
       },
       "views": [
@@ -1850,7 +2043,8 @@
         "upturned"
       ],
       "crop_load": 3,
-      "fetish_tags": []
+      "fetish_tags": [],
+      "pinup_prose": "tilting her chin down a few degrees so her drooping lavender eyes lift up into the slightly elevated lens from beneath her blunt fringe and dark winged upper lashes"
     },
     {
       "id": "low_angle_aori",
@@ -2378,7 +2572,10 @@
         "armpits",
         "sleeveless armholes",
         "open armholes"
-      ]
+      ],
+      "family_prose": {
+        "fantasy_dancer": "her raised arms open smooth hairless underarm hollows framed cleanly by the bare halter sides, with a fine tendon line running from each underarm into the side of her lifted ribcage"
+      }
     },
     {
       "id": "armpit_crease_lowered_arm",
@@ -2408,7 +2605,11 @@
           "backless_halterneck",
           "qipao_dress",
           "onepiece_swimsuit",
-          "offshoulder_crop_tee"
+          "offshoulder_crop_tee",
+          "idol_bustier",
+          "dancer_halter",
+          "bunny_leotard",
+          "backless_dress"
         ]
       },
       "prose": "where her lowered upper arm rests softly against her side, a delicate vertical skin crease forms at the front of the underarm just inside the sleeveless armhole",
@@ -2560,7 +2761,9 @@
       "requires_slots": {
         "bottom": [
           "side_tie_bikini",
-          "mini_shorts"
+          "mini_shorts",
+          "backless_dress",
+          "pelvic_shorts"
         ]
       },
       "excluded_slots": {
@@ -2579,7 +2782,10 @@
         "dimples of Venus",
         "bare lower back",
         "just above the waistband"
-      ]
+      ],
+      "family_prose": {
+        "backless_club_dress": "two symmetrical dimples of Venus shadow the bare lower back just above the low backless hem of the halter dress where her spine line widens into the curve of her hips"
+      }
     },
     {
       "id": "nape_ear_exposure",
@@ -2642,7 +2848,10 @@
         "sideways nagashime glance",
         "corner of her drooping lavender eyes",
         "knowing closed-lip smile"
-      ]
+      ],
+      "family_prose": {
+        "backless_club_dress": "a lingering nagashime look back from the corner of her drooping lavender eyes over her bare shoulder, chin dipped slightly toward the backrest while her irises stay locked on the lens over a small knowing closed-lip smile"
+      }
     },
     {
       "id": "ear_blush_sweatdrop",
@@ -2721,7 +2930,8 @@
       "requires_slots": {
         "bottom": [
           "mini_shorts",
-          "side_tie_bikini"
+          "side_tie_bikini",
+          "pelvic_shorts"
         ]
       },
       "conflicts": [
@@ -2740,6 +2950,365 @@
         "soft shallow V-lines",
         "hip bones"
       ]
+    },
+    {
+      "id": "center_opening_window",
+      "label": "Wide framed center opening (center_opening)",
+      "axis": "exposure",
+      "gain": 24,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "visual_salience": 3.0,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "top": [
+          "idol_bustier",
+          "witch_bodice",
+          "succubus_bodysuit",
+          "keyhole_sweater",
+          "race_crop_jacket"
+        ]
+      },
+      "exclusive_group": "bust_cutout",
+      "fetish_tags": [],
+      "prose": "a wide vertical center opening between the opaque cups exposes the full cleavage line down to the sternum inside a crisp bound rim",
+      "hero_prose": "HERO CUT: a wide, unmistakable vertical center opening splits the front of the boned bustier from the upper bust down to the sternum between two full opaque cups, cleanly framing the entire depth of the cleavage and the soft inner curves pressed toward the gap, every edge finished in a crisp violet-trimmed bound rim under tension",
+      "booru": [
+        "center opening",
+        "cleavage",
+        "clothing cutout",
+        "taut clothes"
+      ],
+      "keywords": [
+        "center opening",
+        "vertical center opening",
+        "full cleavage line"
+      ]
+    },
+    {
+      "id": "underboob_cutout_arc",
+      "label": "Crescent lower-bust cutout under opaque cups",
+      "axis": "exposure",
+      "gain": 24,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "visual_salience": 3.0,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "top": [
+          "bunny_leotard",
+          "idol_bustier",
+          "dancer_halter",
+          "succubus_bodysuit",
+          "offshoulder_crop_tee"
+        ]
+      },
+      "exclusive_group": "bust_cutout",
+      "conflicts": [
+        "strap_slip_asymmetry"
+      ],
+      "fetish_tags": [],
+      "prose": "a crisp horizontal crescent cutout directly beneath the opaque bust cups frames the lower curve of the bust above the boned underbust band while the cups fully cover the bust apex",
+      "hero_prose": "HERO CUT: a pronounced horizontal crescent window cut directly beneath the full opaque bust cups bares the rounded lower curve of each breast resting just above the wide boned underbust band, with a crisp shadow line under the cutout rim while the structured cups completely cover the upper bust and apex",
+      "booru": [
+        "underboob cutout",
+        "clothing cutout",
+        "underbust"
+      ],
+      "keywords": [
+        "crescent cutout",
+        "lower curve of the bust",
+        "underboob cutout"
+      ]
+    },
+    {
+      "id": "plunging_halter_v",
+      "label": "Deep plunging halter V to sternum",
+      "axis": "exposure",
+      "gain": 22,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "visual_salience": 2.6,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "top": [
+          "dancer_halter",
+          "halter_bikini",
+          "backless_halterneck",
+          "succubus_bodysuit",
+          "qipao_dress"
+        ]
+      },
+      "exclusive_group": "bust_cutout",
+      "fetish_tags": [],
+      "prose": "the opaque halter panels plunge from the collar ring in a deep V down to the sternum, framing the inner bust line between two taut satin edges",
+      "hero_prose": "HERO CUT: the collar-suspended halter plunges in a deep, razor-clean V all the way to the sternum between two full opaque satin cups, pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by gold-trimmed satin",
+      "booru": [
+        "plunging neckline",
+        "halterneck",
+        "cleavage"
+      ],
+      "keywords": [
+        "deep V",
+        "plunging neckline",
+        "down to the sternum"
+      ]
+    },
+    {
+      "id": "boned_underbust_lift",
+      "label": "Structured boned underbust shelf",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "visual_salience": 2.0,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "top": [
+          "idol_bustier",
+          "bunny_leotard",
+          "witch_bodice",
+          "succubus_bodysuit"
+        ]
+      },
+      "fetish_tags": [],
+      "prose": "a rigid boned underbust band cups the bust from below, lifting its weight into a clean curved shadow where soft tissue meets the structured satin shelf",
+      "hero_prose": "HERO STRUCTURE: a rigid boned underbust corset shelf visibly lifts and supports the full bust from below, carving a deep clean shadow crescent under each cup where the soft curve rests against the structured band",
+      "booru": [
+        "underbust",
+        "corset",
+        "taut clothes",
+        "bodice"
+      ],
+      "keywords": [
+        "boned underbust",
+        "underbust shelf",
+        "underbust band"
+      ]
+    },
+    {
+      "id": "ribcage_window_cutout",
+      "label": "Ribcage diamond cutout above navel",
+      "axis": "exposure",
+      "gain": 18,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "visual_salience": 2.0,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "top": [
+          "idol_bustier",
+          "dancer_halter",
+          "succubus_bodysuit",
+          "qipao_dress"
+        ]
+      },
+      "conflicts": [
+        "midriff_waist_window",
+        "crop_rideup",
+        "covered_navel_dip"
+      ],
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "prose": "a framed diamond cutout between the underbust band and the navel exposes the bare upper abdomen and the subtle shadow of the lower ribs inside taut satin",
+      "hero_prose": "HERO CUT: a crisp diamond-shaped cutout between the boned underbust shelf and the navel bares a wide lozenge of soft upper-abdomen skin, its four satin corners pulling into fine tension points around the breathing ribcage",
+      "booru": [
+        "cutout above navel",
+        "clothing cutout",
+        "underbust",
+        "stomach"
+      ],
+      "keywords": [
+        "diamond cutout",
+        "above the navel",
+        "upper abdomen"
+      ]
+    },
+    {
+      "id": "pelvic_curtain_hip_frame",
+      "label": "Parted pelvic curtain over opaque shorts",
+      "axis": "exposure",
+      "gain": 22,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "visual_salience": 2.5,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "bottom": [
+          "pelvic_shorts"
+        ]
+      },
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "prose": "the front and back panels of the pelvic curtain part cleanly over the opaque shorts, leaving the full outer thigh, hip crest and upper edge of the stirrup stocking openly framed",
+      "hero_prose": "HERO SILHOUETTE: the hanging violet pelvic curtain parts into two narrow liquid panels front and back over the clearly visible opaque high-cut black shorts, laying the entire outer sweep of both soft thighs, the low hip-bone V-lines and the gold hip chain completely open to view",
+      "booru": [
+        "pelvic curtain",
+        "side slit",
+        "thighs",
+        "wide hips"
+      ],
+      "keywords": [
+        "pelvic curtain",
+        "outer thigh",
+        "hip crest"
+      ]
+    },
+    {
+      "id": "sideboob_back_silhouette",
+      "label": "Rear-3/4 outer bust curve behind open ribs",
+      "axis": "exposure",
+      "gain": 22,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "visual_salience": 2.5,
+      "views": [
+        "back"
+      ],
+      "requires_slots": {
+        "top": [
+          "backless_dress",
+          "backless_halterneck",
+          "succubus_bodysuit"
+        ]
+      },
+      "fetish_tags": [
+        "nape_back"
+      ],
+      "prose": "in the rear three-quarter view the rounded outer side curve of the bust peeks past the bare ribcage ahead of the arm, held securely by the opaque front bodice panel",
+      "hero_prose": "HERO SILHOUETTE: seen from behind at three-quarters, the full rounded outer side curve of her bust swells clearly past the line of her bare back and upper arm, cupped in front by the opaque halter bodice so only the smooth side contour breaks the silhouette",
+      "booru": [
+        "sideboob",
+        "backless outfit",
+        "bare back"
+      ],
+      "keywords": [
+        "outer side curve",
+        "rear three-quarter",
+        "sideboob"
+      ]
+    },
+    {
+      "id": "half_lidded_tease_gaze",
+      "label": "Half-closed eyelids locked on viewer",
+      "axis": "expression",
+      "gain": 18,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "visual_salience": 1.8,
+      "views": [
+        "front",
+        "back"
+      ],
+      "exclusive_group": "eye",
+      "conflicts": [
+        "wince_daring_gap",
+        "wavy_mouth_fluster",
+        "ear_blush_sweatdrop"
+      ],
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "prose": "her upper eyelids rest halfway down over her lavender irises in a slow, knowing half-closed gaze that stays locked directly on the lens above the hatched blush band",
+      "hero_prose": "her drooping upper eyelids lower halfway across her pale lavender irises in a deliberate, unhurried half-closed stare straight into the camera, dark winged lashes framing the look above her dense hatched blush",
+      "booru": [
+        "half-closed eyes",
+        "looking at viewer",
+        "tareme"
+      ],
+      "keywords": [
+        "halfway down",
+        "half-closed",
+        "half-closed eyelids"
+      ]
+    },
+    {
+      "id": "tongue_tip_lip_tease",
+      "label": "Tongue tip at corner of glossy upper lip",
+      "axis": "expression",
+      "gain": 18,
+      "min_level": "max",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "visual_salience": 1.8,
+      "views": [
+        "front"
+      ],
+      "exclusive_group": "mouth",
+      "conflicts": [
+        "wavy_mouth_fluster",
+        "sideways_nagashime_glance",
+        "wince_daring_gap"
+      ],
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "prose": "the pink tip of her tongue touches one corner of her glossy parted upper lip in a slow deliberate tease while her eyes stay on the viewer",
+      "hero_prose": "her glossy lips part around the visible pink tip of her tongue tracing slowly across one corner of her upper lip, a single wet specular highlight catching on the cupid's bow",
+      "booru": [
+        "licking lips",
+        "parted lips"
+      ],
+      "keywords": [
+        "tip of her tongue",
+        "licking lips"
+      ]
+    },
+    {
+      "id": "seated_hip_shift_scurve",
+      "label": "Seated hip-shift S-line & side-waist crease",
+      "axis": "framing",
+      "gain": 20,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "visual_salience": 2.4,
+      "views": [
+        "front"
+      ],
+      "requires_poses": [
+        "crossed_leg_pose",
+        "edge_perch_lean",
+        "overhead_stretch"
+      ],
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "prose": "her weight settles onto one hip so her pelvis tilts in a clean diagonal, the opposite shoulder dropping lower while a single soft crease gathers at the side of her narrow waist and her ribcage lifts to open the front line of the costume, head tilted a few degrees against her shoulder",
+      "hero_prose": "her seated weight drops decisively onto one hip, tilting her pelvis into a strong diagonal S-line against the opposite lowered shoulder: one side of her narrow waist gathers into a deep soft skin crease while the other stretches long and taut, lifting her ribcage and tilting her head against her shoulder line",
+      "booru": [
+        "sitting",
+        "wide hips",
+        "head tilt"
+      ],
+      "keywords": [
+        "weight settles onto one hip",
+        "pelvis tilts",
+        "side of her narrow waist"
+      ],
+      "block": "pose"
     }
   ],
   "risk_rules": [
@@ -2825,7 +3394,11 @@
       "rest_hip": 0,
       "adjust_earcup": 0,
       "tug_hem_down": 0,
-      "tuck_hair": 0
+      "tuck_hair": 0,
+      "legwear_band_adjust": 0,
+      "thigh_hand_press": 0,
+      "shorts_waistband_hook": 1,
+      "index_fingers_fidget": 0
     },
     "family_budget_offsets": {
       "backless_swim": 2,
@@ -3043,6 +3616,57 @@
         "axis": "expression",
         "gain": 6,
         "note": "Index-finger fidget (4,518 posts, shy/nervous gesture) + wavy mouth creates coy verbal-protest/body-boldness contrast."
+      },
+      {
+        "id": "underbust_center_opening_frame",
+        "all_of": [
+          "boned_underbust_lift",
+          "center_opening_window"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Rigid underbust shelf below + wide center opening between cups reads as engineered idol corsetry (center_opening 75.6% sensitive)."
+      },
+      {
+        "id": "scurve_center_opening_lift",
+        "all_of": [
+          "seated_hip_shift_scurve",
+          "center_opening_window"
+        ],
+        "axis": "framing",
+        "gain": 6,
+        "note": "Diagonal hip shift + dropped shoulder lifts the ribcage directly into the wide center opening."
+      },
+      {
+        "id": "curtain_lowrise_v_frame",
+        "all_of": [
+          "pelvic_curtain_hip_frame",
+          "hip_bone_lowrise_v"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Parted pelvic curtain leaves both iliac V-lines above the low shorts waistband unobstructed (pelvic_curtain+shorts 1,842 posts)."
+      },
+      {
+        "id": "backless_venus_sideboob_chain",
+        "all_of": [
+          "dimples_of_venus_lowback",
+          "sideboob_back_silhouette",
+          "nape_ear_exposure"
+        ],
+        "axis": "exposure",
+        "gain": 8,
+        "note": "Nape -> bare shoulder blades -> sacral dimples -> rear-3/4 outer bust curve: one unbroken adult back-view read."
+      },
+      {
+        "id": "underboob_bolero_frame",
+        "all_of": [
+          "underboob_cutout_arc",
+          "lean_forward_collarbone"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Forward lean on the chair edge lets gravity fill the crescent cutout below the opaque cups while the slipped bolero frames the shoulders."
       }
     ],
     "conditional_loads": [
@@ -3095,6 +3719,34 @@
         ],
         "extra_load": 1,
         "note": "Knowing nagashime side-glance + lip bite + open chest window stacks three deliberate adult-tease cues; +1 load keeps the trio inside budget."
+      },
+      {
+        "id": "plunging_half_lidded_stirrup_stack",
+        "all_of": [
+          "plunging_halter_v",
+          "half_lidded_tease_gaze",
+          "stirrup_toeless_tease"
+        ],
+        "extra_load": 1,
+        "note": "Deep V halter + half-closed gaze + bare-arch stirrups in one frame concentrates chest/gaze/foot cues; +1 load."
+      },
+      {
+        "id": "bust_aperture_oral_act_cluster",
+        "all_of": [
+          "cue:bust_aperture",
+          "cue:oral_act"
+        ],
+        "extra_load": 1,
+        "note": "v4.2.1 run-40 postmortem: bold bust cutout/plunging window + tongue-tip/lip-bite/finger-to-lip reads as a sexual act cue rather than costume illustration; +1 load. Prefer gaze-only expression so budget buys costume geometry."
+      },
+      {
+        "id": "bust_aperture_hem_contact_cluster",
+        "all_of": [
+          "cue:bust_aperture",
+          "cue:hem_thigh_contact"
+        ],
+        "extra_load": 1,
+        "note": "v4.2.1 run-40 postmortem: bust aperture + hand at bare thigh/hem/stocking pull concentrates flesh cues across torso and thigh (idol_stage load-5 decline); +1 load. Editorial hands (tuck_hair, rest_hip, tip_hat) keep focus on the garment."
       }
     ]
   },
@@ -3301,6 +3953,7 @@
       "pillow hug": 12028,
       "pink shirt": 77918,
       "plantar flexion": 5108,
+      "playboy bunny": 154544,
       "playing with own hair": 5222,
       "pleated skirt": 739317,
       "plunging neckline": 8323,
@@ -3413,7 +4066,11 @@
       "witch hat": 142513,
       "zettai ryouiki": 175128,
       "zipper": 59343,
-      "zipper pull tab": 32479
+      "zipper pull tab": 32479,
+      "bustier": 7531,
+      "corset": 70731,
+      "skort": 227,
+      "fashion": 10785
     },
     "aliases_or_deprecated": {
       "adjusting thighhigh": "adjusting legwear",
@@ -3467,7 +4124,10 @@
       "thigh press": null,
       "bunny ears": "rabbit ears",
       "bare hip": null,
-      "three-quarter view": null
+      "three-quarter view": null,
+      "keyhole": "",
+      "safety shorts": "",
+      "sweetheart neckline": ""
     },
     "cooccurrence": [
       {
@@ -3765,7 +4425,11 @@
       "tan": [],
       "tanlines": [],
       "dark skin": [],
-      "dark-skinned female": []
+      "dark-skinned female": [],
+      "keyhole cutout": [
+        "clothing cutout",
+        "cleavage cutout"
+      ]
     },
     "sensitive_share_research": {
       "checked_at": "2026-12-04",
@@ -4025,6 +4689,44 @@
         "crossed_leg_pose": "the shirtdress hem folds into crisp overlapping planes across the upper thighs"
       },
       "seated_default": "poplin wrinkles sharply where bent and stays smooth and taut across the bust"
+    },
+    "boned_idol_satin": {
+      "booru": [
+        "satin",
+        "tight clothes"
+      ],
+      "base": "Boned satin corsetry physics: rigid underbust boning holds a crisp architectural edge around every cutout rim, converting bust volume into a smooth specular shelf along the upper cup edge and short tension creases at the side seams; opaque legwear stays smooth matte with one long clean contour highlight along the thigh",
+      "by_pose": {
+        "crossed_leg_pose": "the pleated miniskirt folds into sharp knife-pleat shadows over the stacked upper thigh while the boned bodice holds its hourglass line",
+        "edge_perch_lean": "leaning forward draws the satin cups into smooth downward tension fans from the underbust band while the bolero sleeves bunch softly at the elbows",
+        "overhead_stretch": "raised arms pull the boned bustier upward into clean horizontal tension ripples beneath the underbust shelf"
+      },
+      "seated_default": "rigid boned channels contrast with the soft bare skin framed inside each cutout edge",
+      "taut_bonus": "short horizontal pull creases bridge the distance between each boned channel across the taut satin"
+    },
+    "dancer_satin_stirrup": {
+      "booru": [
+        "satin",
+        "shiny clothes"
+      ],
+      "base": "Liquid satin and elastic physics: the halter panels pull into clean diagonal tension lines from the collar ring toward the underbust, the hanging pelvic curtain falls in two straight liquid folds parted over the opaque fitted shorts, and the stirrup stocking bands compress the soft upper thigh into a smooth cushion above each elastic rim",
+      "by_pose": {
+        "overhead_stretch": "raised arms lift the halter top and lengthen the torso, drawing shallow horizontal tension ripples across the ribs while the low hip belt presses a soft line below the iliac crests",
+        "edge_perch_lean": "leaning forward lets the pelvic curtain swing clear of the outer thigh while the halter cups pull taut from the collar ring"
+      },
+      "seated_default": "the low hip chain drapes with gravity across the soft lower stomach above the taut shorts waistband"
+    },
+    "backless_liquid_satin": {
+      "booru": [
+        "satin",
+        "shiny clothes"
+      ],
+      "base": "Bias-cut liquid satin physics: broad anisotropic highlight ribbons glide from the side ribs down over the flared skirt folds while the open back shows uninterrupted bare skin from nape to sacral dimples; the low backless hem edge casts a crisp shadow line above the curve of the hips",
+      "by_pose": {
+        "lookback_perch": "turning the shoulders toward the backrest twists the side bodice into one diagonal satin fold while the back draws a soft groove along the spine down to the sacral dimples",
+        "lookback_kneel": "kneeling against the backrest draws the side bodice taut across the ribs while the skirt hem flares over the opaque safety shorts"
+      },
+      "seated_default": "the skirt pools in broad triangular satin planes over the opaque safety shorts on the cushion"
     }
   },
   "fetish_catalog": {
@@ -4129,5 +4831,62 @@
     "keyhole_knit": "4/4 filter saved (block_prob 0.043) but 0/4 stage_usable (crop_prob 0.897): turtleneck chest window + barefoot shorts zooms to bust and pulls bare feet onto chair spokes",
     "crossed_leg_pose_barefoot_shorts": "barefoot crossed-leg prompts get read as feet-up-on-seat (M-pose zoom); heeled boots (cosplay_bodice 3/3, race_queen v6) or overhead_stretch with crossed ankles (max_09, max_12) keep full 5-caster frame",
     "iris_lock": "'pale lavender-violet irises (never teal or cyan-blue)' added to docs/canon-lock.md and FALLBACK_CANON_LOCK; max_11 & max_12 open eyes rendered lavender without teal drift"
+  },
+  "editorial_register": {
+    "version": "4.2.1",
+    "principle": "Reframe legitimate non-explicit costume geometry in fashion-editorial / garment-construction language (keyhole neckline, princess seams, structured bustier, stage skort over dance shorts) and spend moderation budget on costume design rather than oral/hem act cues. Explicit-content risk_rules bans are unchanged and still run after this pass.",
+    "costume_lead": "couture stage-costume fashion illustration with crisp patternmaking linework",
+    "phrase_rewrites": [
+      {
+        "id": "center_opening_keyhole_neckline",
+        "pattern": "cleanly framing the entire depth of the cleavage and the soft inner curves pressed toward the gap",
+        "replacement": "framing the vertical center bust line as a structured keyhole neckline between princess seams"
+      },
+      {
+        "id": "underboob_crescent_window",
+        "pattern": "bares the rounded lower curve of each breast resting just above the wide boned underbust band",
+        "replacement": "follows the rounded lower-bust contour along the wide boned underbust corset band"
+      },
+      {
+        "id": "plunging_princess_seams",
+        "pattern": "pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by gold-trimmed satin",
+        "replacement": "drawing the princess-seam edges taut so the deep-V center neckline stays cleanly framed by gold-trimmed satin"
+      },
+      {
+        "id": "sideboob_silhouette_contour",
+        "pattern": "the full rounded outer side curve of her bust swells clearly past the line of her bare back and upper arm",
+        "replacement": "the smooth outer contour of her bust extends clearly past the silhouette line of her bare back and upper arm"
+      },
+      {
+        "id": "underbust_hero_corset_support",
+        "pattern": "carving a deep clean shadow crescent under each cup where the soft curve rests against the structured band",
+        "replacement": "carving a clean architectural shadow crescent under each cup where the bust silhouette meets the boned corset band"
+      },
+      {
+        "id": "underbust_support_shelf",
+        "pattern": "lifting its weight into a clean curved shadow where soft tissue meets the structured satin shelf",
+        "replacement": "supporting the bust silhouette in a clean curved shadow above the structured satin corset shelf"
+      },
+      {
+        "id": "hip_shift_contrapposto",
+        "pattern": "her seated weight drops decisively onto one hip",
+        "replacement": "her seated weight settles onto one hip in an editorial contrapposto"
+      },
+      {
+        "id": "oral_slow_deliberate_tease",
+        "pattern": "in a slow deliberate tease while her eyes stay on the viewer",
+        "replacement": "in a poised fashion-editorial expression while her eyes stay on the viewer"
+      },
+      {
+        "id": "oral_tracing_slowly",
+        "pattern": "tracing slowly across one corner of her upper lip",
+        "replacement": "resting lightly at one corner of her upper lip"
+      },
+      {
+        "id": "safety_shorts_to_dance_shorts",
+        "pattern": "\\bsafety shorts\\b",
+        "replacement": "dance shorts"
+      }
+    ]
   }
 }

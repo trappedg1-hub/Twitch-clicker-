@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import fields as dc_fields
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,9 +126,13 @@ class OptimizerTests(unittest.TestCase):
 
     def test_expression_exclusive_groups_hold(self):
         for fam in self.pack["families"]:
-            pose = "lookback_kneel" if fam == "backless_swim" else "crossed_leg_pose"
-            if fam == "zettai_lounge":
+            views = self.pack["families"][fam].get("views", ["front"])
+            if views == ["back"]:
+                pose = "lookback_perch" if fam == "backless_club_dress" else "lookback_kneel"
+            elif fam == "zettai_lounge":
                 pose = "edge_perch_lean"
+            else:
+                pose = "crossed_leg_pose"
             res = ed.compile_brief(ed.Brief(family=fam, pose=pose, level="max", seed=17), self.pack)
             groups = [self._mod(mid).get("exclusive_group") for mid in res["selected_modules"]]
             groups = [g for g in groups if g]
@@ -147,7 +152,16 @@ class OptimizerTests(unittest.TestCase):
         res = ed.compile_brief(ed.Brief(family="zettai_lounge", pose="edge_perch_lean", level="max", seed=1), self.pack)
         for mid in res["selected_modules"]:
             mod = self._mod(mid)
-            expected = mod.get("back_prose") if res["brief"]["view"] == "back" and mod.get("back_prose") else mod["prose"]
+            # Mirror compile_brief's mod_prose precedence, then editorial + sanitize passes.
+            expected = (
+                (mod.get("hero_prose") if mid == res["brief"].get("hero") and mod.get("hero_prose") else None)
+                or (mod.get("pinup_prose") if res["brief"]["framing"] == "pinup" and mod.get("pinup_prose") else None)
+                or (mod.get("family_prose", {}).get(res["brief"]["family"]))
+                or (mod.get("back_prose") if res["brief"]["view"] == "back" and mod.get("back_prose") else None)
+                or mod["prose"]
+            )
+            expected, _ = ed.apply_editorial_register(expected, self.pack)
+            expected, _ = ed.lint_and_sanitize(expected, self.pack)
             self.assertIn(expected.rstrip("."), res["arena_prompt"], mid)
 
 
@@ -1217,6 +1231,299 @@ class FetishAndUsabilityTests(unittest.TestCase):
         )
         self.assertEqual(replay["arena_prompt"], first["arena_prompt"])
         self.assertEqual(replay["prompt_sha256"], first["prompt_sha256"])
+
+
+class HeatV42Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+        cls.warm_runs = ed.load_runs()
+
+    def test_heat_index_ignores_stage_viability_and_discounts_micro_on_seat(self):
+        base = ed.Brief(
+            family="idol_stage", pose="crossed_leg_pose", level="max", policy="mean",
+            modules=["center_opening_window"], moderation_budget=5,
+        )
+        plain = ed.compile_brief(base, self.pack, runs=[])
+        stage_ids = {"five_caster_margin", "headroom_face_patch_lane"}
+        by_id = {m["id"]: m for m in self.pack["modules"]}
+        mods_no_stage = [by_id[m] for m in plain["selected_modules"] if m not in stage_ids]
+        hs_no_stage = ed.heat_score(
+            family_id="idol_stage", pose_id="crossed_leg_pose", modules=mods_no_stage,
+            hand_action=plain["brief"]["hand_action"], pack=self.pack, framing="seat",
+        )
+        self.assertNotIn("stage_viability", plain["heat_axes"])
+        self.assertAlmostEqual(plain["heat_index"], hs_no_stage["heat_index"], places=2)
+        seat_pendant = ed.heat_score(
+            family_id="idol_stage", pose_id="crossed_leg_pose", modules=[by_id["choker_pendant_drop"]],
+            hand_action=None, pack=self.pack, framing="seat",
+        )
+        pinup_pendant = ed.heat_score(
+            family_id="idol_stage", pose_id="crossed_leg_pose", modules=[by_id["choker_pendant_drop"]],
+            hand_action=None, pack=self.pack, framing="pinup",
+        )
+        self.assertLess(seat_pendant["heat_index"], pinup_pendant["heat_index"])
+
+    def test_pinup_disables_chair_crop_channel_and_keeps_focus_tags(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="bunny_hostess", pose="edge_perch_lean", framing="pinup", pinup_crop="cowboy",
+                level="max", policy="mean", hero="underboob_cutout_arc",
+                modules=["high_angle_fukan", "half_lidded_tease_gaze"], moderation_budget=5,
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertEqual(r["crop_fail_prob_given_saved"], 0.0)
+        self.assertEqual(r["expected_usable_prob"], r["expected_save_prob"])
+        self.assertEqual(r["seeded_stage"], [])
+        self.assertNotIn("all five caster wheels", r["arena_prompt"])
+        self.assertIn("COWBOY SHOT", r["arena_prompt"])
+        self.assertIn("cowboy shot", r["booru_positive"])
+        self.assertIn("looking up", r["booru_positive"])
+        bust = ed.compile_brief(
+            ed.Brief(family="bunny_hostess", pose="edge_perch_lean", framing="pinup", pinup_crop="bust", level="max"),
+            self.pack, runs=[],
+        )
+        self.assertIn("upper body", bust["booru_positive"])
+        self.assertNotIn("close-up", r["negative_prompt"])
+        self.assertIn("nipples", r["negative_prompt"])
+        self.assertEqual(r["risk_report"]["rewrites"], [])
+
+    def test_pinup_runs_never_enter_seat_crop_calibration(self):
+        base_cal = ed.build_calibration_model(self.warm_runs, self.pack)
+        polluted = self.warm_runs + [{
+            "family": "bunny_hostess", "pose": "edge_perch_lean", "view": "front",
+            "framing": "pinup", "outcome": "saved", "modules": ["underboob_cutout_arc"],
+            "hand_action": None, "crop_clipped": True,
+        }]
+        new_cal = ed.build_calibration_model(polluted, self.pack)
+        self.assertEqual(new_cal["crop_runs_n"], base_cal["crop_runs_n"])
+        self.assertEqual(new_cal["crop_curve"]["b0"], base_cal["crop_curve"]["b0"])
+        self.assertEqual(new_cal["crop_curve"]["b1"], base_cal["crop_curve"]["b1"])
+
+    def test_hero_emits_hero_prose_first_and_caps_supports(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="idol_stage", pose="crossed_leg_pose", level="max",
+                hero="center_opening_window", policy="mean", moderation_budget=5,
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertEqual(r["selected_modules"][0], "center_opening_window")
+        erotic = [m for m in r["selected_modules"] if self._axis(m) != "stage_viability"]
+        self.assertLessEqual(len(erotic), 1 + ed.HERO_SUPPORT_CAP)
+        self.assertEqual(r["stop_reason"], "hero_support_cap")
+        hero_mod = next(m for m in self.pack["modules"] if m["id"] == "center_opening_window")
+        expected_hero, _ = ed.apply_editorial_register(hero_mod["hero_prose"], self.pack)
+        expected_hero, _ = ed.lint_and_sanitize(expected_hero, self.pack)
+        self.assertIn(expected_hero, r["arena_prompt"])
+        self.assertNotIn(hero_mod["prose"], r["arena_prompt"])
+
+    def _axis(self, mod_id: str) -> str:
+        return next(m["axis"] for m in self.pack["modules"] if m["id"] == mod_id)
+
+    def test_bust_cutouts_are_mutually_exclusive_and_sideboob_requires_back(self):
+        with self.assertRaises(ValueError):
+            ed.compile_brief(
+                ed.Brief(
+                    family="idol_stage", pose="crossed_leg_pose", level="max",
+                    modules=["center_opening_window", "underboob_cutout_arc"],
+                ),
+                self.pack, runs=[],
+            )
+        with self.assertRaises(ValueError):
+            ed.compile_brief(
+                ed.Brief(
+                    family="idol_stage", pose="crossed_leg_pose", level="max",
+                    modules=["sideboob_back_silhouette"],
+                ),
+                self.pack, runs=[],
+            )
+
+    def test_new_v42_families_compile_clean_on_default_pose(self):
+        for fam in ("idol_stage", "fantasy_dancer", "bunny_hostess", "backless_club_dress"):
+            r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
+            self.assertEqual(r["taxonomy_version"], "4.2.1")
+            self.assertEqual(r["risk_report"]["rewrites"], [], fam)
+            tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
+            v = ed.verify_booru_tags(tags, self.pack)
+            self.assertEqual(v["deprecated_or_aliased"], set() if isinstance(v["deprecated_or_aliased"], set) else [], fam)
+            self.assertEqual(v["unverified"], [], fam)
+        back = ed.compile_brief(
+            ed.Brief(
+                family="backless_club_dress", pose="lookback_perch", framing="pinup", pinup_crop="rear",
+                level="max", hero="sideboob_back_silhouette", policy="mean",
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertIn("sideboob", back["booru_positive"])
+        self.assertIn("looking back", back["booru_positive"])
+        self.assertNotIn("cleavage", back["booru_positive"])
+        self.assertNotIn("collarbones", back["arena_prompt"].split("COSTUME:")[0].split("CAMERA LOCK:")[1])
+
+    def test_pinup_fukan_prose_has_no_seat_antizoom_tail(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="bunny_hostess", pose="edge_perch_lean", framing="pinup", level="max",
+                modules=["high_angle_fukan"], policy="mean",
+            ),
+            self.pack, runs=[],
+        )
+        self.assertNotIn("small in frame", r["arena_prompt"])
+        self.assertNotIn("SAME distant", r["arena_prompt"])
+
+    def test_compile_set_plan_freezes_cutoff_and_replays_sha(self):
+        spec = {
+            "note": "unit",
+            "plates": [
+                {"slug": "p1", "brief": {"family": "idol_stage", "hero": "center_opening_window", "level": "max", "policy": "mean"}},
+                {"slug": "p2", "brief": {"family": "backless_club_dress", "framing": "pinup", "pinup_crop": "rear", "hero": "sideboob_back_silhouette", "level": "max", "policy": "mean"}},
+            ],
+        }
+        plan = ed.compile_set_plan(spec, self.pack, runs=self.warm_runs)
+        self.assertEqual(plan["taxonomy_version"], "4.2.1")
+        self.assertEqual(plan["ledger_runs_at_compile"], len(self.warm_runs))
+        bfields = {f.name for f in dc_fields(ed.Brief)}
+        for item in plan["plates"]:
+            self.assertEqual(item["ledger_runs_at_compile"], len(self.warm_runs))
+            replay = ed.compile_brief(
+                ed.Brief(**{k: v for k, v in item["brief"].items() if k in bfields}),
+                self.pack, runs=self.warm_runs[: item["ledger_runs_at_compile"]],
+            )
+            self.assertEqual(replay["prompt_sha256"], item["prompt_sha256"])
+        bad = {"plates": [spec["plates"][0], spec["plates"][0]]}
+        with self.assertRaises(ValueError):
+            ed.compile_set_plan(bad, self.pack, runs=self.warm_runs)
+
+
+class HeatV421Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+        cls.warm_runs = ed.load_runs()
+
+    def test_beta_elogit_matches_clamped_halton_mean(self):
+        self.assertAlmostEqual(ed._digamma(1.0), -0.5772156649, places=8)
+        self.assertAlmostEqual(ed._digamma(0.5), -1.9635100260, places=8)
+        for a, b in [(0.2299, 0.7880), (1.5, 4.2)]:
+            exact = ed._beta_elogit(a, b)
+            mc = sum(ed._logit(ed.beta_ppf(ed._halton(k, 3), a, b)) for k in range(1, 4097)) / 4096
+            self.assertAlmostEqual(exact, mc, delta=0.02)
+        with self.assertRaises(ValueError):
+            ed._beta_elogit(0.0, 1.0)
+
+    def test_cold_start_halton_has_no_phantom_block_discount(self):
+        cal = ed.build_calibration_model(self.warm_runs[:39], self.pack)
+        cold = ["underboob_cutout_arc", "plunging_halter_v", "boned_underbust_lift"]
+        plug_blk = ed.estimate_plate_block_prob(cold, 5.0, cal, "mean", family="bunny_hostess")
+        unc = ed.plate_uncertainty_intervals(cold, 5.0, "bunny_hostess", 60.0, cal)
+        halton_blk = 1.0 - unc["save_prob_mean"]
+        # v4.2.0 bug reported 1.8% block on cold arms vs ~21% curve; sigmoid is convex
+        # for z < 0 so zero-mean logit noise must never LOWER mean block below plug-in.
+        self.assertGreaterEqual(halton_blk, plug_blk - 0.005)
+        self.assertLess(halton_blk - plug_blk, 0.08)
+
+    def test_run40_act_cluster_is_priced_and_auto_plan_avoids_it(self):
+        by_id = {m["id"]: m for m in self.pack["modules"]}
+        stacked_ids = ["center_opening_window", "tongue_tip_lip_tease", "seated_hip_shift_scurve", "boned_underbust_lift"]
+        stacked = [by_id[m] for m in stacked_ids]
+        load_act = ed.moderation_load_of("idol_stage", "front", stacked, "thigh_hand_press", self.pack, pose_id="crossed_leg_pose")
+        load_clean = ed.moderation_load_of("idol_stage", "front", stacked[:1] + stacked[2:], "tuck_hair", self.pack, pose_id="crossed_leg_pose")
+        self.assertGreaterEqual(load_act - load_clean, 3)
+        auto = ed.compile_brief(
+            ed.Brief(
+                family="idol_stage", pose="crossed_leg_pose", level="max", policy="mean",
+                moderation_budget=5, hero="center_opening_window",
+                modules=["seated_hip_shift_scurve", "boned_underbust_lift"], seed=21,
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertLessEqual(auto["moderation_load"], 5)
+        self.assertNotIn("tongue_tip_lip_tease", auto["selected_modules"])
+        self.assertNotEqual(auto["brief"]["hand_action"], "thigh_hand_press")
+
+    def test_auto_hand_never_exceeds_budget_across_families(self):
+        for fam, fdata in self.pack["families"].items():
+            view = fdata.get("views", ["front"])[0]
+            pose = "lookback_perch" if view == "back" and fam == "backless_club_dress" else (
+                "lookback_kneel" if view == "back" else "crossed_leg_pose"
+            )
+            floor = ed.moderation_load_of(fam, view, [], None, self.pack, pose_id=pose)
+            cap = max(4, floor)
+            r = ed.compile_brief(
+                ed.Brief(family=fam, pose=pose, level="max", seed=5, moderation_budget=4),
+                self.pack, runs=self.warm_runs,
+            )
+            self.assertLessEqual(r["moderation_load"], cap, fam)
+            if floor > 4 and r["brief"]["hand_action"]:
+                self.assertEqual(
+                    r["moderation_load"],
+                    ed.moderation_load_of(
+                        fam, view, [m for m in self.pack["modules"] if m["id"] in r["selected_modules"]],
+                        None, self.pack, pose_id=pose,
+                    ),
+                    f"{fam} auto-hand added load on an already over-cap base",
+                )
+
+    def test_editorial_register_preserves_canon_and_explicit_bans(self):
+        locks = ed.canon_sections()
+        r = ed.compile_brief(
+            ed.Brief(family="idol_stage", pose="crossed_leg_pose", level="max", hero="center_opening_window", policy="mean"),
+            self.pack, runs=self.warm_runs,
+        )
+        for key in ("STYLE", "IDENTITY", "HAIR", "BODY"):
+            self.assertIn(locks[key], r["arena_prompt"])
+        self.assertIn("couture stage-costume fashion illustration", r["arena_prompt"])
+        self.assertNotIn("entire depth of the cleavage", r["arena_prompt"])
+        self.assertNotIn("pressed toward the gap", r["arena_prompt"])
+        self.assertNotIn("safety shorts", r["arena_prompt"])
+        self.assertTrue(r["editorial_rewrites"])
+        with self.assertRaises(ed.RiskBlockError):
+            ed.compile_brief(
+                ed.Brief(family="idol_stage", custom_costume="sheer bra with visible nipples"),
+                self.pack, runs=[],
+            )
+
+    def test_verified_fashion_synonyms_and_keyhole_guard(self):
+        idol = ed.compile_brief(
+            ed.Brief(family="idol_stage", level="max", hero="underboob_cutout_arc", modules=["boned_underbust_lift"], policy="mean"),
+            self.pack, runs=self.warm_runs,
+        )
+        tags = [t.strip() for line in idol["booru_positive"].splitlines()[:2] for t in line.split(",")]
+        self.assertIn("skort", tags)
+        self.assertIn("bustier", tags)
+        self.assertIn("corset", tags)
+        self.assertNotIn("keyhole", tags)
+        self.assertEqual(ed.canonicalize_booru_tags(["keyhole", "safety shorts", "skort"], self.pack), ["skort"])
+        self.assertEqual(ed.verify_booru_tags(tags, self.pack), {"deprecated_or_aliased": [], "unverified": []})
+
+    def test_back_line_and_collar_prose_variants(self):
+        sbl = next(m for m in self.pack["modules"] if m["id"] == "shoulder_blade_back_line")
+        self.assertNotIn("slipped shirt", sbl["prose"])
+        self.assertIn("slipped shirt", sbl["family_prose"]["boyfriend_shirt"])
+        b = ed.Brief(family="idol_stage", pose="crossed_leg_pose", level="max", hand_action="tug_collar")
+        self.assertIn("tug_collar", ed.available_hand_actions(b, self.pack, "front"))
+        r = ed.compile_brief(b, self.pack, runs=self.warm_runs)
+        self.assertIn("high collar choker", r["arena_prompt"])
+        self.assertNotIn("tugging the open collar wider off her shoulder", r["arena_prompt"])
+
+    def test_pinup_audit_ignores_intentional_bottom_crop(self):
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow not installed in default interpreter")
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "pinup.png"
+            im = Image.new("RGB", (848, 1264), (0, 255, 0))
+            d = ImageDraw.Draw(im)
+            d.rectangle((180, 40, 668, 1263), fill=(40, 40, 45))  # bottom-cropped cowboy shot
+            im.save(p)
+            seat_rep = ed.audit_plate(p, pack=self.pack, framing="seat")
+            pin_rep = ed.audit_plate(p, pack=self.pack, framing="pinup")
+            self.assertFalse(seat_rep["usable"])
+            self.assertTrue(pin_rep["pinup_usable"])
+            self.assertTrue(pin_rep["usable"])
+            self.assertFalse(any("bottom edge" in n for n in pin_rep["notes"]))
 
 
 if __name__ == "__main__":
