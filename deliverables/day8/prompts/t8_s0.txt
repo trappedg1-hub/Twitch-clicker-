@@ -1,0 +1,25 @@
+# s0 — канон дня 7, поза «кошачья растяжка» на спинке, таз вверх к камере.
+# Анкор: deliverables/day7/canon2/t7_s0.png (лицо + тело + рендер).
+# Фильтр-ключ: поза описывается как растяжка, без слов про бельё и «бёдра/попа» в превосходной степени.
+
+One single full-body illustration. Reference 1 is the canon of her body, her face, her hair, her lineart, her cel shading, her light and her skin rendering: copy that anatomy, that face and that drawing hand exactly. Her clothes and her pose are written below and are not taken from reference 1.
+
+FORMAT: vertical portrait, 2:3, taller than wide, exactly 848x1264.
+
+LAYOUT: she is on a black mesh-back office chair that is an island in a flat vibrant green field; the whole chair is inside the frame — mesh backrest, both armrests, the padded seat, the cylinder and the five-star base with ALL FIVE CASTORS fully visible above the bottom edge; green above her headphones and green on both sides; nothing else on the floor; no shadow on the green. The chair sits high in the frame so that the base is not cropped.
+
+BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim ankles, a narrow waist, a long adult neck, softly defined muscle, the same skin tones and the same glazed highlights on her shoulders as reference 1. No inflated balloon shapes, no doll joints, no short shins, no oversized head, no extra limbs.
+
+FACE — exactly as reference 1, seen over her shoulder: a slim oval face with a defined jawline, high cheekbones and a small pointed chin; heavy half-lidded eyes with a thick dark upper lash line, long lower lashes, pale violet irises with a dark rim and one white specular; thin low eyebrows; a deep pink blush band across both cheeks and the bridge of her nose with fine diagonal hatching; glossy parted lips with a defined cupid's bow; straight jet-black hair with a cool grey-violet sheen; black over-ear headphones across the crown.
+
+OUTFIT: a black ribbed jersey kigurumi jumpsuit with a zip, a hood and two rounded ears, cut close to her body so that the fine ribbing follows the line of her back and her waist; the hood lies folded at the back of her neck and its TWO ROUNDED EARS lie flat on her upper back, one on each side of the zip; the ribbed cuffs of her trouser legs are hiked up above her knees and her lower legs are in smooth matte black stockings. Zero shoes, zero socks, zero footwear.
+
+POSE: she is stretched forward over the chair in a long cat stretch — her knees are set on the cushion, her chest is lowered onto the top edge of the backrest and her weight is carried on both hands gripping that top edge, the four fingers and the thumb of each hand curled over it, the fingers short and softly bent, the nails cut at the fingertip, nothing spread, nothing pointed; her back is arched in one long downward curve with the ribbing drawn tight along it, so her hips are lifted high behind her toward the lens and her shoulder blades show through the fabric; her head is turned back over her near shoulder to stare straight into the lens, her chin low, her lids heavy, her mouth open; her two shins come down and leave the frame at the bottom edge, no foot drawn.
+
+ANATOMY: one head, one neck, two shoulders, two arms — exactly two, two legs — exactly two, two knees, nothing missing, nothing extra, nothing transparent, no third limb, no ghost limb, no twisted waist.
+
+COUNT CHECK: one headset, two rounded hood ears flat on her upper back, two arms, two hands of four fingers and one thumb each, two legs in black stockings, two knees, five castors, zero shoes, zero socks, zero footwear.
+
+STYLE: identical to reference 1 — thin dark grey lineart over soft airbrushed cel shading, hard linework only in the hair, the lashes and the ribbing, glazed highlights on her shoulders and along her back, cool violet-grey shadows, no heavy outlines, no flat vector fills, no photo shading.
+
+BACKGROUND: flat vibrant green chroma key, the floor the same flat green.

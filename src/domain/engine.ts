@@ -5,8 +5,13 @@ import {
   DAY3_FINALE_SUBS,
   DAY4_FINALE_SUBS,
   DAY5_FINALE_SUBS,
+  DAY6_FINALE_SUBS,
+  DAY8_FINALE_SUBS,
+  DAY9_FINALE_SUBS,
   isDay5Unlocked,
   isDay6Unlocked,
+  isDay8Unlocked,
+  isDay9Unlocked,
   isDay4Unlocked,
   isDay3Unlocked,
   getGiftSubPackCost,
@@ -466,6 +471,63 @@ export function startDay6(state: GameState): { ok: boolean; state: GameState } {
     unlockedSubStage: 0, displayedSubStage: 0, hype: 100 } };
 }
 
+/** Day 6 is over once the village ladder (68000) is fully paid off. */
+export function isDay6FinaleReached(state: GameState): boolean {
+  return state.streamDay === 6 && state.subscribers >= DAY6_FINALE_SUBS;
+}
+
+/**
+ * Start Day 8 = КИГУРУМИ. The game has no seventh stream: day 7 exists as a canon sheet for the art
+ * (`deliverables/day7/canon2`), not as an episode, so the ladder runs 6 → 8 and the day card says so.
+ *
+ * Everything that has carried over since Day 2 carries over again — money, upgrades, items, boldness —
+ * and the wardrobe relocks to stage 0, because Day 8 opens on the hood-up frame (`heroine_t8_s1`).
+ */
+export function startDay8(state: GameState): { ok: boolean; state: GameState } {
+  if (!isDay6FinaleReached(state) || !isDay8Unlocked()) return { ok: false, state };
+  return {
+    ok: true,
+    state: {
+      ...state,
+      streamDay: 8,
+      carriedOverWardrobeStage: Math.max(
+        state.carriedOverWardrobeStage ?? 0,
+        state.unlockedSubStage,
+      ) as SubGoalStageIndex,
+      unlockedSubStage: 0,
+      displayedSubStage: 0,
+      hype: 100,
+    },
+  };
+}
+
+export function isDay8FinaleReached(state: GameState): boolean {
+  return state.streamDay === 8 && state.subscribers >= DAY8_FINALE_SUBS;
+}
+
+/** Start Day 9 = ОФИСНАЯ СИРЕНА. Same carry-over rules; the ladder opens on `heroine_t9_s1`. */
+export function startDay9(state: GameState): { ok: boolean; state: GameState } {
+  if (!isDay8FinaleReached(state) || !isDay9Unlocked()) return { ok: false, state };
+  return {
+    ok: true,
+    state: {
+      ...state,
+      streamDay: 9,
+      carriedOverWardrobeStage: Math.max(
+        state.carriedOverWardrobeStage ?? 0,
+        state.unlockedSubStage,
+      ) as SubGoalStageIndex,
+      unlockedSubStage: 0,
+      displayedSubStage: 0,
+      hype: 100,
+    },
+  };
+}
+
+export function isDay9FinaleReached(state: GameState): boolean {
+  return state.streamDay === 9 && state.subscribers >= DAY9_FINALE_SUBS;
+}
+
 export function triggerStreamChallenge(
   state: GameState,
   challengeId: ChallengeId,
@@ -555,6 +617,10 @@ export function triggerStreamChallenge(
     gainedSubs,
     line: latestUnlock
       ? latestUnlock.unlockLine
+      : subResolved.state.streamDay === 8 || subResolved.state.streamDay === 9
+        ? (def.reactionLineDay8 && subResolved.state.streamDay === 8
+            ? def.reactionLineDay8
+            : def.reactionLineDay9 ?? pickIdleTeaseLine(subResolved.state.displayedSubStage, challengeId.length, subResolved.state.streamDay))
       : subResolved.state.streamDay === 6
         ? pickIdleTeaseLine(subResolved.state.displayedSubStage, challengeId.length, 6)
       : subResolved.state.streamDay === 2
@@ -724,7 +790,7 @@ export function deserializeState(raw: string | null, nowMs = Date.now()): GameSt
     // just to look at one plate again. Note this deliberately does NOT consult isDay3Unlocked() —
     // that flag only turns on after the async art probe resolves, so gating the load on it would
     // throw Day 3 away on every hard reload, which is exactly the bug being fixed.
-    const streamDay = rawDay === 6 ? 6 : rawDay === 5 ? 5 : rawDay === 4 ? 4 : rawDay === 3 ? 3 : rawDay === 2 ? 2 : 1;
+    const streamDay = rawDay === 9 ? 9 : rawDay === 8 ? 8 : rawDay === 6 ? 6 : rawDay === 5 ? 5 : rawDay === 4 ? 4 : rawDay === 3 ? 3 : rawDay === 2 ? 2 : 1;
     const rawCarried = Number(parsed.carriedOverWardrobeStage);
     const carriedOverWardrobeStage: SubGoalStageIndex = (
       Number.isInteger(rawCarried) && rawCarried >= 0 && rawCarried <= 4

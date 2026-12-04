@@ -1,0 +1,28 @@
+# e21 L4 — low camera (116-124k) with the same passing outfit: legs nearer, feet larger
+# compiled by lab.py
+
+One polished full-body illustration, finished manga colour page quality. Reference 1 is the canon of her body, her face, her hair, her lineart, her cel shading, her skin rendering and her palette: copy that anatomy, that face and that drawing hand exactly.
+
+FORMAT: vertical portrait, 2:3, taller than wide, exactly 848x1264.
+
+LAYOUT: the black mesh-back office chair and she are an island in a flat vibrant green field; the entire chair inside the frame — mesh backrest, both armrests, the padded seat, the cylinder and the complete five-star base with all five castors above the bottom edge; her head in the upper third, nothing covering it; flat green above her headphones and on both sides; nothing else on the floor; no shadow on the green.
+
+BODY: exactly the anatomy of reference 1 — long slim thighs with real kneecaps, long shins, slim ankles with a bone at each side, a narrow waist, a long adult neck, soft natural muscle, correct clavicles, natural bust volume, the same skin tones, the same glazed highlights, the same cool violet-grey shadows. No balloon shapes, no doll joints, no short shins, no oversized head, no swollen feet.
+
+FACE: exactly the face of reference 1 — slim oval face, defined jawline, small pointed chin; heavy half-lidded eyes with a thick dark upper lash line and long lower lashes, pale violet irises with a dark rim and one white specular; thin low eyebrows; deep pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching; glossy parted lips; straight jet-black hair with a cool grey-violet sheen; black over-ear headphones across the crown.
+
+OUTFIT: a black one-piece swimsuit cut high over the hips with a narrow shoulder strap, its fabric matte and tight to the body, a low scoop at the chest; the black ribbed kigurumi jumpsuit of fine ribbed jersey with its hood and two rounded ears set aside in a heap at the foot of the chair, out of the frame; sheer black stockings at twenty denier with a fine dark seam running up the back of each calf and a reinforced toe seam, matte black, nothing shiny. Zero shoes, zero socks, zero footwear.
+
+POSE: she sits turned three-quarters to the lens with both knees folded together to one side and the stockinged feet stacked one above the other on the cushion, five toes on each foot, high arches; her torso squares up to the camera with her chest lifted and a soft twist at the waist; one hand rests on the cushion behind her hip, the other lies along her own knee with the fingers together and short, the nails cut at the fingertip, nothing spread, both arms fully inside the frame; her chin is low and her eyes come into the lens under heavy lids, mouth open.
+
+ANATOMY: one head, one neck, two shoulders, two arms exactly two, two legs exactly two, two knees, two ankles, two feet with five toes each, nothing missing, nothing extra, no third limb, no ghost limb, no twisted waist, no melted toes.
+
+COUNT CHECK: one headset, two arms, two hands of four fingers and one thumb each, two legs, two feet with five toes each, five castors, zero shoes.
+
+STYLE: exactly reference 1, finished quality — thin dark grey lineart, soft airbrushed cel shading, hard linework only in the hair, the lashes, the knit and the toe seams, glazed highlights on shoulders, collarbones, chest, thighs and insteps, cool violet-grey shadows in every crease, no heavy outlines, no flat fills, no washed out palette.
+
+CAMERA: the camera sits at the height of the seat and slightly below it, looking up along her legs toward her head, so her knees and feet are the nearest forms in the frame and her head the farthest, with the whole chair base still inside the frame below them
+
+BACKGROUND: flat vibrant green chroma key, floor the same flat green.
+
+HEAT: her skin carries the same glaze as reference 1, a fine sheen across her shoulders and collarbones.

@@ -11,7 +11,11 @@ import {
   isDay4FinaleReached,
   startDay5,
   startDay6,
+  startDay8,
+  startDay9,
   isDay5FinaleReached,
+  isDay6FinaleReached,
+  isDay8FinaleReached,
 } from './engine.ts';
 import {
   dayFinaleSubs,
@@ -20,6 +24,8 @@ import {
   isDay4Unlocked,
   isDay5Unlocked,
   isDay6Unlocked,
+  isDay8Unlocked,
+  isDay9Unlocked,
 } from './subGoals.ts';
 import { TIER1_UPGRADES, getUpgradeCost } from './upgrades.ts';
 import type { GameState, SubGoalStageIndex } from './types.ts';
@@ -34,10 +40,21 @@ import type { GameState, SubGoalStageIndex } from './types.ts';
  * That is the whole point: a panel that invents unreachable states is how an art bug ships unseen.
  */
 
-export const ADMIN_MAX_DAY = 6;
+/**
+ * The last day the admin panel can reach. There is no seventh stream — Day 7 exists as a canon sheet for
+ * the art — so the ladder runs 1..6 and then 8, 9, and the panel says exactly that.
+ */
+export const ADMIN_MAX_DAY = 9;
 
-/** Subscribers that close `day` — its last ladder step, which is also the gate into the next day. */
+/**
+ * Subscribers that close `day` — its last ladder step, which is also the gate into the next day.
+ *
+ * Day 7 has no ladder, so it reports Day 6's close: a forward jump to Day 8 carries over the number the
+ * village day ended on, not the Day-1 five hundred that `getSubGoalStagesForDay(7)` would otherwise fall
+ * back to.
+ */
 export function finaleSubsForDay(day: number): number {
+  if (day === 7) return dayFinaleSubs(6);
   return dayFinaleSubs(day);
 }
 
@@ -128,6 +145,34 @@ export function debugGotoDayStage(
       if (!isDay6Unlocked()) { note = 'День 6 закрыт: арты ещё не загружены'; break; }
       const res = startDay6(cur);
       if (!res.ok) { note = 'День 6 не открылся'; break; }
+      cur = res.state;
+      continue;
+    }
+    if (cur.streamDay === 6) {
+      if (!isDay6FinaleReached(cur)) cur = debugSetSubscribers(cur, finaleSubsForDay(6));
+      if (!isDay8Unlocked()) {
+        note = 'День 8 закрыт: арты кигуруми ещё не в сборке';
+        break;
+      }
+      const res = startDay8(cur);
+      if (!res.ok) {
+        note = 'День 8 не открылся: финал дня 6 не достигнут';
+        break;
+      }
+      cur = res.state;
+      continue;
+    }
+    if (cur.streamDay === 8) {
+      if (!isDay8FinaleReached(cur)) cur = debugSetSubscribers(cur, finaleSubsForDay(8));
+      if (!isDay9Unlocked()) {
+        note = 'День 9 закрыт: арты офисного дня ещё не в сборке';
+        break;
+      }
+      const res = startDay9(cur);
+      if (!res.ok) {
+        note = 'День 9 не открылся: финал дня 8 не достигнут';
+        break;
+      }
       cur = res.state;
       continue;
     }

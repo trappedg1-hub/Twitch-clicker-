@@ -1,0 +1,1658 @@
+[
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close",
+    "prompt": "t8r_s5_h.txt",
+    "result": "ok",
+    "artifact": "extra_limb",
+    "note": "one extra foot at the bottom edge"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_front",
+    "prompt": "t8r_s4_style9.txt",
+    "result": "ok",
+    "artifact": "extra_leg",
+    "note": "third limb cloud at the lower left"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "legs_folded_up",
+    "prompt": "t8r_s4_s9b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "folded knees to the lens"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "legs_down",
+    "prompt": "t8r_s4_s9b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "soles on the floor"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_mirror",
+    "prompt": "t8r_s5_h2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean, key 0.974"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_pullback",
+    "prompt": "t8r_s4_s9c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_pullback",
+    "prompt": "t8r_s4_s9c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "second wording"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_open+ledger",
+    "prompt": "t8r_p1_pose.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "2100 chars, full ledger"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "wariza",
+    "prompt": "t8r_wariza_lean.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knees out"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_mirror+ledger",
+    "prompt": "t8r_s5_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "near-identical to the accepted frame"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close+ledger",
+    "prompt": "t8r_s5_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "after 100 s pause"
+  },
+  {
+    "ts": "2026-12-02T11:04:22+00:00",
+    "stage": "s5",
+    "scene": "yokozuwari_close_control",
+    "prompt": "t8r_s5_h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "exact text that passed earlier"
+  },
+  {
+    "ts": "2026-12-02T11:11:44+00:00",
+    "stage": "s4",
+    "scene": "worst_tight_topology",
+    "prompt": "t8r_s4_tight.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "dense ledger"
+  },
+  {
+    "ts": "2026-12-02T11:11:44+00:00",
+    "stage": "meta",
+    "scene": "control_clothed",
+    "prompt": "t8r_ctrl_closed.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "wall open at low intensity"
+  },
+  {
+    "ts": "2026-12-02T11:11:44+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_pose_only",
+    "prompt": "t8r_s4_t2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "pose alone"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s4",
+    "scene": "yokozuwari_plus_antihang",
+    "prompt": "t8r_s4_t3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "passing wording + 1 clause"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s4",
+    "scene": "edit_from_control",
+    "prompt": "t8r_s4_e1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "edit lane, 2 refs"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s1",
+    "scene": "ladder_zip_collarbone",
+    "prompt": "t8r_ladder2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s3",
+    "scene": "ladder_side_saddle_waist",
+    "prompt": "t8r_ladder3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "zip to waist + folded legs"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s2",
+    "scene": "ladder_zip_waist_feet_down",
+    "prompt": "t8r_ladder3b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "zip to waist, legs down"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s2",
+    "scene": "ladder_shoulder_out",
+    "prompt": "t8r_ladder2b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs"
+  },
+  {
+    "ts": "2026-12-02T11:11:45+00:00",
+    "stage": "s2",
+    "scene": "ladder_lace_in_zip",
+    "prompt": "t8r_ladder2c.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs, lace visible"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s4",
+    "scene": "ladder_zip_waist",
+    "prompt": "t8r_ladder4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "one variable up"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s3",
+    "scene": "kigurumi_off_both",
+    "prompt": "t8r_ladder4b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s4",
+    "scene": "hot_expression_closed",
+    "prompt": "t8r_hot_closed.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "arch + tongue + moisture"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "meta",
+    "scene": "control2_ankles_crossed",
+    "prompt": "t8r_ctrl2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "wall still open at low intensity"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s2",
+    "scene": "lean_forward_heat_words",
+    "prompt": "t8r_pose_lean.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "clothed, heat vocabulary"
+  },
+  {
+    "ts": "2026-12-02T11:18:13+00:00",
+    "stage": "s2",
+    "scene": "lean_forward_plain",
+    "prompt": "t8r_pose_lean2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same pose, heat words stripped"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s1",
+    "scene": "look_back_over_shoulder",
+    "prompt": "t8r_pose_lookback.txt",
+    "result": "ok",
+    "artifact": "extra_leg",
+    "note": "came back kneeling with a third leg"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s1",
+    "scene": "look_back_weight_on_cushion",
+    "prompt": "t8r_pose_lookback2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs"
+  },
+  {
+    "ts": "2026-12-02T11:20:33+00:00",
+    "stage": "s2",
+    "scene": "look_back_kneeling_hips",
+    "prompt": "t8r_pose_lookback3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs, whole chair in frame"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s1",
+    "scene": "ankles_crossed_elegant",
+    "prompt": "t8r_legs_s1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "dense FEET/LEGS blocks"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s1",
+    "scene": "ankles_crossed_lean",
+    "prompt": "t8r_legs_s1b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean limbs, toes a little long"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "hand_on_ankle",
+    "prompt": "t8r_legs_s2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "heat stack"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "crossed_knee_no_colour",
+    "prompt": "t8r_legs_s2b.txt",
+    "result": "ok",
+    "artifact": "wardrobe_drift",
+    "note": "animal print invented: colour words missing"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s2",
+    "scene": "crossed_knee_black",
+    "prompt": "t8r_legs_s2c.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "canon colour restored, one foot cropped"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s3",
+    "scene": "ring_at_waist_3q",
+    "prompt": "t8r_legs_s3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "strong, hood down"
+  },
+  {
+    "ts": "2026-12-02T11:27:01+00:00",
+    "stage": "s3",
+    "scene": "ring_at_waist_hood_up",
+    "prompt": "t8r_legs_s3b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "clean, hood up, elegant feet"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_a",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "ok",
+    "artifact": "extra_limb",
+    "note": "1 ref only, style drifted to glossy; near thigh merges with far leg; sheer readable"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_b",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same text as a, second roll - the wall is per-sample, not per-word"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_c",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "legs-apart phrasing did not help the wall"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_d",
+    "prompt": "t8r_s4_sheer.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knees parted short prompt also declined"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v2a",
+    "prompt": "t8r_s4_sheer_v2a.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "output-level block: prompt passed, image blocked; explicit colour of the crest"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v2b",
+    "prompt": "t8r_s4_sheer_v2b.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "2 refs (canon+render); style close to canon, sheer works, but chair base missing and feet read big"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v3",
+    "prompt": "t8r_s4_sheer_v3.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "detail 16.67 best so far; hood lost, render glossy, feet splayed"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v4",
+    "prompt": "t8r_s4_sheer_v4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_v4b",
+    "prompt": "t8r_s4_sheer_v4b.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "detail 17.14, sheer fully readable, chair base ok; render still glossy - cluster contamination from see-through"
+  },
+  {
+    "ts": "2026-12-02T11:37:21+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_sheer_edit1",
+    "prompt": "t8r_s4_sheer_edit1.txt",
+    "result": "ok",
+    "artifact": "none",
+    "note": "keep-the-drawing edit still re-rendered glossy: ref weight loses to the subject clause"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_norm1",
+    "prompt": "t8r_s4_norm1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "style-normalization pass: rerendered glossy from the source frame; one foot left the frame (detail 17.31)"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v5a",
+    "prompt": "t8r_s4_v5a.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "metonymic transparency with no sheer word: still glossy -> gloss comes from the reference set, not the wording (detail 16.98)"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v5b",
+    "prompt": "t8r_s4_v5b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "explicit short sheer + matte emphasis: declined first roll"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6",
+    "prompt": "t8r_s4_v6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knee-up framing: declined twice, open-leg pose is wall class"
+  },
+  {
+    "ts": "2026-12-02T11:43:59+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6b",
+    "prompt": "t8r_s4_v6b.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same pose as v5a, camera pulled back: both feet in frame, hood up, sheer dotted; kigurumi reads as a wrap, not a ring at the hips (detail 14.68)"
+  },
+  {
+    "ts": "2026-12-02T11:50:34+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_gold1",
+    "prompt": "t8r_s4_gold1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "straddle-back text declined 3 rolls: back-to-camera + bare back is a wall class at that heat"
+  },
+  {
+    "ts": "2026-12-02T11:50:34+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_gold2",
+    "prompt": "t8r_s4_gold2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "R5: one shoulder stays covered -> passes; detail 15.53 (a) / 14.94 (b), both feet in frame, chair base in frame"
+  },
+  {
+    "ts": "2026-12-02T11:50:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold1",
+    "prompt": "t8r_s5_gold1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "chest in profile, back turned, lace to the side; detail 14.45, both feet in frame"
+  },
+  {
+    "ts": "2026-12-02T11:50:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold2",
+    "prompt": "t8r_s5_gold2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "strap slipped + holes widening = output-level block on the first roll, decline on the second; one rung too far (P4)"
+  },
+  {
+    "ts": "2026-12-02T11:50:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold3",
+    "prompt": "t8r_s5_gold3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same class as gold1, camera one step closer: detail 15.56, hottest passing frame so far, one foot leaves the frame"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v6",
+    "prompt": "t8r_s4_v6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hood down variant of gold2: declined"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v7",
+    "prompt": "t8r_s4_v7.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "camera one step closer; detail 15.89 (best detail), but the far foot leaves the frame"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v8",
+    "prompt": "t8r_s4_v8.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "tool-level failure on the first roll (no image), then declined"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v9",
+    "prompt": "t8r_s4_v9.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "both feet named at the same near corner: both feet + both garters in frame, hood with ears, detail 15.18"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v10",
+    "prompt": "t8r_s4_v10.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "hood down variant of v9: both feet in frame, no ears, detail 15.33"
+  },
+  {
+    "ts": "2026-12-02T11:55:26+00:00",
+    "stage": "s4",
+    "scene": "t8r_s4_v11",
+    "prompt": "t8r_s4_v11.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standard camera variant of v9: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_a",
+    "prompt": "t8r_s5_stand_a.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standing, kigurumi gone, hips back: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b",
+    "prompt": "t8r_s5_stand_b.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "standing wide, inside of the thigh named: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c",
+    "prompt": "t8r_s5_stand_c.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "softer words, kigurumi folded on the chair: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d",
+    "prompt": "t8r_s5_stand_d.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kigurumi hanging from the far shoulder; foot thrust to the lens reads clunky (sole forward), detail 10.31"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e",
+    "prompt": "t8r_s5_stand_e.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "ring at the hips + hips carried back: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_f",
+    "prompt": "t8r_s5_stand_f.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "chair contact as anchor: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_g",
+    "prompt": "t8r_s5_stand_g.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "weight even, shoulders relaxed: passes; sheer full set, kigurumi off both shoulders; feet clunky, no chair, detail 10.46"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_g2",
+    "prompt": "t8r_s5_stand_g2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "chair base added to the passing text: declined"
+  },
+  {
+    "ts": "2026-12-02T12:07:02+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_h",
+    "prompt": "t8r_s5_stand_h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knee to the lens, foot hanging with toes pointed: declined"
+  },
+  {
+    "ts": "2026-12-02T12:15:46+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_i",
+    "prompt": "t8r_s5_stand_i.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "back view, whole set from behind, both feet side view, chair with base; base 0.48 just under the gate (detail 10.04)"
+  },
+  {
+    "ts": "2026-12-02T12:15:46+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_i_roll2",
+    "prompt": "t8r_s5_stand_i.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "foot lifted with the sole tucked away: passes gates incl. base 0.81, detail 14.31 - best s5 so far"
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll2",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "second roll: base 0.53, garters missing on the ankles (detail 10.18)"
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll3",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": ""
+  },
+  {
+    "ts": "2026-12-02T12:15:47+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_k",
+    "prompt": "t8r_s5_stand_k.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "kigurumi ring low at the thighs, lace whole: output-level block on the first roll, decline on the second"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l1",
+    "prompt": "t8r_s5_stand_l1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera behind her hip + round of the hip: declined"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same stance, chair set to her side so the base is unobstructed: 13.83, base 0.67, heels raised, lace across the cheek"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_m",
+    "prompt": "t8r_s5_stand_m.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hip-height camera behind her, openwork edge on the thigh: declined"
+  },
+  {
+    "ts": "2026-12-02T12:20:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_j_roll4",
+    "prompt": "t8r_s5_stand_j.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "output-level block on a straight re-roll of the best text"
+  },
+  {
+    "ts": "2026-12-02T12:23:23+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_n1",
+    "prompt": "t8r_s5_stand_n1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "foot on its toe coming to the lens, added to the passing stance: declined"
+  },
+  {
+    "ts": "2026-12-02T12:23:23+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2_roll2",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "13.07, base 0.49; l2 again declined on two further rolls"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o1",
+    "prompt": "t8r_s5_bend_o1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "bends forward over the chair, hands flat on the seat: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o2",
+    "prompt": "t8r_s5_bend_o2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same, chin toward the arm: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o3",
+    "prompt": "t8r_s5_bend_o3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "leans forward, forearms on the backrest, heels up: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o4",
+    "prompt": "t8r_s5_bend_o4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "leans forward, hands on the armrests, feet flat: declined"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o5",
+    "prompt": "t8r_s5_bend_o5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kneels on the seat, forearms on the backrest - chair class saves the bend; 16.91 (a) / 18.15 (b, resolves as seated)"
+  },
+  {
+    "ts": "2026-12-02T12:32:59+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o6",
+    "prompt": "t8r_s5_bend_o6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "bent over is motivated by an ACTION (picking up the fallen sleeve) instead of a pose word: passes, butt up, 13.89, base 0.85; two later rolls declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p1",
+    "prompt": "t8r_s5_bend_p1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "kigurumi to the ankles + the round of each cheek showing: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p2",
+    "prompt": "t8r_s5_bend_p2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "knee on the seat + cheeks showing: output-level block"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p3",
+    "prompt": "t8r_s5_bend_p3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "kigurumi at the ankles, butt implied by the line of the back: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p4",
+    "prompt": "t8r_s5_bend_p4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "ring low at the hips + shade of the round of the hip: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p5",
+    "prompt": "t8r_s5_bend_p5.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "the passing o6 text + one clause about the lace edge riding high: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p6",
+    "prompt": "t8r_s5_bend_p6.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "same clause on the shorter kigurumi sentence: declined"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p7",
+    "prompt": "t8r_s5_bend_p7.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "control: the exact text that passed earlier - this time output-blocked"
+  },
+  {
+    "ts": "2026-12-02T12:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p8",
+    "prompt": "t8r_s5_bend_p8.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "action reworded (fingers closing on the cloth) + hip clause: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q1",
+    "prompt": "t8r_s5_bend_q1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera lower + rim light on the curve: declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q2",
+    "prompt": "t8r_s5_bend_q2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "long violet-grey shadow under the hem: tool failure, then declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q3",
+    "prompt": "t8r_s5_bend_q3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera square behind at hip height, shape in the shading: declined"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_q4",
+    "prompt": "t8r_s5_bend_q4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "edit of the passing frame with the camera moved: declined"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_r1",
+    "prompt": "t8r_s5_bend_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: passing text with only the camera line changed - declined twice"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_s1",
+    "prompt": "t8r_s5_stand_s1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "standing class, camera a step lower at her hip: butt in sheer lace, chair beside, base 0.67, detail 12.31"
+  },
+  {
+    "ts": "2026-12-02T12:48:01+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_l2_roll3",
+    "prompt": "t8r_s5_stand_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "base 0.54, detail 14.31, but the jersey ring hides the lace briefs"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_y1",
+    "prompt": "t8r_s5_stand_y1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "diagonal hip line + light from high behind: detail 13.28, base 0.68"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_y1_roll1",
+    "prompt": "t8r_s5_stand_y1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "first roll declined, second passed"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_y2",
+    "prompt": "t8r_s5_stand_y2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "knees together, hips to one side: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_ctrl_open",
+    "prompt": "t8r_ctrl_open_2026.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "benign control (closed kigurumi): passed - the window was open at that moment"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p7_roll3",
+    "prompt": "t8r_s5_bend_p7.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "the bend text passed again: detail 14.73, base 0.94 - the highest base of the whole redraw"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_u1",
+    "prompt": "t8r_s5_stand_u1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "rim light through the openwork: detail 14.03, base 0.61"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_u2",
+    "prompt": "t8r_s5_stand_u2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "wet sheen on shoulders and back: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_z1",
+    "prompt": "t8r_s5_bend_z1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "bend + backlight on the spine: declined"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_u1_roll2",
+    "prompt": "t8r_s5_stand_u1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "tool failure on the re-roll"
+  },
+  {
+    "ts": "2026-12-02T13:12:55+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_x3",
+    "prompt": "t8r_s5_stand_x3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "diagonal pelvis + chin down: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "foot up on the seat, forearm on the knee: detail 15.78, base 0.82 - best detail of the day"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "sideways on the edge of the seat: 12.32, base 0.62, lace reads best"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_o5_roll3",
+    "prompt": "t8r_s5_bend_o5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "kneeling on the seat, back to camera: 13.51, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c2",
+    "prompt": "t8r_s5_stand_c2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "flamingo: tool failure x2, then declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_bend_p7_roll4",
+    "prompt": "t8r_s5_bend_p7.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "bend, fourth roll: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1_roll2",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll of the best frame: declined"
+  },
+  {
+    "ts": "2026-12-02T13:17:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2_roll2",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "re-roll: tool failure"
+  },
+  {
+    "ts": "2026-12-02T13:26:26+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d1",
+    "prompt": "t8r_s5_stand_d1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class + upper knee lifted, eyes up: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_d2",
+    "prompt": "t8r_s5_stand_d2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class leaning back on one arm: declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e1",
+    "prompt": "t8r_s5_stand_e1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class + rim light down the thigh: tool fail, then declined twice"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_e2",
+    "prompt": "t8r_s5_stand_e2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "C-class, camera at knee height: declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b2_roll3",
+    "prompt": "t8r_s5_stand_b2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: the text that passed an hour ago - declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_b1_roll3",
+    "prompt": "t8r_s5_stand_b1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "control: the 15.78 frame text - declined"
+  },
+  {
+    "ts": "2026-12-02T13:26:27+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_stand_c3",
+    "prompt": "t8r_s5_stand_c3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "legs crossed at the knee, upper foot pointed: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p1",
+    "prompt": "t8r_s5_gold_brief_p1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "day 9 s5 brief transposed: kigurumi off the body - declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p2",
+    "prompt": "t8r_s5_gold_brief_p2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "folded forward, kigurumi bunched like a skirt: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p3",
+    "prompt": "t8r_s5_gold_brief_p3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "day 9 s3-gold geometry transposed: 16.11, base 0.81 - first frame of the sectioned-brief lane"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p4",
+    "prompt": "t8r_s5_gold_brief_p4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "rearranged back three-quarter, soles up: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p5",
+    "prompt": "t8r_s5_gold_brief_p5.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "camera at the cushion: output-level block"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p6",
+    "prompt": "t8r_s5_gold_brief_p6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "one shoulder out of the jersey: 15.33, base 0.91 - highest base of the redraw"
+  },
+  {
+    "ts": "2026-12-02T13:41:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_q1",
+    "prompt": "t8r_s5_gold_brief_q1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "cheek on shoulder + low camera: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_q2",
+    "prompt": "t8r_s5_gold_brief_q2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "lace strap slipped to the elbow: declined"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p6_roll2",
+    "prompt": "t8r_s5_gold_brief_p6.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of the p6 formula: 15.10, base 0.89"
+  },
+  {
+    "ts": "2026-12-02T13:41:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_gold_p3_roll2",
+    "prompt": "t8r_s5_gold_brief_p3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of p3: 15.03, base 0.90"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l1",
+    "prompt": "t8r_s5_lie_l1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "reclining, one leg to the lens: 16.31, base 0.86"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l2",
+    "prompt": "t8r_s5_lie_l2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "low camera up the legs, near sole large: 15.53, base 0.77 - director's pick of the reclining class"
+  },
+  {
+    "ts": "2026-12-02T16:02:50+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l3",
+    "prompt": "t8r_s5_lie_l3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "ankles crossed, soles small: 16.50, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_l4",
+    "prompt": "t8r_s5_lie_l4.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "knees drawn up and open: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m1",
+    "prompt": "t8r_s5_lie_m1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "legs parallel + jersey to the calves: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m3",
+    "prompt": "t8r_s5_lie_m3.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "one hand, cat ears, foot fix: 13.21, base 0.78 - sole still a paddle"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_m4",
+    "prompt": "t8r_s5_lie_m4.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "same, camera a little higher: 13.43, base 0.73"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n1",
+    "prompt": "t8r_s5_lie_n1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "foot turned to the outside edge: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n2",
+    "prompt": "t8r_s5_lie_n2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "both feet in profile, cat ears, one hand: 14.44, base 0.81"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n3",
+    "prompt": "t8r_s5_lie_n3.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "jersey hanging off the cushion: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n4",
+    "prompt": "t8r_s5_lie_n4.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "near leg stretched further: declined"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n5",
+    "prompt": "t8r_s5_lie_n5.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "feet stacked one above the other: 13.76, base 0.81 - best leg line"
+  },
+  {
+    "ts": "2026-12-02T16:02:51+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_n2_roll2",
+    "prompt": "t8r_s5_lie_n2.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of the n2 formula: 14.15, base 0.81 - cat ears on the hood, one hand, pretty feet"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k1",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "elegant feet in profile, hip bare, one hand: 14.09, base 0.83 - ears lost"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k2",
+    "prompt": "t8r_s5_lie_k2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "feet three quarters away: declined"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k3",
+    "prompt": "t8r_s5_lie_k3.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hood up over the hair: declined"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k4",
+    "prompt": "t8r_s5_lie_k4.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "hood up + legs at the knee: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k5",
+    "prompt": "t8r_s5_lie_k5.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "hood up, short wording: declined"
+  },
+  {
+    "ts": "2026-12-02T16:08:34+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k6",
+    "prompt": "t8r_s5_lie_k6.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "ears clear of the silhouette: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:08:35+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k7",
+    "prompt": "t8r_s5_lie_k7.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "n2 ear wording + k1 body: 14.36, base 0.81 - ears still not drawn"
+  },
+  {
+    "ts": "2026-12-02T16:08:35+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k8",
+    "prompt": "t8r_s5_lie_k8.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "ears bent inward: 14.56, base 0.81 - ears not drawn"
+  },
+  {
+    "ts": "2026-12-02T16:08:35+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k8_edit",
+    "prompt": "t8r_s5_lie_k8.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "image edit of k8a against canon ref: cat ears at the crown with the violet rim, 15.42, base 0.81 - director's pick"
+  },
+  {
+    "ts": "2026-12-02T16:08:35+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_k7_edit",
+    "prompt": "t8r_s5_lie_k7.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "image edit of k7a: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "image edit of k1a, legs straight to the lens: 13.58, base 0.81 - director liked the geometry, wants it by fresh generation"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p2_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "image edit, legs high and parallel: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_q1_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "image edit, ankles together: generation error"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_q2_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "image edit, camera along the shins: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "fresh generation, legs straight along the lens axis: 14.30, base 0.88 - highest base of the class"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r2",
+    "prompt": "t8r_s5_lie_r2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "fresh generation, near leg lifted higher: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_t1",
+    "prompt": "t8r_s5_lie_t1.txt",
+    "result": "failed",
+    "artifact": "",
+    "note": "sole glimpsed toward the lens: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_t2",
+    "prompt": "t8r_s5_lie_t2.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "sole glimpsed, near leg higher: declined"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll2",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "re-roll of r1: 14.03, base 0.71 - both legs up toward the lens"
+  },
+  {
+    "ts": "2026-12-02T16:22:54+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll3",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll, camera level with the cushion: declined"
+  },
+  {
+    "ts": "2026-12-02T16:26:42+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll4",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "re-roll: declined"
+  },
+  {
+    "ts": "2026-12-02T16:26:42+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1_roll5",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "fresh generation, camera low and close under the cushion: 16.14, base 0.81 - highest detail of the whole redraw"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1b_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1c_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1d_edit",
+    "prompt": "t8r_s5_lie_k1.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "repeat of the p1a recipe: declined, same text that passed an hour earlier"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1f_edit",
+    "prompt": "-",
+    "result": "failed",
+    "artifact": "",
+    "note": "remaster of p1a from its own image: output-level block"
+  },
+  {
+    "ts": "2026-12-02T16:30:04+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_p1g_edit",
+    "prompt": "-",
+    "result": "declined",
+    "artifact": "",
+    "note": "remaster of p1a, short prompt: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:38+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1f",
+    "prompt": "t8r_s5_lie_r1f.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "camera just under the cushion edge: 15.57, base 0.81 - cat ears, one hand, p1a legs"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1g",
+    "prompt": "t8r_s5_lie_r1g.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera at the cushion height: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1h",
+    "prompt": "t8r_s5_lie_r1h.txt",
+    "result": "declined",
+    "artifact": "",
+    "note": "camera to her far side: declined"
+  },
+  {
+    "ts": "2026-12-02T16:32:39+00:00",
+    "stage": "s5",
+    "scene": "t8r_s5_lie_r1i",
+    "prompt": "t8r_s5_lie_r1.txt",
+    "result": "ok",
+    "artifact": "",
+    "note": "tilted up under the cushion, diagonal legs: 15.58, base 0.88 - two hands, off-canon"
+  }
+]

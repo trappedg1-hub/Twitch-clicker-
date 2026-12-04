@@ -95,6 +95,16 @@ export interface StreamChallengeDef {
    */
   reactionLineDay5?: string;
   chatBurstDay5?: string;
+  /**
+   * Day 8 (кигуруми) and Day 9 (офисная сирена) escalate the pose, not the wardrobe: the day-8 jersey slides
+   * down and the day-9 blouse was already open on the opening frame, so the challenge lines talk about the
+   * frame the plate actually shows — the lace in the key, the bare soles, the armrest — never about a
+   * garment leaving the body.
+   */
+  reactionLineDay8?: string;
+  chatBurstDay8?: string;
+  reactionLineDay9?: string;
+  chatBurstDay9?: string;
 }
 
 export interface StoryChapterDef {

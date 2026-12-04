@@ -10,6 +10,31 @@ import {
   safeWardrobeLine,
   type Wardrobe,
 } from './wardrobe.ts';
+import {
+  DAY8_FAREWELL_LINES,
+  DAY8_IDLE_BY_STAGE,
+  DAY8_OPENING_LINE,
+  DAY8_STAGE_ZONE_LINES,
+  DAY8_TARGETS,
+  DAY8_TITLES,
+  DAY9_FAREWELL_LINES,
+  DAY9_IDLE_BY_STAGE,
+  DAY9_OPENING_LINE,
+  DAY9_STAGE_ZONE_LINES,
+  DAY9_TARGETS,
+  DAY9_TITLES,
+} from './day89Dialogue.ts';
+
+export {
+  DAY8_FAREWELL_LINES,
+  DAY8_IDLE_BY_STAGE,
+  DAY8_OPENING_LINE,
+  DAY8_STAGE_ZONE_LINES,
+  DAY9_FAREWELL_LINES,
+  DAY9_IDLE_BY_STAGE,
+  DAY9_OPENING_LINE,
+  DAY9_STAGE_ZONE_LINES,
+};
 
 export type DialogueBand = 1 | 2 | 3 | 4;
 
@@ -21,6 +46,24 @@ export type DialogueBand = 1 | 2 | 3 | 4;
  * Day 2 goodbye: the ladder is done, and she leaks tomorrow's plan - a cosplay stream, without
  * saying what exactly (the surprise stays until Day 3 ships).
  */
+/**
+ * She noticed you were gone. Two registers, because the same absence lands differently on a shy girl
+ * and on a bold one — and because the bold lines are the cheapest fan-service in the game: nothing
+ * is asked of the player, she just says the thing.
+ */
+export const WELCOME_BACK_LINES: Record<'shy' | 'bold', readonly string[]> = {
+  shy: [
+    'Ой... ты вернулся. Я уже думала, что эфир можно закрывать.',
+    'Я тут... ждала. Не то чтобы ждала. Ладно, ждала.',
+    'Ты пропал, а я не знала, что делать с руками. Вот, поправляла наушники.',
+  ],
+  bold: [
+    'Ты куда исчез? Я уже начала скучать... и не только скучать.',
+    'Я всё это время смотрела в чат и представляла, что это ты пишешь.',
+    'Вернулся. Хорошо. Я как раз думала, что мне сегодня не хватает одного зрителя — тебя.',
+  ],
+};
+
 export const DAY2_FAREWELL_LINES: readonly string[] = [
   'Так... пять тысяч сабов. Второй день закрыт, и я до сих пор не понимаю, как вы так быстро всё считаете.',
   'Спасибо каждому, кто был сегодня. Я видела и клипы, и ваши «не надо», и всё равно дошла до финала. Это мы вместе сделали.',
@@ -196,6 +239,14 @@ export function pickStageTapLine(
   streamDay = 2,
 ): string {
   const w = getWardrobe(streamDay, displayedStage);
+  if (streamDay === 8 || streamDay === 9) {
+    const stagePool =
+      (streamDay === 8 ? DAY8_STAGE_ZONE_LINES : DAY9_STAGE_ZONE_LINES)[displayedStage]?.[zone] ?? [];
+    const idlePool = (streamDay === 8 ? DAY8_IDLE_BY_STAGE : DAY9_IDLE_BY_STAGE)[displayedStage] ?? [];
+    const picked = pickFromPool([stagePool], w, seed, zone);
+    if (picked !== safeWardrobeLine(w, seed)) return picked;
+    return pickFromPool([idlePool, stagePool], w, seed, zone);
+  }
   if (streamDay === 6) return pickFromPool([DAY6_IDLE_BY_STAGE[displayedStage]], w, seed, zone);
   if (streamDay === 5 && displayedStage === 0) return 'Бикини на месте, чат, начинаем эфир~';
   if (streamDay === 5 && displayedStage === 4) return 'Наклоняюсь через спинку кресла. Финал за ваши сабы~';
@@ -808,6 +859,8 @@ export interface StreamSituation {
 }
 
 export function pickSituationLine(s: StreamSituation): string {
+  if (s.streamDay === 8) return pickFromPool([DAY8_IDLE_BY_STAGE[s.stage]], getWardrobe(8, s.stage), s.seed);
+  if (s.streamDay === 9) return pickFromPool([DAY9_IDLE_BY_STAGE[s.stage]], getWardrobe(9, s.stage), s.seed);
   if (s.streamDay === 6) return pickFromPool([DAY6_IDLE_BY_STAGE[s.stage]], getWardrobe(6, s.stage), s.seed);
   const left = s.nextGoalSubs === null ? 0 : Math.max(0, s.nextGoalSubs - s.subs);
   const total = s.nextGoalSubs ?? 1;
@@ -1279,6 +1332,12 @@ export function getStreamTitle(
   subs: number,
   streamDay: number = 1,
 ): string {
+  if (streamDay === 8) {
+    return `${DAY8_TITLES[displayedStage]} ★ SUB GOAL ${subs}/${DAY8_TARGETS[displayedStage]}`;
+  }
+  if (streamDay === 9) {
+    return `${DAY9_TITLES[displayedStage]} ★ SUB GOAL ${subs}/${DAY9_TARGETS[displayedStage]}`;
+  }
   if (streamDay === 6) {
     const titles = ['День 6: ДЕРЕВЕНСКАЯ ДЕВОЧКА', 'Лямки спущены', 'Огурец у щеки', 'Огурец во рту', 'Финал деревенского дня'];
     const targets = [50500, 54000, 61000, 68000, 68000];
@@ -1344,6 +1403,7 @@ export function pickDialogueLine(
   streamDay: number = 1,
 ): string {
   const w = getWardrobe(streamDay, displayedStage);
+  if (streamDay === 8 || streamDay === 9) return pickStageTapLine(zone, seedIndex, displayedStage, streamDay);
   if (streamDay === 6) return pickStageTapLine(zone, seedIndex, displayedStage, 6);
   const stagePool = STAGE_ZONE_OVERRIDES[displayedStage]?.[zone];
   const bandPool = ZONE_DIALOGUES[zone][band];
@@ -1370,6 +1430,8 @@ export function pickIdleTeaseLine(
   streamDay = 1,
 ): string {
   const w = getWardrobe(streamDay, displayedStage);
+  if (streamDay === 8) return pickFromPool([DAY8_IDLE_BY_STAGE[displayedStage]], w, seed);
+  if (streamDay === 9) return pickFromPool([DAY9_IDLE_BY_STAGE[displayedStage]], w, seed);
   if (streamDay === 6) return pickFromPool([DAY6_IDLE_BY_STAGE[displayedStage]], w, seed);
   if (streamDay === 5 && displayedStage === 0) return 'Бикини на месте, чат, начинаем эфир~';
   if (streamDay === 5 && displayedStage === 4) return 'Наклоняюсь через спинку кресла. Финал за ваши сабы~';

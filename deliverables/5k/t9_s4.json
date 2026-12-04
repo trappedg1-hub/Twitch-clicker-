@@ -1,0 +1,35 @@
+{
+  "source": {
+    "file": "public/art/heroine_t9_s4.webp",
+    "size": [
+      1024,
+      1526
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 210.66
+  },
+  "master": {
+    "file": "deliverables/5k/t9_s4_5k.webp",
+    "size": [
+      4096,
+      6104
+    ]
+  },
+  "game": {
+    "file": "/tmp/game/t9_s4.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 656.21
+  },
+  "detail_keep": 3.115,
+  "min_detail_keep": 1.05,
+  "backend": "ncnn",
+  "passed": true
+}

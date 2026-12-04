@@ -1,0 +1,35 @@
+{
+  "source": {
+    "file": "public/art/heroine_t8_s5.webp",
+    "size": [
+      1024,
+      1526
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 1613.4
+  },
+  "master": {
+    "file": "deliverables/5k/t8_s5_5k.webp",
+    "size": [
+      4096,
+      6104
+    ]
+  },
+  "game": {
+    "file": "/tmp/game/t8_s5.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 1985.64
+  },
+  "detail_keep": 1.231,
+  "min_detail_keep": 1.05,
+  "backend": "ncnn",
+  "passed": true
+}

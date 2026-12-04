@@ -1,0 +1,47 @@
+{
+  "anchor": "deliverables/day7/canon2/t7_s0.png",
+  "face_ref": null,
+  "format": "848x1264",
+  "steps": [
+    {
+      "id": "s0",
+      "pose": "stretch",
+      "wardrobe": "closed",
+      "heat": "none",
+      "file": "deliverables/day8/final/t8_s0.png",
+      "status": "accepted",
+      "approved_by": "user",
+      "note": "anchor frame of the ladder"
+    },
+    {
+      "id": "s1",
+      "pose": "open_seated",
+      "wardrobe": "open",
+      "heat": "glow",
+      "file": "deliverables/day8/final/t8_s1.png",
+      "status": "accepted",
+      "approved_by": "user",
+      "note": "open kigurumi, minimal lace top"
+    },
+    {
+      "id": "s2",
+      "pose": "side_saddle",
+      "wardrobe": "wrap",
+      "heat": "flushed",
+      "file": "deliverables/day8/final/t8_s2.png",
+      "status": "accepted",
+      "approved_by": "user",
+      "note": "approved 2026-11-26"
+    },
+    {
+      "id": "s3",
+      "pose": "curl_foot",
+      "wardrobe": "ring",
+      "heat": "flushed",
+      "file": "deliverables/day8/final/t8_s3.png",
+      "status": "accepted",
+      "approved_by": "user",
+      "note": "ring state, both feet with toes in frame"
+    }
+  ]
+}

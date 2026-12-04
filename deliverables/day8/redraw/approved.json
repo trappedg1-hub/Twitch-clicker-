@@ -1,0 +1,148 @@
+{
+  "day": 8,
+  "stages": {
+    "s0": {
+      "file": "t8r_s0_848.png",
+      "source": "t8r_s0_v3.png",
+      "prompt": "deliverables/day8/prompts/t8r_s0.txt",
+      "look": "kigurumi cut wide, low in the seat, knees up and apart, both bare soles to the lens, openwork lace edge at the throat",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 11.45,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "deviation": "frame 0.092 above the 0.07 gate — the very bottom of the chair base is cut; accepted by the user (s21z35)",
+      "note": "the scalloped lace edge at her throat is part of the set and stays in every later stage",
+      "plate": "public/art/heroine_t8_s0.webp"
+    },
+    "s1": {
+      "file": "t8r_s1_848.png",
+      "source": "t8r_s1_c.png",
+      "prompt": "deliverables/day8/prompts/t8r_s1.txt (short edit lane: brief8.py --edit s1)",
+      "look": "hood up, chin down, eyes into the lens from under the hood, three zip teeth open, scalloped lace collar whole at her throat",
+      "metrics": {
+        "frame": 0.093,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 11.85,
+        "heat": 61,
+        "bar": "8/8"
+      },
+      "deviation": "frame 0.093 — the same sliver of the chair base as s0; accepted with s0",
+      "note": "first frame shot on the short edit lane; two arms, two hands, no artefacts",
+      "plate": "public/art/heroine_t8_s1.webp"
+    },
+    "s2": {
+      "file": "t8r_s2_a_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s2.txt (short edit lane)",
+      "look": "kigurumi unzipped to her waist and open, the full lace set in the key — top, throat band, arm bands, ankle garters",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.976,
+        "base": 0.81,
+        "detail": 14.09,
+        "heat": 68,
+        "bar": "8/8"
+      },
+      "flaw": "one hand is hidden behind the open jersey — the second hand is not drawn",
+      "status": "approved by the user (s21z40)",
+      "plate": "public/art/heroine_t8_s2.webp"
+    },
+    "s3": {
+      "file": "t8r_s3_a_848.png",
+      "look": "new pose: sideways on the seat, one knee up, the other bare foot on the floor, chin on the shoulder, kigurumi fallen off both shoulders like a robe",
+      "metrics": {
+        "frame": 0.093,
+        "key": 0.974,
+        "base": 0.81,
+        "detail": 13.7,
+        "heat": 62,
+        "bar": "8/8"
+      },
+      "flaw": "the kigurumi is still on her, not draped over the chair — five attempts with it fully off were refused by the filter",
+      "status": "approved by the user (s21z41)",
+      "plate": "public/art/heroine_t8_s3.webp"
+    },
+    "s4": {
+      "file": "t8r_s4_v10_a_848.png",
+      "source": "t8r_s4_v10_a.png",
+      "prompt": "deliverables/day8/prompts/t8r_s4_v10.txt",
+      "look": "back three-quarters to the camera, twisting to look over her shoulder; the kigurumi stays on the far shoulder and falls to a ring of jersey at her hips; the sheer openwork reads skin through the holes along her side; both bare feet on the cushion with both garters showing; chair base inside the frame",
+      "metrics": {
+        "key": 0.928,
+        "base": 0.81,
+        "detail": 15.33,
+        "heat": "text 11 (caption lane)",
+        "bar": "7/7 on the runs that matter"
+      },
+      "deviation": "hood down — the two ears lie back along her neck instead of standing up; accepted by the user (s21z57, choice D)",
+      "status": "APPROVED by the user (s21z57)",
+      "plate": "public/art/heroine_t8_s4.webp"
+    },
+    "s5": {
+      "file": "t8r_s5_848.png",
+      "source": "t8r_s5_lie_p1a.png (edit lane: k1a geometry + legs straight to the lens)",
+      "prompt": "deliverables/day8/prompts/t8r_s5_lie_k1.txt (sectioned brief of the day-9 gold frame)",
+      "look": "лежит в кресле, одна кисть в волосах, обе ноги вытянуты прямо в объектив, ближняя стопа крупно в нижнем углу, пижама стянута вбок, бедро открыто",
+      "metrics": {
+        "base": 0.81,
+        "detail": 13.58,
+        "key": 0.976
+      },
+      "status": "approved by the user (s21z77) — this is s5, the last frame of day 8",
+      "plate": "public/art/heroine_t8_s5.webp",
+      "note": "s5 закрывает лестницу: самая открытая поза дня, ступня в объектив, кигуруми только у бедра"
+    }
+  },
+  "candidates": {
+    "s4": {
+      "gold": "t8r_s4_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s4_canon.txt",
+      "look": "side-saddle, legs folded left, near sole up, hood up with both ears, headset on, jersey off both shoulders, lace halter drawn hole by hole",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.972,
+        "base": 0.91,
+        "detail": 16.39,
+        "heat": "text 18 (caption lane), frame measured 61 on the s3 scale",
+        "bar": "8/8"
+      },
+      "canon": "identity locked: narrow face, blunt fringe, narrow eyes, violet iris, small mouth, headset",
+      "rejected": "t8r_s4_v1_848.png — same pose, cape detail 16.15, but the headset was missing and the face drifted wide",
+      "status": "superseded — the user took t8r_s4_v10_a_848.png instead",
+      "alternatives": [
+        "t8r_s4_v9_a_848.png (15.18, ears up, both feet + both garters)",
+        "t8r_s4_gold2_a_848.png (15.53)",
+        "t8r_s4_v7_a_848.png (15.89, far foot out of frame)"
+      ]
+    },
+    "s5": {
+      "gold": "t8r_s5_848.png",
+      "prompt": "deliverables/day8/prompts/t8r_s5_e.txt",
+      "look": "same side-saddle but the camera pushed in, hand lifting her hair, chin up, jersey off the far shoulder",
+      "metrics": {
+        "frame": 0.092,
+        "key": 0.972,
+        "base": 0.91,
+        "detail": 15.85,
+        "bar": "8/8"
+      },
+      "status": "awaiting the user's eye"
+    }
+  },
+  "set": {
+    "material": "white openwork lace, the same scalloped edge as the band at her throat",
+    "pieces": [
+      "short lace top",
+      "lace briefs",
+      "band at the throat",
+      "two lace bands high on the upper arms",
+      "two lace garters on the ankles"
+    ],
+    "source": "s21z39 — the user asked for the whole set in the style of the neck band",
+    "closing": "нет: s5 не утверждён, день 8 открыт"
+  }
+}

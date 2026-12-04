@@ -66,7 +66,26 @@ export const FACE_ANCHORS: Record<string, FaceAnchor> = {
   "heroine_t1_s2.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s3.webp": { x: 338, y: 61, w: 348, h: 397 },
   "heroine_t1_s4.webp": { x: 338, y: 61, w: 348, h: 397 },
+  // Days 8 and 9 are twelve separately drawn frames, and every one of them paints its own face — the same
+  // reason Days 3-6 are patch-covered. The boxes below are hand-measured off a 50 px grid overlay, one
+  // plate at a time, because `detect_face.py` mis-reads tilted and lying poses: two of the old entries
+  // pointed at lace and at a shoulder (t8_s5 sat on the chair's lace, t9_s0 on her sleeve), which is worse
+  // than no box at all — the blush anchor and the face patch both landed 200+ px away. They exist for the
+  // debug overlay, the blush anchors and the face kit; the pasted day-1 patches stay off.
+  "heroine_t8_s0.webp": { x: 455, y: 175, w: 245, h: 195 },
+  "heroine_t8_s1.webp": { x: 455, y: 205, w: 245, h: 175 },
+  "heroine_t8_s2.webp": { x: 440, y: 120, w: 260, h: 195 },
+  "heroine_t8_s3.webp": { x: 425, y: 180, w: 225, h: 200 },
+  "heroine_t8_s4.webp": { x: 445, y: 190, w: 250, h: 170 },
+  "heroine_t8_s5.webp": { x: 460, y: 170, w: 240, h: 175 },
+  "heroine_t9_s0.webp": { x: 520, y: 130, w: 200, h: 170 },
+  "heroine_t9_s1.webp": { x: 640, y: 155, w: 200, h: 155 },
+  "heroine_t9_s2.webp": { x: 445, y: 285, w: 180, h: 140 },
+  "heroine_t9_s3.webp": { x: 720, y: 245, w: 210, h: 175 },
+  "heroine_t9_s4.webp": { x: 360, y: 135, w: 180, h: 140 },
+  "heroine_t9_s5.webp": { x: 150, y: 410, w: 125, h: 100 },
 };
+
 
 export function faceAnchorFor(plateUrl: string): FaceAnchor {
   const name = plateUrl.split('/').pop() ?? '';
@@ -82,6 +101,20 @@ export const FACE_PATCH_COVERED_PLATES: ReadonlySet<string> = new Set([
   "heroine_t3_s3.webp",
   "heroine_t3_s4.webp",
   "heroine_t3_flash.webp",
+  // Days 8 and 9 draw the expression into every frame too — and their heads are nowhere near the day-1
+  // box, so leaving the patches on would paste a day-1 face fragment onto her shoulder.
+  "heroine_t8_s0.webp",
+  "heroine_t8_s1.webp",
+  "heroine_t8_s2.webp",
+  "heroine_t8_s3.webp",
+  "heroine_t8_s4.webp",
+  "heroine_t8_s5.webp",
+  "heroine_t9_s0.webp",
+  "heroine_t9_s1.webp",
+  "heroine_t9_s2.webp",
+  "heroine_t9_s3.webp",
+  "heroine_t9_s4.webp",
+  "heroine_t9_s5.webp",
   // Day 4 draws the expression into every frame, so an overlaid blush/blink patch would double it.
   "heroine_t4_s0.webp",
   "heroine_t4_s1.webp",

@@ -1,0 +1,12 @@
+{
+  "high_level_description": "Colour manhwa plate for the art book of an adult streaming show: one woman of twenty-seven alone on a black mesh office chair, on a flat chroma-key green field, her body folded down over her raised knee, the white silk shirt hanging open on her skin and the black pencil skirt stretched across her hip.",
+  "style": {"art_style": "semi-realistic Korean manhwa colouring, mature adult proportions, seven heads tall", "linework": "thin dark grey lineart, hard line only in the hair and the lashes", "shading": "soft cel with airbrushed gradients, glazed skin highlights", "palette": "warm skin, jet-black hair, cool violet-grey shadows, one flat green field"},
+  "camera": {"lens": "35 mm", "height": "her hip height", "framing": "the full figure head to both bare feet, the whole chair with its five castors inside the frame, a hand's width of green under the base", "shot": "one figure, one chair, no second chair"},
+  "subject": {"age": "twenty-seven, adult, fictional", "face": "slim oval, half-lidded eyes, thick upper lash line, pale violet irises, bar blush across both cheeks and the nose, glossy parted lips", "hair": "straight jet-black, falling past the shoulder", "accessories": "black over-ear headphones, thin-rimmed glasses"},
+  "pose": "she stands beside the chair with her right foot on the cushion and all her weight on it, the left foot flat on the green behind, her body folded forward over the raised knee, both forearms on the cushion, her cheek turned to the lens, her hips pushed back and out so the two masses read apart",
+  "wardrobe": {"shirt": "white silk, unbuttoned to the last button at her waist, hanging open so the silk lies straight on her skin, soaked through across the chest and see-through where it clings", "skirt": "black pencil skirt, narrow hem at her knees, zip at the centre back, the cloth strained into a V under each mass", "legwear": "black fishnet from the foot to mid-thigh on one leg, the other leg bare"},
+  "heat": "the flush down her chest and along the collarbones; sweat as hard speculars on the collarbones, the chest and the thigh; her mouth slack and open, her lids lifted through the lashes into the lens; her knees trembling; her toes curled on the fabric",
+  "anatomy": "two arms, two legs, two hands and two feet of five toes each, no third limb, no doll face",
+  "background": "flat chroma-key green #3CB821 corner to corner, no texture, no gradient, no ground shadow",
+  "size": "848x1264"
+}

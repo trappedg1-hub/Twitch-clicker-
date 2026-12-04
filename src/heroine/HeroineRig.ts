@@ -1,5 +1,5 @@
 /** Which day's plate ladder the rig is currently showing. */
-export type WardrobeDay = 1 | 2 | 3 | 4 | 5 | 6;
+export type WardrobeDay = 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9;
 
 import {
   Container,
@@ -9,7 +9,7 @@ import {
   Sprite,
   Texture,
 } from 'pixi.js';
-import { poseBreathOffset, poseTapOffset, tapReactionWave } from './poseBreathing.ts';
+import { BREATH_PERIOD_SEC, poseBackSwayOffset, poseBreathOffset, poseTapOffset, tapReactionWave } from './poseBreathing.ts';
 import { anatomyFor } from './poseAnatomy.ts';
 import { pickEmotionForContext } from '../domain/dialogue.ts';
 import type {
@@ -48,6 +48,10 @@ export interface HeroineTextures {
    */
   day5Stages?: Texture[];
   day6Stages?: Texture[];
+  /** Day 8 (кигуруми) plates: five frames, s1..s5 of the redraw. Optional until the ladder loads. */
+  day8Stages?: Texture[];
+  /** Day 9 (офисная сирена) plates: five frames, s1..s5. */
+  day9Stages?: Texture[];
 }
 
 interface EnvelopeState {
@@ -114,6 +118,8 @@ export class HeroineRig {
   /** Day 5 (bikini stream) plates; null until all four ship. No flash plate exists for this day. */
   private readonly day5Textures: Texture[] | null = null;
   private readonly day6Textures: Texture[] | null = null;
+  private readonly day8Textures: Texture[] | null = null;
+  private readonly day9Textures: Texture[] | null = null;
   private readonly reducedMotion = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
@@ -131,6 +137,8 @@ export class HeroineRig {
   private faceBox: FaceAnchor = CANONICAL_FACE;
   /** Day 3: while a costume layer covers her face, the blush/blink/emotion patches stay off. */
   private facePatchesHidden = false;
+  /** False while the authored skeleton owns the picture — see `setPlateVisible`. */
+  private _plateVisible = true;
   private readonly emotionTextures: Record<Exclude<HeroineEmotion, 'neutral'>, Texture>;
   private readonly uprightBlinkTex: Texture;
 
@@ -147,14 +155,31 @@ export class HeroineRig {
    * the old renderer keeps ticking underneath so that switching back — a plate with no rig, a
    * flash frame, a load failure — is instant and never shows a half-built heroine.
    */
+  /** True while the flat plate is drawn. The stage uses this as an invariant, see `StreamStage.tick`. */
+  public get plateVisible(): boolean {
+    return this._plateVisible;
+  }
+
   public setPlateVisible(visible: boolean): void {
     // Only the PICTURE goes away. `hitLayer` lives in the same container and carries the tap
     // zones — hiding the container would make the whole clicker stop responding to taps on her,
     // which is the one thing this screen must do.
+    this._plateVisible = visible;
     this.mesh.visible = visible;
     this.boldRestSprite.visible = visible;
     this.emotionSprite.visible = visible;
     this.blinkSprite.visible = visible;
+    if (!visible) {
+      // `visible` is not enough on its own: this class keeps writing these three every frame —
+      // the procedural blink fires on its own countdown, the blush follows boldness — and
+      // `applyPosePatchGeometry` sets `boldRestSprite.visible = true` again on a plate swap. A
+      // pasted blush or a plate-era blink drawn over the authored skeleton is exactly the "red
+      // square" and the "blinking over her eyebrows" a player sees. So the flag is checked in
+      // the writers, not just here.
+      this.boldRestSprite.alpha = 0;
+      this.emotionSprite.alpha = 0;
+      this.blinkSprite.alpha = 0;
+    }
   }
 
   public static readonly PLATE_W = 1024;
@@ -198,6 +223,12 @@ export class HeroineRig {
     value: 0,
   };
 
+  /**
+   * Pointer is resting on her body (or has left it). Sent from the same hit zones that take the
+   * taps, so "on her" means the same thing to the gaze, the cursor and the click.
+   */
+  public onZoneHover?: (zone: TapZoneId | null) => void;
+
   public onZoneTap?: (
     zone: TapZoneId,
     globalPoint: { x: number; y: number },
@@ -220,6 +251,12 @@ export class HeroineRig {
     this.day6Textures = textures.day6Stages && textures.day6Stages.length >= 4 ? [...textures.day6Stages] : null;
     this.day5Textures =
       textures.day5Stages && textures.day5Stages.length >= 4 ? [...textures.day5Stages] : null;
+    // Days 8 and 9 ship a FULL five-stage ladder (s1..s5), so the check is `>= 4` like the others and a
+    // short load falls back to Day 2 art rather than to a hole in the middle of a stream.
+    this.day8Textures =
+      textures.day8Stages && textures.day8Stages.length >= 4 ? [...textures.day8Stages] : null;
+    this.day9Textures =
+      textures.day9Stages && textures.day9Stages.length >= 4 ? [...textures.day9Stages] : null;
     this.ghostFlashTex = textures.ghostFlash && textures.ghostFlash.length > 0
       ? textures.ghostFlash[0]!
       : null;
@@ -284,7 +321,7 @@ export class HeroineRig {
     apply(this.emotionSprite, this.emotionTextures[this.activeEmotion]);
     apply(this.blinkSprite, this.uprightBlinkTex);
     apply(this.boldRestSprite, this.emotionTextures.bold);
-    this.boldRestSprite.visible = true;
+    this.boldRestSprite.visible = this._plateVisible;
   }
 
   /**
@@ -322,6 +359,18 @@ export class HeroineRig {
     return this.facePatchesHidden;
   }
 
+  /**
+   * QA: the centre of a hit zone in canvas pixels. The zones are the same rectangles the player's
+   * finger hits, so a script that moves a real mouse to this point is testing the real hit test —
+   * which is the only way to prove that "cursor resting on her" fires where a player would try it.
+   */
+  public zoneCenterScreen(zone: TapZoneId): { x: number; y: number } | null {
+    const g = this.hitLayer.children.find((c) => c.label === zone);
+    if (!g) return null;
+    const b = g.getBounds();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  }
+
   /** QA/debug: the patch box currently in use (plate pixels). */
   public getFaceAnchorDebug(): FaceAnchor {
     return { ...this.faceBox };
@@ -338,11 +387,25 @@ export class HeroineRig {
       { id: 'feet', x: 230, y: 1090, w: 565, h: 350 },
     ];
 
+    // Zones overlap slightly at their seams; count them instead of trusting a single `pointerout`,
+    // or crossing the shoulder line would read as "left her body" for one frame.
+    const hovered = new Set<TapZoneId>();
+    const markHover = (id: TapZoneId, on: boolean) => {
+      const was = hovered.size > 0;
+      if (on) hovered.add(id);
+      else hovered.delete(id);
+      const now = hovered.size > 0;
+      if (now !== was) this.onZoneHover?.(now ? (zones.find((z) => hovered.has(z.id))?.id ?? null) : null);
+    };
+
     for (const z of zones) {
       const g = new Graphics();
       g.rect(z.x, z.y, z.w, z.h).fill({ color: 0xffffff, alpha: 0.001 });
+      g.label = z.id;
       g.eventMode = 'static';
       g.cursor = 'pointer';
+      g.on('pointerover', () => markHover(z.id, true));
+      g.on('pointerout', () => markHover(z.id, false));
       g.on('pointerdown', (ev: FederatedPointerEvent) => {
         ev.stopPropagation();
         this.triggerTapReaction(z.id);
@@ -365,6 +428,10 @@ export class HeroineRig {
     this.stageTextures =
       day === 1
         ? [...this.day1Stages]
+        : day === 9 && this.day9Textures
+          ? [...this.day9Textures]
+        : day === 8 && this.day8Textures
+          ? [...this.day8Textures]
         : day === 6 && this.day6Textures
           ? [...this.day6Textures]
         : day === 5 && this.day5Textures
@@ -379,7 +446,7 @@ export class HeroineRig {
       this.mesh.texture = nextTex;
       this.applyPosePatchGeometry();
       this.triggerEmotion(
-        day === 1 ? 'shy' : day === 3 || day === 4 || day === 5 || day === 6 ? 'bold' : 'fluster',
+        day === 1 ? 'shy' : day === 3 || day >= 4 ? 'bold' : 'fluster',
         2400,
       );
     }
@@ -398,7 +465,7 @@ export class HeroineRig {
   public triggerGhostBoo(durationMs = 520): boolean {
     // Day 5 has no flash plate at all (`DAY5_FLASH_PLATE === null`), so the crossfade machinery is not
     // borrowed this time: `false` tells the caller to skip the flash-specific callout and chat burst.
-    if (this.wardrobeDay === 5 || this.wardrobeDay === 6) return false;
+    if (this.wardrobeDay === 5 || this.wardrobeDay === 6 || this.wardrobeDay === 8 || this.wardrobeDay === 9) return false;
     // Day 4 owns the same crossfade machinery for its «Готово?» beat: one flash plate, one timer.
     if (this.wardrobeDay === 4) return this.flashTo(this.yogaFlashTex, durationMs);
     if (this.wardrobeDay !== 3 || !this.ghostFlashTex) return false;
@@ -443,7 +510,13 @@ export class HeroineRig {
   /** Which plate ladder is actually on screen (Day 3/4 = Day 2 art until their plates ship). */
   public hasDay6Plates(): boolean { return this.day6Textures !== null; }
 
-  public getPlateDay(): 1 | 2 | 3 | 4 | 5 | 6 {
+  public hasDay8Plates(): boolean { return this.day8Textures !== null; }
+
+  public hasDay9Plates(): boolean { return this.day9Textures !== null; }
+
+  public getPlateDay(): 1 | 2 | 3 | 4 | 5 | 6 | 8 | 9 {
+    if (this.wardrobeDay === 9 && !this.day9Textures) return 2;
+    if (this.wardrobeDay === 8 && !this.day8Textures) return 2;
     if (this.wardrobeDay === 6 && !this.day6Textures) return 2;
     if (this.wardrobeDay === 5 && !this.day5Textures) return 2;
     if (this.wardrobeDay === 4 && !this.day4Textures) return 2;
@@ -563,7 +636,9 @@ export class HeroineRig {
       this.boldnessLevel >= 68
         ? Math.min(0.96, (this.boldnessLevel - 68) / 26)
         : 0;
-    const patchGate = this.facePatchesHidden ? 0 : 1;
+    // The live skeleton draws its own blink and its own blush. Anything this class paints on her
+    // face would land on top of it at a plate-era position, so the gate is closed for both reasons.
+    const patchGate = this.facePatchesHidden || !this._plateVisible ? 0 : 1;
     this.boldRestSprite.alpha = targetBoldRest * (1 - emoAlpha) * patchGate;
     this.emotionSprite.alpha = emoAlpha * patchGate;
     this.blinkSprite.alpha =
@@ -620,7 +695,10 @@ export class HeroineRig {
       }
     }
 
-    const breathWave = Math.sin(this.elapsedSec * ((Math.PI * 2) / 3.6));
+    const breathWave = Math.sin(this.elapsedSec * ((Math.PI * 2) / BREATH_PERIOD_SEC));
+    // A second, slower clock: the weight shift of the one rear-view pose has to be able to drift
+    // against the breath, or the two lock into a single wobble and read as a machine.
+    const swayWave = Math.sin(this.elapsedSec * ((Math.PI * 2) / 7.6) + 0.9);
     // Fixed plate transform: never move the chair, including during taps and unlocks.
     this.bodyContainer.position.set(0, 0);
     const posAttr = this.mesh.geometry.getAttribute('aPosition');
@@ -635,8 +713,9 @@ export class HeroineRig {
       const ry = this.restPositions[i + 1]!;
       const breath = poseBreathOffset(this.wardrobeDay, this.currentStage, rx, ry, motionOff ? 0 : breathWave);
       const tap = poseTapOffset(this.wardrobeDay, this.currentStage, this.tapReactionZone, rx, ry, tapWave);
-      data[i] = rx + breath.x + tap.x;
-      data[i + 1] = ry + breath.y + tap.y;
+      const sway = poseBackSwayOffset(this.wardrobeDay, this.currentStage, rx, ry, motionOff ? 0 : swayWave);
+      data[i] = rx + breath.x + tap.x + sway.x;
+      data[i + 1] = ry + breath.y + tap.y + sway.y;
     }
     posAttr.buffer.update();
   }
