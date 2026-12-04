@@ -1,0 +1,34 @@
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: front-facing eye-level view, wide pulled-back full-body stage shot on a solid opaque black leather gaming chair: the camera is stepped back so the seated figure and the entire chair together occupy only the central 80% of the canvas height, whole figure from head (or hat / raised hands) to feet inside the frame, the complete five-spoke star base and all five caster wheels sit well above the bottom edge over a wide empty band of flat green floor, generous empty green headroom above the highest point, no cropped limbs, no cropped chair base, vertical 2:3 composition.
+
+COSTUME: deep crimson satin sleeveless qipao dress with gold frog-button mandarin collar, a high side slit along the outer thigh over opaque fitted black safety shorts, gold piping hugging the narrow waist, barefoot; the high side slit parts along the outer thigh up toward the hip crest as her legs fold, baring the full outer thigh curve while the opaque safety shorts keep her covered; cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face.
+
+POSE: seated deep in the chair with one leg crossed tightly over the other knee, folding the full thigh silhouette into a clean diagonal toward the viewer, her free hand resting on her hip crest with black-nailed fingers splayed along the waist curve, torso angled slightly forward from the hips so her shoulders round inward and her collarbones catch the key light while she looks straight up into the lens, embarrassed inward-angled eyebrows and direct upturned eye contact under a dense hatched blush band across her nose bridge, clashing shyly with her bold pose, her full upper thighs press softly together where they fold, forming a gentle inward flesh crease right beneath the hem edge, slight high-angle fukan perspective looking gently down at her seated figure so her upturned lavender eyes meet the lens from under her lashes while her collarbones and upper chest open toward the viewer.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space including between the chair spokes and beneath all five wheels; solid opaque black leather chair with no mesh or translucent surfaces against the key; crisp silhouette edges; wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters so no wheel touches the image border; her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches.

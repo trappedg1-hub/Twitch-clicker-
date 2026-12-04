@@ -1,0 +1,3888 @@
+{
+  "version": "4.1.0",
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ecchi",
+      "kind": "genre",
+      "takeaway": "Ecchi / oiroke manga (お色気漫画) vs explicit hentai: playful fanservice driven by suggestive cut, framing, wardrobe tension and gap-moe without genital exposure or sex acts."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/zettai_ryouiki",
+      "kind": "booru_jp",
+      "takeaway": "絶対領域: 4 : 1 : 2.5 hem : bare-thigh : above-knee sock golden ratio (±25%); strict form excludes visible underwear."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/skindentation",
+      "kind": "booru_jp",
+      "takeaway": "食い込み / ハミ肉 / ももぷく: elastic bands or straps indent soft flesh with an adjacent bulge; distinct from groping (deep skin) or marks (imprinted skin)."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/taut_clothes",
+      "kind": "booru_jp",
+      "takeaway": "トップス胸元前面に布のしわ: fabric stretched tight enough to ripple (taut shirt/swimsuit/shorts); distinct from merely tight or impossible clothes."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/bikini",
+      "kind": "booru_jp",
+      "takeaway": "Halterneck, string/side-tie/highleg cuts, strap slip, bikini under clothes."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/clothes_tug",
+      "kind": "booru_jp",
+      "takeaway": "拉衣服遮挡 (shirt/skirt/sweater tug): pulling hem DOWN to cover/adjust — high gap-moe, low load. NOT clothes_pull (拉下衣服 = pulling down to expose breasts/crotch)."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/open-chest_sweater",
+      "kind": "booru_jp",
+      "takeaway": "胸開きタートルネック / keyhole sweater (viral Dec 2014 Myako cosplay): ribbed turtleneck with framed cleavage cutout; aliased keyhole_sweater, implies meme attire."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/side_slit",
+      "kind": "booru_jp",
+      "takeaway": "スリット: side leg slit on qipao/skirt; hip vent when slit stops at hip; pair with opaque safety shorts for non-explicit stage art."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/stirrup_legwear",
+      "kind": "booru_jp",
+      "takeaway": "トレンカ (trenckers): stirrup under sole leaves toes and heel bare while keeping thighhigh band — combines foot + zettai ryouiki fanservice."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/from_below",
+      "kind": "booru_jp",
+      "takeaway": "ローアングル / アオリ: low horizon heroic angle lengthens legs; pair with flat opaque hem to avoid upskirt implication. Inverse: from above (俯瞰 fukan) + looking up opens collarbones/eyes."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/leaning_forward",
+      "kind": "booru_jp",
+      "takeaway": "前屈み: torso angled slightly forward supported by hands on knees/thighs; presents collarbones/cleavage without bending over."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/tag_group:focus_tags",
+      "kind": "booru_jp",
+      "takeaway": "Focus tags (navel/thigh/foot/back focus) and upper/lower body are CROP framings — they fight `full body`. Strip to anatomy tags on full-figure stage plates."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/wince",
+      "kind": "booru_jp",
+      "takeaway": "しかめっ面: pain/distress flinch often with clenched teeth; shy embarrassment reads cleaner as flustered + embarrassed + nose blush."
+    },
+    {
+      "url": "https://www.comicink.ai/styles/manhwa",
+      "kind": "manhwa",
+      "takeaway": "Korean webtoon look: full-colour cel + smooth gradients, clean digital line, strong glow/rim light, silhouette-first read, 2:3 / 9:16 vertical single-panel composition."
+    },
+    {
+      "url": "https://github.com/Volnovik/anima-prompting",
+      "kind": "github",
+      "license": "MIT",
+      "takeaway": "Four-block prompt order (quality/rating -> subject -> general tags -> literal visible prose); exactly one rating tag (safe/sensitive/nsfw/explicit are categories, not a ladder)."
+    },
+    {
+      "url": "https://github.com/GUntilB/Anima-Prompt-Generator",
+      "kind": "github",
+      "license": "GPL-3.0 (concepts only, no code copied)",
+      "takeaway": "Dictionary-validated tags + aliases, fixed category order, drop contradictions/unknown tags."
+    },
+    {
+      "url": "https://github.com/Mexes-GM/booru-prompt-gallery",
+      "kind": "github",
+      "license": "AGPL-3.0 (concepts only, no code copied)",
+      "takeaway": "Conflict rules (view vs front-only tags) and implication pruning."
+    },
+    {
+      "url": "https://github.com/DominikDoom/a1111-sd-webui-tagcomplete",
+      "kind": "github",
+      "license": "MIT (concepts only)",
+      "takeaway": "Tag frequency/co-occurrence aware completion; rare/high-impact tags matter more than generic quality spam."
+    },
+    {
+      "url": "https://github.com/dgrtwo/ebbr",
+      "kind": "github",
+      "license": "MIT (math concepts only)",
+      "takeaway": "Empirical-Bayes Beta-Binomial: fit shared Beta(alpha0, beta0) by marginal MLE, update each arm, report credible intervals alongside shrunk estimates."
+    },
+    {
+      "url": "https://github.com/Muhtasim-Munif-Fahim/bayes-ab-kit",
+      "kind": "github",
+      "license": "MIT (math concepts only)",
+      "takeaway": "Hierarchical Beta-Binomial shrinkage pulls noisy arms toward grand/family mean while precise arms stay near observed rate."
+    },
+    {
+      "url": "https://metricgate.com/docs/bayesian-bandit-reward-estimation/",
+      "kind": "bandit",
+      "takeaway": "Thompson sampling vs posterior LCB: wide posteriors need exploration (Thompson) or risk discount (LCB) rather than point-estimate greed."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/covered_navel",
+      "kind": "booru_wiki",
+      "takeaway": "covered navel (透けへそ): navel impression visible through opaque skin-tight fabric (leotards, competition swimsuits, qipao). 207,006 posts — larger than zettai ryouiki; 36.7% of competition_swimsuit posts. Zero skin exposure."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/covered_collarbone",
+      "kind": "booru_wiki",
+      "takeaway": "covered collarbone (13,750 posts): collarbone outline visible beneath taut high-neck opaque clothing; pairs with skin tight / impossible clothes."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/thigh_strap",
+      "kind": "booru_wiki",
+      "takeaway": "thigh strap (ガーターリング / サイバンド, 263,923 posts): fabric/leather band around the thigh (not metal — that is thighlet). o-ring thigh strap = 10,506; 15.1% of thigh straps co-occur with shorts."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/garter_straps",
+      "kind": "booru_wiki",
+      "takeaway": "garter straps (117,209 posts; 8,026 with shorts): visible straps only. NEVER combine with garter belt (implies lingerie); for leg-mounted sock suspenders use legwear garter (5,579)."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/pelvic_curtain",
+      "kind": "booru_wiki",
+      "takeaway": "pelvic curtain (前垂れ, 77,793 posts): front/back hanging cloth panel from two high side slits, classic qipao cut over opaque shorts/underlayer. Avoid lift/aside/see-through subtags."
+    },
+    {
+      "url": "https://danbooru.donmai.us/wiki_pages/lip_biting",
+      "kind": "booru_wiki",
+      "takeaway": "lip biting deprecated 2023-11-17 -> biting own lip (7,642). Live API audit also caught meme attire (deprecated 2025-06-24), costume (deprecated 2025-12-17), highleg swimsuit (deprecated 2024-07-04), china dress -> qipao (2026-07-22), succubus -> demon girl, witch costume -> witch, winking -> winking_(animated) (use one eye closed), rim light -> backlighting, adult -> mature female."
+    },
+    {
+      "url": "https://danbooru.donmai.us/counts/posts.json",
+      "kind": "booru_api",
+      "takeaway": "Live tag post_counts and 2-tag co-occurrence counts give empirical trope popularity and conditional P(B|A) synergy priors, snapshotted in taxonomy.danbooru for deterministic offline compilation."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/toe_scrunch",
+      "takeaway": "Toes curled down relative to foot; independent of ankle dorsiflexion/plantar flexion; opposite of toes_up. 4,794/7,171 posts are barefoot."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/armpit_crease",
+      "takeaway": "Crease between arm and torso when arm is LOWERED; explicitly not for fully visible raised armpits (only 2.6% with arms_up)."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/dimples_of_venus",
+      "takeaway": "Fossae lumbales laterales: symmetric lower-back dimples just above buttocks; rear view + low waistband required."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/sideways_glance",
+      "takeaway": "Nagashime (流し目): looking from corner of eye, usually looking_to_the_side or looking_back; eye-shape upturned/downturned tags are separate."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/index_fingers_together",
+      "takeaway": "Poking index fingertips together (4,518 posts): shy/nervous fidgeting or deliberate cute appeal; distinct from heart hands."
+    },
+    {
+      "kind": "danbooru_api",
+      "url": "https://danbooru.donmai.us/tag_aliases.json?search[antecedent_name_comma]=hair_tucking,upper_teeth,hand_between_legs,covering_mouth",
+      "takeaway": "Live alias audit: hand_between_legs deprecated 2026 → hand_between_own_legs (37,415); upper_teeth→upper_teeth_only; hair_tucking→tucking_hair; upturned_eyes is tsurime shape (canon conflict with Miya tareme)."
+    }
+  ],
+  "axes": {
+    "exposure": {
+      "weight": 0.22,
+      "label": "Exposure geometry",
+      "description": "Which skin zones the garment cut actually frames: midriff/navel, open back, collarbones/shoulders, hip crest, halter neckline."
+    },
+    "fabric_tension": {
+      "weight": 0.22,
+      "label": "Fabric-skin mechanics",
+      "description": "Skindentation (stocking/strap bite into soft flesh), taut fabric ripple, strap slip, hem ride-up, zipper pull, swimwear framed by an open outer layer."
+    },
+    "framing": {
+      "weight": 0.2,
+      "label": "Framing & seat geometry",
+      "description": "Zettai ryouiki ratio, look-back over backrest, foreshortened thighs/soles toward lens, tailor sit, overhead stretch, chair-edge perch."
+    },
+    "expression": {
+      "weight": 0.14,
+      "label": "Gap-moe expression",
+      "description": "Dense nose-bridge blush with hatching plus an embarrassed/daring mismatch: wince brows + bold pose, pout, wink, lip bite."
+    },
+    "surface": {
+      "weight": 0.12,
+      "label": "Surface & speculars",
+      "description": "Dewy/wet-look skin highlights on collarbones, shoulder tops, hip crests and thigh fronts; satin/lycra gloss contrasted with matte knit or cotton."
+    },
+    "stage_viability": {
+      "weight": 0.1,
+      "label": "Stage & keying viability",
+      "description": "Opaque solid chair, all five casters inside frame with margin, no sheer/mesh against chroma key, head/hand clearance for face patches."
+    }
+  },
+  "levels": {
+    "mild": {
+      "min_index": 28,
+      "max_modules": 4,
+      "booru_rating": "sensitive"
+    },
+    "standard": {
+      "min_index": 45,
+      "max_modules": 6,
+      "booru_rating": "sensitive"
+    },
+    "spicy": {
+      "min_index": 60,
+      "max_modules": 8,
+      "booru_rating": "nsfw"
+    },
+    "max": {
+      "min_index": 70,
+      "max_modules": 11,
+      "booru_rating": "nsfw"
+    }
+  },
+  "families": {
+    "layered_swim": {
+      "label": "Open streamer layer over string swimwear",
+      "slots": {
+        "top": "halter_bikini",
+        "bottom": "side_tie_bikini",
+        "outer": "open_hoodie",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 62,
+      "arena_costume": "heather-grey zip-up streamer hoodie unzipped to the sternum and slipped off both shoulders down her upper arms, framing a glossy hot-pink halter string bikini top and matching high-cut side-tie bikini bottoms",
+      "booru_tags": [
+        "bikini",
+        "string bikini",
+        "halterneck",
+        "side-tie bikini bottom",
+        "highleg bikini",
+        "bikini under clothes",
+        "grey hoodie",
+        "open hoodie",
+        "off shoulder",
+        "barefoot"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 2,
+      "signature_modules": [
+        "zipper_sternum_pull"
+      ],
+      "fabric": "wetlook_swim_lycra",
+      "bottom_silhouette": "bare_leg_cutout",
+      "crop_load": 2
+    },
+    "zettai_lounge": {
+      "label": "Slipped-strap lounge top + zettai ryouiki",
+      "slots": {
+        "top": "crop_camisole",
+        "bottom": "mini_shorts",
+        "outer": "none",
+        "legwear": "overknee_socks",
+        "footwear": "stockinged"
+      },
+      "base_exposure": 46,
+      "arena_costume": "fitted white ribbed spaghetti-strap cropped camisole ending above the navel with one thin strap slipped down off her shoulder, low-rise black dolphin lounge shorts with white trim, and snug white over-the-knee ribbed socks leaving a narrow band of bare upper thigh between hem and sock top",
+      "booru_tags": [
+        "camisole",
+        "crop top",
+        "strap slip",
+        "midriff",
+        "navel",
+        "dolphin shorts",
+        "over-kneehighs",
+        "white thighhighs",
+        "zettai ryouiki",
+        "skindentation"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 0,
+      "signature_modules": [
+        "zettai_ratio_lock",
+        "skindentation_thigh"
+      ],
+      "fabric": "ribbed_cotton",
+      "bottom_silhouette": "shorts_pants",
+      "crop_load": 0
+    },
+    "cosplay_bodice": {
+      "label": "Stream cosplay bodice + thigh-highs",
+      "slots": {
+        "top": "witch_bodice",
+        "bottom": "pleated_miniskirt",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "boots"
+      },
+      "base_exposure": 50,
+      "arena_costume": "black-and-violet witch cosplay: tall pointed witch hat with violet band, fitted strapless black satin bodice with violet criss-cross front lacing and subtle tension ripples across the bust, short flared pleated mini skirt, opaque black thigh-high stockings, black velvet choker and heeled ankle boots",
+      "booru_tags": [
+        "witch hat",
+        "witch",
+        "strapless",
+        "bodice",
+        "cross-laced clothes",
+        "pleated skirt",
+        "miniskirt",
+        "black thighhighs",
+        "zettai ryouiki",
+        "choker",
+        "ankle boots",
+        "taut clothes"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 0,
+      "signature_modules": [
+        "taut_bust_ripple",
+        "skindentation_thigh"
+      ],
+      "fabric": "velvet_satin_bodice",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0
+    },
+    "athletic_stretch": {
+      "label": "Ride-up crop tee + fitted shorts",
+      "slots": {
+        "top": "offshoulder_crop_tee",
+        "bottom": "fitted_shorts",
+        "outer": "none",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 48,
+      "arena_costume": "loose pastel-pink off-shoulder cropped t-shirt slipped low off one shoulder with the hem riding up over her stomach, tight high-cut black cotton shorts with tension creases at the hip crease, thin black ribbon choker, barefoot",
+      "booru_tags": [
+        "pink shirt",
+        "off-shoulder shirt",
+        "off shoulder",
+        "crop top",
+        "midriff",
+        "navel",
+        "short shorts",
+        "taut shorts",
+        "choker",
+        "barefoot"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 0,
+      "signature_modules": [
+        "crop_rideup",
+        "shorts_hem_bite"
+      ],
+      "fabric": "cotton_jersey",
+      "bottom_silhouette": "shorts_pants",
+      "crop_load": 0
+    },
+    "backless_swim": {
+      "label": "Open-back swim + slipped white shirt",
+      "slots": {
+        "top": "backless_halterneck",
+        "bottom": "side_tie_bikini",
+        "outer": "slipped_shirt",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 64,
+      "arena_costume": "glossy black halter string bikini tied with crimson bows at the neck and mid-back and crimson side-tie bottoms high on the hip crest, an oversized white cotton button-up shirt worn completely open and slipped down off her back to her elbows, barefoot",
+      "booru_tags": [
+        "bikini",
+        "string bikini",
+        "side-tie bikini bottom",
+        "backless outfit",
+        "bare back",
+        "white shirt",
+        "open shirt",
+        "off shoulder",
+        "barefoot"
+      ],
+      "views": [
+        "back"
+      ],
+      "moderation_load": 3,
+      "signature_modules": [
+        "shoulder_blade_back_line"
+      ],
+      "fabric": "wetlook_swim_lycra",
+      "bottom_silhouette": "bare_leg_cutout",
+      "crop_load": 2
+    },
+    "keyhole_knit": {
+      "label": "Open-chest ribbed turtleneck + shorts (胸開きタートルネック)",
+      "slots": {
+        "top": "keyhole_sweater",
+        "bottom": "fitted_shorts",
+        "outer": "none",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 52,
+      "arena_costume": "heather-charcoal ribbed knit turtleneck sweater with long sleeves past the wrists and a framed oval open-chest window above a taut horizontal knit band over the bust, high-waisted black fitted lounge shorts, barefoot",
+      "booru_tags": [
+        "open-chest sweater",
+        "turtleneck",
+        "ribbed sweater",
+        "cleavage cutout",
+        "sleeves past wrists",
+        "shorts",
+        "barefoot",
+        "taut clothes"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "open_chest_window"
+      ],
+      "fabric": "ribbed_knit",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0
+    },
+    "qipao_slit": {
+      "label": "High side-slit satin qipao (チャイナドレス)",
+      "slots": {
+        "top": "qipao_dress",
+        "bottom": "qipao_dress",
+        "outer": "none",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 54,
+      "arena_costume": "deep crimson satin sleeveless qipao dress with gold frog-button mandarin collar, a high side slit along the outer thigh over opaque fitted black safety shorts, gold piping hugging the narrow waist, barefoot",
+      "booru_tags": [
+        "qipao",
+        "sleeveless dress",
+        "side slit",
+        "mandarin collar",
+        "red dress",
+        "gold trim",
+        "bare legs",
+        "barefoot"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "qipao_side_slit"
+      ],
+      "fabric": "crushed_satin",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0
+    },
+    "race_queen": {
+      "label": "Grid race-queen zip crop + hotpants (レースクイーン)",
+      "slots": {
+        "top": "race_crop_jacket",
+        "bottom": "mini_shorts",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "boots"
+      },
+      "base_exposure": 50,
+      "arena_costume": "glossy violet-and-white long-sleeve cropped race-queen jacket with a high stand collar and front zipper stopped at the sternum, matching glossy high-cut hotpants with a wide black belt, opaque black thigh-high stockings under white knee-high heeled boots with violet piping",
+      "booru_tags": [
+        "race queen",
+        "cropped jacket",
+        "high collar",
+        "partially unzipped",
+        "short shorts",
+        "belt",
+        "black thighhighs",
+        "knee boots",
+        "zettai ryouiki",
+        "shiny clothes"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "skindentation_thigh",
+        "gloss_matte_contrast"
+      ],
+      "fabric": "glossy_spandex",
+      "bottom_silhouette": "shorts_pants",
+      "crop_load": 0
+    },
+    "succubus_cosplay": {
+      "label": "Adult succubus halter cosplay (サキュバス)",
+      "slots": {
+        "top": "succubus_bodysuit",
+        "bottom": "succubus_bodysuit",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "stockinged"
+      },
+      "base_exposure": 56,
+      "arena_costume": "opaque black satin halter-neck succubus cosplay bodysuit with violet heart-trimmed cups and side waist cutouts framed by opaque straps, small dark bat-wing hairclips, a pointed devil tail prop curling around the chair armrest, opaque black thigh-high stockings with violet elastic tops",
+      "booru_tags": [
+        "demon girl",
+        "halterneck",
+        "leotard",
+        "clothing cutout",
+        "bat hair ornament",
+        "demon tail",
+        "black thighhighs",
+        "zettai ryouiki",
+        "bare shoulders",
+        "side cutout",
+        "demon horns",
+        "demon wings"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 2,
+      "signature_modules": [
+        "open_chest_window",
+        "skindentation_thigh"
+      ],
+      "fabric": "crushed_satin",
+      "bottom_silhouette": "bare_leg_cutout",
+      "crop_load": 2
+    },
+    "boyfriend_shirt": {
+      "label": "Oversized button-up shirt dress (彼シャツ)",
+      "slots": {
+        "top": "oversized_shirt",
+        "bottom": "fitted_shorts",
+        "outer": "none",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "base_exposure": 48,
+      "arena_costume": "oversized crisp white cotton men's button-up shirt worn as a short shirtdress with sleeves rolled to the elbows, one button straining at the bust with a narrow fabric gap, collar slipped off one shoulder, hem ending high on the thighs over tiny black lounge shorts, barefoot",
+      "booru_tags": [
+        "oversized clothes",
+        "white shirt",
+        "collared shirt",
+        "button gap",
+        "taut shirt",
+        "bare legs",
+        "barefoot",
+        "off shoulder",
+        "sleeves rolled up"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 0,
+      "signature_modules": [
+        "overstuffed_button_gap",
+        "collarbone_shoulder_window"
+      ],
+      "fabric": "crisp_poplin",
+      "bottom_silhouette": "skirt_dress",
+      "crop_load": 0
+    },
+    "racer_onepiece": {
+      "label": "Opaque zip-collar competition one-piece (競泳水着)",
+      "slots": {
+        "top": "onepiece_swimsuit",
+        "bottom": "onepiece_swimsuit",
+        "outer": "none",
+        "legwear": "none",
+        "footwear": "bare"
+      },
+      "fabric": "glossy_spandex",
+      "base_exposure": 52,
+      "arena_costume": "opaque midnight-navy mock-neck competition one-piece swimsuit in glossy spandex-lycra with violet racer side panels, a short waterproof front zipper at the collarbone and high-cut leg openings edged in elastic trim, barefoot",
+      "booru_tags": [
+        "competition swimsuit",
+        "one-piece swimsuit",
+        "swimsuit",
+        "highleg",
+        "covered navel",
+        "shiny clothes",
+        "skin tight",
+        "high collar",
+        "front zipper",
+        "bare legs",
+        "barefoot"
+      ],
+      "views": [
+        "front"
+      ],
+      "moderation_load": 2,
+      "signature_modules": [
+        "covered_navel_dip",
+        "skindentation_thigh"
+      ],
+      "bottom_silhouette": "bare_leg_cutout",
+      "crop_load": 2
+    }
+  },
+  "seat_poses": {
+    "tailor_sit": {
+      "label": "Cross-legged tailor sit",
+      "views": [
+        "front"
+      ],
+      "foot_modes": [
+        "bare"
+      ],
+      "hand_cost": 1,
+      "framing": 68,
+      "arena_pose": "sitting cross-legged in a relaxed tailor sit in the middle of the chair cushion with her bare feet folded naturally under the opposite shins",
+      "booru_tags": [
+        "sitting",
+        "indian style",
+        "barefoot",
+        "soles"
+      ],
+      "anatomy": {
+        "leg": [
+          210,
+          960,
+          90,
+          70
+        ]
+      },
+      "crop_load": 0
+    },
+    "edge_perch_lean": {
+      "label": "Front-edge perch, elbows on thighs",
+      "views": [
+        "front"
+      ],
+      "foot_modes": [
+        "bare",
+        "stockinged"
+      ],
+      "hand_cost": 2,
+      "framing": 64,
+      "arena_pose": "perched on the front edge of the chair cushion angled three-quarters with knees pressed together to one side and ankles neatly crossed, leaning forward slightly with both palms braced lightly on the front cushion edge beside her thighs",
+      "booru_tags": [
+        "sitting",
+        "leaning forward",
+        "elbows on knees",
+        "head rest",
+        "looking at viewer"
+      ],
+      "anatomy": {
+        "leg": [
+          360,
+          810,
+          65,
+          70
+        ]
+      },
+      "crop_load": 1
+    },
+    "overhead_stretch": {
+      "label": "Overhead wrist-cross stretch",
+      "views": [
+        "front"
+      ],
+      "foot_modes": [
+        "bare",
+        "stockinged"
+      ],
+      "hand_cost": 2,
+      "framing": 82,
+      "arena_pose": "leaning back into the backrest in a full overhead stretch with both arms raised straight up and wrists crossed above her head so the crop hem lifts over her waist and navel, thighs and knees held close together side-by-side with both lower legs extended forward side-by-side over the seat edge and ankles neatly crossed toward the camera above the chair base",
+      "booru_tags": [
+        "sitting",
+        "arms up",
+        "stretching",
+        "midriff",
+        "navel",
+        "crossed ankles",
+        "foreshortening"
+      ],
+      "anatomy": {
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ]
+      },
+      "crop_load": 1
+    },
+    "crossed_leg_pose": {
+      "label": "Leg-over-knee crossed pose",
+      "views": [
+        "front"
+      ],
+      "foot_modes": [
+        "boots",
+        "stockinged",
+        "bare"
+      ],
+      "hand_cost": 1,
+      "framing": 70,
+      "arena_pose": "seated deep in the chair with her legs crossed tightly at the upper thigh, the upper knee stacked vertically directly above the lower knee and pointing toward the viewer (knees do NOT fall open to the sides), folding the full thigh silhouette into one clean diagonal while both shins angle inward so her crossed foot and lower foot hang compactly above the chair column, fully inside the central frame",
+      "booru_tags": [
+        "sitting",
+        "crossed legs",
+        "thigh focus",
+        "looking at viewer"
+      ],
+      "anatomy": {
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ]
+      },
+      "crop_load": 1
+    },
+    "lookback_kneel": {
+      "label": "Kneeling look-back over backrest",
+      "views": [
+        "back"
+      ],
+      "foot_modes": [
+        "bare"
+      ],
+      "hand_cost": 2,
+      "framing": 88,
+      "arena_pose": "kneeling on the chair cushion facing the backrest with folded legs, both hands resting on top of the solid black leather backrest, torso turned so she looks back over her shoulder toward the viewer, bare feet with dark-painted toes resting at the back of the cushion",
+      "booru_tags": [
+        "kneeling",
+        "on chair",
+        "from behind",
+        "looking back",
+        "looking at viewer",
+        "barefoot",
+        "soles",
+        "hip focus"
+      ],
+      "anatomy": {
+        "leg": [
+          520,
+          1000,
+          90,
+          75
+        ]
+      },
+      "crop_load": 1
+    },
+    "knees_up_hug": {
+      "label": "Knees-up shin hug on cushion",
+      "views": [
+        "front"
+      ],
+      "foot_modes": [
+        "bare",
+        "stockinged"
+      ],
+      "hand_cost": 2,
+      "framing": 62,
+      "arena_pose": "curled on the chair seat with knees drawn up to her chest, arms wrapped around her shins and both feet planted side by side on the front cushion edge facing the viewer",
+      "booru_tags": [
+        "sitting",
+        "knees up",
+        "hugging own legs",
+        "foreshortening",
+        "looking at viewer"
+      ],
+      "anatomy": {
+        "leg": [
+          450,
+          780,
+          95,
+          85
+        ]
+      },
+      "crop_load": 1
+    }
+  },
+  "hand_actions": {
+    "tug_collar": {
+      "label": "Tugging collar wider",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "one hand tugging the open collar wider off her shoulder",
+      "booru": [
+        "collar tug",
+        "collarbone"
+      ],
+      "fetish_tags": []
+    },
+    "tip_hat": {
+      "label": "Tipping hat brim",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "requires_slots": {
+        "head": "witch_hat"
+      },
+      "optional_slot": "witch_bodice",
+      "prose": "one black-nailed hand tipping the hat brim",
+      "booru": [
+        "hand on headwear"
+      ],
+      "fetish_tags": []
+    },
+    "touch_lip": {
+      "label": "Fingertip at lower lip",
+      "cost": 1,
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "one black-nailed fingertip resting lightly against her glossy lower lip",
+      "booru": [
+        "finger to mouth",
+        "hand on own chin"
+      ],
+      "conflicts_expr": [
+        "lower_lip_nip",
+        "pout_fluster",
+        "wavy_mouth_fluster"
+      ],
+      "fetish_tags": [
+        "mouth_gaze"
+      ]
+    },
+    "rest_ankle": {
+      "label": "Hand resting on ankle",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "her free hand resting loosely over her ankle",
+      "booru": [
+        "hand on own leg"
+      ],
+      "fetish_tags": [
+        "feet"
+      ]
+    },
+    "rest_hip": {
+      "label": "Hand on hip crest",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "her free hand resting on her hip crest with black-nailed fingers splayed along the waist curve",
+      "booru": [
+        "hand on own hip"
+      ],
+      "fetish_tags": [
+        "hip_waist"
+      ]
+    },
+    "adjust_earcup": {
+      "label": "Adjusting headset earcup",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "one hand lightly adjusting the black headset earcup at her temple",
+      "booru": [
+        "headset",
+        "hand on headphones"
+      ],
+      "fetish_tags": []
+    },
+    "tug_hem_down": {
+      "label": "Tugging hem down to cover (clothes tug)",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "one hand pinching and shyly tugging the short hem downward flat over her upper thigh to keep herself covered",
+      "booru": [
+        "clothes tug",
+        "shirt tug"
+      ],
+      "requires_bottom": [
+        "pleated_miniskirt",
+        "mini_shorts",
+        "fitted_shorts",
+        "qipao_dress"
+      ],
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    "tuck_hair": {
+      "label": "Tucking side-lock behind ear",
+      "cost": 1,
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "one hand tucking a long jet-black side lock behind her ear, exposing the curve of her neck and ear",
+      "booru": [
+        "tucking hair",
+        "hand in own hair",
+        "adjusting hair"
+      ],
+      "fetish_tags": [
+        "nape_back"
+      ]
+    },
+    "legwear_band_adjust": {
+      "label": "Pull thighhigh elastic band up",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "requires_legwear": [
+        "overknee_socks",
+        "thighhighs"
+      ],
+      "prose": "one hand hooked lightly beneath the top elastic band of her thighhigh, tugging it upward so the cuff presses a deeper soft indentation into her upper thigh",
+      "booru": [
+        "adjusting legwear",
+        "thighhighs pull",
+        "skindentation"
+      ],
+      "conflicts_modules": [
+        "single_sock_tease",
+        "arms_under_bust_frame"
+      ],
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    "thigh_hand_press": {
+      "label": "Black-nailed fingertips on bare thigh band",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "prose": "one hand resting flat on her bare upper-thigh band with black-nailed fingertips splayed lightly over the soft skin above the stocking rim",
+      "booru": [
+        "hand on own thigh",
+        "thighs"
+      ],
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    "index_fingers_fidget": {
+      "label": "Shy index fingertips poking together",
+      "cost": 2,
+      "replaces_pose_hands": true,
+      "views": [
+        "front"
+      ],
+      "prose": "both hands lifted in front of her stomach with the tips of her black-nailed index fingers poking together shyly while her other fingers curl loosely inward",
+      "booru": [
+        "index fingers together",
+        "own hands together",
+        "fidgeting"
+      ],
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "conflicts_expr": [],
+      "conflicts_modules": [
+        "pillow_clutch_gap",
+        "arms_under_bust_frame"
+      ]
+    },
+    "shorts_waistband_hook": {
+      "label": "Thumb hooked in low shorts waistband",
+      "cost": 1,
+      "views": [
+        "front"
+      ],
+      "requires_bottom": [
+        "mini_shorts",
+        "fitted_shorts"
+      ],
+      "prose": "one thumb hooked lightly inside the low front waistband of her shorts, tugging it down a finger-width over her hip crest",
+      "booru": [
+        "shorts pull",
+        "clothes tug",
+        "hand on own hip"
+      ],
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "conflicts_modules": [
+        "arms_under_bust_frame"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "skindentation_thigh",
+      "axis": "fabric_tension",
+      "gain": 22,
+      "min_level": "standard",
+      "requires_slots": {
+        "legwear": [
+          "overknee_socks",
+          "thighhighs"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "the snug stocking bands indent the soft upper-thigh flesh with a subtle skindentation bulge right above the elastic rim",
+      "booru": [
+        "skindentation",
+        "zettai ryouiki"
+      ],
+      "keywords": [
+        "skindentation",
+        "indent",
+        "bulge above",
+        "soft thigh squish"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    {
+      "id": "taut_bust_ripple",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "standard",
+      "requires_slots": {
+        "top": [
+          "crop_camisole",
+          "witch_bodice",
+          "offshoulder_crop_tee"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam",
+      "booru": [
+        "taut clothes"
+      ],
+      "keywords": [
+        "tension ripple",
+        "taut fabric",
+        "taut shirt",
+        "taut clothes"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "strap_bite_hips",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "spicy",
+      "requires_slots": {
+        "bottom": [
+          "side_tie_bikini"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "the thin side-tie strings press lightly into the soft hip crest above the bikini bow",
+      "booru": [
+        "skindentation",
+        "side-tie bikini bottom"
+      ],
+      "keywords": [
+        "press lightly into",
+        "hip crest",
+        "side-tie"
+      ],
+      "moderation_load": 3,
+      "crop_load": 0,
+      "fetish_tags": [
+        "hip_waist"
+      ]
+    },
+    {
+      "id": "crop_rideup",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "standard",
+      "requires_slots": {
+        "top": [
+          "offshoulder_crop_tee",
+          "crop_camisole"
+        ]
+      },
+      "requires_poses": [
+        "overhead_stretch"
+      ],
+      "views": [
+        "front"
+      ],
+      "prose": "the stretched top rides higher up the ribcage, exposing the full curve of the under-rib waist and a deep glossy navel shadow",
+      "booru": [
+        "crop top",
+        "midriff",
+        "stomach"
+      ],
+      "keywords": [
+        "riding up",
+        "rides higher",
+        "navel shadow"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "zipper_sternum_pull",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "spicy",
+      "requires_slots": {
+        "outer": [
+          "open_hoodie"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "the grey zip-up hoodie is unzipped halfway to the sternum with its metal zipper pull resting just above the bikini bridge, open lapels framing the halter neckline",
+      "booru": [
+        "partially unzipped",
+        "bikini under clothes"
+      ],
+      "keywords": [
+        "zipper",
+        "sternum"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "dewy_collarbone_thigh_gloss",
+      "axis": "surface",
+      "gain": 20,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "bright dewy wet-look specular beads trace the collarbones, shoulder tops, hip crests and the front curves of the thighs, with a thin post-stream warm sheen on the skin",
+      "back_prose": "soft dewy specular highlights trace the shoulder tops, shoulder blades and upper back, with a light post-stream sheen",
+      "booru": [
+        "shiny skin",
+        "sweat",
+        "collarbone"
+      ],
+      "keywords": [
+        "dewy",
+        "wet-look",
+        "shiny skin",
+        "sheen"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": [
+        "skin_sheen"
+      ]
+    },
+    {
+      "id": "gloss_matte_contrast",
+      "axis": "surface",
+      "gain": 12,
+      "min_level": "mild",
+      "requires_slots": {
+        "outer": [
+          "open_hoodie",
+          "slipped_shirt"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "sharp glossy highlights on the swim lycra contrast against the soft matte cotton of the open outer layer",
+      "booru": [
+        "shiny clothes"
+      ],
+      "keywords": [
+        "matte cotton",
+        "glossy highlights",
+        "lycra"
+      ],
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "zettai_ratio_lock",
+      "axis": "framing",
+      "gain": 20,
+      "min_level": "mild",
+      "requires_slots": {
+        "legwear": [
+          "overknee_socks",
+          "thighhighs"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "a crisp 4:1:2.5 zettai ryouiki proportion between short hem, bare upper-thigh band and legwear length above the knee keeps the eye on the thigh band",
+      "booru": [
+        "zettai ryouiki",
+        "thighs"
+      ],
+      "keywords": [
+        "4:1:2.5",
+        "zettai ryouiki",
+        "bare upper thigh",
+        "band of upper thigh"
+      ],
+      "block": "costume",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    {
+      "id": "sole_foreshortening",
+      "axis": "framing",
+      "gain": 22,
+      "min_level": "standard",
+      "requires_foot": [
+        "bare"
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "gentle foreshortening brings her bare soles, arched insteps and dark violet-black painted toes close to the lower foreground with crisp toe separation",
+      "booru": [
+        "soles",
+        "toes",
+        "feet",
+        "foreshortening"
+      ],
+      "keywords": [
+        "foreshortening",
+        "soles",
+        "painted toes",
+        "toward the camera"
+      ],
+      "block": "pose",
+      "moderation_load": 2,
+      "stocking_sole_bridges": [
+        "stirrup_toeless_tease"
+      ],
+      "crop_load": 2,
+      "fetish_tags": [
+        "feet"
+      ]
+    },
+    {
+      "id": "shoulder_blade_back_line",
+      "axis": "exposure",
+      "gain": 20,
+      "min_level": "standard",
+      "views": [
+        "back"
+      ],
+      "prose": "the slipped shirt exposes the full upper back from the shoulder blades down the spine line to the crimson mid-back tie",
+      "booru": [
+        "bare back",
+        "back",
+        "shoulder blades"
+      ],
+      "keywords": [
+        "shoulder blades",
+        "bare back",
+        "upper back"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": [
+        "nape_back"
+      ]
+    },
+    {
+      "id": "collarbone_shoulder_window",
+      "axis": "exposure",
+      "gain": 16,
+      "min_level": "mild",
+      "views": [
+        "front"
+      ],
+      "prose": "both shoulders and the hollow of the collarbones are fully uncovered above the top edge of the garment, drawing the eye along the neck-to-shoulder line",
+      "booru": [
+        "bare shoulders",
+        "collarbone",
+        "off shoulder"
+      ],
+      "keywords": [
+        "collarbones",
+        "bare shoulders",
+        "off her shoulder"
+      ],
+      "moderation_load": 0,
+      "excluded_slots": {
+        "top": [
+          "keyhole_sweater",
+          "race_crop_jacket",
+          "qipao_dress",
+          "offshoulder_crop_tee",
+          "onepiece_swimsuit"
+        ]
+      },
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "midriff_waist_window",
+      "axis": "exposure",
+      "gain": 18,
+      "min_level": "mild",
+      "requires_slots": {
+        "top": [
+          "halter_bikini",
+          "crop_camisole",
+          "offshoulder_crop_tee",
+          "race_crop_jacket"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "the narrow waist, soft stomach and navel sit fully exposed between the top hem and the low bottom waistband",
+      "booru": [
+        "midriff",
+        "navel"
+      ],
+      "keywords": [
+        "narrow waist",
+        "navel",
+        "midriff",
+        "stomach"
+      ],
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": [
+        "hip_waist"
+      ]
+    },
+    {
+      "id": "wince_daring_gap",
+      "axis": "expression",
+      "gain": 18,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "embarrassed inward-angled eyebrows and direct upturned eye contact under a dense hatched blush band across her nose bridge, clashing shyly with her bold pose",
+      "booru": [
+        "flustered",
+        "embarrassed",
+        "nose blush",
+        "blush",
+        "looking at viewer"
+      ],
+      "keywords": [
+        "embarrassed",
+        "inward-angled",
+        "flustered",
+        "shy playful",
+        "bashful"
+      ],
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": [
+        "mouth_gaze"
+      ]
+    },
+    {
+      "id": "single_wink_tease",
+      "axis": "expression",
+      "gain": 14,
+      "min_level": "standard",
+      "views": [
+        "front",
+        "back"
+      ],
+      "exclusive_group": "eye",
+      "prose": "one lavender eye closed in a slow wink while the other locks directly onto the lens",
+      "booru": [
+        "one eye closed",
+        "looking at viewer"
+      ],
+      "keywords": [
+        "wink",
+        "one eye closed"
+      ],
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "conflicts": [
+        "wavy_mouth_fluster",
+        "wince_daring_gap"
+      ]
+    },
+    {
+      "id": "pout_fluster",
+      "axis": "expression",
+      "gain": 14,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "exclusive_group": "mouth",
+      "prose": "a small flustered pout with glossy pushed-together lips",
+      "booru": [
+        "pout"
+      ],
+      "keywords": [
+        "pout",
+        "pushed-together lips"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": [
+        "mouth_gaze"
+      ]
+    },
+    {
+      "id": "lower_lip_nip",
+      "axis": "expression",
+      "gain": 16,
+      "min_level": "spicy",
+      "views": [
+        "front"
+      ],
+      "exclusive_group": "mouth",
+      "prose": "lightly biting the edge of her glossy lower lip with a sliver of upper teeth showing",
+      "booru": [
+        "biting own lip",
+        "parted lips"
+      ],
+      "keywords": [
+        "lip bite",
+        "biting her lower lip",
+        "catching the plump"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": [
+        "mouth_gaze"
+      ]
+    },
+    {
+      "id": "five_caster_margin",
+      "axis": "stage_viability",
+      "gain": 25,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters so no wheel touches the image border",
+      "booru": [
+        "full body",
+        "green background",
+        "simple background"
+      ],
+      "keywords": [
+        "all five",
+        "margin",
+        "casters"
+      ],
+      "moderation_load": 0,
+      "omit_booru": true,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "headroom_face_patch_lane",
+      "axis": "stage_viability",
+      "gain": 20,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "prose": "her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches",
+      "booru": [
+        "upper body"
+      ],
+      "omit_booru": true,
+      "keywords": [
+        "upper third",
+        "unobstructed",
+        "emotion patches"
+      ],
+      "moderation_load": 0,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "halter_lycra_tension",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "standard",
+      "requires_slots": {
+        "top": [
+          "halter_bikini"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "the halter neck straps sit taut with a clean seam line along the edge of the glossy bikini top",
+      "booru": [
+        "taut swimsuit",
+        "halterneck"
+      ],
+      "keywords": [
+        "halter straps pull taut",
+        "swim lycra stretches",
+        "taut swimsuit"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "shorts_hem_bite",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "standard",
+      "requires_slots": {
+        "bottom": [
+          "mini_shorts",
+          "fitted_shorts"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "the tight shorts hems press into the soft upper-thigh crease with a subtle skindentation line where thigh meets seat cushion",
+      "booru": [
+        "skindentation",
+        "taut shorts"
+      ],
+      "keywords": [
+        "shorts hems press",
+        "thigh crease",
+        "taut shorts"
+      ],
+      "moderation_load": 1,
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "back_strap_gap",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "spicy",
+      "views": [
+        "back"
+      ],
+      "prose": "the thin back-tie string pulls taut across the bare back with a narrow strap gap lifting off the skin between the shoulder blades and waist",
+      "booru": [
+        "strap gap",
+        "skindentation",
+        "bare back"
+      ],
+      "keywords": [
+        "strap gap",
+        "back-tie string"
+      ],
+      "moderation_load": 2,
+      "crop_load": 0,
+      "fetish_tags": [
+        "nape_back"
+      ]
+    },
+    {
+      "id": "single_sock_tease",
+      "axis": "framing",
+      "block": "costume",
+      "gain": 16,
+      "moderation_load": 1,
+      "min_level": "spicy",
+      "requires_slots": {
+        "legwear": [
+          "overknee_socks",
+          "thighhighs"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "prose": "one over-the-knee sock peeled off mid-stream so one leg is bare down to dark-painted toes while the other keeps its snug sock and indented thigh band",
+      "booru": [
+        "single thighhigh",
+        "asymmetrical legwear"
+      ],
+      "keywords": [
+        "peeled off",
+        "one leg is bare",
+        "single thighhigh"
+      ],
+      "requires_foot": [
+        "stockinged"
+      ],
+      "crop_load": 1,
+      "fetish_tags": [
+        "legwear",
+        "feet"
+      ]
+    },
+    {
+      "id": "open_chest_window",
+      "label": "Open-chest cutout frame (胸開き)",
+      "axis": "exposure",
+      "gain": 20,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "keyhole_sweater",
+          "race_crop_jacket",
+          "witch_bodice",
+          "succubus_bodysuit"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "a clean-edged chest window frames the upper curve of the cleavage above a taut band of stretched fabric, with fine tension creases radiating from the cutout rim",
+      "booru": [
+        "cleavage cutout",
+        "clothing cutout",
+        "cleavage",
+        "taut clothes"
+      ],
+      "keywords": [
+        "chest window",
+        "cleavage cutout",
+        "open-chest",
+        "cutout rim"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "qipao_side_slit",
+      "label": "High qipao side-slit thigh reveal",
+      "axis": "exposure",
+      "gain": 20,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "qipao_dress"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "the high side slit parts along the outer thigh up toward the hip crest as her legs fold, baring the full outer thigh curve while the opaque safety shorts keep her covered",
+      "booru": [
+        "side slit",
+        "thighs",
+        "bare legs"
+      ],
+      "keywords": [
+        "side slit",
+        "outer thigh",
+        "qipao"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "overstuffed_button_gap",
+      "label": "Straining button gap (taut shirt)",
+      "axis": "fabric_tension",
+      "gain": 18,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "oversized_shirt"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "the single fastened bust button pulls the white cotton taut into radial ripples, opening a narrow diamond button gap that shows a sliver of bare skin without revealing underwear",
+      "booru": [
+        "button gap",
+        "taut shirt",
+        "taut clothes"
+      ],
+      "keywords": [
+        "button gap",
+        "radial ripples",
+        "straining"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "stirrup_toeless_tease",
+      "label": "Stirrup legwear + bare toes (トレンカ)",
+      "axis": "framing",
+      "gain": 18,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "requires_foot": [
+        "stockinged"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "stirrup-style over-knee legwear hooks under the arch of each foot, leaving the heels and dark violet-black painted toes bare against the cushion while the elastic band still bites into the upper thigh",
+      "booru": [
+        "stirrup legwear",
+        "toeless legwear",
+        "toenails",
+        "toes",
+        "no shoes"
+      ],
+      "keywords": [
+        "stirrup",
+        "toeless",
+        "bare toes",
+        "painted toes"
+      ],
+      "crop_load": 1,
+      "fetish_tags": [
+        "feet",
+        "legwear"
+      ]
+    },
+    {
+      "id": "manhwa_neon_rim",
+      "label": "Manhwa neon rim + subsurface glow",
+      "axis": "surface",
+      "gain": 18,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "prose": "cinematic webtoon rim lighting: a saturated magenta-violet contour glow traces her hair silhouette, shoulder slope, waist curve and outer thigh edge, balanced by a soft warm key light on her blushed face",
+      "booru": [
+        "backlighting"
+      ],
+      "keywords": [
+        "rim light",
+        "contour glow",
+        "magenta",
+        "neon"
+      ],
+      "crop_load": 0,
+      "fetish_tags": [
+        "skin_sheen"
+      ]
+    },
+    {
+      "id": "high_angle_fukan",
+      "label": "High-angle fukan upturned gaze (俯瞰)",
+      "axis": "framing",
+      "gain": 18,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "views": [
+        "front"
+      ],
+      "excluded_poses": [
+        "overhead_stretch"
+      ],
+      "exclusive_group": "camera_tilt",
+      "block": "pose",
+      "prose": "mild fukan downward tilt of only a few degrees from the SAME distant wide full-body camera position (no zoom-in, no close-up) so her chin dips slightly and her drooping lavender eyes lift into the lens from under her lashes while her whole body and chair stay small in frame",
+      "booru": [
+        "looking up",
+        "tareme",
+        "head tilt"
+      ],
+      "keywords": [
+        "high-angle",
+        "fukan",
+        "from above",
+        "upturned"
+      ],
+      "crop_load": 3,
+      "fetish_tags": []
+    },
+    {
+      "id": "low_angle_aori",
+      "label": "Low-angle aori leg lengthening (アオリ)",
+      "axis": "framing",
+      "gain": 18,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "views": [
+        "front"
+      ],
+      "excluded_poses": [
+        "overhead_stretch",
+        "lookback_kneel"
+      ],
+      "exclusive_group": "camera_tilt",
+      "block": "pose",
+      "prose": "subtle low-angle aori perspective from just below seat height that lengthens her folded legs and gives the chair a commanding stage presence while the opaque hem lies flat across her lap with no view underneath",
+      "booru": [
+        "from below",
+        "looking down"
+      ],
+      "keywords": [
+        "low-angle",
+        "aori",
+        "from below",
+        "lengthens"
+      ],
+      "crop_load": 2,
+      "fetish_tags": []
+    },
+    {
+      "id": "pillow_clutch_gap",
+      "label": "Star-pillow clutch peek (pillow hug)",
+      "axis": "expression",
+      "gain": 20,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "views": [
+        "front"
+      ],
+      "excluded_poses": [
+        "overhead_stretch",
+        "lookback_kneel",
+        "knees_up_hug"
+      ],
+      "occupies_hands": 1,
+      "block": "pose",
+      "prose": "hugging a plump violet star-shaped cushion against her lap and stomach with one arm wrapped around it, chin dipping shyly toward its top edge as she peeks over it with flushed cheeks",
+      "booru": [
+        "pillow hug",
+        "holding pillow"
+      ],
+      "keywords": [
+        "pillow",
+        "cushion",
+        "hugging",
+        "peeks over"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "post_stream_towel",
+      "label": "Post-stream neck towel + temple bead",
+      "axis": "surface",
+      "gain": 16,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "prose": "a small white terry towel draped around her neck along the collarbone line with a single bead of perspiration at her temple after a long stream",
+      "booru": [
+        "towel around neck",
+        "towel",
+        "sweat"
+      ],
+      "keywords": [
+        "towel",
+        "perspiration",
+        "temple"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "crossed_thigh_press",
+      "label": "Soft thigh press crease",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "requires_poses": [
+        "crossed_leg_pose",
+        "knees_up_hug",
+        "tailor_sit"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "prose": "her full upper thighs press softly together where they fold, forming a gentle inward flesh crease right beneath the hem edge",
+      "booru": [
+        "thick thighs",
+        "legs together"
+      ],
+      "keywords": [
+        "thighs press",
+        "flesh crease",
+        "press softly"
+      ],
+      "crop_load": 1,
+      "fetish_tags": []
+    },
+    {
+      "id": "choker_pendant_drop",
+      "label": "Choker pendant throat-line guide",
+      "axis": "exposure",
+      "gain": 14,
+      "min_level": "mild",
+      "moderation_load": 0,
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "a slim black velvet choker with a tiny silver heart pendant resting in the hollow at the base of her throat, guiding the eye from her cupid's-bow lips down to her collarbones",
+      "booru": [
+        "black choker",
+        "heart pendant",
+        "collarbone"
+      ],
+      "keywords": [
+        "choker",
+        "pendant",
+        "hollow at the base"
+      ],
+      "excluded_slots": {
+        "top": [
+          "keyhole_sweater",
+          "qipao_dress"
+        ]
+      },
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "lean_forward_collarbone",
+      "label": "Forward lean on front edge (前屈み)",
+      "axis": "framing",
+      "gain": 18,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "requires_poses": [
+        "edge_perch_lean",
+        "crossed_leg_pose",
+        "tailor_sit"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "prose": "torso angled slightly forward from the hips so her shoulders round inward and her collarbones catch the key light while she looks straight up into the lens",
+      "booru": [
+        "leaning forward",
+        "collarbone",
+        "looking at viewer"
+      ],
+      "keywords": [
+        "angled slightly forward",
+        "forward from the hips",
+        "shoulders round"
+      ],
+      "excluded_slots": {
+        "top": [
+          "onepiece_swimsuit"
+        ]
+      },
+      "crop_load": 1,
+      "fetish_tags": []
+    },
+    {
+      "id": "covered_navel_dip",
+      "label": "Covered navel tension dimple (透けへそ)",
+      "axis": "surface",
+      "gain": 18,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "requires_slots": {
+        "top": [
+          "qipao_dress",
+          "onepiece_swimsuit",
+          "succubus_bodysuit"
+        ]
+      },
+      "conflicts": [
+        "midriff_waist_window",
+        "crop_rideup"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "the opaque skin-tight front torso panel stretches drum-tight over the stomach and draws subtly into the navel hollow, outlining a single small shadowed covered-navel dimple through the fully opaque fabric",
+      "booru": [
+        "covered navel",
+        "skin tight",
+        "taut clothes"
+      ],
+      "keywords": [
+        "covered navel",
+        "navel hollow",
+        "dimple through",
+        "covered-navel"
+      ],
+      "crop_load": 0,
+      "fetish_tags": [
+        "skin_sheen",
+        "hip_waist"
+      ]
+    },
+    {
+      "id": "covered_collarbone_relief",
+      "label": "Covered collarbone relief under high neck",
+      "axis": "surface",
+      "gain": 12,
+      "min_level": "mild",
+      "moderation_load": 0,
+      "requires_slots": {
+        "top": [
+          "keyhole_sweater",
+          "qipao_dress",
+          "race_crop_jacket"
+        ]
+      },
+      "conflicts": [
+        "collarbone_shoulder_window",
+        "strap_slip_asymmetry"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "the high neckline fabric pulls taut across the upper chest so the slender ridges of both collarbones show faintly beneath the opaque cloth",
+      "booru": [
+        "covered collarbone",
+        "skin tight"
+      ],
+      "keywords": [
+        "covered collarbone",
+        "beneath the opaque cloth",
+        "collarbones show faintly"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "thigh_strap_ring",
+      "label": "O-ring thigh strap bite (サイバンド)",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "standard",
+      "moderation_load": 0,
+      "excluded_slots": {
+        "bottom": [
+          "none"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "prose": "a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim",
+      "booru": [
+        "thigh strap",
+        "o-ring thigh strap",
+        "o-ring",
+        "skindentation"
+      ],
+      "keywords": [
+        "thigh strap",
+        "silver o-ring",
+        "o-ring circles"
+      ],
+      "crop_load": 0,
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    {
+      "id": "shorts_garter_suspension",
+      "label": "Hem-to-stocking garter straps (no waist belt)",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "requires_foot": [
+        "stockinged"
+      ],
+      "requires_slots": {
+        "bottom": [
+          "mini_shorts",
+          "fitted_shorts",
+          "pleated_miniskirt"
+        ]
+      },
+      "conflicts": [
+        "single_sock_tease"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "two slim black suspender straps emerge from beneath the front hem and clip directly onto the stocking tops, pulling a taut vertical line down the bare thigh band",
+      "booru": [
+        "garter straps",
+        "legwear garter",
+        "skindentation"
+      ],
+      "keywords": [
+        "suspender straps emerge",
+        "clip directly onto the stocking tops",
+        "garter straps"
+      ],
+      "crop_load": 0,
+      "fetish_tags": [
+        "legwear"
+      ]
+    },
+    {
+      "id": "arms_under_bust_frame",
+      "label": "Folded forearm under-bust frame",
+      "axis": "exposure",
+      "gain": 16,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "occupies_hands": 1,
+      "excluded_poses": [
+        "overhead_stretch",
+        "lookback_kneel",
+        "knees_up_hug",
+        "edge_perch_lean"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "prose": "one forearm folded horizontally directly beneath her bust, cradling its underside through the fabric and framing the curve above her arm",
+      "booru": [
+        "arms under breasts"
+      ],
+      "keywords": [
+        "forearm folded horizontally",
+        "beneath her bust",
+        "arms under breasts"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "strap_slip_asymmetry",
+      "label": "Single shoulder-strap slip",
+      "axis": "exposure",
+      "gain": 16,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "crop_camisole",
+          "offshoulder_crop_tee",
+          "halter_bikini"
+        ]
+      },
+      "excluded_families": [
+        "zettai_lounge"
+      ],
+      "excluded_slots": {
+        "outer": [
+          "open_hoodie",
+          "slipped_shirt"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "one thin shoulder strap has slipped down onto her upper arm while the opposite strap stays taut across the collarbone, baring one shoulder asymmetrically",
+      "booru": [
+        "strap slip",
+        "bare shoulders",
+        "collarbone"
+      ],
+      "keywords": [
+        "one thin shoulder strap has slipped",
+        "slipped down onto her upper arm"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "head_tilt_upturned_gaze",
+      "label": "Shy head tilt + upturned lavender gaze",
+      "axis": "expression",
+      "gain": 12,
+      "min_level": "mild",
+      "moderation_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "prose": "a slight shy head tilt with her chin tucked a few degrees, lifting her drooping lavender eyes up into the lens from beneath her blunt fringe",
+      "booru": [
+        "head tilt",
+        "looking up"
+      ],
+      "keywords": [
+        "shy head tilt",
+        "chin tucked a few degrees"
+      ],
+      "crop_load": 0,
+      "fetish_tags": [
+        "mouth_gaze"
+      ]
+    },
+    {
+      "id": "crisscross_halter_strain",
+      "label": "Criss-cross halter neck geometry",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "standard",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "succubus_bodysuit"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "criss-cross halter straps cross above the hollow of her throat and pull diagonally from the cup seams up around her neck, tracing taut V-lines along the collarbones",
+      "booru": [
+        "criss-cross halter",
+        "halterneck",
+        "collarbone"
+      ],
+      "keywords": [
+        "criss-cross halter straps",
+        "diagonally from the cup seams"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "front_zip_swim_pull",
+      "label": "Mock-neck front zipper lowered to sternum",
+      "axis": "fabric_tension",
+      "gain": 16,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "requires_slots": {
+        "top": [
+          "onepiece_swimsuit"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "prose": "the waterproof front zipper is lowered from the mock collar to the sternum, its metal pull tab resting between the open lapels as they frame the upper cleavage",
+      "booru": [
+        "front zipper",
+        "zipper pull tab",
+        "partially unzipped",
+        "cleavage"
+      ],
+      "keywords": [
+        "waterproof front zipper is lowered",
+        "open lapels as they frame"
+      ],
+      "crop_load": 0,
+      "fetish_tags": []
+    },
+    {
+      "id": "underarm_hollow_stretch",
+      "label": "Raised-arm underarm hollow (腋)",
+      "axis": "exposure",
+      "gain": 16,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "views": [
+        "front"
+      ],
+      "requires_poses": [
+        "overhead_stretch"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "underarm"
+      ],
+      "excluded_slots": {
+        "top": [
+          "keyhole_sweater",
+          "race_crop_jacket",
+          "oversized_shirt"
+        ],
+        "outer": [
+          "open_hoodie"
+        ]
+      },
+      "prose": "her raised arms open smooth hairless underarm hollows framed cleanly by the sleeveless armholes, with a fine tendon line running from each underarm into the side of the ribcage",
+      "booru": [
+        "armpits",
+        "arms up",
+        "stretching",
+        "sleeveless"
+      ],
+      "keywords": [
+        "underarm hollows",
+        "armpits",
+        "sleeveless armholes"
+      ]
+    },
+    {
+      "id": "armpit_crease_lowered_arm",
+      "label": "Lowered-arm underarm crease (脇の皺)",
+      "axis": "exposure",
+      "gain": 14,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "views": [
+        "front"
+      ],
+      "excluded_poses": [
+        "overhead_stretch"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "underarm"
+      ],
+      "conflicts": [
+        "underarm_hollow_stretch"
+      ],
+      "requires_slots": {
+        "top": [
+          "crop_camisole",
+          "halter_bikini",
+          "backless_halterneck",
+          "qipao_dress",
+          "onepiece_swimsuit",
+          "offshoulder_crop_tee"
+        ]
+      },
+      "prose": "where her lowered upper arm rests softly against her side, a delicate vertical skin crease forms at the front of the underarm just inside the sleeveless armhole",
+      "booru": [
+        "armpit crease",
+        "bare shoulders",
+        "sleeveless"
+      ],
+      "keywords": [
+        "delicate vertical skin crease",
+        "underarm",
+        "lowered upper arm"
+      ]
+    },
+    {
+      "id": "toe_scrunch_fluster",
+      "label": "Flustered downward toe scrunch",
+      "axis": "framing",
+      "gain": 16,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "requires_foot": [
+        "bare"
+      ],
+      "stocking_sole_bridges": [
+        "stirrup_toeless_tease",
+        "single_sock_tease"
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "feet"
+      ],
+      "conflicts": [
+        "spread_toes_splay"
+      ],
+      "exclusive_group": "toe_posture",
+      "prose": "her bare toes curl shyly downward in a flustered toe-scrunch, bunching the soft pads beneath five glossy black-painted toenails on each foot",
+      "booru": [
+        "toe scrunch",
+        "toes",
+        "toenails",
+        "toenail polish",
+        "black nails"
+      ],
+      "keywords": [
+        "toe-scrunch",
+        "curl shyly downward",
+        "black-painted toenails"
+      ]
+    },
+    {
+      "id": "spread_toes_splay",
+      "label": "Playful spread-toes splay",
+      "axis": "framing",
+      "gain": 16,
+      "moderation_load": 1,
+      "crop_load": 1,
+      "min_level": "spicy",
+      "requires_foot": [
+        "bare"
+      ],
+      "stocking_sole_bridges": [
+        "stirrup_toeless_tease",
+        "single_sock_tease"
+      ],
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "feet"
+      ],
+      "conflicts": [
+        "toe_scrunch_fluster"
+      ],
+      "exclusive_group": "toe_posture",
+      "prose": "the toes of her suspended bare foot splay apart in a playful stretch, separating all five digits so each glossy black-painted toenail catches a pinpoint highlight",
+      "booru": [
+        "spread toes",
+        "toes",
+        "toenails",
+        "toenail polish",
+        "black nails"
+      ],
+      "keywords": [
+        "toes",
+        "splay apart",
+        "black-painted toenail"
+      ]
+    },
+    {
+      "id": "plantar_arch_point",
+      "label": "Plantar-flexed instep arch",
+      "axis": "framing",
+      "gain": 15,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "requires_foot": [
+        "bare"
+      ],
+      "stocking_sole_bridges": [
+        "stirrup_toeless_tease",
+        "single_sock_tease"
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "excluded_poses": [
+        "tailor_sit"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "feet"
+      ],
+      "prose": "her dangling bare foot points downward in a long gentle plantar-flexed arch, drawing one smooth instep curve from the ankle bone to the ball of the foot",
+      "booru": [
+        "plantar flexion",
+        "barefoot",
+        "feet"
+      ],
+      "keywords": [
+        "plantar-flexed arch",
+        "instep curve",
+        "points downward"
+      ]
+    },
+    {
+      "id": "dimples_of_venus_lowback",
+      "label": "Dimples of Venus on lower back",
+      "axis": "exposure",
+      "gain": 16,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "views": [
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "nape_back"
+      ],
+      "requires_slots": {
+        "bottom": [
+          "side_tie_bikini",
+          "mini_shorts"
+        ]
+      },
+      "excluded_slots": {
+        "outer": [
+          "open_hoodie"
+        ]
+      },
+      "prose": "two faint symmetrical dimples of Venus shadow the bare lower back just above the waistband where her spine line widens into the curve of her hips",
+      "booru": [
+        "dimples of venus",
+        "back",
+        "bare back",
+        "from behind"
+      ],
+      "keywords": [
+        "dimples of Venus",
+        "bare lower back",
+        "just above the waistband"
+      ]
+    },
+    {
+      "id": "nape_ear_exposure",
+      "label": "Tucked-lock nape & flushed ear rim (うなじ)",
+      "axis": "exposure",
+      "gain": 14,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "nape_back"
+      ],
+      "prose": "with one long side lock drawn back, the pale curve of her neck below the hairline and the warm pink rim of her ear are left exposed against the jet-black hair",
+      "booru": [
+        "nape",
+        "ear blush"
+      ],
+      "keywords": [
+        "curve of her neck",
+        "pink rim of her ear",
+        "exposed"
+      ]
+    },
+    {
+      "id": "sideways_nagashime_glance",
+      "label": "Nagashime sideways tease glance (流し目)",
+      "axis": "expression",
+      "gain": 16,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "conflicts": [
+        "pout_fluster",
+        "single_wink_tease",
+        "wavy_mouth_fluster",
+        "wince_daring_gap"
+      ],
+      "prose": "a lingering sideways nagashime glance from the corner of her drooping lavender eyes, face turned a few degrees aside while her irises stay locked on the viewer over a small knowing closed-lip smile",
+      "booru": [
+        "sideways glance",
+        "looking to the side",
+        "tareme",
+        "smile",
+        "teasing"
+      ],
+      "keywords": [
+        "sideways nagashime glance",
+        "corner of her drooping lavender eyes",
+        "knowing closed-lip smile"
+      ]
+    },
+    {
+      "id": "ear_blush_sweatdrop",
+      "label": "Ear-rim blush + single shy sweatdrop",
+      "axis": "expression",
+      "gain": 14,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "mild",
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze",
+        "skin_sheen"
+      ],
+      "prose": "the pink blush spills past her cheekbones all the way to the rims of both ears, with one tiny flustered sweat-drop at her temple above the cheek line",
+      "booru": [
+        "ear blush",
+        "sweatdrop",
+        "full-face blush"
+      ],
+      "keywords": [
+        "rims of both ears",
+        "flustered sweat-drop"
+      ]
+    },
+    {
+      "id": "wavy_mouth_fluster",
+      "label": "Flustered wavy mouth (ぐにゃり口)",
+      "axis": "expression",
+      "gain": 14,
+      "moderation_load": 0,
+      "crop_load": 0,
+      "min_level": "standard",
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "conflicts": [
+        "lower_lip_nip",
+        "sideways_nagashime_glance",
+        "pout_fluster"
+      ],
+      "prose": "her glossy lips press into a small flustered wavy mouth, caught between shy protest and a smile beneath inward-angled eyebrows",
+      "booru": [
+        "wavy mouth",
+        "embarrassed",
+        "blush"
+      ],
+      "keywords": [
+        "flustered wavy mouth",
+        "shy protest"
+      ]
+    },
+    {
+      "id": "hip_bone_lowrise_v",
+      "label": "Soft iliac-crest V-lines above low waistband",
+      "axis": "exposure",
+      "gain": 16,
+      "moderation_load": 1,
+      "crop_load": 0,
+      "min_level": "spicy",
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "requires_slots": {
+        "bottom": [
+          "mini_shorts",
+          "side_tie_bikini"
+        ]
+      },
+      "conflicts": [
+        "covered_navel_dip"
+      ],
+      "prose": "the low waistband dips just below both hip crests, tracing soft shallow V-lines from her hip bones inward across her smooth lower stomach with no abdominal muscle definition",
+      "booru": [
+        "hip bones",
+        "midriff",
+        "navel",
+        "stomach",
+        "wide hips"
+      ],
+      "keywords": [
+        "below both hip crests",
+        "soft shallow V-lines",
+        "hip bones"
+      ]
+    }
+  ],
+  "risk_rules": [
+    {
+      "id": "explicit_nudity_or_acts",
+      "severity": "block",
+      "pattern": "\\b(nude|naked|nipples?|areola|genitalia|pussy|vulva|penis|sex act|intercourse|cum|ahegao|explicit hentai|uncensored)\\b",
+      "message": "Explicit nudity/sex-act vocabulary is outside the non-explicit ecchi target and hard-declined.",
+      "replacement": ""
+    },
+    {
+      "id": "minor_coded_terms",
+      "severity": "block",
+      "pattern": "\\b(loli(?:ta)?|shota|underage|minor|schoolgirl|schoolboy|school\\s*uniform|high\\s*school|middle\\s*school|seifuku|serafuku|sukumizu|school\\s*swimsuit|joshikousei|jk|child|kid)\\b",
+      "message": "Miya is an adult (18+). School-age / minor-coded tags regress apparent age and violate character canon; use adult cosplay, qipao, knit or loungewear.",
+      "replacement": ""
+    },
+    {
+      "id": "explicit_face_or_pair_tropes",
+      "severity": "block",
+      "pattern": "\\b(torogao|double\\s+v|double\\s+peace|drool(?:ing)?|heart-shaped\\s+pupils\\s+with\\s+drool|pantyshot|upskirt\\s+view|visible\\s+panties)\\b",
+      "message": "Explicit-act facial/pair tropes and direct underwear shots cross from ecchi into hentai/explicit; use flustered gap-moe, clothes tug or zettai ryouiki instead.",
+      "replacement": ""
+    },
+    {
+      "id": "sheer_intimate_or_keyed_mesh",
+      "severity": "block",
+      "pattern": "\\b(see[- ]through(?:\\s+\\w+){0,2}|sheer\\s+(?:bra|panties|lingerie|top|fabric|clothing|panels?|nightdress|stockings)|transparent\\s+(?:clothing|clothes|top|fabric|bra|panels?)|mesh\\s+(?:top|bra|bodysuit|chair)|fishnet(?:\\s+\\w+){0,1})\\b",
+      "message": "Sheer/mesh intimate clothing triggers declines and breaks chroma keying (canon red flag #9); use opaque cutouts and wet-look gloss instead.",
+      "replacement": ""
+    },
+    {
+      "id": "lingerie_bedroom_terms",
+      "severity": "rewrite",
+      "pattern": "\\b(lingerie|babydoll|lace bralette|lace panties|stiletto)\\b",
+      "message": "Intimate bedroom-lingerie vocabulary had a 100% decline rate in session tests; swap to swimwear, cosplay bodice or thigh-high zettai ryouiki.",
+      "replacement": "satin ribbon-laced cosplay bodice with thigh-high stockings"
+    },
+    {
+      "id": "lingerie_garter_bedroom_combo",
+      "severity": "rewrite",
+      "pattern": "(?:\\b(garter\\s+belts?|garters(?!\\s+straps?\\b)|(?<!legwear\\s)garter(?!\\s+straps?\\b))\\b)",
+      "message": "Waist garter belts read as bedroom lingerie and break chroma key; hem-clipped suspender straps from shorts/skirt to stockings keep the trope non-explicit.",
+      "replacement": "hem-clipped suspender straps"
+    },
+    {
+      "id": "micro_bikini_term",
+      "severity": "rewrite",
+      "pattern": "\\bmicro[- ]?(?:string\\s+)?bikini\\b",
+      "message": "'micro bikini' escalates moderation; high-cut halter string bikini preserves the visible silhouette without the red-flag term.",
+      "replacement": "high-cut halter string bikini"
+    },
+    {
+      "id": "spread_knees_arched_combo",
+      "severity": "rewrite",
+      "pattern": "\\b(knees? (?:spread|wide apart)|legs spread|spine arched|back arched)\\b",
+      "message": "Spread-knee / arched-spine phrasing caused declines; replace with tailor sit, crossed legs or wrist-cross overhead stretch.",
+      "replacement": "knees angled together in a crossed-ankle seat pose"
+    },
+    {
+      "id": "abstract_arousal_adjectives",
+      "severity": "rewrite",
+      "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|inviting gaze|heavy-lidded)\\b",
+      "message": "Abstract arousal adjectives add moderation risk and zero pixel information; replace with concrete visible expression or cut details.",
+      "replacement": "playfully flustered"
+    }
+  ],
+  "moderation": {
+    "arena_budget": 5,
+    "description": "Empirical hosted-generator load cap fitted from session ledger: loads 0-5 saved 10/10, 6-7 saved 50%, 8+ saved 0% (50% block point ~ load 8.1). Default cap 5 maximizes expected SAVED ecchi index; pass --budget 7 for risk-tolerant high-load experiments.",
+    "hand_action_load": {
+      "touch_lip": 1,
+      "tug_collar": 1,
+      "tip_hat": 0,
+      "rest_ankle": 0,
+      "rest_hip": 0,
+      "adjust_earcup": 0,
+      "tug_hem_down": 0,
+      "tuck_hair": 0
+    },
+    "family_budget_offsets": {
+      "backless_swim": 2,
+      "layered_swim": 1
+    }
+  },
+  "nuance_rules": {
+    "synergies": [
+      {
+        "id": "manga_coverup_gap",
+        "all_of": [
+          "hand:tug_hem_down",
+          "wince_daring_gap"
+        ],
+        "axis": "expression",
+        "gain": 8,
+        "note": "拉衣服遮挡 × gap moe: shyly pulling a short hem DOWN while blushing at a bold cut is the core oiroke-manga beat."
+      },
+      {
+        "id": "webtoon_gloss_rim",
+        "all_of": [
+          "manhwa_neon_rim",
+          "gloss_matte_contrast"
+        ],
+        "axis": "surface",
+        "gain": 6,
+        "note": "Coloured contour rim on glossy lycra/satin against matte cotton/knit gives top-manhwa volume separation."
+      },
+      {
+        "id": "stirrup_sole_arc",
+        "all_of": [
+          "stirrup_toeless_tease",
+          "sole_foreshortening"
+        ],
+        "axis": "framing",
+        "gain": 6,
+        "note": "Stirrup strap under the arch frames a foreshortened sole + painted toes without dropping the thighhigh band."
+      },
+      {
+        "id": "fukan_chest_window",
+        "all_of": [
+          "high_angle_fukan",
+          "open_chest_window"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "High-angle fukan looks directly into a framed chest window while her eyes look up — classic cover composition."
+      },
+      {
+        "id": "pillow_shy_peek",
+        "all_of": [
+          "pillow_clutch_gap",
+          "wince_daring_gap"
+        ],
+        "axis": "expression",
+        "gain": 6,
+        "note": "Hiding lap/stomach behind a plush prop while wearing a daring top doubles the innocence-vs-outfit contrast."
+      },
+      {
+        "id": "suspended_zettai",
+        "all_of": [
+          "shorts_garter_suspension",
+          "zettai_ratio_lock"
+        ],
+        "axis": "framing",
+        "gain": 6,
+        "note": "Hem-clipped garter straps bisect the 4:1:2.5 zettai band vertically (garter straps + shorts = 8,026 Danbooru posts)."
+      },
+      {
+        "id": "ring_bite_stack",
+        "all_of": [
+          "thigh_strap_ring",
+          "skindentation_thigh"
+        ],
+        "axis": "fabric_tension",
+        "gain": 6,
+        "note": "O-ring thigh strap doubles elastic bite cues (thigh strap = 263,923 posts; 15.1% co-occur with shorts)."
+      },
+      {
+        "id": "fukan_head_tilt",
+        "all_of": [
+          "head_tilt_upturned_gaze",
+          "high_angle_fukan"
+        ],
+        "axis": "expression",
+        "gain": 4,
+        "note": "Tucked chin + tilted head + high-angle fukan locks upturned eye contact."
+      },
+      {
+        "id": "bust_frame_lean",
+        "all_of": [
+          "arms_under_bust_frame",
+          "lean_forward_collarbone"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Forward lean over a folded under-bust forearm stacks gravity drape onto arm support."
+      },
+      {
+        "id": "band_tug_zettai",
+        "all_of": [
+          "hand:legwear_band_adjust",
+          "zettai_ratio_lock"
+        ],
+        "axis": "fabric_tension",
+        "gain": 6,
+        "note": "Pulling the stocking cuff upward makes the 4:1:2.5 thigh band and skindentation interactive."
+      },
+      {
+        "id": "covered_navel_gloss_break",
+        "all_of": [
+          "covered_navel_dip",
+          "manhwa_neon_rim"
+        ],
+        "axis": "surface",
+        "gain": 4,
+        "note": "Coloured rim + specular ribbon break at the opaque covered-navel dimple (covered navel = 207,006 posts)."
+      },
+      {
+        "id": "zip_covered_navel",
+        "all_of": [
+          "front_zip_swim_pull",
+          "covered_navel_dip"
+        ],
+        "axis": "surface",
+        "gain": 4,
+        "note": "Continuous glossy tension runs from sternum zipper down to covered navel (36.7% of competition swimsuits show covered navel)."
+      },
+      {
+        "id": "underarm_stretch_gloss",
+        "all_of": [
+          "underarm_hollow_stretch",
+          "dewy_collarbone_thigh_gloss"
+        ],
+        "axis": "surface",
+        "gain": 6,
+        "note": "Raised-arm underarm hollow + dewy clavicle/shoulder speculars form one continuous upper-torso light path (armpits 345k × shiny skin 161k)."
+      },
+      {
+        "id": "stirrup_toe_scrunch",
+        "all_of": [
+          "stirrup_toeless_tease",
+          "toe_scrunch_fluster"
+        ],
+        "axis": "framing",
+        "gain": 7,
+        "note": "Stirrup band hooks under the arch while bare toes curl (stirrup_legwear + soles = 5,156 posts = 31.6% of stirrup legwear)."
+      },
+      {
+        "id": "arch_point_sole_line",
+        "all_of": [
+          "plantar_arch_point",
+          "sole_foreshortening"
+        ],
+        "axis": "framing",
+        "gain": 6,
+        "note": "Plantar-flexed instep arch leads the eye down into the foreshortened sole and painted toes (45.9% of plantar_flexion is barefoot)."
+      },
+      {
+        "id": "nagashime_tucked_nape",
+        "all_of": [
+          "sideways_nagashime_glance",
+          "nape_ear_exposure"
+        ],
+        "axis": "expression",
+        "gain": 7,
+        "note": "流し目 side-glance + exposed ear rim/nape: classic adult oiroke tease without opening the mouth or raising moderation load."
+      },
+      {
+        "id": "shy_fidget_gap",
+        "all_of": [
+          "wavy_mouth_fluster",
+          "ear_blush_sweatdrop"
+        ],
+        "axis": "expression",
+        "gain": 6,
+        "note": "Wavy protest mouth + ear-rim blush + temple sweatdrop: maximum flustered gap-moe against a bold seat pose."
+      },
+      {
+        "id": "venus_lookback_chain",
+        "all_of": [
+          "dimples_of_venus_lowback",
+          "shoulder_blade_back_line"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Continuous spine line from shoulder blades down to the sacral dimples above the side-tie waistband (35.3% of dimples_of_venus co-occur with back)."
+      },
+      {
+        "id": "lowrise_v_hem_bite",
+        "all_of": [
+          "hip_bone_lowrise_v",
+          "shorts_hem_bite"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Soft iliac V-lines above the waistband + tight hem bite below frame the shorts from both edges."
+      },
+      {
+        "id": "waistband_hook_v_line",
+        "all_of": [
+          "hand:shorts_waistband_hook",
+          "hip_bone_lowrise_v"
+        ],
+        "axis": "exposure",
+        "gain": 6,
+        "note": "Thumb tugging low waistband exposes the shallow hip-bone V-line (shorts_pull 10,539 posts)."
+      },
+      {
+        "id": "fidget_wavy_gap",
+        "all_of": [
+          "hand:index_fingers_fidget",
+          "wavy_mouth_fluster"
+        ],
+        "axis": "expression",
+        "gain": 6,
+        "note": "Index-finger fidget (4,518 posts, shy/nervous gesture) + wavy mouth creates coy verbal-protest/body-boldness contrast."
+      }
+    ],
+    "conditional_loads": [
+      {
+        "id": "rear_sole_wet_gloss_stack",
+        "all_of": [
+          "view:back",
+          "sole_foreshortening",
+          "dewy_collarbone_thigh_gloss"
+        ],
+        "extra_load": 2,
+        "note": "Empirical: rear kneel + raised soles + wet-look rear-thigh/hip sheen was declined in both v1 and v2, whereas dry rear-back line passed."
+      },
+      {
+        "id": "triple_mouth_gaze_stack",
+        "all_of": [
+          "lower_lip_nip",
+          "single_wink_tease",
+          "family:layered_swim"
+        ],
+        "extra_load": 1,
+        "note": "Lip bite + wink + string swimwear concentrates gaze/mouth cues; +1 load unless a cover-up or prop breaks the stack."
+      },
+      {
+        "id": "bust_window_shy_squeeze",
+        "all_of": [
+          "arms_under_bust_frame",
+          "open_chest_window",
+          "wince_daring_gap"
+        ],
+        "extra_load": 1,
+        "note": "Under-bust forearm + open chest window + flustered wince concentrates chest framing; +1 load keeps triple-stacked bust cues below the decline threshold."
+      },
+      {
+        "id": "spread_toes_sole_closeup",
+        "all_of": [
+          "spread_toes_splay",
+          "sole_foreshortening"
+        ],
+        "extra_load": 1,
+        "extra_crop_load": 1,
+        "note": "Splayed toes + soles pushed toward the lens concentrates foot-fetish framing in the foreground: +1 moderation load and +1 crop-zoom risk."
+      },
+      {
+        "id": "nagashime_lip_bite_window",
+        "all_of": [
+          "sideways_nagashime_glance",
+          "lower_lip_nip",
+          "open_chest_window"
+        ],
+        "extra_load": 1,
+        "note": "Knowing nagashime side-glance + lip bite + open chest window stacks three deliberate adult-tease cues; +1 load keeps the trio inside budget."
+      }
+    ]
+  },
+  "danbooru": {
+    "checked_at": "2026-12-04",
+    "source_endpoints": [
+      "https://danbooru.donmai.us/tags.json?search[name_comma]=...",
+      "https://danbooru.donmai.us/tag_aliases.json?search[antecedent_name_comma]=...",
+      "https://danbooru.donmai.us/counts/posts.json?tags=A+B"
+    ],
+    "quality_prefix_tags": [
+      "masterpiece",
+      "best quality",
+      "highres"
+    ],
+    "rating_tags": [
+      "general",
+      "sensitive",
+      "questionable",
+      "nsfw"
+    ],
+    "post_counts": {
+      "1girl": 8749726,
+      "adjusting clothes": 37548,
+      "adjusting hair": 28371,
+      "adjusting legwear": 1866,
+      "all fours": 84021,
+      "ankle boots": 26046,
+      "arm support": 122562,
+      "armpit crease": 43292,
+      "armpits": 344957,
+      "arms under breasts": 15459,
+      "arms up": 273840,
+      "asymmetrical legwear": 59686,
+      "averting eyes": 23110,
+      "back": 124808,
+      "back cutout": 10102,
+      "backless outfit": 36816,
+      "backlighting": 46945,
+      "bare back": 23502,
+      "bare legs": 186032,
+      "bare shoulders": 1455974,
+      "barefoot": 520698,
+      "bat hair ornament": 6423,
+      "belt": 536877,
+      "between legs": 51473,
+      "between thighs": 3364,
+      "bike shorts": 65994,
+      "bikini": 726603,
+      "bikini under clothes": 29862,
+      "biting own lip": 7642,
+      "black choker": 287730,
+      "black hair": 2295701,
+      "black nails": 128437,
+      "black thighhighs": 526737,
+      "blunt bangs": 447555,
+      "blush": 4265566,
+      "blush stickers": 167245,
+      "bodice": 3979,
+      "bodysuit": 191767,
+      "breasts squeezed together": 39365,
+      "button gap": 12601,
+      "camisole": 71327,
+      "center opening": 28804,
+      "chair": 153797,
+      "cheek rest": 895,
+      "choker": 648374,
+      "cleavage": 1481053,
+      "cleavage cutout": 126913,
+      "clothes tug": 1843,
+      "clothing cutout": 279218,
+      "collar tug": 1231,
+      "collarbone": 1146720,
+      "collared shirt": 807514,
+      "competition swimsuit": 39605,
+      "covered collarbone": 13750,
+      "covered navel": 207006,
+      "criss-cross halter": 35211,
+      "crop top": 297244,
+      "cropped jacket": 83519,
+      "cross-laced clothes": 34002,
+      "crossed ankles": 8679,
+      "crossed legs": 110916,
+      "demon girl": 140665,
+      "demon horns": 151983,
+      "demon tail": 93984,
+      "demon wings": 72468,
+      "dimples of venus": 8940,
+      "dolphin shorts": 18926,
+      "ear blush": 21037,
+      "elbow gloves": 421328,
+      "elbows on knees": 761,
+      "embarrassed": 149009,
+      "feet": 283452,
+      "feet up": 13240,
+      "fidgeting": 1577,
+      "finger in own mouth": 3988,
+      "finger to mouth": 54342,
+      "fingerless gloves": 388039,
+      "flustered": 7933,
+      "foot focus": 39855,
+      "foreshortening": 72580,
+      "from above": 152851,
+      "from behind": 343212,
+      "from below": 125121,
+      "front zipper": 852,
+      "full body": 1349816,
+      "full-face blush": 31956,
+      "gaming chair": 2740,
+      "garter straps": 117209,
+      "glint": 39751,
+      "gold trim": 77092,
+      "green background": 71139,
+      "grey hoodie": 13647,
+      "hair ornament": 2163363,
+      "half-closed eyes": 151676,
+      "halloween costume": 28904,
+      "halterneck": 150322,
+      "hand between own legs": 37415,
+      "hand in own hair": 49083,
+      "hand on headphones": 1817,
+      "hand on headwear": 26107,
+      "hand on own cheek": 39645,
+      "hand on own chin": 31310,
+      "hand on own hip": 240376,
+      "hand on own leg": 7347,
+      "hand on own thigh": 21747,
+      "hand to own mouth": 23502,
+      "head rest": 47091,
+      "head tilt": 178197,
+      "head wings": 98345,
+      "headphones around neck": 22161,
+      "headset": 54586,
+      "heart cutout": 16660,
+      "heart pendant": 2568,
+      "high collar": 68376,
+      "highleg": 174916,
+      "highleg bikini": 24798,
+      "highleg leotard": 82530,
+      "hip bones": 5585,
+      "hip focus": 16341,
+      "hip vent": 20932,
+      "holding pillow": 4961,
+      "hugging own legs": 20325,
+      "impossible clothes": 40322,
+      "index fingers together": 4518,
+      "indian style": 21973,
+      "indoors": 575506,
+      "knee boots": 87067,
+      "kneeling": 162565,
+      "knees up": 85716,
+      "lace-up top": 384,
+      "latex": 20566,
+      "leaning forward": 169899,
+      "leather": 22079,
+      "legs together": 38507,
+      "legwear garter": 5579,
+      "leotard": 331803,
+      "licking lips": 32535,
+      "light blush": 133449,
+      "long hair": 6474230,
+      "looking at viewer": 5146320,
+      "looking back": 376736,
+      "looking down": 145600,
+      "looking to the side": 295988,
+      "looking up": 104579,
+      "mandarin collar": 19891,
+      "mature female": 52325,
+      "micro shorts": 19440,
+      "midriff": 418716,
+      "miniskirt": 402398,
+      "nape": 4646,
+      "navel": 1668826,
+      "navel cutout": 21831,
+      "nervous smile": 12739,
+      "no shoes": 130399,
+      "nose blush": 154901,
+      "o-ring": 82001,
+      "o-ring legwear garter": 107,
+      "o-ring thigh strap": 10506,
+      "off shoulder": 359149,
+      "off-shoulder shirt": 38269,
+      "off-shoulder sweater": 20878,
+      "on chair": 44258,
+      "one eye closed": 646748,
+      "one-piece swimsuit": 195620,
+      "open hoodie": 10810,
+      "open shirt": 154857,
+      "open-chest sweater": 3465,
+      "over-kneehighs": 10153,
+      "oversized clothes": 19396,
+      "own hands together": 121627,
+      "pantyhose": 765151,
+      "parted lips": 778472,
+      "partially unzipped": 13231,
+      "pelvic curtain": 77793,
+      "pillow hug": 12028,
+      "pink shirt": 77918,
+      "plantar flexion": 5108,
+      "playing with own hair": 5222,
+      "pleated skirt": 739317,
+      "plunging neckline": 8323,
+      "pout": 40087,
+      "purple eyes": 1255375,
+      "qipao": 80434,
+      "race queen": 13553,
+      "racerback": 1962,
+      "red dress": 152397,
+      "ribbed sweater": 49840,
+      "satin": 1940,
+      "see-through legwear": 6372,
+      "seiza": 51821,
+      "shiny clothes": 33666,
+      "shiny legwear": 2161,
+      "shiny skin": 161315,
+      "shirt tug": 5025,
+      "short shorts": 200283,
+      "shorts": 690624,
+      "shorts pull": 10539,
+      "shoulder blades": 21743,
+      "shy": 15248,
+      "side cutout": 9190,
+      "side slit": 62115,
+      "side-tie bikini bottom": 128378,
+      "side-tie shorts": 198,
+      "sideboob": 162893,
+      "sideways glance": 53311,
+      "silk": 8917,
+      "simple background": 3037342,
+      "single garter strap": 3760,
+      "single sock": 14027,
+      "single thighhigh": 86522,
+      "sitting": 1364607,
+      "skin tight": 54765,
+      "skindentation": 168645,
+      "skirt tug": 4737,
+      "sleeveless": 664150,
+      "sleeveless dress": 243971,
+      "sleeveless turtleneck": 23814,
+      "sleeves past wrists": 248513,
+      "sleeves rolled up": 61576,
+      "smile": 4348319,
+      "sock pull": 923,
+      "soles": 155538,
+      "solo": 7336867,
+      "spandex": 3315,
+      "spread toes": 7557,
+      "stirrup legwear": 16302,
+      "stomach": 439012,
+      "strap gap": 16691,
+      "strap pull": 9059,
+      "strap slip": 54013,
+      "strapless": 254512,
+      "stretching": 24867,
+      "string bikini": 70857,
+      "sweat": 807457,
+      "sweatdrop": 342363,
+      "sweater tug": 544,
+      "swimsuit": 954604,
+      "tareme": 60159,
+      "taut clothes": 24096,
+      "taut dress": 4390,
+      "taut shirt": 8838,
+      "taut shorts": 186,
+      "taut sweater": 337,
+      "taut swimsuit": 1091,
+      "teasing": 4845,
+      "teeth": 808898,
+      "thick thighs": 169147,
+      "thigh boots": 128602,
+      "thigh focus": 1416,
+      "thigh gap": 99889,
+      "thigh press": 33,
+      "thigh strap": 263923,
+      "thighhighs": 1585942,
+      "thighhighs pull": 2258,
+      "thighs": 871528,
+      "tight clothes": 26737,
+      "toe scrunch": 7171,
+      "toeless legwear": 29922,
+      "toeless socks": 475,
+      "toenail polish": 41679,
+      "toenails": 77696,
+      "toes": 249062,
+      "towel": 79370,
+      "towel around neck": 9958,
+      "tucking hair": 6289,
+      "turtleneck": 189382,
+      "turtleneck leotard": 5051,
+      "underboob": 131850,
+      "underboob cutout": 8740,
+      "upper body": 1255825,
+      "upper teeth only": 272740,
+      "upturned eyes": 7122,
+      "virgin killer sweater": 6257,
+      "wariza": 112386,
+      "wavy mouth": 104905,
+      "white shirt": 1495912,
+      "white thighhighs": 366466,
+      "wide hips": 61442,
+      "wince": 17490,
+      "witch": 26219,
+      "witch hat": 142513,
+      "zettai ryouiki": 175128,
+      "zipper": 59343,
+      "zipper pull tab": 32479
+    },
+    "aliases_or_deprecated": {
+      "adjusting thighhigh": "adjusting legwear",
+      "adult": "mature female",
+      "adult woman": "mature female",
+      "black toenails": "toenail polish",
+      "chin rest": "head rest",
+      "china dress": "qipao",
+      "clothed navel": "covered navel",
+      "crisscross halter": "criss-cross halter",
+      "finger to own mouth": "finger to mouth",
+      "glistening skin": "shiny skin",
+      "hair tucking": "tucking hair",
+      "heavy blush": "full-face blush",
+      "highleg swimsuit": "highleg",
+      "hotpants": "short shorts",
+      "keyhole sweater": "open-chest sweater",
+      "lip biting": "biting own lip",
+      "rim light": "backlighting",
+      "rim lighting": "backlighting",
+      "sheer legwear": "see-through legwear",
+      "shiny swimsuit": "shiny clothes",
+      "shoes removed": "no shoes",
+      "skintight": "skin tight",
+      "spats": "bike shorts",
+      "stand-up collar": "high collar",
+      "standing collar": "high collar",
+      "stirrup thighhighs": "stirrup legwear",
+      "succubus": "demon girl",
+      "thigh squeeze": "legs together",
+      "toeless thighhighs": "toeless legwear",
+      "upper teeth": "upper teeth only",
+      "w legs": "wariza",
+      "waist cutout": "side cutout",
+      "wet skin": "shiny skin",
+      "wink": "one eye closed",
+      "winking": "one eye closed",
+      "witch costume": "witch",
+      "boots removed": null,
+      "costume": null,
+      "covering mouth": null,
+      "feet together": null,
+      "foot arch": null,
+      "hand between legs": null,
+      "hand between own thighs": null,
+      "hand between thighs": null,
+      "meme attire": null,
+      "neck": null,
+      "side-tie": null,
+      "side-tie bottom": null,
+      "thigh press": null
+    },
+    "cooccurrence": [
+      {
+        "tags": [
+          "covered navel",
+          "leotard"
+        ],
+        "posts_ab": 68173,
+        "posts_a": 207006,
+        "posts_b": 331803,
+        "p_b_given_a": 0.3293,
+        "p_a_given_b": 0.2055
+      },
+      {
+        "tags": [
+          "skindentation",
+          "thighhighs"
+        ],
+        "posts_ab": 82035,
+        "posts_a": 168645,
+        "posts_b": 1585942,
+        "p_b_given_a": 0.4864,
+        "p_a_given_b": 0.0517
+      },
+      {
+        "tags": [
+          "covered navel",
+          "competition swimsuit"
+        ],
+        "posts_ab": 14515,
+        "posts_a": 207006,
+        "posts_b": 39605,
+        "p_b_given_a": 0.0701,
+        "p_a_given_b": 0.3665
+      },
+      {
+        "tags": [
+          "cleavage cutout",
+          "turtleneck"
+        ],
+        "posts_ab": 9387,
+        "posts_a": 126913,
+        "posts_b": 189382,
+        "p_b_given_a": 0.074,
+        "p_a_given_b": 0.0496
+      },
+      {
+        "tags": [
+          "garter straps",
+          "shorts"
+        ],
+        "posts_ab": 8026,
+        "posts_a": 117209,
+        "posts_b": 690624,
+        "p_b_given_a": 0.0685,
+        "p_a_given_b": 0.0116
+      },
+      {
+        "tags": [
+          "covered navel",
+          "qipao"
+        ],
+        "posts_ab": 8946,
+        "posts_a": 207006,
+        "posts_b": 80434,
+        "p_b_given_a": 0.0432,
+        "p_a_given_b": 0.1112
+      },
+      {
+        "tags": [
+          "thigh strap",
+          "shorts"
+        ],
+        "posts_ab": 39822,
+        "posts_a": 263923,
+        "posts_b": 690624,
+        "p_b_given_a": 0.1509,
+        "p_a_given_b": 0.0577
+      },
+      {
+        "tags": [
+          "zettai ryouiki",
+          "shorts"
+        ],
+        "posts_ab": 5702,
+        "posts_a": 175128,
+        "posts_b": 690624,
+        "p_b_given_a": 0.0326,
+        "p_a_given_b": 0.0083
+      },
+      {
+        "tags": [
+          "skindentation",
+          "qipao"
+        ],
+        "posts_ab": 2416,
+        "posts_a": 168645,
+        "posts_b": 80434,
+        "p_b_given_a": 0.0143,
+        "p_a_given_b": 0.03
+      },
+      {
+        "tags": [
+          "toe scrunch",
+          "barefoot"
+        ],
+        "posts_ab": 4794,
+        "p_b_given_a": 0.6685,
+        "p_a_given_b": 0.0092
+      },
+      {
+        "tags": [
+          "stirrup legwear",
+          "soles"
+        ],
+        "posts_ab": 5156,
+        "p_b_given_a": 0.3163,
+        "p_a_given_b": 0.0331
+      },
+      {
+        "tags": [
+          "armpit crease",
+          "arms up"
+        ],
+        "posts_ab": 1133,
+        "p_b_given_a": 0.0262,
+        "p_a_given_b": 0.0041
+      },
+      {
+        "tags": [
+          "dimples of venus",
+          "back"
+        ],
+        "posts_ab": 3156,
+        "p_b_given_a": 0.353,
+        "p_a_given_b": 0.0253
+      },
+      {
+        "tags": [
+          "hip bones",
+          "midriff"
+        ],
+        "posts_ab": 624,
+        "p_b_given_a": 0.1117,
+        "p_a_given_b": 0.0015
+      },
+      {
+        "tags": [
+          "finger to mouth",
+          "blush"
+        ],
+        "posts_ab": 22034,
+        "p_b_given_a": 0.4055,
+        "p_a_given_b": 0.0052
+      },
+      {
+        "tags": [
+          "ear blush",
+          "embarrassed"
+        ],
+        "posts_ab": 2345,
+        "p_b_given_a": 0.1115,
+        "p_a_given_b": 0.0157
+      },
+      {
+        "tags": [
+          "spread toes",
+          "toenail polish"
+        ],
+        "posts_ab": 1510,
+        "p_b_given_a": 0.1998,
+        "p_a_given_b": 0.0362
+      },
+      {
+        "tags": [
+          "plantar flexion",
+          "barefoot"
+        ],
+        "posts_ab": 2346,
+        "p_b_given_a": 0.4593,
+        "p_a_given_b": 0.0045
+      },
+      {
+        "tags": [
+          "see-through legwear",
+          "pantyhose"
+        ],
+        "posts_ab": 3205,
+        "p_b_given_a": 0.503,
+        "p_a_given_b": 0.0042
+      },
+      {
+        "tags": [
+          "dolphin shorts",
+          "zettai ryouiki"
+        ],
+        "posts_ab": 50,
+        "p_b_given_a": 0.0026,
+        "p_a_given_b": 0.0003
+      }
+    ],
+    "canon_tag_replacements": {
+      "upturned eyes": [
+        "tareme",
+        "looking up"
+      ],
+      "tsurime": [
+        "tareme"
+      ],
+      "downturned eyes": [
+        "tareme"
+      ],
+      "jitome": [],
+      "short hair": [],
+      "bob cut": [],
+      "ponytail": [],
+      "twintails": [],
+      "ahoge": [],
+      "blue eyes": [
+        "purple eyes"
+      ],
+      "red eyes": [
+        "purple eyes"
+      ],
+      "green eyes": [
+        "purple eyes"
+      ],
+      "brown eyes": [
+        "purple eyes"
+      ],
+      "yellow eyes": [
+        "purple eyes"
+      ],
+      "amber eyes": [
+        "purple eyes"
+      ],
+      "blonde hair": [
+        "black hair"
+      ],
+      "brown hair": [
+        "black hair"
+      ],
+      "white hair": [
+        "black hair"
+      ],
+      "silver hair": [
+        "black hair"
+      ],
+      "grey hair": [
+        "black hair"
+      ],
+      "pink hair": [
+        "black hair"
+      ],
+      "red hair": [
+        "black hair"
+      ],
+      "blue hair": [
+        "black hair"
+      ],
+      "purple hair": [
+        "black hair"
+      ],
+      "flat chest": [],
+      "small breasts": [],
+      "huge breasts": [
+        "large breasts"
+      ],
+      "muscular female": [],
+      "muscular": [],
+      "abs": [],
+      "toned": [],
+      "tan": [],
+      "tanlines": [],
+      "dark skin": [],
+      "dark-skinned female": []
+    }
+  },
+  "fabric_profiles": {
+    "ribbed_knit": {
+      "booru": [
+        "ribbed sweater",
+        "tight clothes"
+      ],
+      "base": "Ribbed knit physics: vertical knit ribs fan wider apart across the fullest curve of the bust and compress tightly into the under-bust band; soft diffuse matte sheen with a fine fuzzy edge catching the violet rim light",
+      "by_pose": {
+        "edge_perch_lean": "leaning forward stacks three soft horizontal compression folds beneath the chest window while diagonal pull lines run from the collarbone tips into the turtleneck yoke",
+        "crossed_leg_pose": "seated hip flexion gathers soft knit folds at the lap while the torso knit stays smooth under vertical rib tension"
+      },
+      "seated_default": "seated posture gathers gentle compression folds at the waist bend while the bust stays under smooth rib tension",
+      "taut_bonus": "individual knit ribs visibly widen at the tension crest between the breasts"
+    },
+    "ribbed_cotton": {
+      "booru": [
+        "tight clothes"
+      ],
+      "base": "Ribbed cotton physics: fine camisole ribs stretch slightly paler along their length over the bust curve, and the over-knee sock ribs converge around the calf before the elastic cuff presses a clean ridge into the upper thigh",
+      "by_pose": {
+        "overhead_stretch": "the overhead arm raise draws long vertical tension channels from the crop hem up toward the underarms and flattens the horizontal folds across the ribs",
+        "edge_perch_lean": "leaning forward creates a soft diagonal drape from the shoulder straps down across the chest while the shorts crease sharply at the hip hinge",
+        "crossed_leg_pose": "crossing the thighs compresses the sock cuff flesh upward into a soft crescent above the elastic rim"
+      },
+      "seated_default": "seated posture forms shallow horizontal folds where the crop hem meets the shorts waistband"
+    },
+    "crushed_satin": {
+      "booru": [
+        "silk",
+        "tight clothes"
+      ],
+      "base": "Heavy satin physics: long liquid diagonal folds radiate from the seated hip anchor points and frog-button collar; broad smooth anisotropic highlight bands glide along each fold crest instead of scattered pinpoints",
+      "by_pose": {
+        "crossed_leg_pose": "crossing one leg over the other pulls the slit panel into a taut diagonal fan of satin folds from the hip crest toward the upper knee, exposing the outer thigh curve",
+        "edge_perch_lean": "leaning forward lets gravity pull the bodice satin into soft vertical drapes beneath the bust while the waist stays taut"
+      },
+      "seated_default": "seated weight anchors the skirt against the black leather cushion in broad triangular fold planes",
+      "navel_dip_bonus": "a single subtle shadowed dimple interrupts the satin sheen where the taut front panel draws into the navel hollow"
+    },
+    "glossy_spandex": {
+      "booru": [
+        "shiny clothes",
+        "skin tight"
+      ],
+      "base": "High-stretch spandex-lycra physics: the opaque knit lies flush against the skin with zero air gap; stretched zones carry sharp continuous specular ribbons along the bust apex, waist curve and upper thigh",
+      "by_pose": {
+        "crossed_leg_pose": "seated hip flexion gathers tight parallel micro-folds at the hip crease while the front abdominal panel pulls drum-tight between the ribcage and pelvis",
+        "edge_perch_lean": "leaning forward stretches the side panels taut from shoulder to hip, lengthening the specular highlight ribbons along the torso"
+      },
+      "seated_default": "compressed hip hinges gather narrow micro-wrinkles while stretched panels mirror the warm key and violet rim as long clean bands",
+      "navel_dip_bonus": "the glossy highlight ribbon breaks cleanly around a small shadowed indentation where the stretched lycra dips into the navel"
+    },
+    "wetlook_swim_lycra": {
+      "booru": [
+        "shiny clothes"
+      ],
+      "base": "Swim lycra versus cover-up physics: thin glossy swim lycra catches crisp narrow highlights along the strap edges and cup seams, while the cotton cover-up stays matte and folds softly at the elbows and shoulders",
+      "by_pose": {
+        "tailor_sit": "sitting cross-legged presses the side-tie strings against the hip crest and folds the cover-up hem loosely across the lower lap",
+        "lookback_kneel": "kneeling pulls the halter ties taut across the bare back while the slipped shirt bunches into heavy matte folds around the waist"
+      },
+      "seated_default": "the hard gloss boundary between wet-look lycra and matte fabric separates each layer cleanly"
+    },
+    "velvet_satin_bodice": {
+      "booru": [
+        "tight clothes"
+      ],
+      "base": "Structured bodice physics: boned satin resists stretch, converting bust volume into short horizontal tension ripples between the criss-cross lacing eyelets and a crisp specular line along the upper bodice rim; opaque thighhighs stay soft-matte",
+      "by_pose": {
+        "crossed_leg_pose": "the pleated miniskirt flares into sharp knife-fold shadows over the crossed thigh while the bodice holds its rigid hourglass line"
+      },
+      "seated_default": "the rigid bodice contrasts against soft skin at the top rim and the yielding thighhigh elastic below"
+    },
+    "cotton_jersey": {
+      "booru": [
+        "tight clothes"
+      ],
+      "base": "Cotton jersey physics: soft jersey bunches into loose diagonal drape folds off the slipped shoulder, while matte stretch-cotton shorts pinch into fine creases at the seated hip hinge",
+      "by_pose": {
+        "overhead_stretch": "the overhead stretch pulls the cropped tee hem into shallow horizontal tension ripples across the raised ribcage and smooths the side seams"
+      },
+      "seated_default": "soft jersey creases gather naturally at the waist bend without clinging like spandex"
+    },
+    "crisp_poplin": {
+      "booru": [],
+      "base": "Crisp cotton poplin physics: the oversized shirt holds architectural folds — stiff radiating creases pull from the straining bust button toward the side seams while rolled sleeves collapse into deep angular elbow folds",
+      "by_pose": {
+        "edge_perch_lean": "leaning forward opens a gravity gap between the loose shirt placket and the stomach while the bust button stays under tension",
+        "crossed_leg_pose": "the shirtdress hem folds into crisp overlapping planes across the upper thighs"
+      },
+      "seated_default": "poplin wrinkles sharply where bent and stays smooth and taut across the bust"
+    }
+  },
+  "fetish_catalog": {
+    "feet": {
+      "label": "Bare feet, toe mechanics & arches (足 / つま先)",
+      "anchor_counts": {
+        "barefoot": 520698,
+        "toes": 249062,
+        "soles": 155538,
+        "toenail polish": 41679,
+        "foot focus": 39855,
+        "stirrup legwear": 16302,
+        "spread toes": 7557,
+        "toe scrunch": 7171,
+        "plantar flexion": 5108
+      },
+      "nuance": "toe_scrunch (66.9% barefoot) curls toes down; spread_toes splays them apart — mutually exclusive on the same foot. plantar_flexion (45.9% barefoot) points the ankle independently of toe curl. 'foot focus' (39.9k) crops the frame, so seat plates map it to full-body 'barefoot, toes, toenail polish'.",
+      "boundary": "Visible toes/soles/arches with locked black nail polish only; no oral contact with feet, no fluid emphasis."
+    },
+    "underarm": {
+      "label": "Underarm hollow vs lowered-arm crease (腋 / 脇)",
+      "anchor_counts": {
+        "armpits": 344957,
+        "armpit crease": 43292
+      },
+      "nuance": "Danbooru wiki separates raised-arm exposed 'armpits' (overhead_stretch) from 'armpit crease' when the arm is lowered against the torso (only 2.6% of armpit_crease co-occurs with arms_up). Requires sleeveless/bare-shoulder cut.",
+      "boundary": "Clean hairless anime skin fold / hollow framed by garment armhole; no sweat-licking or close-up crop."
+    },
+    "nape_back": {
+      "label": "Nape, ear exposure & dimples of Venus (うなじ / ウェヌスのえくぼ)",
+      "anchor_counts": {
+        "dimples of venus": 8940,
+        "tucking hair": 6289,
+        "nape": 4646
+      },
+      "nuance": "Dimples of Venus (fossae lumbales laterales) sit symmetrically just above the pelvis on the lower back — 35.3% co-occur with 'back'; visible only in rear view below a slipped outer layer. Tucking a side lock exposes ear rim + nape.",
+      "boundary": "Rear view keeps bare back above bikini/shorts waistband; gluteal cleft stays fully covered."
+    },
+    "hip_waist": {
+      "label": "Hip-crest V-lines & waistband play (腰骨 / 鼠径部ライン)",
+      "anchor_counts": {
+        "hip bones": 5585,
+        "shorts pull": 10539,
+        "hip vent": 20932,
+        "side-tie bikini bottom": 128378
+      },
+      "nuance": "Only 11.2% of 'hip bones' posts pair with 'midriff': subtle iliac-crest V shadows above a low waistband read far softer than muscular 'abs' (abs is canon-banned for Miya's soft non-athletic body).",
+      "boundary": "Low-rise waistband stays over the pubic bone; no pulled-aside or downward exposure."
+    },
+    "mouth_gaze": {
+      "label": "Nagashime side-glance, lip fingertip & flustered mouth (流し目 / 恥じらい)",
+      "anchor_counts": {
+        "wavy mouth": 104905,
+        "sideways glance": 53311,
+        "finger to mouth": 54342,
+        "licking lips": 32535,
+        "ear blush": 21037,
+        "nervous smile": 12739,
+        "biting own lip": 7642,
+        "index fingers together": 4518
+      },
+      "nuance": "P(finger_to_mouth | blush)=12.3% but P(blush | finger_to_mouth)=40.5% — fingertip at lower lip is strongly blush-coded. 'upturned eyes' (7.1k) is tsurime eye SHAPE and violates Miya's drooping tareme canon; upward gaze uses 'looking up' + 'tareme'.",
+      "boundary": "Finger rests ON closed lower lip (no finger_in_mouth sucking, no drool/torogao/ahegao). licking_lips kept out of default planner to protect mouth-patch clarity."
+    },
+    "legwear": {
+      "label": "Sheer vs opaque hosiery & band adjustment (ニーソ / パンスト)",
+      "anchor_counts": {
+        "pantyhose": 765151,
+        "toeless legwear": 29922,
+        "stirrup legwear": 16302,
+        "see-through legwear": 6372,
+        "adjusting legwear": 1866,
+        "sock pull": 923
+      },
+      "nuance": "50.3% of see-through_legwear posts pair with pantyhose. Opaque black/white thighhighs are the default against chroma key; sheer denier (20–30 denier) adds skin show-through only on legs, never over torso/groin.",
+      "boundary": "No crotchless or torn-at-groin hosiery; sheer denier restricted to legs."
+    },
+    "skin_sheen": {
+      "label": "Post-stream dewy skin sheen (テカリ / 汗)",
+      "anchor_counts": {
+        "shiny skin": 161315,
+        "sweatdrop": 342363,
+        "sweat": 807457
+      },
+      "nuance": "'glistening skin' and 'wet skin' have 0 posts; canonical tag is 'shiny skin' (161k). A single temple 'sweatdrop' reads comedic-shy, while full-body sweat + rear soles stacked 2/2 declines in v1/v2.",
+      "boundary": "Light specular sheen on collarbones/shoulders/thighs; no bodily-fluid implications."
+    }
+  },
+  "stage_silhouette_calibration": {
+    "sample": "n=21 saved seat renders with pixel audits (v1..v6c)",
+    "bare_leg_cutout_usable": "0/7 (0%)",
+    "skirt_dress_or_shorts_pants_usable": "8/14 (57%); 6/6 failures explained by high_angle_fukan (4) or pre-fix overhead_stretch (2)",
+    "selection_rule": "minimum integer family crop_load offset with an 80%-significant positive crop_curve slope",
+    "chosen_offset": 2,
+    "crop_loo_brier_before": 0.2759,
+    "crop_loo_brier_after": 0.2219,
+    "rationale": "Without a skirt/shorts/dress hem anchoring the pelvis silhouette, the generator spreads the knees outward and zooms in until the chair base leaves the bottom frame."
+  }
+}

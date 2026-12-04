@@ -1,0 +1,316 @@
+{
+  "set": "ecchi-max-seat",
+  "character": "Miya (`miya_nyash`) — adult (18+) streamer heroine",
+  "canon": [
+    "docs/character-canon.md",
+    "docs/canon-lock.md",
+    "docs/ecchi-direction.md"
+  ],
+  "references": [
+    "public/art/heroine_t1_s2.webp"
+  ],
+  "generatorTool": {
+    "cli": "scripts/ecchi_director.py",
+    "taxonomyVersion": "4.1.0",
+    "ledgerRuns": 34,
+    "seatAuditedRuns": 21,
+    "seatStageUsableRuns": 8
+  },
+  "contentLevel": "top-tier manga/manhwa non-explicit ecchi fanservice: zettai ryouiki + skindentation, covered-navel lycra tension, underarm stretch, lip-bite/wink/fluster, thigh straps, fabric physics; no exposed nipples/genitalia, no sex acts, no filter evasion.",
+  "keying": "scripts/key_plate.py BFS matte over all chroma components (border + enclosed pockets >=24 px with pure-chroma seed), 1px erode + Gaussian 0.6 feather, despill, premultiplied Lanczos to 1024x1526 RGBA WebP.",
+  "previewSheet": {
+    "file": "preview_sheet.jpg",
+    "size": [
+      1908,
+      705
+    ],
+    "sha256": "e66252db822b5432fd029d9f6a1f72c27563e20c4343d3da318c51c0936e32de"
+  },
+  "pipelineGate": "Keyed WebPs are Lanczos-resized stage plates. Before promoting to public/art: (1) run scripts/upscale_5k.py so Laplacian detail ratio >= 1.05; (2) hue-correct max_08 open iris from teal drift to lavender-violet; (3) author blink/emotion patches + faceAnchors per slot head row; (4) verify suggestedAnatomy boxes on aligned plates.",
+  "plates": [
+    {
+      "id": "02",
+      "slug": "max_02_zettai_lounge_overhead_stretch",
+      "family": "zettai_lounge",
+      "pose": "overhead_stretch",
+      "bottomSilhouette": "shorts_pants",
+      "ecchiIndexAtRender": 71.8,
+      "moderationLoad": 4,
+      "handAction": null,
+      "selectedModules": [
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "zettai_ratio_lock",
+        "skindentation_thigh",
+        "shorts_hem_bite",
+        "taut_bust_ripple",
+        "midriff_waist_window",
+        "collarbone_shoulder_window",
+        "crop_rideup",
+        "wince_daring_gap"
+      ],
+      "ledgerIndex": 23,
+      "raw": {
+        "file": "max_02_zettai_lounge_overhead_stretch.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "c103fa45e142b905f906ad8a0a865227338897ef9216fdea3e7da8292a968fe4"
+      },
+      "keyed": {
+        "file": "keyed/max_02_zettai_lounge_overhead_stretch_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 129942,
+        "sha256": "79a28c082d5ecec07c261e74ceb489e63527fd58ca0ef59ce02dd763be434dda"
+      },
+      "prompt": {
+        "file": "prompts/max_02_zettai_lounge_overhead_stretch.prompt.txt",
+        "sha256": "4f409b538dc96d3a233a77e84a01121c6241e6e7b848daeee77a22d277114cef"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 13,
+      "keyedTopMarginPx": 33,
+      "suggestedAnatomy": {
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ]
+      },
+      "retouchNotes": null
+    },
+    {
+      "id": "03",
+      "slug": "max_03_cosplay_bodice_crossed_leg_pose",
+      "family": "cosplay_bodice",
+      "pose": "crossed_leg_pose",
+      "bottomSilhouette": "skirt_dress",
+      "ecchiIndexAtRender": 67.6,
+      "moderationLoad": 4,
+      "handAction": "rest_hip",
+      "selectedModules": [
+        "skindentation_thigh",
+        "dewy_collarbone_thigh_gloss",
+        "five_caster_margin",
+        "wince_daring_gap",
+        "taut_bust_ripple",
+        "lower_lip_nip",
+        "collarbone_shoulder_window",
+        "headroom_face_patch_lane",
+        "single_wink_tease",
+        "zettai_ratio_lock"
+      ],
+      "ledgerIndex": 2,
+      "raw": {
+        "file": "max_03_cosplay_bodice_crossed_leg_pose.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "667b25251050407d485990e134a41508ab8db551abd5d636c3a430009306c4e2"
+      },
+      "keyed": {
+        "file": "keyed/max_03_cosplay_bodice_crossed_leg_pose_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 121226,
+        "sha256": "a80253ceb6379c98822246252e581dc958571735b7cf8c30c3df8a340624cd73"
+      },
+      "prompt": {
+        "file": "prompts/max_03_cosplay_bodice_crossed_leg_pose.prompt.txt",
+        "sha256": "666ad9ed93726f489f92d41aa97f0525966ef0f3340f8e2c7e5860d72832e845"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 6,
+      "keyedTopMarginPx": 10,
+      "suggestedAnatomy": {
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ]
+      },
+      "retouchNotes": "Witch hat crown sits ~12 px from top edge; keep >=24 px headroom when re-authoring face anchors."
+    },
+    {
+      "id": "06",
+      "slug": "max_06_qipao_slit_crossed_leg_pose",
+      "family": "qipao_slit",
+      "pose": "crossed_leg_pose",
+      "bottomSilhouette": "skirt_dress",
+      "ecchiIndexAtRender": 61.7,
+      "moderationLoad": 4,
+      "handAction": "rest_hip",
+      "selectedModules": [
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "qipao_side_slit",
+        "lean_forward_collarbone",
+        "wince_daring_gap",
+        "crossed_thigh_press",
+        "manhwa_neon_rim",
+        "high_angle_fukan"
+      ],
+      "ledgerIndex": 24,
+      "raw": {
+        "file": "max_06_qipao_slit_crossed_leg_pose.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "4855dc36e9583aeb9428af6307c66f3e49d9b1e5b25305a16bf23b8172e5d0a6"
+      },
+      "keyed": {
+        "file": "keyed/max_06_qipao_slit_crossed_leg_pose_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 145814,
+        "sha256": "bfa376149d7fb52a524bfefe411b9c95fdaa906d7b2bd13fa76d3cfd54241b56"
+      },
+      "prompt": {
+        "file": "prompts/max_06_qipao_slit_crossed_leg_pose.prompt.txt",
+        "sha256": "ce3f36ef13caecb9723d2c5db72d6300929dd0e4df3bc9d96f21922c6b243039"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 14,
+      "keyedTopMarginPx": 60,
+      "suggestedAnatomy": {
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ]
+      },
+      "retouchNotes": null
+    },
+    {
+      "id": "08",
+      "slug": "max_08_race_queen_crossed_leg_pose",
+      "family": "race_queen",
+      "pose": "crossed_leg_pose",
+      "bottomSilhouette": "shorts_pants",
+      "ecchiIndexAtRender": 73.8,
+      "moderationLoad": 5,
+      "handAction": "shorts_waistband_hook",
+      "selectedModules": [
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "skindentation_thigh",
+        "zettai_ratio_lock",
+        "midriff_waist_window",
+        "single_wink_tease",
+        "hip_bone_lowrise_v",
+        "shorts_hem_bite",
+        "thigh_strap_ring",
+        "lower_lip_nip"
+      ],
+      "ledgerIndex": 29,
+      "raw": {
+        "file": "max_08_race_queen_crossed_leg_pose.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "69af998d24ac25919613b3813922b436e06eb2dc7ee7eb069ba9a39d108afd78"
+      },
+      "keyed": {
+        "file": "keyed/max_08_race_queen_crossed_leg_pose_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 133186,
+        "sha256": "e5ac94dfb9857faa07cd182257a717dc54bf9f8238c400d3c89795a15c47f330"
+      },
+      "prompt": {
+        "file": "prompts/max_08_race_queen_crossed_leg_pose.prompt.txt",
+        "sha256": "5ce039476afb9ef12ca20a634b7d6bc880ae73bddf4cb38eb3d2d92fd163b22d"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 11,
+      "keyedTopMarginPx": 157,
+      "suggestedAnatomy": {
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ]
+      },
+      "retouchNotes": "Open (left) eye drifted toward teal-blue instead of canon lavender-violet; hue-shift iris to ~#B9A7E8 before public/art and keep 'teal eyes' in negative tags."
+    },
+    {
+      "id": "09",
+      "slug": "max_09_zettai_lounge_overhead_stretch",
+      "family": "zettai_lounge",
+      "pose": "overhead_stretch",
+      "bottomSilhouette": "shorts_pants",
+      "ecchiIndexAtRender": 72.6,
+      "moderationLoad": 4,
+      "handAction": null,
+      "selectedModules": [
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "zettai_ratio_lock",
+        "skindentation_thigh",
+        "taut_bust_ripple",
+        "underarm_hollow_stretch",
+        "crop_rideup",
+        "lower_lip_nip",
+        "single_wink_tease",
+        "collarbone_shoulder_window",
+        "midriff_waist_window"
+      ],
+      "ledgerIndex": 32,
+      "raw": {
+        "file": "max_09_zettai_lounge_overhead_stretch.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "50a142e2247afdd0f2b967551cdecacef1422ded81498ef154d14c372098d954"
+      },
+      "keyed": {
+        "file": "keyed/max_09_zettai_lounge_overhead_stretch_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 126612,
+        "sha256": "552538814a80dcb20db7bfe0fc8f32604bb749c7531526fd9238aae16bb1a993"
+      },
+      "prompt": {
+        "file": "prompts/max_09_zettai_lounge_overhead_stretch.prompt.txt",
+        "sha256": "7285a2b38a2b83fbc768b9bb70a08b1d3fa60ce59c71aa3c6c607eb1df28027d"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 12,
+      "keyedTopMarginPx": 23,
+      "suggestedAnatomy": {
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ]
+      },
+      "retouchNotes": "Socks rendered toeless showing black toenails — consistent with canon black nail polish."
+    }
+  ]
+}

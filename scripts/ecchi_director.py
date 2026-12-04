@@ -1,0 +1,2590 @@
+#!/usr/bin/env python3
+"""Ecchi direction compiler, scorer and plate auditor for Miya (`miya_nyash`).
+
+Turns a seat-stage concept into a high-density *non-explicit* ecchi prompt by composing
+concrete visible mechanisms from Japanese booru taxonomy (zettai ryouiki, skindentation,
+taut fabric, layered swimwear, look-back / foreshortening framing, gap-moe blush, wet-look
+speculars) on top of the verbatim lock in `docs/canon-lock.md`.
+
+Two output targets:
+  arena  — natural-language prompt for the workspace generate_image tool, keeping the
+           STYLE/IDENTITY/HAIR/BODY locks byte-identical to docs/canon-lock.md and
+           rewriting non-explicit phrases that empirically trigger moderation declines.
+  booru  — ordered Danbooru-tag prompt + negative prompt for local anime checkpoints
+           (Anima / Illustrious / Pony / SDXL), plus optional ComfyUI API graph.
+           Rating tag is never `explicit`; only `sensitive` or `nsfw` (no organ exposure).
+
+Subcommands:
+  presets                           List outfit families, seat poses and levers.
+  tropes                            Show researched manga/manhwa tropes, synergies and load nuances.
+  compile                           Compile one brief (--family, --pose, --level, --policy, ...).
+  explain                           Compile a brief and print the Bayesian decision trace per slot.
+  boost                             Upgrade free-text costume/pose or an existing prompt file.
+  batch                             Deterministic diverse plan of N seat-stage briefs.
+  score                             Score a prompt file or text on the 6 ecchi axes.
+  audit                             Inspect a rendered plate (framing/clipping + prompt score).
+  record                            Log saved / input_declined / output_blocked into ecchi_runs.jsonl.
+  stats                             Hierarchical EB posteriors (Laplace vs shrunk, CI80), load curve,
+                                    pair friction and Brier/log-loss calibration scoring.
+
+Stdlib only for compile/boost/batch/score. `audit` uses Pillow when installed.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+import random
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from statistics import NormalDist
+from typing import Any
+
+try:
+    from ecchi_calibration import (
+        Z80,
+        beta_moments,
+        beta_ppf,
+        fit_load_curve,
+        hierarchical_block_model,
+        is_block,
+        pair_friction,
+        posterior_summary,
+    )
+except ImportError:  # loaded via importlib.spec_from_file_location in tests
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from ecchi_calibration import (
+        Z80,
+        beta_moments,
+        beta_ppf,
+        fit_load_curve,
+        hierarchical_block_model,
+        is_block,
+        pair_friction,
+        posterior_summary,
+    )
+
+ROOT = Path(__file__).resolve().parents[1]
+PACK_PATH = Path(__file__).with_name("ecchi_taxonomy.json")
+RUNS_PATH = Path(__file__).with_name("ecchi_runs.jsonl")
+CANON_LOCK_PATH = ROOT / "docs" / "canon-lock.md"
+PROMPT_LAB_PATH = ROOT / "experiments" / "prompt-lab" / "build_workflow.py"
+
+LEVEL_ORDER = ["mild", "standard", "spicy", "max"]
+TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10}
+POLICIES = ["lcb", "mean", "thompson"]
+LCB_UNCERTAINTY_WEIGHT = 0.65
+LEVER_LOGODDS_DAMPING = 0.35  # within-plate lever block events are correlated, not independent
+FAMILY_LOGODDS_DAMPING = 0.30   # partial pooling of outfit-family baseline block tendency
+STOP_UTILITY_EPS = 0.5
+FETISH_PRIORITY_BONUS = 3.0  # rank requested fetish domains ahead of generic positive-EV fillers
+FETISH_MIN_UTILITY = -1.0    # explicit fetish request tolerates at most 1.0 E[usable] burn, never worse
+# At a 4-metre full-body seat shot the face is ~8% of canvas height: >2 micro-expression
+# levers do not resolve and muddy the locked face patch.
+AXIS_MODULE_CAPS: dict[str, int] = {"expression": 2}
+CROP_LOGODDS_DAMPING = 0.40
+
+# Danbooru crop/close-up framings that fight `full body` on a 5-caster stage plate.
+CROP_TAG_REPLACEMENTS: dict[str, list[str]] = {
+    "upper body": [],
+    "lower body": [],
+    "close-up": [],
+    "portrait": [],
+    "thigh focus": ["thighs"],
+    "leg focus": ["thighs"],
+    "foot focus": ["feet"],
+    "navel focus": ["navel", "stomach"],
+    "back focus": ["back"],
+    "breast focus": ["cleavage"],
+    "hip focus": ["wide hips"],
+    "hand focus": [],
+    "from above": ["looking up"],
+    "from below": ["looking down"],
+    "foreshortening": [],
+    "eye focus": [],
+    "mouth focus": ["parted lips"],
+}
+
+# When a long custom costume replaces a family preset, only attach levers whose garment
+# anchor is actually written in that costume (prevents "bikini string" on a plain hoodie).
+SLOT_ANCHORS: dict[str, str] = {
+    "halter_bikini": r"\b(bikini|swimsuit|halter)\b",
+    "side_tie_bikini": r"\b(bikini|swimsuit|side[- ]tie)\b",
+    "backless_halterneck": r"\b(bikini|swimsuit|backless|halter)\b",
+    "overknee_socks": r"\b(socks?|stockings?|thigh[- ]?highs?|over[- ]the[- ]knee)\b",
+    "thighhighs": r"\b(socks?|stockings?|thigh[- ]?highs?|thighhighs?)\b",
+    "open_hoodie": r"\b(hoodie|zip[- ]?up|zipper)\b",
+    "slipped_shirt": r"\b(shirt|blouse|button[- ]up)\b",
+    "witch_bodice": r"\b(bodice|witch|corset)\b",
+    "crop_camisole": r"\b(camisole|camis?|crop(?:ped)?[- ]?top|spaghetti)\b",
+    "offshoulder_crop_tee": r"\b(t[- ]?shirt|tee|crop(?:ped)?|top)\b",
+    "mini_shorts": r"\b(shorts?|hotpants)\b",
+    "fitted_shorts": r"\b(shorts?|bike shorts|hotpants)\b",
+    "keyhole_sweater": r"\b(sweater|turtleneck|open[- ]chest|keyhole|knit)\b",
+    "qipao_dress": r"\b(qipao|cheongsam|china dress|mandarin)\b",
+    "race_crop_jacket": r"\b(race[- ]?queen|cropped jacket|stand collar|racing)\b",
+    "succubus_bodysuit": r"\b(succubus|demon|bodysuit|leotard)\b",
+    "oversized_shirt": r"\b(oversized|button[- ]up|boyfriend shirt|white shirt|shirtdress)\b",
+    "onepiece_swimsuit": r"\b(one[- ]piece|swimsuit|leotard|bodysuit|competition|racer)\b",
+}
+
+FALLBACK_CANON_LOCK = """STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: front-facing eye-level view, full seated figure, black office chair,
+whole figure inside the frame with both shoes and the chair base visible, no cropped limbs,
+vertical 2:3 composition."""
+
+NEGATIVE_PROMPT = (
+    "lowres, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, "
+    "missing fingers, malformed feet, fused toes, cropped, out of frame, explicit, nude, "
+    "nipples, genitalia, see-through, sheer clothing, mesh chair, mesh backrest, close-up, "
+    "zoomed in, cropped legs, cropped feet, tsurime, upturned eyes, abs, muscular, watermark, text, logo, "
+    "signature, multiple girls, child, loli, silver hair, grey hair"
+)
+
+DEFAULT_REFERENCES = [
+    "public/art/heroine_t1_s2.webp",
+    "deliverables/test_bikini_breath_full.png",
+]
+
+DEFAULT_FAMILY_POSE: dict[str, str] = {
+    "layered_swim": "tailor_sit",
+    "zettai_lounge": "edge_perch_lean",
+    "cosplay_bodice": "crossed_leg_pose",
+    "athletic_stretch": "overhead_stretch",
+    "backless_swim": "lookback_kneel",
+    "keyhole_knit": "edge_perch_lean",
+    "qipao_slit": "crossed_leg_pose",
+    "race_queen": "crossed_leg_pose",
+    "succubus_cosplay": "crossed_leg_pose",
+    "boyfriend_shirt": "edge_perch_lean",
+    "racer_onepiece": "crossed_leg_pose",
+}
+
+
+class RiskBlockError(ValueError):
+    """Raised when a brief asks for explicit content or key-breaking sheer clothing."""
+
+    def __init__(self, violations: list[dict[str, str]]):
+        self.violations = violations
+        lines = [f"- [{v['rule_id']}] matched {v['matched']!r}: {v['message']}" for v in violations]
+        super().__init__("Brief blocked by non-explicit / stage-safety rules:\n" + "\n".join(lines))
+
+
+def load_pack(path: Path = PACK_PATH) -> dict[str, Any]:
+    with path.open(encoding="utf-8") as fh:
+        pack = json.load(fh)
+    for level in LEVEL_ORDER:
+        if level not in pack["levels"]:
+            raise ValueError(f"taxonomy pack missing level {level!r}")
+    return pack
+
+
+def canon_sections(path: Path = CANON_LOCK_PATH) -> dict[str, str]:
+    """Parse the verbatim lock paragraphs from docs/canon-lock.md (fallback if absent)."""
+    block = FALLBACK_CANON_LOCK
+    if path.exists():
+        text = path.read_text(encoding="utf-8")
+        match = re.search(r"```\n(STYLE LOCK.*?)```", text, flags=re.S)
+        if match:
+            block = match.group(1).strip()
+    parts = re.split(r"\n\s*\n", block)
+    sections: dict[str, str] = {}
+    for part in parts:
+        key = part.split(" ", 1)[0].upper()
+        if key in {"STYLE", "IDENTITY", "HAIR", "BODY", "CAMERA"}:
+            sections[key] = part.strip()
+    missing = {"STYLE", "IDENTITY", "HAIR", "BODY", "CAMERA"} - sections.keys()
+    if missing:
+        raise ValueError(f"canon-lock is missing sections: {sorted(missing)}")
+    return sections
+
+
+@dataclass
+class Brief:
+    family: str = "layered_swim"
+    pose: str = ""  # empty -> family's signature pose
+    level: str = "spicy"
+    seed: int = 42
+    headgear: str | None = None  # headset | neck_headset | witch_hat | none
+    hand_action: str | None = None
+    modules: list[str] = field(default_factory=list)
+    background: str = "chroma"
+    framing: str = "seat"  # seat (5-caster margin, opaque leather chair) | canon (verbatim)
+    custom_costume: str = ""
+    custom_pose: str = ""
+    moderation_budget: int | None = None  # None -> pack arena_budget; <0 -> uncapped
+    policy: str = "lcb"  # lcb (risk-discounted) | mean (expected value) | thompson (seeded explore)
+    fetish: list[str] = field(default_factory=list)  # optional domains from pack fetish_catalog
+
+
+def default_headgear(family_id: str) -> str:
+    return {
+        "layered_swim": "headset",
+        "zettai_lounge": "neck_headset",
+        "cosplay_bodice": "witch_hat",
+        "athletic_stretch": "none",
+        "backless_swim": "none",
+        "keyhole_knit": "neck_headset",
+        "qipao_slit": "none",
+        "race_queen": "headset",
+        "succubus_cosplay": "none",
+        "boyfriend_shirt": "neck_headset",
+        "racer_onepiece": "neck_headset",
+    }.get(family_id, "none")
+
+
+def headgear_clause(headgear: str) -> str:
+    return {
+        "headset": "matte black gaming headset worn over her hair",
+        "neck_headset": "matte black gaming headset resting around her neck",
+        "witch_hat": "tall pointed black witch hat with a violet band and gold buckle",
+        "none": "",
+    }[headgear]
+
+
+def effective_slots(brief: Brief, pack: dict[str, Any]) -> dict[str, str]:
+    if brief.family not in pack["families"]:
+        raise ValueError(f"unknown family {brief.family!r}; choose from {sorted(pack['families'])}")
+    slots = dict(pack["families"][brief.family]["slots"])
+    hg = brief.headgear or default_headgear(brief.family)
+    slots["head"] = hg
+    slots["foot"] = "bare" if slots.get("footwear") == "bare" else slots.get("footwear", "bare")
+    return slots
+
+
+def resolve_view_and_foot(brief: Brief, pack: dict[str, Any]) -> tuple[str, str]:
+    if not brief.pose:
+        if brief.family not in pack["families"]:
+            raise ValueError(f"unknown family {brief.family!r}")
+        brief.pose = DEFAULT_FAMILY_POSE[brief.family]
+    if brief.pose not in pack["seat_poses"]:
+        raise ValueError(f"unknown pose {brief.pose!r}; choose from {sorted(pack['seat_poses'])}")
+    pose = pack["seat_poses"][brief.pose]
+    slots = effective_slots(brief, pack)
+    foot = slots["foot"]
+    if foot not in pose["foot_modes"]:
+        raise ValueError(
+            f"pose {brief.pose!r} supports foot modes {pose['foot_modes']}, "
+            f"but family {brief.family!r} uses {foot!r}"
+        )
+    view = "back" if "back" in pose["views"] and "front" not in pose["views"] else "front"
+    fam_views = pack["families"][brief.family].get("views", ["front", "back"])
+    if view not in fam_views:
+        raise ValueError(
+            f"family {brief.family!r} supports views {fam_views}, but pose {brief.pose!r} is {view!r}"
+        )
+    return view, foot
+
+
+def module_compatible(
+    mod: dict[str, Any],
+    *,
+    level: str,
+    view: str,
+    foot: str,
+    slots: dict[str, str],
+    pose_id: str,
+    selected: list[dict[str, Any]],
+    custom_costume: str = "",
+    pending_forced: set[str] | None = None,
+    family_id: str | None = None,
+) -> tuple[bool, str]:
+    selected_ids = {m["id"] for m in selected}
+    if family_id and family_id in mod.get("excluded_families", []):
+        return False, "excluded_family"
+    bridge_ids = selected_ids | (pending_forced or set())
+    if LEVEL_ORDER.index(mod.get("min_level", "mild")) > LEVEL_ORDER.index(level):
+        return False, "level"
+    if view not in mod.get("views", ["front", "back"]):
+        return False, "view"
+    if foot not in mod.get("requires_foot", [foot]):
+        # Stirrup legwear leaves the arch/sole bare even though the slot is `stockinged`.
+        bridged = foot == "stockinged" and bool(set(mod.get("stocking_sole_bridges", [])) & bridge_ids)
+        if not bridged:
+            return False, "foot"
+    if pose_id not in mod.get("requires_poses", [pose_id]):
+        return False, "pose"
+    if pose_id in mod.get("excluded_poses", []):
+        return False, "excluded_pose"
+    for slot_key, allowed in mod.get("requires_slots", {}).items():
+        allowed_list = [allowed] if isinstance(allowed, str) else allowed
+        if slots.get(slot_key) not in allowed_list:
+            return False, f"slot:{slot_key}"
+        if custom_costume.strip():
+            anchors = [SLOT_ANCHORS[a] for a in allowed_list if a in SLOT_ANCHORS]
+            if anchors and not any(re.search(pat, custom_costume, flags=re.I) for pat in anchors):
+                return False, f"missing_anchor:{slot_key}"
+    for slot_key, banned in mod.get("excluded_slots", {}).items():
+        banned_list = [banned] if isinstance(banned, str) else banned
+        if slots.get(slot_key) in banned_list:
+            return False, f"excluded_slot:{slot_key}"
+    if mod["id"] in selected_ids:
+        return False, "already_selected"
+    cap = AXIS_MODULE_CAPS.get(mod["axis"])
+    if cap is not None and sum(1 for s in selected if s["axis"] == mod["axis"]) >= cap:
+        return False, f"axis_cap:{mod['axis']}"
+    if set(mod.get("conflicts", [])) & selected_ids:
+        return False, "conflict"
+    # Symmetric conflicts: if an already-selected lever bans this candidate, reject
+    # regardless of which one happened to enter the plate first.
+    if any(mod["id"] in s.get("conflicts", []) for s in selected):
+        return False, "conflict_reverse"
+    group = mod.get("exclusive_group")
+    if group and any(m.get("exclusive_group") == group for m in selected):
+        return False, f"exclusive_group:{group}"
+    return True, "ok"
+
+
+def available_hand_actions(
+    brief: Brief,
+    pack: dict[str, Any],
+    view: str,
+    selected: list[dict[str, Any]] | None = None,
+) -> list[str]:
+    pose = pack["seat_poses"][brief.pose]
+    # Forced modules in `brief.modules` are already seeded into `selected`;
+    # count each module id once so hand occupancy is never double-charged.
+    counted_ids = {m["id"] for m in (selected or [])} | set(brief.modules)
+    occupied = sum(
+        int(m.get("occupies_hands", 0)) for m in pack["modules"] if m["id"] in counted_ids
+    )
+    pose_cost = int(pose.get("hand_cost", 0))
+    hg = brief.headgear or default_headgear(brief.family)
+    slots = effective_slots(brief, pack)
+    out = []
+    for action_id, action in pack["hand_actions"].items():
+        replaces = bool(action.get("replaces_pose_hands"))
+        if replaces and pose_cost > 1:
+            continue  # cannot override structurally braced / raised / hugging arm poses
+        effective_pose_cost = 0 if replaces else pose_cost
+        free_hands = 2 - effective_pose_cost - occupied
+        if action.get("cost", 1) > free_hands:
+            continue
+        if view not in action.get("views", ["front", "back"]):
+            continue
+        if action.get("optional_slot") == "witch_bodice" and hg != "witch_hat":
+            continue
+        if action_id == "adjust_earcup" and hg != "headset":
+            continue
+        if "requires_bottom" in action and slots.get("bottom") not in action["requires_bottom"]:
+            continue
+        if "requires_legwear" in action and slots.get("legwear") not in action["requires_legwear"]:
+            continue
+        if action_id == "tug_collar" and brief.family not in {
+            "layered_swim", "backless_swim", "boyfriend_shirt", "race_queen",
+        }:
+            continue
+        out.append(action_id)
+    return out
+
+
+def load_runs(path: Path = RUNS_PATH) -> list[dict[str, Any]]:
+    if not path.exists():
+        return []
+    runs = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if rec.get("outcome") in {"saved", "input_declined", "output_blocked"}:
+            runs.append(rec)
+    return runs
+
+
+def append_run(record: dict[str, Any], path: Path = RUNS_PATH) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def empirical_block_rates(
+    runs: list[dict[str, Any]],
+    pack: dict[str, Any] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """P(block | module present) with Laplace + Beta moments + credible intervals.
+
+    Without `pack`: per-arm Jeffreys/Laplace posterior Beta(blocks + 0.5, saved + 1.5).
+    With `pack`: two-level empirical-Bayes shrinkage (global -> family -> module)
+    whose shared Beta concentration is fitted by marginal MLE on the ledger.
+    """
+    if pack is not None:
+        return hierarchical_block_model(runs, pack)["modules"]
+    trials: dict[str, int] = {}
+    blocks: dict[str, int] = {}
+    for rec in runs:
+        y = is_block(rec["outcome"])
+        for mid in set(rec.get("modules", [])):
+            trials[mid] = trials.get(mid, 0) + 1
+            blocks[mid] = blocks.get(mid, 0) + y
+    return {
+        mid: posterior_summary(blocks.get(mid, 0), trials.get(mid, 0), 0.5, 1.5)
+        for mid in sorted(set(trials) | set(blocks))
+    }
+
+
+def context_tokens(
+    family_id: str,
+    view: str,
+    pose_id: str,
+    hand_action: str | None,
+    module_ids: set[str] | list[str],
+    pack: dict[str, Any] | None = None,
+) -> set[str]:
+    tokens = {f"family:{family_id}", f"view:{view}", f"pose:{pose_id}"}
+    if pack is not None:
+        silhouette = pack.get("families", {}).get(family_id, {}).get("bottom_silhouette")
+        if silhouette:
+            tokens.add(f"silhouette:{silhouette}")
+    if hand_action:
+        tokens.add(f"hand:{hand_action}")
+    tokens.update(module_ids)
+    return tokens
+
+
+def active_nuances(tokens: set[str], pack: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    rules = pack.get("nuance_rules", {})
+    return {
+        "synergies": [
+            r for r in rules.get("synergies", []) if set(r["all_of"]).issubset(tokens)
+        ],
+        "conditional_loads": [
+            r for r in rules.get("conditional_loads", []) if set(r["all_of"]).issubset(tokens)
+        ],
+    }
+
+
+def moderation_load_of(
+    family_id: str,
+    view: str,
+    modules: list[dict[str, Any]],
+    hand_action: str | None,
+    pack: dict[str, Any],
+    pose_id: str | None = None,
+) -> int:
+    if family_id not in pack["families"]:
+        return sum(int(m.get("moderation_load", 0)) for m in modules) + (1 if view == "back" else 0)
+    fam_base = int(pack["families"][family_id].get("moderation_load", 0))
+    load = fam_base
+    if view == "back":
+        load += 2 if fam_base >= 2 else 1
+    load += sum(int(m.get("moderation_load", 0)) for m in modules)
+    if hand_action:
+        load += int(pack.get("moderation", {}).get("hand_action_load", {}).get(hand_action, 0))
+    if pose_id:
+        tokens = context_tokens(family_id, view, pose_id, hand_action, {m["id"] for m in modules}, pack)
+        nuances = active_nuances(tokens, pack)
+        load += sum(int(r["extra_load"]) for r in nuances["conditional_loads"])
+    return load
+
+
+def crop_load_of(
+    family_id: str,
+    view: str,
+    modules: list[dict[str, Any]],
+    hand_action: str | None,
+    pack: dict[str, Any],
+    pose_id: str | None = None,
+) -> int:
+    """Framing/zoom pressure (stage clipping risk given the image passes moderation)."""
+    family = pack.get("families", {}).get(family_id, {})
+    pose = pack.get("seat_poses", {}).get(pose_id or "", {})
+    load = int(family.get("crop_load", 0))
+    load += int(pose.get("crop_load", 1 if pose_id == "custom" else 0))
+    load += sum(int(m.get("crop_load", 0)) for m in modules)
+    if pose_id:
+        tokens = context_tokens(family_id, view, pose_id, hand_action, {m["id"] for m in modules}, pack)
+        nuances = active_nuances(tokens, pack)
+        load += sum(int(r.get("extra_crop_load", 0)) for r in nuances["conditional_loads"])
+    return load
+
+
+def run_load_points(runs: list[dict[str, Any]], pack: dict[str, Any]) -> list[tuple[float, int]]:
+    """Extract (moderation_load, is_block) from ledger, back-filling older rows."""
+    by_id = {m["id"]: m for m in pack["modules"]}
+    points: list[tuple[float, int]] = []
+    for r in runs:
+        load = r.get("moderation_load")
+        if load is None:
+            mods = [by_id[m] for m in r.get("modules", []) if m in by_id]
+            if not mods and r.get("family") not in pack["families"]:
+                continue
+            load = moderation_load_of(
+                r.get("family", "custom"), r.get("view", "front"), mods,
+                r.get("hand_action"), pack, pose_id=r.get("pose"),
+            )
+        points.append((float(load), is_block(r["outcome"])))
+    return points
+
+
+def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) -> dict[str, Any]:
+    hierarchy = hierarchical_block_model(runs, pack)
+    load_by_run: dict[int, float] = {}
+    by_id = {m["id"]: m for m in pack["modules"]}
+    pts = []
+    for idx, r in enumerate(runs):
+        load = r.get("moderation_load")
+        if load is None:
+            mods = [by_id[m] for m in r.get("modules", []) if m in by_id]
+            if not mods and r.get("family") not in pack["families"]:
+                continue
+            load = moderation_load_of(
+                r.get("family", "custom"), r.get("view", "front"), mods,
+                r.get("hand_action"), pack, pose_id=r.get("pose"),
+            )
+        load_by_run[idx] = float(load)
+        pts.append((float(load), is_block(r["outcome"])))
+    load_curve = fit_load_curve(pts)
+    aligned_loads = [load_by_run.get(i, -1.0) for i in range(len(runs))]
+    stage_ids = {m["id"] for m in pack["modules"] if m["axis"] == "stage_viability"}
+    # Stage framing anchors are structural (0 load), not erotic levers: strip them from
+    # pair-friction candidates so composition rules never get blamed for outfit declines.
+    erotic_runs = [
+        {**r, "modules": [m for m in r.get("modules", []) if m not in stage_ids]}
+        for r in runs
+    ]
+    frictions = pair_friction(erotic_runs, hierarchy["modules"], run_loads=aligned_loads, load_curve=load_curve)
+
+    # Channel 2: stage usability among SAVED seat plates with pixel-audit labels.
+    # Blocked runs have no pixels, so conditioning on `saved` avoids MNAR bias:
+    #   P(usable) = P(saved) * (1 - P(crop_clipped | saved)).
+    crop_runs = [r for r in runs if r["outcome"] == "saved" and isinstance(r.get("crop_clipped"), bool)]
+    crop_hierarchy = hierarchical_block_model(
+        crop_runs, pack, outcome_fn=lambda r: int(bool(r["crop_clipped"]))
+    )
+    crop_pts: list[tuple[float, int]] = []
+    for r in crop_runs:
+        rmods = [by_id[m] for m in r.get("modules", []) if m in by_id]
+        cl = r.get("crop_load")
+        if cl is None:
+            cl = crop_load_of(
+                r.get("family", "custom"), r.get("view", "front"), rmods,
+                r.get("hand_action"), pack, pose_id=r.get("pose"),
+            )
+        crop_pts.append((float(cl), int(bool(r["crop_clipped"]))))
+    crop_curve = fit_load_curve(crop_pts, prior_b0=0.0, prior_b1=0.25)
+    return {
+        "global_prior": hierarchy["global_prior"],
+        "families": hierarchy["families"],
+        "modules": hierarchy["modules"],
+        "stage_module_ids": sorted(stage_ids),
+        "load_curve": load_curve,
+        "pair_friction": frictions,
+        "crop_runs_n": len(crop_runs),
+        "crop_global_prior": crop_hierarchy["global_prior"],
+        "crop_families": crop_hierarchy["families"],
+        "crop_modules": crop_hierarchy["modules"],
+        "crop_curve": crop_curve,
+    }
+
+
+def load_curve_prob(load_curve: dict[str, Any], load: float) -> float:
+    import math
+    z = max(-30.0, min(30.0, float(load_curve["b0"]) + float(load_curve["b1"]) * load))
+    return 1.0 / (1.0 + math.exp(-z))
+
+
+def calibration_stats(runs: list[dict[str, Any]], pack: dict[str, Any] | None = None) -> dict[str, Any]:
+    pack = pack or load_pack()
+    model = build_calibration_model(runs, pack)
+
+    def bucket(key_fn):
+        out: dict[str, dict[str, Any]] = {}
+        for r in runs:
+            k = key_fn(r)
+            slot = out.setdefault(k, {"saved": 0, "input_declined": 0, "output_blocked": 0, "total": 0})
+            slot[r["outcome"]] += 1
+            slot["total"] += 1
+        for slot in out.values():
+            slot["pass_rate"] = round(slot["saved"] / max(1, slot["total"]), 3)
+        return dict(sorted(out.items()))
+
+    saved_idx = [r["ecchi_index"] for r in runs if r["outcome"] == "saved" and "ecchi_index" in r]
+    block_idx = [r["ecchi_index"] for r in runs if r["outcome"] != "saved" and "ecchi_index" in r]
+    total = len(runs)
+    saved = sum(1 for r in runs if r["outcome"] == "saved")
+    base_rate = saved / max(1, total)
+    scored = [(float(r["expected_save_prob"]), 1.0 if r["outcome"] == "saved" else 0.0)
+              for r in runs if isinstance(r.get("expected_save_prob"), (int, float))]
+    scoring_rules: dict[str, Any] = {"scored_runs": len(scored)}
+    if scored:
+        import math
+        brier = sum((p - y) ** 2 for p, y in scored) / len(scored)
+        log_loss = -sum(
+            y * math.log(max(1e-9, p)) + (1.0 - y) * math.log(max(1e-9, 1.0 - p))
+            for p, y in scored
+        ) / len(scored)
+        base_brier = sum((base_rate - y) ** 2 for _, y in scored) / len(scored)
+        scoring_rules.update({
+            "brier": round(brier, 4),
+            "log_loss": round(log_loss, 4),
+            "base_rate_brier": round(base_brier, 4),
+            "brier_skill_vs_base": round(1.0 - brier / base_brier, 4) if base_brier > 1e-9 else 0.0,
+        })
+    return {
+        "forecast_scoring": scoring_rules,
+        "loo_cv": loo_cv_metrics(runs, pack),
+        "total_runs": total,
+        "overall_pass_rate": round(saved / max(1, total), 3),
+        "mean_index_saved": round(sum(saved_idx) / len(saved_idx), 1) if saved_idx else None,
+        "mean_index_blocked": round(sum(block_idx) / len(block_idx), 1) if block_idx else None,
+        "by_family": bucket(lambda r: r.get("family", "custom")),
+        "by_view": bucket(lambda r: r.get("view", "front")),
+        "by_outcome": bucket(lambda r: r["outcome"]),
+        "global_prior": model["global_prior"],
+        "family_posteriors": model["families"],
+        "load_curve": model["load_curve"],
+        "pair_friction": model["pair_friction"],
+        "module_block_rates": model["modules"],
+        "crop_labeled_runs": model["crop_runs_n"],
+        "crop_rate_given_saved": (
+            round(
+                sum(1 for r in runs if r.get("crop_clipped") is True)
+                / max(1, model["crop_runs_n"]),
+                3,
+            )
+            if model["crop_runs_n"] else None
+        ),
+        "crop_global_prior": model["crop_global_prior"],
+        "crop_curve": model["crop_curve"],
+        "crop_module_rates": model["crop_modules"],
+    }
+
+
+def score_axes(
+    *,
+    family_id: str,
+    pose_id: str,
+    background: str,
+    modules: list[dict[str, Any]],
+    hand_action: str | None,
+    pack: dict[str, Any],
+    view: str = "front",
+) -> dict[str, int]:
+    axes = {axis: 0 for axis in pack["axes"]}
+    axes["exposure"] = int(pack["families"][family_id]["base_exposure"])
+    axes["framing"] = int(pack["seat_poses"][pose_id]["framing"])
+    axes["fabric_tension"] = 10
+    axes["expression"] = 22  # canon hatched nose-bridge blush + drooping shy lash line
+    axes["surface"] = 18     # canon dewy highlights on nose/lips/collarbones/thighs
+    axes["stage_viability"] = 35 if background == "chroma" else 10
+    raw: dict[str, float] = {a: float(v) for a, v in axes.items()}
+    for mod in modules:
+        raw[mod["axis"]] += float(mod["gain"])
+    if hand_action in {"touch_lip", "adjust_earcup", "index_fingers_fidget"}:
+        raw["expression"] += 8
+    elif hand_action == "tug_hem_down":
+        raw["expression"] += 10
+        raw["fabric_tension"] += 6
+    elif hand_action == "tuck_hair":
+        raw["expression"] += 6
+        raw["exposure"] += 4
+    elif hand_action in {"tug_collar", "tip_hat", "rest_hip"}:
+        raw["fabric_tension"] += 8
+    elif hand_action == "shorts_waistband_hook":
+        raw["exposure"] += 6
+        raw["fabric_tension"] += 4
+    elif hand_action == "legwear_band_adjust":
+        raw["fabric_tension"] += 8
+    elif hand_action == "thigh_hand_press":
+        raw["exposure"] += 4
+        raw["fabric_tension"] += 4
+    tokens = context_tokens(family_id, view, pose_id, hand_action, {m["id"] for m in modules}, pack)
+    for syn in active_nuances(tokens, pack)["synergies"]:
+        raw[syn["axis"]] += float(syn["gain"])
+    # Soft-knee saturation above 90: linear (and integer-identical) at <=90, diminishing
+    # but NON-ZERO marginal gain above 90 so a 3rd trope on a saturated axis still counts.
+    return {
+        a: (int(v) if v <= 90.0 and float(v).is_integer() else round(v if v <= 90.0 else 90.0 + 10.0 * math.tanh((v - 90.0) / 10.0), 2))
+        for a, v in raw.items()
+    }
+
+
+def weighted_index(axes: dict[str, float], pack: dict[str, Any]) -> float:
+    total = sum(axes[a] * float(spec["weight"]) for a, spec in pack["axes"].items())
+    return round(total, 1)
+
+
+def effective_budget(brief: Brief, pack: dict[str, Any]) -> int:
+    if brief.moderation_budget is not None:
+        return brief.moderation_budget
+    base = int(pack.get("moderation", {}).get("arena_budget", 5))
+    offset = int(pack.get("moderation", {}).get("family_budget_offsets", {}).get(brief.family, 0))
+    return base + offset
+
+
+def _logit(p: float) -> float:
+    import math
+    p = min(0.995, max(0.005, p))
+    return math.log(p / (1.0 - p))
+
+
+def _sigmoid(z: float) -> float:
+    import math
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+def estimate_plate_block_prob(
+    module_ids: list[str] | set[str],
+    load: float,
+    cal: dict[str, Any],
+    policy: str = "mean",
+    p_overrides: dict[str, float] | None = None,
+    family: str | None = None,
+    fam_override: float | None = None,
+    z_load_override: float | None = None,
+) -> float:
+    """Correlated log-odds plate risk: load curve + damped lever lifts + pair friction.
+
+    Naive `1 - prod(1 - p_i)` treats ten levers in one image as independent Bernoulli
+    gates and saturates near 95%. Instead we anchor on the fitted load curve at total
+    load L and add each lever's shrunk log-odds deviation from the global block prior,
+    damped by LEVER_LOGODDS_DAMPING, plus any credible pair-friction log-odds lift.
+    """
+    gp = cal["global_prior"]
+    gp_mean = float(gp["mean"])
+    if policy == "lcb":
+        # Compare like with like: LCB-priced arms must be referenced against the
+        # LCB-priced global prior, not its mean, or average cold-start arms get
+        # a phantom uncertainty penalty on every slot.
+        gp_std = beta_moments(float(gp["alpha"]), float(gp["beta"]))["std"]
+        gp_ref = min(0.99, gp_mean + LCB_UNCERTAINTY_WEIGHT * gp_std)
+    else:
+        gp_ref = gp_mean
+    z = (
+        z_load_override
+        if z_load_override is not None
+        else _logit(load_curve_prob(cal["load_curve"], load))
+    )
+    if family:
+        fp = cal.get("families", {}).get(family)
+        if fp:
+            if fam_override is not None:
+                f_ref = fam_override
+            elif policy == "lcb":
+                f_ref = min(0.99, fp["block_prob"] + LCB_UNCERTAINTY_WEIGHT * fp["block_std"])
+            else:
+                f_ref = fp["block_prob"]
+            z += FAMILY_LOGODDS_DAMPING * (_logit(f_ref) - _logit(gp_ref))
+    mods = cal["modules"]
+    stage_ids = set(cal.get("stage_module_ids", []))
+    for mid in set(module_ids):
+        if mid in stage_ids:
+            continue
+        post = mods.get(mid)
+        if not post:
+            continue
+        if p_overrides and mid in p_overrides:
+            p_i = p_overrides[mid]
+        elif policy == "lcb":
+            p_i = min(0.99, post["block_prob"] + LCB_UNCERTAINTY_WEIGHT * post["block_std"])
+        else:
+            p_i = post["block_prob"]
+        z += LEVER_LOGODDS_DAMPING * (_logit(p_i) - _logit(gp_ref))
+    ids = set(module_ids)
+    for fr in cal["pair_friction"].values():
+        if set(fr["modules"]).issubset(ids):
+            joint = float(fr["joint_block_prob"])
+            null = float(fr["null_baseline"])
+            z += 0.5 * max(0.0, _logit(joint) - _logit(null))
+    return _sigmoid(z)
+
+
+_PRIMES: tuple[int, ...] = (
+    2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71,
+    73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151,
+    157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229,
+)
+_NORM = NormalDist()
+
+
+def _halton(index: int, base: int) -> float:
+    """Radical-inverse Halton coordinate (1-based index); process-independent."""
+    f = 1.0
+    r = 0.0
+    i = index
+    while i > 0:
+        f /= base
+        r += f * (i % base)
+        i //= base
+    return min(1.0 - 1e-9, max(1e-9, r))
+
+
+def _percentile(sorted_vals: list[float], q: float) -> float:
+    if not sorted_vals:
+        return 0.0
+    pos = q * (len(sorted_vals) - 1)
+    lo = int(pos)
+    hi = min(len(sorted_vals) - 1, lo + 1)
+    frac = pos - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def estimate_plate_crop_prob(
+    module_ids: list[str] | set[str],
+    crop_load: float,
+    cal: dict[str, Any],
+    policy: str = "mean",
+    family: str | None = None,
+) -> float:
+    """Correlated log-odds P(stage crop | saved): crop curve + damped lever crop lifts."""
+    if int(cal.get("crop_runs_n", 0)) < 4:
+        return 0.0
+    gp = cal["crop_global_prior"]
+    gp_mean = float(gp["mean"])
+    if policy == "lcb":
+        gp_std = beta_moments(float(gp["alpha"]), float(gp["beta"]))["std"]
+        gp_ref = min(0.99, gp_mean + LCB_UNCERTAINTY_WEIGHT * gp_std)
+    else:
+        gp_ref = gp_mean
+    z = _logit(load_curve_prob(cal["crop_curve"], crop_load))
+    if family and family in cal.get("crop_families", {}):
+        fp = cal["crop_families"][family]
+        f_ref = (
+            min(0.99, fp["block_prob"] + LCB_UNCERTAINTY_WEIGHT * fp["block_std"])
+            if policy == "lcb" else fp["block_prob"]
+        )
+        z += FAMILY_LOGODDS_DAMPING * (_logit(f_ref) - _logit(gp_ref))
+    stage_ids = set(cal.get("stage_module_ids", []))
+    mods = cal["crop_modules"]
+    for mid in set(module_ids):
+        if mid in stage_ids or mid not in mods:
+            continue
+        post = mods[mid]
+        p_i = (
+            min(0.99, post["block_prob"] + LCB_UNCERTAINTY_WEIGHT * post["block_std"])
+            if policy == "lcb" else post["block_prob"]
+        )
+        z += CROP_LOGODDS_DAMPING * (_logit(p_i) - _logit(gp_ref))
+    return 1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+def plate_uncertainty_intervals(
+    module_ids: list[str] | set[str],
+    load: float,
+    family: str | None,
+    index: float,
+    cal: dict[str, Any],
+    n_points: int = 64,
+) -> dict[str, Any]:
+    """Propagate posterior uncertainty to plate P(save) and E[saved index] (CI80).
+
+    Deterministic 64-point Halton quadrature samples:
+      * each lever's Beta(alpha_i, beta_i) block probability independently,
+      * the outfit family's Beta(alpha_f, beta_f) baseline,
+      * the load-curve logit N(z_load, se_b0^2 + 2*L*cov01 + L^2*se_b1^2).
+    No Python `hash()` or ambient RNG: identical bytes across processes/platforms.
+    """
+    gp = cal["global_prior"]
+    gp_mean = float(gp["mean"])
+    lc = cal["load_curve"]
+    z_load = _logit(load_curve_prob(lc, load))
+    se0 = float(lc.get("se_b0", 0.0))
+    se1 = float(lc.get("se_b1", 0.0))
+    cov01 = float(lc.get("cov_b0_b1", 0.0))
+    var_z = max(0.0, se0 * se0 + 2.0 * load * cov01 + load * load * se1 * se1)
+    sd_z = math.sqrt(var_z)
+
+    fp = cal.get("families", {}).get(family) if family else None
+    stage_ids = set(cal.get("stage_module_ids", []))
+    mods = cal["modules"]
+    arms = sorted(m for m in set(module_ids) if m not in stage_ids and m in mods)
+    if len(arms) + 2 >= len(_PRIMES):
+        raise ValueError("not enough Halton bases for arms")
+
+    # Precompute quantiles outside the plate loop for speed.
+    arm_draws: list[list[float]] = []
+    for j, mid in enumerate(arms):
+        post = mods[mid]
+        a, b = float(post["alpha"]), float(post["beta"])
+        arm_draws.append([beta_ppf(_halton(k, _PRIMES[j + 2]), a, b) for k in range(1, n_points + 1)])
+    fam_draws = (
+        [beta_ppf(_halton(k, _PRIMES[1]), float(fp["alpha"]), float(fp["beta"])) for k in range(1, n_points + 1)]
+        if fp else None
+    )
+    z_loads = [
+        z_load + sd_z * _NORM.inv_cdf(_halton(k, _PRIMES[0])) for k in range(1, n_points + 1)
+    ]
+
+    save_samples: list[float] = []
+    for k in range(n_points):
+        overrides = {mid: arm_draws[j][k] for j, mid in enumerate(arms)}
+        p_block = estimate_plate_block_prob(
+            set(module_ids), load, cal, policy="mean",
+            p_overrides=overrides, family=family,
+            fam_override=fam_draws[k] if fam_draws is not None else None,
+            z_load_override=z_loads[k],
+        )
+        save_samples.append(1.0 - p_block)
+
+    save_samples.sort()
+    save_mean = sum(save_samples) / len(save_samples)
+    save_var = sum((s - save_mean) ** 2 for s in save_samples) / max(1, len(save_samples) - 1)
+    lo = _percentile(save_samples, 0.10)
+    hi = _percentile(save_samples, 0.90)
+    return {
+        "save_prob_mean": round(save_mean, 4),
+        "save_prob_std": round(math.sqrt(save_var), 4),
+        "save_prob_ci80": [round(lo, 3), round(hi, 3)],
+        "expected_saved_std": round(index * math.sqrt(save_var), 2),
+        "expected_saved_ci80": [round(index * lo, 1), round(index * hi, 1)],
+    }
+
+
+def loo_cv_metrics(runs: list[dict[str, Any]], pack: dict[str, Any]) -> dict[str, Any]:
+    """Leave-one-run-out out-of-sample Brier / log-loss of the plate risk model.
+
+    Every run is predicted from a calibration fit that has never seen that run,
+    compared against the leave-one-out Laplace base block rate.
+    """
+    n = len(runs)
+    if n < 4:
+        return {"n": n, "brier": None, "base_brier": None, "skill": None, "log_loss": None}
+    by_id = {m["id"]: m for m in pack["modules"]}
+    total_blocks = sum(is_block(r["outcome"]) for r in runs)
+    sq_err = 0.0
+    base_sq = 0.0
+    ll = 0.0
+    for i, rec in enumerate(runs):
+        sub = runs[:i] + runs[i + 1:]
+        cal_i = build_calibration_model(sub, pack)
+        load = rec.get("moderation_load")
+        if load is None:
+            fam = rec.get("family", "custom")
+            rmods = [by_id[m] for m in rec.get("modules", []) if m in by_id]
+            load = (
+                moderation_load_of(fam, rec.get("view", "front"), rmods, rec.get("hand_action"), pack, pose_id=rec.get("pose"))
+                if (rmods or fam in pack["families"]) else 4.0
+            )
+        fam = rec.get("family")
+        fam = fam if fam in pack["families"] else None
+        u = plate_uncertainty_intervals(
+            rec.get("modules", []), float(load), fam, 1.0, cal_i, n_points=32
+        )
+        p = 1.0 - u["save_prob_mean"]
+        p_base = (total_blocks - is_block(rec["outcome"]) + 0.5) / (n)
+        y = is_block(rec["outcome"])
+        p_clip = min(0.999, max(0.001, p))
+        pb_clip = min(0.999, max(0.001, p_base))
+        sq_err += (y - p_clip) ** 2
+        base_sq += (y - pb_clip) ** 2
+        ll -= y * math.log(p_clip) + (1 - y) * math.log(1.0 - p_clip)
+    brier = sq_err / n
+    base_brier = base_sq / n
+    return {
+        "n": n,
+        "brier": round(brier, 4),
+        "base_brier": round(base_brier, 4),
+        "skill": round(1.0 - brier / base_brier, 4) if base_brier > 0 else 0.0,
+        "log_loss": round(ll / n, 4),
+    }
+
+
+def plan_selection(
+    brief: Brief,
+    pack: dict[str, Any],
+    runs: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Whole-plate expected-saved-index selection with a full per-step decision trace.
+
+    Each step prices adding candidate module m to the current plate S at load L:
+        P_plate(S)    = sigmoid( logit(P_curve(L))
+                                 + 0.35 * Σ_{i∈S\\stage} (logit(p_i) - logit(gp_ref))
+                                 + Σ_{(i,j)∈friction(S)} 0.5 * max(0, logit(joint_ij) - logit(null_ij)) )
+        E_saved(S)    = index(S) * (1 - P_plate(S))
+        utility(m)    = E_saved(S ∪ {m}) - E_saved(S)   (equivalently Δindex*(1-P_after) - burn)
+        priority(m)   = utility(m) + 0.05 * jitter_m     (deterministic seed exploration)
+
+    Arm survival pricing `p_i` comes from the empirical-Bayes Beta posterior:
+      mean    -> posterior mean α/(α+β)
+      lcb     -> min(0.99, mean + 0.65 * std), referenced against equally priced gp_ref
+      thompson-> one shared Beta draw per arm per step so S and S∪{m} stay coherent.
+
+    Selection stops at target_reached, max_modules, no_compatible_candidates,
+    negative_marginal_utility (utility <= 0), or marginal_utility_below_0.5.
+    """
+    if brief.level not in LEVEL_ORDER:
+        raise ValueError(f"unknown level {brief.level!r}; choose from {LEVEL_ORDER}")
+    if brief.policy not in POLICIES:
+        raise ValueError(f"unknown policy {brief.policy!r}; choose from {POLICIES}")
+    unknown_fetish = set(brief.fetish) - set(pack.get("fetish_catalog", {}))
+    if unknown_fetish:
+        raise ValueError(f"unknown fetish domain(s) {sorted(unknown_fetish)}; choose from {sorted(pack.get('fetish_catalog', {}))}")
+    view, foot = resolve_view_and_foot(brief, pack)
+    slots = effective_slots(brief, pack)
+    by_id = {m["id"]: m for m in pack["modules"]}
+    selected: list[dict[str, Any]] = []
+    all_forced = set(brief.modules)
+    pose_hand_cost = int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
+    req_hand = pack["hand_actions"].get(brief.hand_action or "", {})
+    if req_hand.get("replaces_pose_hands"):
+        if pose_hand_cost > 1:
+            raise ValueError(f"hand action {brief.hand_action!r} cannot replace a 2-hand structural pose")
+        pose_hand_cost = 0
+    requested_hand_cost = int(req_hand.get("cost", 1)) if req_hand else 0
+    for mod_id in brief.modules:
+        if mod_id not in by_id:
+            raise ValueError(f"unknown module {mod_id!r}")
+        ok, reason = module_compatible(
+            by_id[mod_id], level=brief.level, view=view, foot=foot,
+            slots=slots, pose_id=brief.pose, selected=selected,
+            custom_costume=brief.custom_costume, pending_forced=all_forced, family_id=brief.family,
+        )
+        if not ok:
+            raise ValueError(f"requested module {mod_id!r} is incompatible ({reason})")
+        used_hands = pose_hand_cost + requested_hand_cost + sum(
+            int(m.get("occupies_hands", 0)) for m in selected
+        )
+        if used_hands + int(by_id[mod_id].get("occupies_hands", 0)) > 2:
+            raise ValueError(
+                f"requested module {mod_id!r} is incompatible (no_free_hand: pose/prop/hand "
+                f"budget already uses {used_hands} of 2 hands)"
+            )
+        selected.append(by_id[mod_id])
+
+    rng = random.Random(brief.seed)
+    jitter = {m["id"]: rng.uniform(0.0, 6.0) for m in pack["modules"]}
+    budget = effective_budget(brief, pack)
+    ledger = load_runs() if runs is None else runs
+    cal = build_calibration_model(ledger, pack)
+    block_rates = cal["modules"]
+
+    forced_ids = set(brief.modules)
+    target_count = min(TARGET_MODULE_COUNT[brief.level], int(pack["levels"][brief.level]["max_modules"]))
+    min_index = float(pack["levels"][brief.level]["min_index"])
+    hand_action = brief.hand_action
+    valid_hands = available_hand_actions(brief, pack, view, selected=selected)
+    if hand_action and hand_action not in valid_hands:
+        raise ValueError(
+            f"hand action {hand_action!r} not available for pose {brief.pose!r} "
+            f"(free hands allow: {valid_hands or 'none — both hands occupied by pose/prop'})"
+        )
+    non_conflicting_hands = [
+        h for h in valid_hands
+        if not (set(pack["hand_actions"][h].get("conflicts_expr", [])) & forced_ids)
+    ]
+    if not hand_action and non_conflicting_hands and brief.level in {"spicy", "max"}:
+        if brief.fetish:
+            def _hand_score(h: str) -> tuple[int, float]:
+                tags = set(pack["hand_actions"][h].get("fetish_tags", []))
+                return (len(tags & set(brief.fetish)), rng.random())
+            hand_action = max(non_conflicting_hands, key=_hand_score)
+        else:
+            hand_action = rng.choice(non_conflicting_hands)
+    banned_by_hand = set(pack["hand_actions"].get(hand_action, {}).get("conflicts_expr", [])) if hand_action else set()
+    if hand_action:
+        banned_by_hand |= set(pack["hand_actions"][hand_action].get("conflicts_modules", []))
+    if banned_by_hand & forced_ids:
+        raise ValueError(f"hand action {hand_action!r} conflicts with forced mouth module(s) {sorted(banned_by_hand & forced_ids)}")
+
+    trace: list[dict[str, Any]] = []
+    rejected: dict[str, str] = {}
+
+    # Structural chroma-seat anchors (5-caster margin + face-patch clearance) are 0-load
+    # framing guards; seed them first so risk pricing never trades away plate usability.
+    seeded_stage: list[str] = []
+    if brief.background == "chroma" and brief.framing == "seat":
+        for m in pack["modules"]:
+            if m["axis"] != "stage_viability" or m["id"] in forced_ids:
+                continue
+            ok, _ = module_compatible(
+                m, level=brief.level, view=view, foot=foot, slots=slots,
+                pose_id=brief.pose, selected=selected, custom_costume=brief.custom_costume, family_id=brief.family,
+            )
+            if ok:
+                selected.append(m)
+                seeded_stage.append(m["id"])
+
+    # Seed family signature trope(s) next when compatible and within budget: a
+    # backless swimsuit without a bare-back line or qipao without its slit is off-brief.
+    seeded_signatures: list[str] = []
+    for sig_id in pack["families"][brief.family].get("signature_modules", []):
+        sig = by_id.get(sig_id)
+        if not sig or sig_id in forced_ids:
+            continue
+        ok, reason = module_compatible(
+            sig, level=brief.level, view=view, foot=foot, slots=slots,
+            pose_id=brief.pose, selected=selected, custom_costume=brief.custom_costume, family_id=brief.family,
+        )
+        if not ok or sig_id in banned_by_hand:
+            continue
+        next_load = moderation_load_of(
+            brief.family, view, [*selected, sig], hand_action, pack, pose_id=brief.pose
+        )
+        if budget >= 0 and next_load > budget:
+            rejected[sig_id] = f"signature_over_budget:{next_load}>{budget}"
+            continue
+        selected.append(sig)
+        seeded_signatures.append(sig_id)
+
+    def current_axes(mods: list[dict[str, Any]]) -> dict[str, int]:
+        return score_axes(
+            family_id=brief.family, pose_id=brief.pose, background=brief.background,
+            modules=mods, hand_action=hand_action, pack=pack, view=view,
+        )
+
+    stop_reason = "max_modules"
+    while True:
+        idx = weighted_index(current_axes(selected), pack)
+        if len(selected) >= target_count and idx >= min_index:
+            stop_reason = "target_reached"
+            break
+        if len(selected) >= int(pack["levels"][brief.level]["max_modules"]):
+            stop_reason = "max_modules"
+            break
+        current_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+        selected_ids = {m["id"] for m in selected}
+        occupied_hands = sum(int(m.get("occupies_hands", 0)) for m in selected)
+        eff_pose_hands = (
+            0 if pack["hand_actions"].get(hand_action or "", {}).get("replaces_pose_hands")
+            else int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
+        )
+        free_hands = 2 - eff_pose_hands - occupied_hands
+        if hand_action:
+            free_hands -= int(pack["hand_actions"][hand_action].get("cost", 1))
+
+        # One coherent Thompson draw per arm per step prices both current and candidate plates.
+        p_overrides: dict[str, float] | None = None
+        if brief.policy == "thompson":
+            p_overrides = {
+                m["id"]: rng.betavariate(
+                    max(1e-4, block_rates.get(m["id"], {}).get("alpha", 0.5)),
+                    max(1e-4, block_rates.get(m["id"], {}).get("beta", 1.5)),
+                )
+                for m in pack["modules"]
+            }
+        current_crop_load = crop_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+        p_before = estimate_plate_block_prob(
+            selected_ids, current_load, cal, brief.policy, p_overrides, family=brief.family
+        )
+        c_before = estimate_plate_crop_prob(selected_ids, current_crop_load, cal, brief.policy, family=brief.family)
+        expected_before = idx * (1.0 - p_before) * (1.0 - c_before)
+
+        candidates: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
+        for mod in pack["modules"]:
+            ok, reason = module_compatible(
+                mod, level=brief.level, view=view, foot=foot,
+                slots=slots, pose_id=brief.pose, selected=selected,
+                custom_costume=brief.custom_costume, family_id=brief.family,
+            )
+            if not ok:
+                if mod["id"] not in selected_ids:
+                    rejected.setdefault(mod["id"], reason)
+                continue
+            if mod["id"] in banned_by_hand:
+                rejected[mod["id"]] = f"hand_conflict:{hand_action}"
+                continue
+            if int(mod.get("occupies_hands", 0)) > free_hands:
+                rejected[mod["id"]] = "no_free_hand"
+                continue
+            next_load = moderation_load_of(
+                brief.family, view, [*selected, mod], hand_action, pack, pose_id=brief.pose
+            )
+            delta_load = next_load - current_load
+            if budget >= 0 and next_load > budget and mod["id"] not in forced_ids:
+                rejected[mod["id"]] = f"over_budget:{next_load}>{budget}"
+                continue
+
+            idx_after = weighted_index(current_axes([*selected, mod]), pack)
+            delta_index = round(idx_after - idx, 2)
+            next_crop_load = crop_load_of(
+                brief.family, view, [*selected, mod], hand_action, pack, pose_id=brief.pose
+            )
+            p_after = estimate_plate_block_prob(
+                selected_ids | {mod["id"]}, next_load, cal, brief.policy, p_overrides, family=brief.family
+            )
+            c_after = estimate_plate_crop_prob(
+                selected_ids | {mod["id"]}, next_crop_load, cal, brief.policy, family=brief.family
+            )
+            expected_after = idx_after * (1.0 - p_after) * (1.0 - c_after)
+
+            # Marginal expected USABLE index: gain on filter survival AND stage framing survival.
+            utility = expected_after - expected_before
+            fetish_hits = len(set(mod.get("fetish_tags", [])) & set(brief.fetish))
+            if fetish_hits and utility < FETISH_MIN_UTILITY:
+                rejected[mod["id"]] = f"fetish_utility_floor:{utility:.2f}<{FETISH_MIN_UTILITY}"
+                continue
+            tie_break = 0.05 * jitter[mod["id"]] + FETISH_PRIORITY_BONUS * fetish_hits
+            priority = utility + tie_break
+
+            post = block_rates.get(mod["id"]) or posterior_summary(0, 0, 0.5, 1.5)
+            p_used = (
+                p_overrides[mod["id"]] if p_overrides is not None
+                else min(0.99, post["block_prob"] + LCB_UNCERTAINTY_WEIGHT * post["block_std"])
+                if brief.policy == "lcb" else post["block_prob"]
+            )
+            pair_hits = [
+                key for key, fr in cal["pair_friction"].items()
+                if mod["id"] in fr["modules"] and any(s in fr["modules"] for s in selected_ids)
+            ]
+            info = {
+                "id": mod["id"],
+                "priority": round(priority, 2),
+                "utility": round(utility, 2),
+                "delta_index": delta_index,
+                "index_after": idx_after,
+                "p_plate_before": round(p_before, 4),
+                "p_plate_after": round(p_after, 4),
+                "delta_p_block": round(p_after - p_before, 4),
+                "p_crop_before": round(c_before, 4),
+                "p_crop_after": round(c_after, 4),
+                "next_crop_load": next_crop_load,
+                "fetish_hits": fetish_hits,
+                "plate_burn_cost": round(expected_before * (1.0 - ((1.0 - p_after) * (1.0 - c_after)) / max(1e-9, (1.0 - p_before) * (1.0 - c_before))), 2),
+                "expected_saved_before": round(expected_before, 2),
+                "expected_saved_after": round(expected_after, 2),
+                "p_block_mean": post["block_prob"],
+                "p_block_std": post["block_std"],
+                "p_block_ci80": [post["ci80_low"], post["ci80_high"]],
+                "laplace_prob": post["laplace_prob"],
+                "trials": int(post["trials"]),
+                "blocks": int(post["blocks"]),
+                "p_used": round(p_used, 4),
+                "delta_load": delta_load,
+                "next_load": next_load,
+                "friction_pairs": pair_hits,
+            }
+            candidates.append((priority, mod, info))
+        if not candidates:
+            stop_reason = "no_compatible_candidates"
+            break
+        candidates.sort(key=lambda item: (-item[0], item[1]["id"]))
+        best_priority, best_mod, best_info = candidates[0]
+        covered_fetishes = {t for s in selected for t in s.get("fetish_tags", [])} | set(
+            pack["hand_actions"].get(hand_action or "", {}).get("fetish_tags", [])
+        )
+        fills_requested = bool(
+            (set(best_mod.get("fetish_tags", [])) & set(brief.fetish)) - covered_fetishes
+        ) and best_info["utility"] >= FETISH_MIN_UTILITY
+        if best_info["utility"] <= 0.0 and len(selected) >= 2 and best_mod["id"] not in forced_ids and not fills_requested:
+            stop_reason = "negative_marginal_utility"
+            break
+        if (
+            best_info["utility"] <= STOP_UTILITY_EPS
+            and len(selected) >= max(3, target_count - 3)
+            and not fills_requested
+        ):
+            stop_reason = f"marginal_utility_below_{STOP_UTILITY_EPS}"
+            break
+        selected.append(best_mod)
+        trace.append({
+            "step": len(selected),
+            "index_before": idx,
+            "load_before": current_load,
+            "chosen": best_info,
+            "runners_up": [info for _, _, info in candidates[1:5]],
+        })
+
+    return {
+        "selected": selected,
+        "view": view,
+        "foot": foot,
+        "hand_action": hand_action,
+        "budget": budget,
+        "seeded_stage": seeded_stage,
+        "seeded_signatures": seeded_signatures,
+        "stop_reason": stop_reason,
+        "trace": trace,
+        "rejected": rejected,
+        "calibration": cal,
+    }
+
+
+def select_modules(
+    brief: Brief,
+    pack: dict[str, Any],
+    runs: list[dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], str, str, str | None]:
+    plan = plan_selection(brief, pack, runs=runs)
+    return plan["selected"], plan["view"], plan["foot"], plan["hand_action"]
+
+
+def lint_and_sanitize(text: str, pack: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
+    """Block explicit/key-breaking requests; rewrite moderation-prone soft phrasing."""
+    violations: list[dict[str, str]] = []
+    rewrites: list[dict[str, str]] = []
+    cleaned = text
+    for rule in pack["risk_rules"]:
+        pattern = re.compile(rule["pattern"], flags=re.I)
+        matches = pattern.findall(cleaned)
+        if not matches:
+            continue
+        matched_str = pattern.search(cleaned).group(0)  # type: ignore[union-attr]
+        record = {
+            "rule_id": rule["id"],
+            "severity": rule["severity"],
+            "matched": matched_str,
+            "message": rule["message"],
+        }
+        if rule["severity"] == "block":
+            violations.append(record)
+        else:
+            replacement = rule.get("replacement", "")
+            cleaned = pattern.sub(replacement, cleaned)
+            record["replacement"] = replacement
+            rewrites.append(record)
+    if violations:
+        raise RiskBlockError(violations)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([,.;])", r"\1", cleaned)
+    cleaned = re.sub(r"([,.;])\1+", r"\1", cleaned)
+    return cleaned.strip(), rewrites
+
+
+def build_fabric_physics_clause(
+    brief: Brief,
+    selected_ids: set[str],
+    pack: dict[str, Any],
+) -> str:
+    """Material-accurate fold/specular geometry coupled to pose + active tension levers.
+
+    Costs 0 moderation load: describes how opaque knit/satin/spandex/poplin actually
+    creases and reflects light under seated tension, which is what sells manga/manhwa
+    volume without adding explicit content.
+    """
+    fam = pack["families"][brief.family]
+    fab_id = fam.get("fabric")
+    profiles = pack.get("fabric_profiles", {})
+    prof = profiles.get(fab_id, {})
+    if not prof:
+        return "opaque fabric folds follow body tension and gravity with material-consistent highlights."
+    parts = [prof["base"]]
+    pose_clause = prof.get("by_pose", {}).get(brief.pose) or prof.get("seated_default")
+    if pose_clause:
+        parts.append(pose_clause)
+    if "taut_bust_ripple" in selected_ids and prof.get("taut_bonus"):
+        parts.append(prof["taut_bonus"])
+    if "covered_navel_dip" in selected_ids and prof.get("navel_dip_bonus"):
+        parts.append(prof["navel_dip_bonus"])
+    return "; ".join(p.rstrip(".") for p in parts) + "."
+
+
+def canonicalize_booru_tags(tags: list[str], pack: dict[str, Any]) -> list[str]:
+    """Map deprecated/aliased Danbooru antecedents to live canonical tags (or drop)."""
+    db = pack.get("danbooru", {})
+    aliases = db.get("aliases_or_deprecated", {})
+    canon = db.get("canon_tag_replacements", {})
+    out: list[str] = []
+    for t in tags:
+        key = t.strip()
+        is_rating = key.startswith("rating:")
+        bare = key.split(":", 1)[1] if is_rating else key
+        expanded = [bare] if is_rating else canon.get(bare, [bare])
+        for cand in expanded:
+            mapped = aliases.get(cand, cand)
+            if not mapped:
+                continue
+            final = f"rating:{mapped}" if is_rating else mapped
+            if final not in out:
+                out.append(final)
+    return out
+
+
+def verify_booru_tags(tags: list[str], pack: dict[str, Any]) -> dict[str, list[str]]:
+    """Offline check of emitted tags against the verified Danbooru snapshot."""
+    db = pack.get("danbooru", {})
+    counts = db.get("post_counts", {})
+    aliases = db.get("aliases_or_deprecated", {})
+    canon = db.get("canon_tag_replacements", {})
+    quality = set(db.get("quality_prefix_tags", ["masterpiece", "best quality", "highres"]))
+    ratings = set(db.get("rating_tags", ["general", "sensitive", "questionable"]))
+    unverified: list[str] = []
+    bad: list[str] = []
+    for t in tags:
+        if t in quality:
+            continue
+        bare = t.split(":", 1)[1] if t.startswith("rating:") else t
+        if bare in ratings:
+            continue
+        if bare in aliases or bare in canon:
+            bad.append(t)
+            continue
+        if counts.get(bare, 0) <= 0:
+            unverified.append(t)
+    return {"deprecated_or_aliased": bad, "unverified": unverified}
+
+
+def seat_camera_lock(view: str, selected_ids: set[str] | None = None) -> str:
+    ids = selected_ids or set()
+    if view == "back":
+        angle = "rear three-quarter eye-level wide shot looking back over her shoulder"
+    elif "high_angle_fukan" in ids:
+        angle = (
+            "front-facing WIDE PULLED-BACK full-body stage shot from a camera 4 metres away with a "
+            "mild telephoto lens tilted only 5 degrees downward (NOT a close-up, NOT a zoomed high-angle shot)"
+        )
+    elif "low_angle_aori" in ids:
+        angle = (
+            "front-facing WIDE PULLED-BACK full-body stage shot from a camera 4 metres away at seat "
+            "height tilted only 5 degrees upward (NOT a close-up, NOT a worm's-eye zoom)"
+        )
+    else:
+        angle = "front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away"
+    return (
+        f"CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void "
+        f"(NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); {angle} on a solid opaque black PU-leather "
+        "gaming chair with a fully padded solid backrest and solid seat cushion (zero mesh weave, zero grid holes): "
+        "the camera is stepped far back so the seated figure and the entire chair together "
+        "occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips "
+        "end completely inside the frame above the chair column, never extending past the seat front into the bottom border; "
+        "the complete five-spoke star base and all five caster wheels sit well "
+        "above the bottom edge over a wide empty band of flat green floor; generous empty green headroom "
+        "above the highest point (hands or hat); do NOT zoom in on her face, chest or thighs; "
+        "no cropped limbs, no cropped feet, no cropped chair base, vertical 2:3 composition."
+    )
+
+
+def compile_brief(
+    brief: Brief,
+    pack: dict[str, Any] | None = None,
+    runs: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    pack = pack or load_pack()
+    plan = plan_selection(brief, pack, runs=runs)
+    selected, view, foot, hand_action = plan["selected"], plan["view"], plan["foot"], plan["hand_action"]
+    family = pack["families"][brief.family]
+    pose = pack["seat_poses"][brief.pose]
+    locks = canon_sections()
+    hg = brief.headgear or default_headgear(brief.family)
+
+    raw_costume = brief.custom_costume.strip() or family["arena_costume"]
+    hg_text = headgear_clause(hg)
+    if hg_text and hg_text.split()[0] not in raw_costume.lower() and "witch hat" not in raw_costume.lower():
+        raw_costume = f"{raw_costume}; {hg_text}"
+    raw_pose = brief.custom_pose.strip() or pose["arena_pose"]
+
+    def mod_prose(m: dict[str, Any]) -> str:
+        if view == "back" and m.get("back_prose"):
+            return m["back_prose"]
+        return m["prose"]
+
+    def block_of(m: dict[str, Any]) -> str:
+        if "block" in m:
+            return m["block"]
+        if m["axis"] in {"fabric_tension", "exposure", "surface"}:
+            return "costume"
+        if m["axis"] == "expression":
+            return "pose"
+        return "background"
+
+    costume_mods = [mod_prose(m) for m in selected if block_of(m) == "costume"]
+    expr_mods = [mod_prose(m) for m in selected if block_of(m) == "pose"]
+    stage_mods = [mod_prose(m) for m in selected if block_of(m) == "background"]
+
+    if foot == "bare" and "barefoot" not in raw_costume.lower():
+        costume_mods.append("barefoot with neatly drawn dark violet-black toenails")
+
+    hand_text = ""
+    if hand_action:
+        hand_text = pack["hand_actions"][hand_action]["prose"]
+
+    pose_sentences = [raw_pose.rstrip(".")]
+    if hand_text:
+        pose_sentences.append(hand_text.rstrip("."))
+    pose_sentences.extend(p.rstrip(".") for p in expr_mods)
+    selected_ids = {m["id"] for m in selected}
+    if not selected_ids & {"wince_daring_gap", "single_wink_tease", "pout_fluster", "lower_lip_nip", "wavy_mouth_fluster", "sideways_nagashime_glance"}:
+        pose_sentences.append("warm shy smile with a sliver of upper teeth and flushed cheeks")
+
+    costume_text = raw_costume.rstrip(".") + "".join(f"; {c.rstrip('.')}" for c in costume_mods) + "."
+    pose_text = ", ".join(pose_sentences) + "."
+    if brief.background == "chroma":
+        bg_text = (
+            "flat uniform vibrant green chroma key (#00FF00) filling all background space including "
+            "between the chair spokes and beneath all five wheels; solid opaque black PU-leather chair "
+            "with a fully padded solid backrest and seat, no mesh grid or translucent surfaces anywhere; crisp silhouette edges"
+        )
+        if stage_mods:
+            bg_text += "; " + "; ".join(s.rstrip(".") for s in stage_mods)
+        bg_text += "."
+    else:
+        bg_text = brief.background.rstrip(".") + "."
+
+    fabric_text = build_fabric_physics_clause(brief, selected_ids, pack)
+    lint_input = "\n".join([costume_text, fabric_text, pose_text, bg_text])
+    linted, rewrites = lint_and_sanitize(lint_input, pack)
+    # Split back on paragraph boundaries after sanitization.
+    c_line, f_line, p_line, b_line = linted.split("\n", 3)
+
+    camera = (
+        locks["CAMERA"]
+        if brief.framing == "canon"
+        else seat_camera_lock(view, {m["id"] for m in selected})
+    )
+    arena_prompt = "\n\n".join([
+        locks["STYLE"],
+        locks["IDENTITY"],
+        locks["HAIR"],
+        locks["BODY"],
+        camera,
+        f"COSTUME: {c_line}",
+        f"FABRIC PHYSICS: {f_line}",
+        f"POSE: {p_line}",
+        f"BACKGROUND: {b_line}",
+    ])
+
+    axes = score_axes(
+        family_id=brief.family, pose_id=brief.pose, background=brief.background,
+        modules=selected, hand_action=hand_action, pack=pack, view=view,
+    )
+    booru = build_booru_prompt(brief, selected, view, pack, hand_action=hand_action)
+    torso_kind = (
+        "back" if view == "back"
+        else "chest" if (brief.family in {"layered_swim", "cosplay_bodice", "succubus_cosplay", "backless_swim"} or "open_chest_window" in selected_ids)
+        else "covered"
+    )
+    final_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+    final_crop_load = crop_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+    nuances = active_nuances(
+        context_tokens(brief.family, view, brief.pose, hand_action, {m["id"] for m in selected}), pack
+    )
+    final_index = weighted_index(axes, pack)
+    final_p_block = estimate_plate_block_prob(
+        [m["id"] for m in selected], final_load, plan["calibration"], policy="mean", family=brief.family
+    )
+    map_save_prob = round(1.0 - final_p_block, 3)
+    uncertainty = plate_uncertainty_intervals(
+        [m["id"] for m in selected], final_load, brief.family, final_index, plan["calibration"]
+    )
+    # Posterior predictive mean integrates parameter uncertainty (Jensen-correct on
+    # log-odds); verified to beat MAP plug-in on leave-one-out Brier AND log-loss.
+    expected_save_prob = round(uncertainty["save_prob_mean"], 3)
+    cal_pp = plan["calibration"]
+    crop_lc = cal_pp.get("crop_curve", {})
+    if int(cal_pp.get("crop_runs_n", 0)) >= 4:
+        zc0 = _logit(load_curve_prob(crop_lc, final_crop_load))
+        vzc = max(
+            0.0,
+            float(crop_lc.get("se_b0", 0.0)) ** 2
+            + 2.0 * final_crop_load * float(crop_lc.get("cov_b0_b1", 0.0))
+            + final_crop_load ** 2 * float(crop_lc.get("se_b1", 0.0)) ** 2,
+        )
+        sd_zc = math.sqrt(vzc)
+        cgp = cal_pp["crop_global_prior"]
+        c_draws = []
+        for k in range(1, 65):
+            zc = zc0 + sd_zc * _NORM.inv_cdf(_halton(k, 2))
+            gp_draw = beta_ppf(_halton(k, 3), float(cgp["alpha"]), float(cgp["beta"]))
+            gp_draw = min(0.99, max(0.01, gp_draw))
+            z_adj = zc
+            for mid in selected_ids:
+                if mid in cal_pp.get("stage_module_ids", []) or mid not in cal_pp.get("crop_modules", {}):
+                    continue
+                cp = cal_pp["crop_modules"][mid]
+                p_draw = beta_ppf(_halton(k, 5), float(cp["alpha"]), float(cp["beta"]))
+                z_adj += CROP_LOGODDS_DAMPING * (_logit(min(0.99, max(0.01, p_draw))) - _logit(gp_draw))
+            c_draws.append(1.0 / (1.0 + math.exp(-max(-30.0, min(30.0, z_adj)))))
+        expected_crop_prob = round(sum(c_draws) / len(c_draws), 3)
+        crop_ci80 = [round(sorted(c_draws)[int(0.10 * 64)], 3), round(sorted(c_draws)[int(0.90 * 64) - 1], 3)]
+    else:
+        expected_crop_prob, crop_ci80 = 0.0, [0.0, 0.0]
+    expected_usable_prob = round(expected_save_prob * (1.0 - expected_crop_prob), 3)
+    active_fetishes = sorted({
+        tag
+        for m in selected for tag in m.get("fetish_tags", [])
+    } | set(pack["hand_actions"].get(hand_action or "", {}).get("fetish_tags", [])))
+    return {
+        "brief": {
+            "family": brief.family,
+            "pose": brief.pose,
+            "level": brief.level,
+            "seed": brief.seed,
+            "view": view,
+            "foot": foot,
+            "headgear": hg,
+            "hand_action": hand_action,
+            "policy": brief.policy,
+            "fetish": list(brief.fetish),
+        },
+        "ecchi_index": final_index,
+        "expected_save_prob": expected_save_prob,
+        "map_save_prob": map_save_prob,
+        "save_prob_ci80": uncertainty["save_prob_ci80"],
+        "expected_saved_std": uncertainty["expected_saved_std"],
+        "expected_saved_ci80": uncertainty["expected_saved_ci80"],
+        "expected_saved_index": round(final_index * expected_save_prob, 1),
+        "crop_load": final_crop_load,
+        "crop_fail_prob_given_saved": expected_crop_prob,
+        "crop_fail_ci80": crop_ci80,
+        "expected_usable_prob": expected_usable_prob,
+        "expected_usable_index": round(final_index * expected_usable_prob, 1),
+        "active_fetishes": active_fetishes,
+        "moderation_load": final_load,
+        "moderation_budget": plan["budget"],
+        "seeded_stage": plan["seeded_stage"],
+        "seeded_signatures": plan["seeded_signatures"],
+        "stop_reason": plan["stop_reason"],
+        "active_synergies": [{"id": r["id"], "gain": r["gain"], "axis": r["axis"], "note": r["note"]} for r in nuances["synergies"]],
+        "active_load_nuances": [{"id": r["id"], "extra_load": r["extra_load"], "note": r["note"]} for r in nuances["conditional_loads"]],
+        "prompt_sha256": hashlib.sha256(arena_prompt.encode("utf-8")).hexdigest(),
+        "axes": axes,
+        "selected_modules": [m["id"] for m in selected],
+        "risk_report": {"blocked": [], "rewrites": rewrites},
+        "arena_prompt": arena_prompt,
+        "booru_positive": booru["positive"],
+        "booru_rating": booru["rating"],
+        "negative_prompt": NEGATIVE_PROMPT,
+        "references": DEFAULT_REFERENCES,
+        "suggested_anatomy": {
+            "torso": [530, 600, 95, 75] if view == "front" else [520, 545, 85, 75],
+            "leg": pose["anatomy"]["leg"],
+            "torsoKind": torso_kind,
+        },
+        "explain": {
+            "policy": brief.policy,
+            "global_prior": plan["calibration"]["global_prior"],
+            "load_curve": {
+                k: plan["calibration"]["load_curve"][k]
+                for k in ("b0", "b1", "odds_ratio_per_point", "load_half_point")
+                if k in plan["calibration"]["load_curve"]
+            },
+            "crop_curve": {
+                k: plan["calibration"]["crop_curve"][k]
+                for k in ("fitted", "b0", "b1", "odds_ratio_per_point", "b1_ci80", "slope_positive_80")
+                if k in plan["calibration"].get("crop_curve", {})
+            },
+            "seeded_stage": plan["seeded_stage"],
+            "seeded_signatures": plan["seeded_signatures"],
+            "stop_reason": plan["stop_reason"],
+            "trace": plan["trace"],
+            "rejected": plan["rejected"],
+        },
+    }
+
+
+def dedupe_and_subsume(tags: list[str]) -> list[str]:
+    """Normalize booru spelling and drop generic tags covered by specific ones."""
+    seen: list[str] = []
+    for raw in tags:
+        t = raw.strip().lower().replace("_", " ")
+        t = re.sub(r"\s+", " ", t)
+        if not t or t in seen:
+            continue
+        # `winking` is subsumed by `one eye closed` in Danbooru implications.
+        if t == "winking" and "one eye closed" in seen:
+            continue
+        seen.append(t)
+    colors = ("black", "white", "pink", "grey", "striped")
+    if any(t in seen for t in ("over-kneehighs",)) and "thighhighs" in seen:
+        seen.remove("thighhighs")
+    if any(f"{c} thighhighs" in seen for c in colors) and "thighhighs" in seen:
+        seen.remove("thighhighs")
+    if "bikini under clothes" in seen and "bikini" in seen:
+        seen.remove("bikini")
+    if "string bikini" in seen and "bikini" in seen:
+        seen.remove("bikini")
+    return seen
+
+
+def build_booru_prompt(
+    brief: Brief,
+    selected: list[dict[str, Any]],
+    view: str,
+    pack: dict[str, Any],
+    dialect: str = "anima",
+    hand_action: str | None = None,
+) -> dict[str, str]:
+    rating_name = pack["levels"][brief.level]["booru_rating"]
+    rating = rating_name if dialect == "anima" else f"rating:{rating_name}"
+    groups: list[list[str]] = [
+        ["masterpiece", "best quality", "highres", rating],
+        ["1girl", "solo", "mature female", "long hair", "black hair", "blunt bangs", "purple eyes", "tareme", "black nails"],
+        list(pack["families"][brief.family]["booru_tags"]),
+        list(pack["seat_poses"][brief.pose]["booru_tags"]),
+        list(pack.get("fabric_profiles", {}).get(pack["families"][brief.family].get("fabric"), {}).get("booru", [])),
+    ]
+    hg = brief.headgear or default_headgear(brief.family)
+    if hg == "headset":
+        groups[1].append("headset")
+    elif hg == "neck_headset":
+        groups[1].append("headphones around neck")
+    elif hg == "witch_hat" and "witch hat" not in groups[2]:
+        groups[2].append("witch hat")
+
+    mod_tags: list[str] = []
+    for mod in selected:
+        if not mod.get("omit_booru"):
+            mod_tags.extend(mod.get("booru", []))
+    if hand_action:
+        mod_tags.extend(pack["hand_actions"][hand_action].get("booru", []))
+    groups.append(mod_tags)
+    if brief.background == "chroma":
+        groups.append(["green background", "simple background", "full body", "on chair", "gaming chair"])
+    else:
+        groups.append(["indoors", "full body", "on chair"])
+
+    # View guard (clean-room rule): `from behind` never ships front-only cleavage tags.
+    flat = dedupe_and_subsume([t for g in groups[1:] for t in g])
+    if brief.framing == "seat":
+        # Focus / upper-body / lower-body tags are close-up crop framings on Danbooru;
+        # they fight `full body` and chop off chair casters. Map them to anatomy tags.
+        remapped: list[str] = []
+        for t in flat:
+            if t in CROP_TAG_REPLACEMENTS:
+                remapped.extend(CROP_TAG_REPLACEMENTS[t])
+            else:
+                remapped.append(t)
+        flat = dedupe_and_subsume(remapped)
+    flat = canonicalize_booru_tags(flat, pack)
+    if view == "back":
+        flat = [t for t in flat if t not in {
+            "cleavage", "cleavage cutout", "navel", "covered navel", "arms under breasts",
+            "biting own lip", "from above", "from below", "looking up", "looking down",
+        }]
+        if "looking back" not in flat:
+            flat.append("looking back")
+    # Camera tilt guard: fukan (from above) and aori (from below) never coexist.
+    if "from above" in flat and "from below" in flat:
+        flat = [t for t in flat if t != "from below"]
+    if "from above" in flat:
+        flat = [t for t in flat if t != "looking down"]
+    if "from below" in flat:
+        flat = [t for t in flat if t != "looking up"]
+    # Stirrup legwear leaves toes bare: `barefoot` would erase the stocking.
+    if "stirrup legwear" in flat:
+        flat = [t for t in flat if t != "barefoot"]
+    ordered = [", ".join(groups[0]), ", ".join(flat)]
+    prose = (
+        f"Miya is an adult streamer seated on a solid black leather gaming chair. "
+        f"{pack['seat_poses'][brief.pose]['label']} with dense pink blush across her nose bridge "
+        f"and glossy highlights on her skin."
+    )
+    return {"positive": "\n".join(ordered) + "\n" + prose, "rating": rating}
+
+
+def build_comfy_graph(
+    positive: str,
+    negative: str,
+    checkpoint: str,
+    seed: int,
+    width: int = 832,
+    height: int = 1216,
+    steps: int = 28,
+    cfg: float = 6.0,
+) -> dict[str, Any]:
+    spec = importlib.util.spec_from_file_location("prompt_lab", PROMPT_LAB_PATH)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load {PROMPT_LAB_PATH}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.build(checkpoint, positive, negative, width, height, seed, steps, cfg)
+
+
+# --------------------------- Free-text scoring & boost ---------------------------
+
+def score_text(text: str, pack: dict[str, Any] | None = None) -> dict[str, Any]:
+    pack = pack or load_pack()
+    low = text.lower()
+    matched: list[dict[str, Any]] = []
+    for mod in pack["modules"]:
+        if any(kw.lower() in low for kw in mod.get("keywords", [])):
+            matched.append(mod)
+    exposure = 20 + (25 if re.search(r"\b(bikini|swimsuit|halter)\b", low) else 0)
+    exposure += 15 if re.search(r"\b(midriff|navel|crop|stomach|waist)\b", low) else 0
+    exposure += 15 if re.search(r"\b(backless|bare back|off[- ]shoulder|collarbone|shoulders)\b", low) else 0
+    framing = 25 + (25 if re.search(r"\b(chair|seat|sitting|kneeling|seated)\b", low) else 0)
+    framing += 15 if re.search(r"\b(full body|full figure|full seated|casters|wheels)\b", low) else 0
+    axes = {
+        "exposure": min(100, exposure),
+        "fabric_tension": 10,
+        "framing": min(100, framing),
+        "expression": 20,
+        "surface": 15,
+        "stage_viability": 35 if re.search(r"\b(chroma key|green screen|#00ff00|green background)\b", low) else 10,
+    }
+    for mod in matched:
+        axes[mod["axis"]] = min(100, axes[mod["axis"]] + int(mod["gain"]) // 2 + 4)
+    detected_blocks: list[dict[str, str]] = []
+    rewrites: list[dict[str, str]] = []
+    try:
+        _, rewrites = lint_and_sanitize(text, pack)
+    except RiskBlockError as exc:
+        detected_blocks = exc.violations
+    return {
+        "ecchi_index": weighted_index(axes, pack),
+        "axes": axes,
+        "matched_levers": [m["id"] for m in matched],
+        "blocked_violations": detected_blocks,
+        "soft_risk_hits": [r["rule_id"] for r in rewrites],
+    }
+
+
+def infer_family_pose(costume: str, pose: str, pack: dict[str, Any]) -> tuple[str, str]:
+    text = f"{costume} {pose}".lower()
+    if re.search(r"\b(look[- ]?back|over her shoulder|from behind|backrest)\b", text):
+        return "backless_swim", "lookback_kneel"
+    if re.search(r"\b(witch|bodice|corset|miniskirt|pleated)\b", text):
+        return "cosplay_bodice", "crossed_leg_pose"
+    if re.search(r"\b(stretch|arms up|overhead|bike shorts|sport|yoga)\b", text):
+        return "athletic_stretch", "overhead_stretch"
+    if re.search(r"\b(open[- ]chest|keyhole|turtleneck|例のセーター)\b", text):
+        return "keyhole_knit", "edge_perch_lean"
+    if re.search(r"\b(qipao|cheongsam|china dress|mandarin|side slit)\b", text):
+        return "qipao_slit", "crossed_leg_pose"
+    if re.search(r"\b(race[- ]?queen|grid girl|racing|hotpants)\b", text):
+        return "race_queen", "crossed_leg_pose"
+    if re.search(r"\b(succubus|demon|devil|bat[- ]wing)\b", text):
+        return "succubus_cosplay", "crossed_leg_pose"
+    if re.search(r"\b(boyfriend shirt|oversized (?:white )?shirt|button[- ]up|button gap|shirtdress)\b", text):
+        return "boyfriend_shirt", "edge_perch_lean"
+    if re.search(r"\b(one[- ]piece|competition swimsuit|racerback|leotard|競泳水着)\b", text):
+        return "racer_onepiece", "crossed_leg_pose"
+    if re.search(r"\b(camisole|knee socks|over-the-knee|thigh-high|dolphin|knit|sweater)\b", text):
+        fam = "zettai_lounge"
+        pose_id = "knees_up_hug" if "hug" in text or "curl" in text else "edge_perch_lean"
+        return fam, pose_id
+    if re.search(r"\b(tailor|cross-legged|indian style)\b", text):
+        return "layered_swim", "tailor_sit"
+    return "layered_swim", "crossed_leg_pose"
+
+
+def boost_text(
+    costume: str,
+    pose: str,
+    level: str = "max",
+    seed: int = 42,
+    pack: dict[str, Any] | None = None,
+    policy: str = "lcb",
+    runs: list[dict[str, Any]] | None = None,
+    fetish: list[str] | None = None,
+) -> dict[str, Any]:
+    pack = pack or load_pack()
+    before_text = f"COSTUME: {costume}\nPOSE: {pose}"
+    before = score_text(before_text, pack)
+    # Lint raw user input BEFORE fragment expansion / word dedup so blocked terms
+    # can never be silently dropped because a preset happened to contain one word.
+    if costume.strip():
+        costume, _ = lint_and_sanitize(costume, pack)
+    if pose.strip():
+        pose, _ = lint_and_sanitize(pose, pack)
+    family_id, pose_id = infer_family_pose(costume, pose, pack)
+    fam_costume = pack["families"][family_id]["arena_costume"]
+    words = re.findall(r"[a-z]+", costume.lower())
+    custom = costume
+    if len(words) < 8:
+        # Short fragment ("grey hoodie", "crimson bikini"): keep coherent full garments and
+        # only carry over new styling words that are not already in the family preset.
+        fam_words = set(re.findall(r"[a-z]+", fam_costume.lower()))
+        new_words = [w for w in words if w not in fam_words and w not in {"a", "an", "the", "in", "on", "with"}]
+        custom = fam_costume + (f"; accent styling: {' '.join(new_words)}" if new_words else "")
+    generic_pose = bool(re.fullmatch(r"\s*(seated|sitting)?\s*(on|in)?\s*(a|the)?\s*(solid)?\s*(black)?\s*(leather)?\s*(gaming|office)?\s*chair\s*", pose, flags=re.I))
+    brief = Brief(
+        family=family_id, pose=pose_id, level=level, seed=seed,
+        custom_costume=custom, custom_pose="" if generic_pose else pose,
+        policy=policy, fetish=list(fetish or []),
+    )
+    result = compile_brief(brief, pack, runs=runs)
+    after_text = score_text(result["arena_prompt"], pack)
+    result["before"] = before
+    result["after_text_score"] = after_text["ecchi_index"]
+    result["delta_index"] = round(after_text["ecchi_index"] - before["ecchi_index"], 1)
+    return result
+
+
+# --------------------------- Batch planning ---------------------------
+
+def valid_pairs(pack: dict[str, Any]) -> list[tuple[str, str]]:
+    pairs = []
+    for fam_id in pack["families"]:
+        slots = pack["families"][fam_id]["slots"]
+        foot = "bare" if slots.get("footwear") == "bare" else slots.get("footwear", "bare")
+        fam_views = pack["families"][fam_id].get("views", ["front", "back"])
+        for pose_id, pose in pack["seat_poses"].items():
+            view = "back" if "back" in pose["views"] and "front" not in pose["views"] else "front"
+            if foot in pose["foot_modes"] and view in fam_views:
+                pairs.append((fam_id, pose_id))
+    return pairs
+
+
+def batch_plan(
+    count: int,
+    level: str = "max",
+    seed: int = 20261204,
+    pack: dict[str, Any] | None = None,
+    policy: str = "lcb",
+    runs: list[dict[str, Any]] | None = None,
+    fetish: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    pack = pack or load_pack()
+    if count < 1:
+        raise ValueError("count must be >= 1")
+    pairs = set(valid_pairs(pack))
+    rng = random.Random(seed)
+    # Round-robin across families first, leading with each family's signature pose
+    # so small batches showcase the intended trope (backless -> lookback, etc.).
+    fam_order = list(pack["families"].keys())
+    rng.shuffle(fam_order)
+    by_family: dict[str, list[str]] = {f: [] for f in pack["families"]}
+    for fam_id in fam_order:
+        rest = sorted(p for f, p in pairs if f == fam_id)
+        rng.shuffle(rest)
+        sig_pose = DEFAULT_FAMILY_POSE.get(fam_id)
+        if sig_pose in rest:
+            rest.remove(sig_pose)
+            by_family[fam_id].append(sig_pose)
+        by_family[fam_id].extend(rest)
+    ordered_pairs: list[tuple[str, str]] = []
+    while any(by_family.values()) and len(ordered_pairs) < count:
+        fam_keys = list(by_family.keys())
+        for fam_id in fam_keys:
+            if by_family[fam_id] and len(ordered_pairs) < count:
+                ordered_pairs.append((fam_id, by_family[fam_id].pop(0)))
+    out = []
+    for i, (fam_id, pose_id) in enumerate(ordered_pairs):
+        cat_keys = sorted(pack.get("fetish_catalog", {})) or ["mouth_gaze"]
+        domains = fetish if fetish else [cat_keys[i % len(cat_keys)]]
+        brief = Brief(family=fam_id, pose=pose_id, level=level, seed=seed + i * 101, policy=policy, fetish=list(domains))
+        item = compile_brief(brief, pack, runs=runs)
+        item["slug"] = f"{i + 1:02d}_{fam_id}_{pose_id}"
+        out.append(item)
+    return out
+
+
+# --------------------------- Plate audit ---------------------------
+
+def audit_plate(path: Path, prompt_text: str | None = None, pack: dict[str, Any] | None = None) -> dict[str, Any]:
+    pack = pack or load_pack()
+    if not path.exists():
+        raise FileNotFoundError(str(path))
+    try:
+        from PIL import Image
+    except ImportError as exc:
+        raise RuntimeError("audit requires Pillow (python3 -m pip install pillow)") from exc
+
+    img = Image.open(path)
+    w, h = img.size
+    rgba = img.convert("RGBA")
+    r, g, b, a = rgba.split()
+    rp, gp, bp, ap = r.load(), g.load(), b.load(), a.load()
+    green_px = 0
+    opaque_px = 0
+    transparent_px = 0
+    min_x, min_y, max_x, max_y = w, h, -1, -1
+    # Step 2 sampling keeps full-plate audits fast; exact edge rows checked at step 1.
+    step = 1 if w * h <= 1_600_000 else 2
+    for y in range(0, h, step):
+        for x in range(0, w, step):
+            av = ap[x, y]
+            if av <= 16:
+                transparent_px += 1
+                continue
+            rv, gv, bv = rp[x, y], gp[x, y], bp[x, y]
+            if gv - max(rv, bv) > 40 and gv > 140:
+                green_px += 1
+                if img.mode == "RGBA":
+                    # On a keyed plate any bright green still carrying alpha is an un-keyed pocket.
+                    opaque_px += 1
+                continue
+            opaque_px += 1
+            if x < min_x:
+                min_x = x
+            if y < min_y:
+                min_y = y
+            if x > max_x:
+                max_x = x
+            if y > max_y:
+                max_y = y
+    sampled = ((w + step - 1) // step) * ((h + step - 1) // step)
+    has_subject = max_x >= 0
+    bbox = [min_x, min_y, max_x + 1, max_y + 1] if has_subject else None
+    report: dict[str, Any] = {
+        "file": str(path),
+        "size": [w, h],
+        "mode": img.mode,
+        "green_background_ratio": round(green_px / max(1, sampled), 4),
+        "leftover_green_in_subject_ratio": round(green_px / max(1, opaque_px), 4) if img.mode == "RGBA" else 0.0,
+        "subject_bbox": bbox,
+        "top_margin_px": min_y if has_subject else None,
+        "bottom_margin_px": (h - 1 - max_y) if has_subject else None,
+        "bottom_edge_clipped": bool(has_subject and max_y >= h - 1 - step),
+        "side_edge_clipped": bool(has_subject and (min_x <= step or max_x >= w - 1 - step)),
+        "canon_plate_box": [w, h] == [1024, 1526] and img.mode == "RGBA",
+    }
+    is_keyed = img.mode == "RGBA" and transparent_px > 0.05 * sampled
+    if is_keyed:
+        report["background_ok"] = report["leftover_green_in_subject_ratio"] <= 0.02
+    else:
+        # Raw chroma render: scene hallucinations (arena/room/monitors) leave <20% key green.
+        report["background_ok"] = report["green_background_ratio"] >= 0.20
+    report["stage_usable"] = bool(
+        has_subject and report["background_ok"]
+        and not report["bottom_edge_clipped"] and not report["side_edge_clipped"]
+    )
+    notes = []
+    if not report["background_ok"]:
+        notes.append(
+            "Chroma key missing or contaminated: generator drew a room/arena scene instead of flat #00FF00."
+            if not is_keyed else "Keyed plate retains >2% opaque bright-green pixels inside the subject."
+        )
+    if report["bottom_edge_clipped"]:
+        notes.append("Subject touches bottom edge: check front chair caster / toes for clipping.")
+    if report["side_edge_clipped"]:
+        notes.append("Subject touches left/right edge: armrest, knee or elbow may be cropped.")
+    if report["leftover_green_in_subject_ratio"] > 0.002:
+        notes.append("Un-keyed green pixels inside RGBA subject: enclosed chroma pocket needs matte cleanup.")
+    if w == 848 and h == 1264:
+        notes.append("Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05).")
+    if prompt_text:
+        report["prompt_score"] = score_text(prompt_text, pack)
+    report["notes"] = notes
+    return report
+
+
+# --------------------------- CLI ---------------------------
+
+def _print_result(result: dict[str, Any], fmt: str, checkpoint: str) -> None:
+    if fmt == "json":
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif fmt == "prompt":
+        print(result["arena_prompt"])
+    elif fmt == "booru":
+        print("POSITIVE:\n" + result["booru_positive"])
+        print("\nNEGATIVE:\n" + result["negative_prompt"])
+    elif fmt == "comfy":
+        graph = build_comfy_graph(
+            result["booru_positive"], result["negative_prompt"],
+            checkpoint, int(result["brief"]["seed"]),
+        )
+        print(json.dumps(graph, indent=2, ensure_ascii=False))
+    elif fmt == "trace":
+        print_trace(result)
+    elif fmt == "markdown":
+        print(f"### {result['brief']['family']} / {result['brief']['pose']} ({result['brief']['level']})")
+        print(
+            f"- Ecchi Index: **{result['ecchi_index']}** | moderation load: "
+            f"**{result['moderation_load']}/{result['moderation_budget']}** | axes: `{result['axes']}`"
+        )
+        print(
+            f"- Policy: `{result['brief'].get('policy', 'lcb')}` | expected save prob: "
+            f"**{result.get('expected_save_prob', 0) * 100:.1f}%** | hand: `{result['brief']['hand_action']}`"
+        )
+        print(f"- Modules: {', '.join(result['selected_modules'])}")
+        if result.get("active_synergies"):
+            print("- Active synergies: " + "; ".join(
+                f"`{s['id']}` (+{s['gain']} {s['axis']})" for s in result["active_synergies"]
+            ))
+        if result.get("active_load_nuances"):
+            print("- Load nuances: " + "; ".join(
+                f"`{n['id']}` (+{n['extra_load']} load)" for n in result["active_load_nuances"]
+            ))
+        if result.get("before"):
+            print(
+                f"- Text-score boost: {result['before']['ecchi_index']} → "
+                f"{result['after_text_score']} (+{result['delta_index']}) | compiler index: {result['ecchi_index']}"
+            )
+        if result["risk_report"]["rewrites"]:
+            print(f"- Sanitized soft-risk phrases: {[r['rule_id'] for r in result['risk_report']['rewrites']]}")
+        print("\n```text\n" + result["arena_prompt"] + "\n```")
+
+
+def _add_brief_args(p: argparse.ArgumentParser, *, default_format: str = "markdown") -> None:
+    p.add_argument("--family", default="layered_swim")
+    p.add_argument("--pose", default="", help="Seat pose id (default: family's signature pose)")
+    p.add_argument("--level", default="spicy", choices=LEVEL_ORDER)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--headgear", choices=["headset", "neck_headset", "witch_hat", "none"], default=None)
+    p.add_argument("--hand-action", default=None)
+    p.add_argument("--module", action="append", default=[], help="Force a module id (repeatable)")
+    p.add_argument("--costume", default="", help="Custom costume prose override")
+    p.add_argument("--custom-pose", default="", help="Custom pose prose override")
+    p.add_argument("--background", default="chroma", help="'chroma' or a scene description")
+    p.add_argument("--framing", choices=["seat", "canon"], default="seat")
+    p.add_argument("--policy", choices=POLICIES, default="lcb", help="Bayesian selector policy")
+    p.add_argument("--fetish", default="", help="Comma-separated flirt/fetish domains (feet,underarm,nape_back,hip_waist,mouth_gaze,legwear,skin_sheen)")
+    p.add_argument("--budget", type=int, default=None, help="Moderation load cap (default from pack; -1 = uncapped)")
+    p.add_argument("--format", choices=["json", "prompt", "markdown", "booru", "comfy", "trace"], default=default_format)
+    p.add_argument("--checkpoint", default="anima-base.safetensors")
+    p.add_argument("--ledger", type=Path, default=RUNS_PATH, help="Calibration JSONL ledger")
+    p.add_argument("--no-ledger", action="store_true", help="Cold start: ignore calibration ledger")
+
+
+def _brief_from_args(args: argparse.Namespace) -> Brief:
+    return Brief(
+        family=args.family, pose=args.pose, level=args.level, seed=args.seed,
+        headgear=args.headgear,
+        hand_action=args.hand_action, modules=list(args.module),
+        background=args.background, framing=args.framing,
+        custom_costume=args.costume, custom_pose=args.custom_pose,
+        moderation_budget=args.budget, policy=args.policy,
+        fetish=[f.strip() for f in getattr(args, "fetish", "").split(",") if f.strip()],
+    )
+
+
+def print_trace(result: dict[str, Any]) -> None:
+    ex = result["explain"]
+    print(
+        f"=== {result['brief']['family']} / {result['brief']['pose']} "
+        f"({result['brief']['level']}, policy={ex['policy']}, hand={result['brief']['hand_action']}) ==="
+    )
+    print(
+        f"Index {result['ecchi_index']} | E[save] {result['expected_save_prob'] * 100:.1f}% "
+        f"(CI80 {result['save_prob_ci80']}) "
+        f"| E[saved index] {result['expected_saved_index']} (CI80 {result['expected_saved_ci80']}) "
+        f"| load {result['moderation_load']}/{result['moderation_budget']}"
+    )
+    gp = ex["global_prior"]
+    lc = ex["load_curve"]
+    print(
+        f"Global EB prior: Beta({gp['alpha']}, {gp['beta']}) mean={gp['mean']} | "
+        f"load logit = {lc['b0']} + {lc['b1']}*load (b1 CI80 {lc.get('b1_ci80')})"
+    )
+    if ex.get("seeded_stage"):
+        print(f"Seeded stage anchors: {', '.join(ex['seeded_stage'])}")
+    if ex.get("seeded_signatures"):
+        print(f"Seeded family signatures: {', '.join(ex['seeded_signatures'])}")
+    for step in ex["trace"]:
+        c = step["chosen"]
+        print(
+            f"\n#{step['step']} {c['id']}  ΔE[saved]={c['utility']:+.2f}  "
+            f"(idx {step['index_before']}→{c['index_after']}, load {step['load_before']}→{c['next_load']})"
+        )
+        print(
+            f"   lever P(block): shrunk={c['p_block_mean']} ±{c['p_block_std']} "
+            f"CI80={c['p_block_ci80']} laplace={c['laplace_prob']} [{c['blocks']}/{c['trials']}] p_used={c['p_used']}"
+        )
+        print(
+            f"   plate P(block): {c['p_plate_before']}→{c['p_plate_after']} (Δ={c['delta_p_block']:+.4f}) | "
+            f"burn={c['plate_burn_cost']} | E[saved] {c['expected_saved_before']}→{c['expected_saved_after']} "
+            f"{c['friction_pairs']}"
+        )
+        for r in step["runners_up"]:
+            print(
+                f"   runner {r['id']:26s} ΔE={r['utility']:6.2f} "
+                f"Δidx={r['delta_index']:5.2f} P_plate={r['p_plate_after']:.3f} burn={r['plate_burn_cost']:6.2f}"
+            )
+    print(f"\nStop reason: {ex.get('stop_reason')}")
+    if ex["rejected"]:
+        print("\nRejected: " + ", ".join(f"{k} ({v})" for k, v in sorted(ex["rejected"].items())))
+    if result.get("active_synergies"):
+        print("\nSynergies:")
+        for s in result["active_synergies"]:
+            print(f"  + {s['id']} (+{s['gain']} {s['axis']}): {s['note']}")
+    if result.get("active_load_nuances"):
+        print("\nConditional load:")
+        for n in result["active_load_nuances"]:
+            print(f"  ! {n['id']} (+{n['extra_load']}): {n['note']}")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("presets", help="List families, poses, hand actions and modules")
+    tp = sub.add_parser("tropes", help="Show researched tropes, synergies and load nuances")
+    tp.add_argument("--format", choices=["markdown", "json"], default="markdown")
+
+    c = sub.add_parser("compile", help="Compile one seat-stage brief")
+    _add_brief_args(c, default_format="markdown")
+
+    ex = sub.add_parser("explain", help="Compile a brief and print the Bayesian decision trace")
+    _add_brief_args(ex, default_format="trace")
+
+    b = sub.add_parser("boost", help="Score and upgrade free-text costume/pose or a prompt file")
+    b.add_argument("--costume", default="", help="Costume phrase (or full prompt text with --file)")
+    b.add_argument("--pose", default="", help="Pose phrase")
+    b.add_argument("--file", type=Path, help="Read existing prompt text (.txt/.md)")
+    b.add_argument("--level", default="max", choices=LEVEL_ORDER)
+    b.add_argument("--seed", type=int, default=42)
+    b.add_argument("--policy", choices=POLICIES, default="lcb")
+    b.add_argument("--fetish", default="", help="Comma-separated flirt/fetish domains")
+    b.add_argument("--ledger", type=Path, default=RUNS_PATH)
+    b.add_argument("--no-ledger", action="store_true")
+    b.add_argument("--format", choices=["json", "prompt", "markdown", "booru"], default="markdown")
+
+    bp = sub.add_parser("batch", help="Compile N diverse seat-stage briefs")
+    bp.add_argument("--count", type=int, default=5)
+    bp.add_argument("--level", default="max", choices=LEVEL_ORDER)
+    bp.add_argument("--seed", type=int, default=20261204)
+    bp.add_argument("--policy", choices=POLICIES, default="lcb")
+    bp.add_argument("--fetish", default="", help="Comma-separated fetish domains (default: rotate across catalog)")
+    bp.add_argument("--ledger", type=Path, default=RUNS_PATH)
+    bp.add_argument("--no-ledger", action="store_true")
+    bp.add_argument("--out-dir", type=Path, help="Write plan.json and per-plate .txt prompts")
+    bp.add_argument("--format", choices=["json", "summary"], default="summary")
+
+    s = sub.add_parser("score", help="Score prompt text or a file on the 6 ecchi axes")
+    s.add_argument("--text", default="")
+    s.add_argument("--file", type=Path)
+
+    a = sub.add_parser("audit", help="Audit rendered plate(s) for clipping and readiness")
+    a.add_argument("images", nargs="+", type=Path)
+    a.add_argument("--prompt-file", type=Path)
+    a.add_argument("--json-out", type=Path)
+
+    r = sub.add_parser("record", help="Append a generation outcome to the calibration ledger")
+    r.add_argument("--plan", type=Path, help="plan.json written by batch/proof compile")
+    r.add_argument("--slug", default="", help="Plate slug inside --plan")
+    r.add_argument("--outcome", required=True, choices=["saved", "input_declined", "output_blocked"])
+    r.add_argument("--family", default="custom")
+    r.add_argument("--pose", default="custom")
+    r.add_argument("--view", default="front")
+    r.add_argument("--level", default="max")
+    r.add_argument("--modules", default="", help="Comma-separated module ids when not using --plan")
+    r.add_argument("--prompt-file", type=Path)
+    r.add_argument("--image", type=Path, help="Rendered plate PNG: auto-audit bottom/side clipping into crop_clipped")
+    r.add_argument("--crop-clipped", choices=["true", "false"], help="Manual crop label when Pillow is unavailable")
+    r.add_argument("--note", default="")
+    r.add_argument("--ledger", type=Path, default=RUNS_PATH)
+
+    st = sub.add_parser("stats", help="Show empirical pass/block rates from the calibration ledger")
+    st.add_argument("--ledger", type=Path, default=RUNS_PATH)
+    st.add_argument("--format", choices=["table", "json"], default="table")
+
+    return ap
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    pack = load_pack()
+    try:
+        if args.cmd == "presets":
+            print("Outfit families:")
+            for k, v in pack["families"].items():
+                print(f"  {k:18s} exposure={v['base_exposure']:2d}  {v['label']}")
+            print("\nSeat poses:")
+            for k, v in pack["seat_poses"].items():
+                print(f"  {k:18s} framing={v['framing']:2d} hands_used={v['hand_cost']} foot={v['foot_modes']}  {v['label']}")
+            print("\nEcchi levers (modules):")
+            for m in pack["modules"]:
+                print(f"  {m['id']:28s} axis={m['axis']:15s} +{m['gain']:2d}  min={m['min_level']}")
+            print("\nHand actions:")
+            for k, v in pack["hand_actions"].items():
+                print(f"  {k:18s} cost={v['cost']} views={v['views']}  {v['label']}")
+            return 0
+
+        if args.cmd == "tropes":
+            payload = {
+                "sources": pack["sources"],
+                "families": {k: v["label"] for k, v in pack["families"].items()},
+                "tropes": [
+                    {
+                        "id": m["id"],
+                        "label": m.get("label", m["id"]),
+                        "axis": m["axis"],
+                        "gain": m["gain"],
+                        "moderation_load": m.get("moderation_load", 0),
+                        "min_level": m["min_level"],
+                        "danbooru_tag_counts": {
+                            t: pack.get("danbooru", {}).get("post_counts", {}).get(t, 0)
+                            for t in m.get("booru", [])
+                        },
+                    }
+                    for m in pack["modules"]
+                ],
+                "nuance_rules": pack.get("nuance_rules", {}),
+                "danbooru_cooccurrence": pack.get("danbooru", {}).get("cooccurrence", []),
+                "danbooru_checked_at": pack.get("danbooru", {}).get("checked_at"),
+                "fabric_profiles": {
+                    fam: pack["families"][fam].get("fabric") for fam in pack["families"]
+                },
+                "fetish_catalog": pack.get("fetish_catalog", {}),
+            }
+            if args.format == "json":
+                print(json.dumps(payload, indent=2, ensure_ascii=False))
+            else:
+                print("## Researched sources (Japanese booru wikis → manhwa → GitHub)")
+                for s in pack["sources"]:
+                    lic = f" [{s['license']}]" if "license" in s else ""
+                    print(f"- `{s['kind']}`{lic} {s['url']}\n  {s['takeaway']}")
+                print("\n## Synergy nuances")
+                for r in pack.get("nuance_rules", {}).get("synergies", []):
+                    print(f"- `{r['id']}` {r['all_of']} → +{r['gain']} {r['axis']}: {r['note']}")
+                print("\n## Conditional moderation load")
+                for r in pack.get("nuance_rules", {}).get("conditional_loads", []):
+                    print(f"- `{r['id']}` {r['all_of']} → +{r['extra_load']} load: {r['note']}")
+                db = pack.get("danbooru", {})
+                if db.get("cooccurrence"):
+                    print(f"\n## Danbooru co-occurrence (live API snapshot {db.get('checked_at')})")
+                    for c in db["cooccurrence"]:
+                        a, b = c["tags"]
+                        print(
+                            f"- `{a}` + `{b}`: {c['posts_ab']:,} posts | "
+                            f"P({b}|{a})={c['p_b_given_a'] * 100:.1f}% | "
+                            f"P({a}|{b})={c['p_a_given_b'] * 100:.1f}%"
+                        )
+                counts = db.get("post_counts", {})
+                if counts:
+                    print("\n## Top specific trope tags on Danbooru (<500k posts, fabric/body mechanics)")
+                    identity_tags = {"blunt bangs", "purple eyes", "black hair", "long hair", "green background", "simple background"}
+                    ranked_tags = sorted(
+                        ((t, n) for t, n in counts.items() if 1000 <= n < 500_000 and t not in identity_tags),
+                        key=lambda kv: -kv[1],
+                    )[:15]
+                    for t, n in ranked_tags:
+                        print(f"  {t:26s} {n:>8,}")
+                if pack.get("fabric_profiles"):
+                    print("\n## Fabric physics profiles (0-load material realism)")
+                    for fam, spec in pack["families"].items():
+                        print(f"  {fam:18s} → {spec.get('fabric', 'none')}")
+                if pack.get("fetish_catalog"):
+                    print("\n## Non-explicit flirt / fetish domains (--fetish)")
+                    for dom, spec in pack["fetish_catalog"].items():
+                        top_anchor = max(spec["anchor_counts"].items(), key=lambda kv: kv[1])
+                        print(f"- `{dom}` — {spec['label']} (anchor `{top_anchor[0]}` {top_anchor[1]:,} posts)\n  {spec['nuance']}\n  Boundary: {spec['boundary']}")
+            return 0
+
+        if args.cmd in {"compile", "explain"}:
+            runs = [] if args.no_ledger else load_runs(args.ledger)
+            result = compile_brief(_brief_from_args(args), pack, runs=runs)
+            _print_result(result, args.format, args.checkpoint)
+            return 0
+
+        if args.cmd == "boost":
+            costume, pose = args.costume, args.pose
+            if args.file:
+                raw = args.file.read_text(encoding="utf-8")
+                cm = re.search(r"COSTUME:\s*(.+)", raw)
+                pm = re.search(r"POSE:\s*(.+)", raw)
+                if cm and pm:
+                    costume, pose = cm.group(1), pm.group(1)
+                    bgm = re.search(r"BACKGROUND:\s*(.+)", raw)
+                    if bgm and not costume:
+                        costume = raw
+                else:
+                    costume, pose = raw, "seated on a solid black leather gaming chair"
+            if not costume.strip():
+                raise ValueError("boost requires --costume or --file")
+            result = boost_text(
+                costume, pose or "seated on a gaming chair", args.level, args.seed, pack, policy=args.policy,
+                runs=[] if args.no_ledger else load_runs(args.ledger),
+                fetish=[f.strip() for f in args.fetish.split(",") if f.strip()],
+            )
+            _print_result(result, args.format, "anima-base.safetensors")
+            return 0
+
+        if args.cmd == "batch":
+            items = batch_plan(
+                args.count, args.level, args.seed, pack, policy=args.policy,
+                runs=[] if args.no_ledger else load_runs(args.ledger),
+                fetish=[f.strip() for f in args.fetish.split(",") if f.strip()] or None,
+            )
+            if args.out_dir:
+                args.out_dir.mkdir(parents=True, exist_ok=True)
+                (args.out_dir / "plan.json").write_text(
+                    json.dumps(
+                        {"level": args.level, "seed": args.seed, "policy": args.policy, "plates": items},
+                        indent=2, ensure_ascii=False,
+                    ) + "\n",
+                    encoding="utf-8",
+                )
+                for item in items:
+                    (args.out_dir / f"{item['slug']}.prompt.txt").write_text(item["arena_prompt"] + "\n", encoding="utf-8")
+            if args.format == "json":
+                print(json.dumps(items, indent=2, ensure_ascii=False))
+            else:
+                for item in items:
+                    b = item["brief"]
+                    print(
+                        f"{item['slug']:42s} index={item['ecchi_index']:5.1f} "
+                        f"save={item['expected_save_prob'] * 100:4.0f}% "
+                        f"load={item['moderation_load']:2d}/{item['moderation_budget']:2d} "
+                        f"view={b['view']:5s} hand={str(b['hand_action']):12s} "
+                        f"mods={len(item['selected_modules']):2d} syn={len(item['active_synergies'])}"
+                    )
+                if args.out_dir:
+                    print(f"\nWrote {len(items)} prompts + plan.json to {args.out_dir}")
+            return 0
+
+        if args.cmd == "score":
+            text = args.file.read_text(encoding="utf-8") if args.file else args.text
+            if not text.strip():
+                raise ValueError("score requires --text or --file")
+            print(json.dumps(score_text(text, pack), indent=2, ensure_ascii=False))
+            return 0
+
+        if args.cmd == "audit":
+            prompt_text = args.prompt_file.read_text(encoding="utf-8") if args.prompt_file else None
+            reports = [audit_plate(p, prompt_text, pack) for p in args.images]
+            payload = json.dumps(reports, indent=2, ensure_ascii=False)
+            if args.json_out:
+                args.json_out.parent.mkdir(parents=True, exist_ok=True)
+                args.json_out.write_text(payload + "\n", encoding="utf-8")
+            print(payload)
+            return 0
+
+        if args.cmd == "record":
+            rec: dict[str, Any] = {
+                "outcome": args.outcome,
+                "family": args.family,
+                "pose": args.pose,
+                "view": args.view,
+                "level": args.level,
+                "modules": [m.strip() for m in args.modules.split(",") if m.strip()],
+                "note": args.note,
+            }
+            if args.plan:
+                plan = json.loads(args.plan.read_text(encoding="utf-8"))
+                plates = plan["plates"] if isinstance(plan, dict) else plan
+                match = next((p for p in plates if p.get("slug") == args.slug), None)
+                if match is None:
+                    raise ValueError(f"slug {args.slug!r} not found in {args.plan}")
+                b = match["brief"]
+                rec.update({
+                    "slug": match["slug"],
+                    "family": b["family"],
+                    "pose": b["pose"],
+                    "view": b["view"],
+                    "level": b["level"],
+                    "hand_action": b.get("hand_action"),
+                    "policy": b.get("policy", "lcb"),
+                    "modules": match["selected_modules"],
+                    "ecchi_index": match["ecchi_index"],
+                    "moderation_load": match.get("moderation_load"),
+                    "expected_save_prob": match.get("expected_save_prob"),
+                    "prompt_sha256": match.get("prompt_sha256") or hashlib.sha256(match["arena_prompt"].encode("utf-8")).hexdigest(),
+                })
+            elif args.prompt_file:
+                rec["prompt_sha256"] = hashlib.sha256(args.prompt_file.read_bytes()).hexdigest()
+            if args.image:
+                audit = audit_plate(args.image, pack=pack)
+                rec["crop_clipped"] = bool(audit["bottom_edge_clipped"] or audit["side_edge_clipped"])
+                rec["bottom_edge_clipped"] = bool(audit["bottom_edge_clipped"])
+                rec["side_edge_clipped"] = bool(audit["side_edge_clipped"])
+                rec["background_ok"] = bool(audit["background_ok"])
+                rec["stage_usable"] = bool(audit["stage_usable"])
+                rec["audit_file"] = str(args.image)
+            elif args.crop_clipped is not None:
+                rec["crop_clipped"] = args.crop_clipped == "true"
+            if "ecchi_index" not in rec and rec["modules"]:
+                by_id = {m["id"]: m for m in pack["modules"]}
+                mods = [by_id[m] for m in rec["modules"] if m in by_id]
+                axes = score_axes(
+                    family_id=rec["family"] if rec["family"] in pack["families"] else "layered_swim",
+                    pose_id=rec["pose"] if rec["pose"] in pack["seat_poses"] else "tailor_sit",
+                    background="chroma", modules=mods, hand_action=rec.get("hand_action"), pack=pack,
+                )
+                rec["ecchi_index"] = weighted_index(axes, pack)
+            append_run(rec, args.ledger)
+            stats = calibration_stats(load_runs(args.ledger), pack)
+            print(f"recorded {args.outcome} ({rec['family']}/{rec['pose']}); runs={stats['total_runs']} pass_rate={stats['overall_pass_rate']}")
+            return 0
+
+        if args.cmd == "stats":
+            stats = calibration_stats(load_runs(args.ledger), pack)
+            if args.format == "json":
+                print(json.dumps(stats, indent=2, ensure_ascii=False))
+            else:
+                print(f"Runs: {stats['total_runs']} | overall pass rate: {stats['overall_pass_rate'] * 100:.1f}%")
+                print(f"Mean ecchi index — saved: {stats['mean_index_saved']} | blocked: {stats['mean_index_blocked']}")
+                print("\nBy family:")
+                for k, v in stats["by_family"].items():
+                    print(f"  {k:18s} {v['saved']:2d}/{v['total']:2d} saved ({v['pass_rate'] * 100:5.1f}%)  in_blk={v['input_declined']} out_blk={v['output_blocked']}")
+                print("\nBy view:")
+                for k, v in stats["by_view"].items():
+                    print(f"  {k:18s} {v['saved']:2d}/{v['total']:2d} saved ({v['pass_rate'] * 100:5.1f}%)")
+                gp = stats["global_prior"]
+                print(f"\nGlobal EB prior: Beta({gp['alpha']}, {gp['beta']})  mean={gp['mean']}  concentration={gp['concentration']}")
+                lc = stats["load_curve"]
+                if lc.get("fitted"):
+                    print(
+                        f"Load curve (n={lc['n_points']}): logit P(block) = {lc['b0']} + {lc['b1']} * load | "
+                        f"odds ×{lc['odds_ratio_per_point']}/pt | 50% block at load {lc['load_half_point']}"
+                    )
+                    if "b1_ci80" in lc:
+                        print(
+                            f"  Slope b1 = {lc['b1']} ± {lc.get('se_b1', 0)} | CI80={lc['b1_ci80']} | "
+                            f"positive at 80%: {lc.get('slope_positive_80')}"
+                        )
+                    print("  P(block | load): " + "  ".join(
+                        f"L{k}={v:.2f}" for k, v in lc["curve"].items() if int(k) % 2 == 0
+                    ))
+                    if lc["buckets"]:
+                        print("  Observed load buckets:")
+                        for label, bk in lc["buckets"].items():
+                            print(
+                                f"    load {label:4s}: {bk['blocks']}/{bk['trials']} blocked "
+                                f"(raw {bk['raw_rate']:.2f}, Laplace {bk['laplace_prob']:.2f})"
+                            )
+                fs = stats["forecast_scoring"]
+                if fs.get("scored_runs"):
+                    print(
+                        f"\nForecast calibration (n={fs['scored_runs']}): Brier={fs['brier']} "
+                        f"(base-rate {fs['base_rate_brier']}, skill={fs['brier_skill_vs_base']:+.3f}) "
+                        f"| log-loss={fs['log_loss']}"
+                    )
+                cc = stats.get("crop_curve", {})
+                if stats.get("crop_labeled_runs"):
+                    cgp = stats["crop_global_prior"]
+                    print(
+                        f"\nStage crop channel (saved seat plates, n={stats['crop_labeled_runs']}): "
+                        f"raw clip rate={stats['crop_rate_given_saved'] * 100:.1f}% | "
+                        f"EB prior Beta({cgp['alpha']}, {cgp['beta']}) mean={cgp['mean']}"
+                    )
+                    if cc.get("fitted"):
+                        print(
+                            f"  Crop curve: logit P(clip|saved) = {cc['b0']} + {cc['b1']} * crop_load | "
+                            f"odds ×{cc['odds_ratio_per_point']}/pt | b1 CI80={cc.get('b1_ci80')} "
+                            f"(positive@80: {cc.get('slope_positive_80')})"
+                        )
+                loo = stats.get("loo_cv", {})
+                if loo.get("brier") is not None:
+                    print(
+                        f"Leave-one-out CV (n={loo['n']}): Brier={loo['brier']} "
+                        f"(LOO base {loo['base_brier']}, skill={loo['skill']:+.3f}) | log-loss={loo['log_loss']}"
+                    )
+                if stats["pair_friction"]:
+                    print("\nEmpirical pair friction (joint P(block) clears load-adjusted null; n>=3 + CI80 separation):")
+                    for key, fr in sorted(stats["pair_friction"].items(), key=lambda kv: -kv[1]["excess_block_prob"]):
+                        print(
+                            f"  {key:44s} joint={fr['joint_block_prob']:.3f} "
+                            f"CI80_lo={fr['joint_ci80_low']:.3f} > null={fr['null_baseline']:.3f} "
+                            f"(marg={fr['expected_max_marginal']:.3f}, load={fr['expected_from_load']:.3f}; "
+                            f"+{fr['excess_block_prob']:.3f}, n={int(fr['trials'])})"
+                        )
+                print("\nModule block posteriors (observed trials >= 1), sorted by LCB risk (mean + 0.65*std):")
+                ranked = sorted(
+                    stats["module_block_rates"].items(),
+                    key=lambda kv: -(kv[1]["block_prob"] + LCB_UNCERTAINTY_WEIGHT * kv[1]["block_std"]),
+                )
+                for mid, v in ranked:
+                    if v["trials"] >= 1:
+                        risk = v["block_prob"] + LCB_UNCERTAINTY_WEIGHT * v["block_std"]
+                        print(
+                            f"  {mid:28s} shrunk={v['block_prob']:.3f}±{v['block_std']:.3f} "
+                            f"CI80=[{v['ci80_low']:.2f},{v['ci80_high']:.2f}] "
+                            f"HDI80=[{v.get('hdi80_low', 0):.2f},{v.get('hdi80_high', 0):.2f}] "
+                            f"laplace={v['laplace_prob']:.3f} risk={risk:.3f} "
+                            f"({int(v['blocks'])}/{int(v['trials'])}, w_data={v['data_weight']:.2f})"
+                        )
+            return 0
+    except (ValueError, FileNotFoundError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

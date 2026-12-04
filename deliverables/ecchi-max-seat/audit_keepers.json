@@ -1,0 +1,573 @@
+[
+  {
+    "slug": "max_02_zettai_lounge_overhead_stretch",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_02_zettai_lounge_overhead_stretch.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.5873,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        133,
+        26,
+        734,
+        1255
+      ],
+      "top_margin_px": 26,
+      "bottom_margin_px": 9,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 69.3,
+        "axes": {
+          "exposure": 86,
+          "fabric_tension": 63,
+          "framing": 100,
+          "expression": 47,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "high_angle_fukan",
+          "pillow_clutch_gap",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_02_zettai_lounge_overhead_stretch_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        163,
+        33,
+        886,
+        1513
+      ],
+      "top_margin_px": 33,
+      "bottom_margin_px": 13,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 69.3,
+        "axes": {
+          "exposure": 86,
+          "fabric_tension": 63,
+          "framing": 100,
+          "expression": 47,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "high_angle_fukan",
+          "pillow_clutch_gap",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  },
+  {
+    "slug": "max_03_cosplay_bodice_crossed_leg_pose",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_03_cosplay_bodice_crossed_leg_pose.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.5711,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        116,
+        6,
+        787,
+        1261
+      ],
+      "top_margin_px": 6,
+      "bottom_margin_px": 3,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 68.0,
+        "axes": {
+          "exposure": 86,
+          "fabric_tension": 51,
+          "framing": 100,
+          "expression": 56,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "strap_bite_hips",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "single_wink_tease",
+          "lower_lip_nip",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "high_angle_fukan",
+          "choker_pendant_drop",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_03_cosplay_bodice_crossed_leg_pose_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        142,
+        10,
+        948,
+        1520
+      ],
+      "top_margin_px": 10,
+      "bottom_margin_px": 6,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 68.0,
+        "axes": {
+          "exposure": 86,
+          "fabric_tension": 51,
+          "framing": 100,
+          "expression": 56,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "strap_bite_hips",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "single_wink_tease",
+          "lower_lip_nip",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "high_angle_fukan",
+          "choker_pendant_drop",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  },
+  {
+    "slug": "max_06_qipao_slit_crossed_leg_pose",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_06_qipao_slit_crossed_leg_pose.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.5685,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        111,
+        48,
+        778,
+        1254
+      ],
+      "top_margin_px": 48,
+      "bottom_margin_px": 10,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 65.4,
+        "axes": {
+          "exposure": 89,
+          "fabric_tension": 35,
+          "framing": 100,
+          "expression": 47,
+          "surface": 42,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "strap_bite_hips",
+          "dewy_collarbone_thigh_gloss",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "qipao_side_slit",
+          "manhwa_neon_rim",
+          "high_angle_fukan",
+          "pillow_clutch_gap",
+          "crossed_thigh_press",
+          "lean_forward_collarbone",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_06_qipao_slit_crossed_leg_pose_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        136,
+        60,
+        938,
+        1512
+      ],
+      "top_margin_px": 60,
+      "bottom_margin_px": 14,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 65.4,
+        "axes": {
+          "exposure": 89,
+          "fabric_tension": 35,
+          "framing": 100,
+          "expression": 47,
+          "surface": 42,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "strap_bite_hips",
+          "dewy_collarbone_thigh_gloss",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "wince_daring_gap",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "qipao_side_slit",
+          "manhwa_neon_rim",
+          "high_angle_fukan",
+          "pillow_clutch_gap",
+          "crossed_thigh_press",
+          "lean_forward_collarbone",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  },
+  {
+    "slug": "max_08_race_queen_crossed_leg_pose",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_08_race_queen_crossed_leg_pose.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.6375,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        42,
+        127,
+        733,
+        1256
+      ],
+      "top_margin_px": 127,
+      "bottom_margin_px": 8,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 73.7,
+        "axes": {
+          "exposure": 98,
+          "fabric_tension": 75,
+          "framing": 91,
+          "expression": 45,
+          "surface": 39,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "strap_bite_hips",
+          "zipper_sternum_pull",
+          "dewy_collarbone_thigh_gloss",
+          "gloss_matte_contrast",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "pillow_clutch_gap",
+          "thigh_strap_ring",
+          "spread_toes_splay",
+          "nape_ear_exposure",
+          "hip_bone_lowrise_v"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_08_race_queen_crossed_leg_pose_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        53,
+        157,
+        883,
+        1515
+      ],
+      "top_margin_px": 157,
+      "bottom_margin_px": 11,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 73.7,
+        "axes": {
+          "exposure": 98,
+          "fabric_tension": 75,
+          "framing": 91,
+          "expression": 45,
+          "surface": 39,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "strap_bite_hips",
+          "zipper_sternum_pull",
+          "dewy_collarbone_thigh_gloss",
+          "gloss_matte_contrast",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "pillow_clutch_gap",
+          "thigh_strap_ring",
+          "spread_toes_splay",
+          "nape_ear_exposure",
+          "hip_bone_lowrise_v"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  },
+  {
+    "slug": "max_09_zettai_lounge_overhead_stretch",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_09_zettai_lounge_overhead_stretch.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.613,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        129,
+        17,
+        728,
+        1256
+      ],
+      "top_margin_px": 17,
+      "bottom_margin_px": 8,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 69.3,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 50,
+          "framing": 100,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "pillow_clutch_gap",
+          "underarm_hollow_stretch",
+          "armpit_crease_lowered_arm",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_09_zettai_lounge_overhead_stretch_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        158,
+        23,
+        877,
+        1514
+      ],
+      "top_margin_px": 23,
+      "bottom_margin_px": 12,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 69.3,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 50,
+          "framing": 100,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "pillow_clutch_gap",
+          "underarm_hollow_stretch",
+          "armpit_crease_lowered_arm",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  }
+]
