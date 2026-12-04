@@ -176,6 +176,31 @@
       "kind": "danbooru_api",
       "url": "https://danbooru.donmai.us/tag_aliases.json?search[antecedent_name_comma]=hair_tucking,upper_teeth,hand_between_legs,covering_mouth",
       "takeaway": "Live alias audit: hand_between_legs deprecated 2026 → hand_between_own_legs (37,415); upper_teeth→upper_teeth_only; hair_tucking→tucking_hair; upturned_eyes is tsurime shape (canon conflict with Miya tareme)."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/center_opening",
+      "takeaway": "Large central garment opening exposing most/all cleavage without exposing breasts (75.6% rating:sensitive); distinct from small cleavage_cutout and V-shaped plunging_neckline."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/underboob_cutout",
+      "takeaway": "Clothing cutout exposing underboob (79.9% rating:sensitive); see also cutout_above_navel (86.3% rating:sensitive) — ribcage window between underbust band and navel."
+    },
+    {
+      "kind": "danbooru_wiki",
+      "url": "https://danbooru.donmai.us/wiki_pages/impossible_clothes",
+      "takeaway": "TRAP: chichi-bukuro (乳袋) fabric vacuum-hugging each breast individually; wiki lists covered_nipples as related body tag — rejected for Miya canon; use boned underbust seam instead."
+    },
+    {
+      "kind": "danbooru_api",
+      "url": "https://danbooru.donmai.us/tag_aliases.json?search[antecedent_name_comma]=bunny_ears",
+      "takeaway": "bunny_ears -> rabbit_ears (active alias, 339,158 posts). Zero-post traps found in heat research: bare_hip, three-quarter_view. contrapposto+sitting only 455 posts (standing-biased tag)."
+    },
+    {
+      "kind": "danbooru_api",
+      "url": "https://danbooru.donmai.us/counts/posts.json?tags=idol_clothes+rating%3Ageneral",
+      "takeaway": "Heat-raising rating audit: idol_clothes 95.1% general+sensitive; playboy_bunny 78.0% sensitive (76,885 sensitive with pantyhose); pelvic_curtain+shorts 1,842 posts. Full audit in docs/ecchi-heat-research.md."
     }
   ],
   "axes": {
@@ -3098,6 +3123,7 @@
       "adjusting legwear": 1866,
       "all fours": 84021,
       "ankle boots": 26046,
+      "arched back": 25672,
       "arm support": 122562,
       "armpit crease": 43292,
       "armpits": 344957,
@@ -3145,18 +3171,22 @@
       "collarbone": 1146720,
       "collared shirt": 807514,
       "competition swimsuit": 39605,
+      "contrapposto": 38746,
       "covered collarbone": 13750,
       "covered navel": 207006,
+      "cowboy shot": 894079,
       "criss-cross halter": 35211,
       "crop top": 297244,
       "cropped jacket": 83519,
       "cross-laced clothes": 34002,
       "crossed ankles": 8679,
       "crossed legs": 110916,
+      "cutout above navel": 4238,
       "demon girl": 140665,
       "demon horns": 151983,
       "demon tail": 93984,
       "demon wings": 72468,
+      "detached sleeves": 618189,
       "dimples of venus": 8940,
       "dolphin shorts": 18926,
       "ear blush": 21037,
@@ -3187,6 +3217,7 @@
       "hair ornament": 2163363,
       "half-closed eyes": 151676,
       "halloween costume": 28904,
+      "halter dress": 15506,
       "halterneck": 150322,
       "hand between own legs": 37415,
       "hand in own hair": 49083,
@@ -3214,6 +3245,7 @@
       "hip vent": 20932,
       "holding pillow": 4961,
       "hugging own legs": 20325,
+      "idol clothes": 13660,
       "impossible clothes": 40322,
       "index fingers together": 4518,
       "indian style": 21973,
@@ -3275,9 +3307,11 @@
       "pout": 40087,
       "purple eyes": 1255375,
       "qipao": 80434,
+      "rabbit ears": 339158,
       "race queen": 13553,
       "racerback": 1962,
       "red dress": 152397,
+      "ribbed dress": 5000,
       "ribbed sweater": 49840,
       "satin": 1940,
       "see-through legwear": 6372,
@@ -3296,6 +3330,7 @@
       "side-tie bikini bottom": 128378,
       "side-tie shorts": 198,
       "sideboob": 162893,
+      "sideless outfit": 7855,
       "sideways glance": 53311,
       "silk": 8917,
       "simple background": 3037342,
@@ -3327,6 +3362,7 @@
       "string bikini": 70857,
       "sweat": 807457,
       "sweatdrop": 342363,
+      "sweater dress": 13156,
       "sweater tug": 544,
       "swimsuit": 954604,
       "tareme": 60159,
@@ -3361,12 +3397,14 @@
       "turtleneck leotard": 5051,
       "underboob": 131850,
       "underboob cutout": 8740,
+      "underbust": 27878,
       "upper body": 1255825,
       "upper teeth only": 272740,
       "upturned eyes": 7122,
       "virgin killer sweater": 6257,
       "wariza": 112386,
       "wavy mouth": 104905,
+      "wet clothes": 63297,
       "white shirt": 1495912,
       "white thighhighs": 366466,
       "wide hips": 61442,
@@ -3426,7 +3464,10 @@
       "neck": null,
       "side-tie": null,
       "side-tie bottom": null,
-      "thigh press": null
+      "thigh press": null,
+      "bunny ears": "rabbit ears",
+      "bare hip": null,
+      "three-quarter view": null
     },
     "cooccurrence": [
       {
@@ -3626,6 +3667,28 @@
         "posts_ab": 50,
         "p_b_given_a": 0.0026,
         "p_a_given_b": 0.0003
+      },
+      {
+        "tags": [
+          "contrapposto",
+          "sitting"
+        ],
+        "posts_ab": 455,
+        "posts_a": 38746,
+        "posts_b": 1364607,
+        "p_b_given_a": 0.0117,
+        "p_a_given_b": 0.0003
+      },
+      {
+        "tags": [
+          "pelvic curtain",
+          "shorts"
+        ],
+        "posts_ab": 1842,
+        "posts_a": 77793,
+        "posts_b": 690624,
+        "p_b_given_a": 0.0237,
+        "p_a_given_b": 0.0027
       }
     ],
     "canon_tag_replacements": {
@@ -3703,6 +3766,172 @@
       "tanlines": [],
       "dark skin": [],
       "dark-skinned female": []
+    },
+    "sensitive_share_research": {
+      "checked_at": "2026-12-04",
+      "question": "Which higher-heat ecchi levers already live mostly in Danbooru rating:general / rating:sensitive (non-explicit) rather than questionable/explicit?",
+      "caveat": "Danbooru rating share measures artist-side non-explicit usage, NOT Arena filter load. New levers still need empirical moderation_load pricing via record/stats.",
+      "cut_candidates": [
+        {
+          "tag": "cutout above navel",
+          "total": 4238,
+          "sensitive": 3657,
+          "sensitive_share": 0.8629,
+          "note": "Ribcage/sternum window between underbust band and navel: high manhwa bodice impact without exposing bust apex; est. load 1."
+        },
+        {
+          "tag": "underboob cutout",
+          "total": 8740,
+          "sensitive": 6986,
+          "sensitive_share": 0.7995,
+          "note": "Lower-curve window under an opaque upper cup that fully covers the bust apex; never pair with strap_slip on same cup; est. load 2."
+        },
+        {
+          "tag": "center opening",
+          "total": 28804,
+          "sensitive": 21777,
+          "sensitive_share": 0.7561,
+          "note": "Wiki: large central opening exposing most/all cleavage without exposing breasts; distinct from small cleavage_cutout and V-shaped plunging_neckline; est. load 2."
+        },
+        {
+          "tag": "navel cutout",
+          "total": 21831,
+          "sensitive": 16269,
+          "sensitive_share": 0.7452,
+          "note": "Framed diamond/oval navel window in an opaque dress/bodice; est. load 1."
+        },
+        {
+          "tag": "plunging neckline",
+          "total": 8323,
+          "sensitive": 6014,
+          "sensitive_share": 0.7227,
+          "note": "Deep V to sternum/upper ribs framed by opaque halter sides; est. load 2."
+        },
+        {
+          "tag": "sideboob",
+          "total": 162893,
+          "sensitive": 109001,
+          "sensitive_share": 0.6693,
+          "note": "Outer side curve only on back / rear-three-quarter lookback views with opaque front cup; est. load 2."
+        },
+        {
+          "tag": "pelvic curtain",
+          "total": 77793,
+          "sensitive": 52774,
+          "sensitive_share": 0.6783,
+          "note": "Front/back hanging cloth panels over opaque fitted shorts/bodysuit (1842 posts explicitly pair pelvic_curtain+shorts); opens hip/outer thigh while keeping shorts_pants stage silhouette; est. load 1."
+        },
+        {
+          "tag": "underbust",
+          "total": 27878,
+          "sensitive": null,
+          "sensitive_share": null,
+          "note": "Boned underbust seam/band lifting and framing the bust line WITHOUT vacuum breast-sacks (avoids impossible_clothes/covered_nipples trap); est. load 0-1."
+        }
+      ],
+      "silhouette_candidates": [
+        {
+          "tag": "micro shorts",
+          "total": 19440,
+          "sensitive": 14859,
+          "sensitive_share": 0.7644,
+          "note": "Very short opaque hotpants; keep legs crossed/stacked on heels for seat plates to avoid M-pose; est. load 1."
+        },
+        {
+          "tag": "highleg leotard",
+          "total": 82530,
+          "sensitive": 60815,
+          "sensitive_share": 0.7367,
+          "note": "bare_leg_cutout on seat plates was 0/7 stage_usable without skirt/shorts — pair with pelvic_curtain, pleated overskirt or opaque shorts on chair, or use bare in pinup cut-ins."
+        }
+      ],
+      "family_candidates": [
+        {
+          "tag": "idol clothes",
+          "total": 13660,
+          "general": 9019,
+          "sensitive": 3965,
+          "general_or_sensitive_share": 0.9508,
+          "sensitive_plus_midriff": 877,
+          "note": "Stage idol/K-pop set (cropped bustier + miniskirt over safety shorts + detached_sleeves 618k + asymmetrical legwear + heeled boots): maximal fanservice density at the lowest expected moderation load of any new family; skirt_dress + boots = best full-base chair profile."
+        },
+        {
+          "tag": "playboy bunny",
+          "total": 154544,
+          "sensitive": 120558,
+          "sensitive_share": 0.78,
+          "sensitive_with_pantyhose": 76885,
+          "note": "Adult bunny hostess: opaque boned satin leotard + opaque 40-60 denier tights + cropped jacket + rabbit_ears (NEVER bunny_ears, aliased) + heels; test chair crop with tights+heels on crossed_leg_pose."
+        },
+        {
+          "tag": "ribbed dress / sweater dress",
+          "total": 5000,
+          "total_sweater_dress": 13156,
+          "sensitive": null,
+          "note": "Fixes keyhole_knit zoom magnet (0/4 full frame): fitted ribbed mini DRESS (skirt_dress silhouette) + thigh_boots (128,602) + back_cutout/side_cutout/cutout_above_navel instead of barefoot shorts."
+        }
+      ],
+      "expression_and_pose_candidates": [
+        {
+          "tag": "half-closed eyes",
+          "total": 151676,
+          "sensitive": 45461,
+          "sensitive_share": 0.2997,
+          "note": "Concrete visible eyelid state replacing the blocked abstract adjective 'heavy-lidded' (abstract_arousal_adjectives rule). Low sensitive share globally reflects explicit scene context, so pair ONLY with clothed seat/lookback prose and price at load 1; cap 1 eye-state module."
+        },
+        {
+          "tag": "licking lips",
+          "total": 32535,
+          "sensitive": null,
+          "note": "Verified in post_counts, unused: tongue tip touching upper lip corner; alternative to lower_lip_nip when mouth_gaze is requested without wink; est. load 1-2."
+        },
+        {
+          "tag": "mature female",
+          "total": 52325,
+          "sensitive": null,
+          "note": "Verified adult-coding anchor already aliased from 'adult woman'; reinforces 18+ adult proportions."
+        },
+        {
+          "tag": "seated S-curve / hip-weight shift",
+          "total": null,
+          "note": "contrapposto+sitting has only 455/38746 posts (1.2%) — contrapposto is mostly standing. Do NOT rely on the tag or on 'spine/back arched' (rewritten by spread_knees_arched_combo); write concrete seated prose: weight shifted onto one hip, opposite shoulder dropped, single soft side-waist crease, ribcage lifted."
+        },
+        {
+          "tag": "interactive clothing pulls",
+          "counts": {
+            "collar tug": 1231,
+            "strap pull": 9059,
+            "shorts pull": 10539,
+            "thighhighs pull": 2258
+          },
+          "note": "Verified hand-on-garment-edge actions create narrative tension ('caught mid-adjust') far stronger than a static resting palm."
+        }
+      ],
+      "rejected_traps": [
+        {
+          "tag": "impossible clothes",
+          "total": 40322,
+          "sensitive": 25094,
+          "sensitive_share": 0.6223,
+          "reason": "Wiki: chichi-bukuro (乳袋) vacuum-hugging each breast separately; directly related to covered_nipples — violates canon non-explicit boundary and invites output moderation. Use boned underbust bodice instead."
+        },
+        {
+          "tag": "wet clothes",
+          "total": 63297,
+          "sensitive": null,
+          "reason": "Frequently implies see-through fabric; keep shiny_skin + opaque glossy lycra/satin instead."
+        },
+        {
+          "tag": "arched back",
+          "total": 25672,
+          "reason": "English phrases 'spine arched'/'back arched' are rewritten by spread_knees_arched_combo after empirical declines; express lumbar curve via hip shift + side-waist crease instead."
+        },
+        {
+          "tag": "bunny ears / bare hip / three-quarter view",
+          "total": 0,
+          "reason": "Zero-post tags: bunny_ears -> rabbit_ears (active alias); bare_hip and three-quarter_view have 0 posts and are dropped by canonicalize_booru_tags."
+        }
+      ]
     }
   },
   "fabric_profiles": {

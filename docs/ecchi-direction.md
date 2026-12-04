@@ -42,7 +42,7 @@
 
 | Файл | Назначение |
 |---|---|
-| `scripts/ecchi_taxonomy.json` | v4.1.1: 11 семейств костюмов, 6 поз на кресле, 12 действий рук, 54 модуля, 8 профилей физики ткани, 21 синергия, 5 условных нагрузок, 10 `risk_rules`, `fetish_catalog` (7 доменов), `danbooru` (284 проверенных счётчика постов, 20 парных совместных встречаемостей, карта алиасов/устаревших тегов) |
+| `scripts/ecchi_taxonomy.json` | v4.1.1: 11 семейств костюмов, 6 поз на кресле, 12 действий рук, 54 модуля, 8 профилей физики ткани, 21 синергия, 5 условных нагрузок, 10 `risk_rules`, `fetish_catalog` (7 доменов), `danbooru` (297 проверенных счётчиков постов, 22 парные совместные встречаемости, карта алиасов/устаревших тегов, `sensitive_share_research` — см. `docs/ecchi-heat-research.md`) |
 | `scripts/ecchi_calibration.py` | Эмпирическо-байесовская иерархическая модель, логистическая кривая нагрузки, 32-точечное Halton-интегрирование апостериора, парное трение, LOO/forecast Brier |
 | `scripts/ecchi_director.py` | CLI: `presets`, `tropes`, `compile`, `explain`, `boost`, `batch`, `score`, `audit`, `record`, `stats` |
 | `scripts/ecchi_runs.jsonl` | Леджер фактов прогонов: семейство, поза, модули, действие рук, исход фильтра, пиксельные флаги `background_ok` / `bottom_edge_clipped` / `side_edge_clipped` / `stage_usable` |
@@ -311,3 +311,9 @@ npm run test:py
    intercept) и пересмотр `prior_b1` кроп-кривой после новых рендеров `max_10` и
    `back`-ракурсов. Нельзя сравнивать `expected_usable_index` разных версий леджера как
    «рост качества одной и той же картинки» — меняется и сама оценочная модель.
+4. **Повышение воспринимаемого градуса:** разложение осей текущих киперов, живой аудит долей
+   `rating:sensitive` для более смелого кроя (`center_opening`, `underboob_cutout`,
+   `cutout_above_navel`, `pelvic_curtain`), новые семейства (`idol_stage`, `fantasy_dancer`,
+   `ribbed_cutout_dress`, `bunny_hostess`) и разделение статичного кресла (`seat`) и крупных
+   врезок на дерзости Heat (`pinup`) — в **`docs/ecchi-heat-research.md`**. Снапшот тегов расширен
+   (284 → 297), веса и модули v4.1.1 не изменены до A/B-прогона первых 4 пластин.
