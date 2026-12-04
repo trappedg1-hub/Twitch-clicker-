@@ -289,6 +289,21 @@ class ThermoLadderTests(unittest.TestCase):
             self.assertNotIn(state, thermo.LADDER_G)
         self.assertGreaterEqual(thermo.score("T5", "office_secretary_tie", "G5")["heat"], 75)
 
+    def test_the_soles_ladder_climbs_from_the_approved_frame(self):
+        """s0 is `j19`, approved by eye; every rung above it must be hotter and still cheap
+        enough to send. Both are hard gates — the `j` batch already lost four calls to a
+        prompt that read hot and blew the budget."""
+        import ladder_so
+        heats = []
+        for rung in ladder_so.RUNGS:
+            text = ladder_so.build(rung)
+            self.assertLessEqual(len(text), ladder_so.BUDGET, rung)
+            heat = ladder_so.score(text)["heat"]
+            self.assertGreaterEqual(heat, 60, rung)
+            heats.append(heat)
+        self.assertEqual(heats, sorted(heats), heats)
+        self.assertGreater(heats[-1], heats[0] + 4, heats)
+
     def test_every_prompt_carries_the_guard_blocks(self):
         import thermo
         for outfit in sorted(thermo.DEVICE):
