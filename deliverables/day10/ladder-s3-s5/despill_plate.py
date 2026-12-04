@@ -105,7 +105,7 @@ def olive_despill(img: Image.Image, sat_floor: float = 0.30, keep: float = 0.15,
 
 
 def punch_holes(img: Image.Image, region: tuple[int, int, int, int],
-                feather: int = 1) -> tuple[Image.Image, int]:
+                feather: int = 1, strength: int = 12) -> tuple[Image.Image, int]:
     """Open the matte where the screen was seen *through* a gap in the chair.
 
     The gap between the seat and the pedestal is real background, but the corner
@@ -115,7 +115,7 @@ def punch_holes(img: Image.Image, region: tuple[int, int, int, int],
     """
     arr = np.array(img.convert("RGBA"), dtype=np.int16)
     r, g, b, a = (arr[..., i] for i in range(4))
-    mask = (g - b > 12) & (g >= r) & (a > 0)
+    mask = (g - b > strength) & (g >= r) & (a > 0)
     scoped = np.zeros_like(mask)
     y0, y1, x0, x1 = region
     scoped[max(0, y0):y1, max(0, x0):x1] = True
@@ -142,6 +142,8 @@ def main() -> int:
     ap.add_argument("--olive", type=float, default=None, metavar="SAT",
                     help="desaturate saturated olive/green only (mesh cast); SAT e.g. 0.30")
     ap.add_argument("--olive-region", default=None, metavar="Y0,Y1,X0,X1")
+    ap.add_argument("--hole-strength", type=int, default=12, metavar="D",
+                    help="green dominance required to open a hole (raise it to keep olive-tinted chair)")
     ap.add_argument("--holes", default=None, metavar="Y0,Y1,X0,X1",
                     help="inside this rectangle turn green-leaning pixels transparent (chair gaps)")
     ap.add_argument("--write", action="store_true", help="overwrite the plate in place")
@@ -160,7 +162,8 @@ def main() -> int:
         n += n_olive
         print(f"{args.plate}: olive cast neutralised on {n_olive} px")
     if args.holes:
-        fixed, n_holes = punch_holes(fixed, tuple(int(v) for v in args.holes.split(",")))
+        fixed, n_holes = punch_holes(fixed, tuple(int(v) for v in args.holes.split(",")),
+                                     strength=args.hole_strength)
         n += n_holes
         print(f"{args.plate}: {n_holes} px opened as background")
     total = img.size[0] * img.size[1]
