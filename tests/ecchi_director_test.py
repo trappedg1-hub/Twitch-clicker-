@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import re
 from dataclasses import fields as dc_fields
 from pathlib import Path
 
@@ -160,6 +161,7 @@ class OptimizerTests(unittest.TestCase):
                 or (mod.get("back_prose") if res["brief"]["view"] == "back" and mod.get("back_prose") else None)
                 or mod["prose"]
             )
+            expected, _ = ed.apply_semantic_positives(expected, self.pack)
             expected, _ = ed.apply_editorial_register(expected, self.pack)
             expected, _ = ed.lint_and_sanitize(expected, self.pack)
             self.assertIn(expected.rstrip("."), res["arena_prompt"], mid)
@@ -987,7 +989,8 @@ class FetishAndUsabilityTests(unittest.TestCase):
         self.assertIn("tareme", tags)
         self.assertIn("mature female", tags)
         self.assertNotIn("adult woman", tags)
-        self.assertIn("NOT a close-up", r["arena_prompt"])
+        self.assertNotIn("NOT a close-up", r["arena_prompt"])
+        self.assertIn("wide pulled-back framing", r["arena_prompt"])
         self.assertIn("central 75%", r["arena_prompt"])
         self.assertEqual(r["suggested_anatomy"]["torsoKind"], "covered")
         racer = ed.compile_brief(
@@ -1343,7 +1346,7 @@ class HeatV42Tests(unittest.TestCase):
     def test_new_v42_families_compile_clean_on_default_pose(self):
         for fam in ("idol_stage", "fantasy_dancer", "bunny_hostess", "backless_club_dress"):
             r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
-            self.assertEqual(r["taxonomy_version"], "4.2.1")
+            self.assertEqual(r["taxonomy_version"], "4.3.0")
             self.assertEqual(r["risk_report"]["rewrites"], [], fam)
             tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
             v = ed.verify_booru_tags(tags, self.pack)
@@ -1381,7 +1384,7 @@ class HeatV42Tests(unittest.TestCase):
             ],
         }
         plan = ed.compile_set_plan(spec, self.pack, runs=self.warm_runs)
-        self.assertEqual(plan["taxonomy_version"], "4.2.1")
+        self.assertEqual(plan["taxonomy_version"], "4.3.0")
         self.assertEqual(plan["ledger_runs_at_compile"], len(self.warm_runs))
         bfields = {f.name for f in dc_fields(ed.Brief)}
         for item in plan["plates"]:
@@ -1524,6 +1527,116 @@ class HeatV421Tests(unittest.TestCase):
             self.assertTrue(pin_rep["pinup_usable"])
             self.assertTrue(pin_rep["usable"])
             self.assertFalse(any("bottom edge" in n for n in pin_rep["notes"]))
+
+
+class PromptEngineeringV43Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+        cls.warm_runs = ed.load_runs()
+
+    def test_all_families_emit_zero_noncanon_negations_and_keep_canon_locks(self):
+        locks = ed.canon_sections()
+        for fam in self.pack["families"]:
+            r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
+            self.assertEqual(r["engineering"]["generated_negation_count"], 0, fam)
+            self.assertTrue(r["engineering"]["has_task_lead"], fam)
+            for key in ("STYLE", "IDENTITY", "HAIR", "BODY"):
+                self.assertIn(locks[key], r["arena_prompt"], f"{fam}:{key}")
+        canon = ed.compile_brief(
+            ed.Brief(family="layered_swim", framing="canon", level="spicy"), self.pack, runs=[]
+        )
+        self.assertIn(locks["CAMERA"], canon["arena_prompt"])
+        self.assertFalse(canon["engineering"]["has_task_lead"])
+
+    def test_tall_headgear_pinup_reserves_twelve_percent_headroom(self):
+        bunny = ed.compile_brief(
+            ed.Brief(family="bunny_hostess", pose="edge_perch_lean", framing="pinup", level="max", policy="mean"),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertIn("70% of the canvas height", bunny["arena_prompt"])
+        self.assertIn("12% flat green margin above the tallest ear or hat tip", bunny["arena_prompt"])
+        self.assertIn("70% of canvas height", bunny["arena_prompt"])
+        idol = ed.compile_brief(
+            ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="pinup", level="max", policy="mean"),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertIn("78% of the canvas height", idol["arena_prompt"])
+        self.assertNotIn("tallest ear or hat tip", idol["arena_prompt"])
+
+    def test_booru_frontloads_hero_and_drops_incantations_on_sdxl(self):
+        b = ed.Brief(family="idol_stage", pose="crossed_leg_pose", level="max", hero="underboob_cutout_arc", policy="mean")
+        r = ed.compile_brief(b, self.pack, runs=self.warm_runs)
+        self.assertTrue(r["engineering"]["hero_in_first_clip_window"])
+        line1 = r["booru_positive"].splitlines()[1].split(", ")
+        self.assertLess(line1.index("underboob cutout"), 6)
+        sdxl = ed.build_booru_prompt(
+            b, [m for m in self.pack["modules"] if m["id"] in r["selected_modules"]],
+            "front", self.pack, dialect="sdxl", hand_action=r["brief"]["hand_action"],
+        )
+        self.assertNotIn("masterpiece", sdxl["positive"])
+        self.assertIn("rating:nsfw", sdxl["positive"].splitlines()[0])
+
+    def test_long_custom_pose_gets_base_up_skeleton_split_clauses_and_crop_penalty(self):
+        long_pose = (
+            "leaning back into the backrest in a full overhead stretch with both arms raised straight up "
+            "and wrists crossed above her head so her ribcage lengthens and pulls the collar-suspended halter "
+            "taut across her bust while the low gold hip chain slides a finger-width down her bare waist, "
+            "thighs and knees held close together side-by-side with both lower legs extended forward over the "
+            "seat edge and stirrup-clad ankles neatly crossed toward the camera above the chair base so her "
+            "bare instep arches and black-painted toes stay compactly inside the central frame"
+        )
+        r = ed.compile_brief(
+            ed.Brief(
+                family="fantasy_dancer", pose="overhead_stretch", level="max", policy="mean",
+                hero="plunging_halter_v", custom_pose=long_pose,
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        pose_block = r["arena_prompt"].split("POSE: ")[1]
+        self.assertTrue(pose_block.startswith("base-up seated silhouette built from the hips upward:"))
+        self.assertLessEqual(r["engineering"]["max_clause_words"], 36)
+        self.assertTrue(any("foreshortening crop trap" in w for w in r["engineering"]["warnings"]))
+        plain = ed.compile_brief(
+            ed.Brief(family="fantasy_dancer", pose="overhead_stretch", level="max", policy="mean", hero="plunging_halter_v"),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertGreaterEqual(r["crop_load"], plain["crop_load"] + 1)
+        self.assertLess(r["expected_usable_prob"], plain["expected_usable_prob"])
+
+    def test_split_long_sentences_preserves_lexical_tokens(self):
+        text = (
+            "leaning back into the backrest with both arms raised straight up above her head so her ribcage "
+            "lengthens and pulls the halter taut across her bust while the gold chain slides down her waist."
+        )
+        split = ed.split_long_sentences(text, 12)
+        norm = lambda s: [w.lower() for w in re.findall(r"[a-z'-]+", s, flags=re.I)]
+        self.assertEqual(norm(split), norm(text))
+        self.assertTrue(all(len(s.split()) <= 16 for s in split.split(". ")))
+
+    def test_score_text_rewards_positive_engineered_prompt_over_negated_one(self):
+        negated = (
+            "seated on chair on green background, no mesh chair, do NOT zoom in, no cropped feet, "
+            "knees do NOT fall open, never crop ears, without clutter"
+        )
+        positive = (
+            "seated on a solid upholstered chair on a green background, wide pulled-back framing, "
+            "every limb inside the frame, knees pressed together, clear headroom above ears, clean empty floor"
+        )
+        s_neg = ed.score_text(negated, self.pack)["engineering"]
+        s_pos = ed.score_text(positive, self.pack)["engineering"]
+        self.assertGreater(s_neg["generated_negation_count"], 0)
+        self.assertEqual(s_pos["generated_negation_count"], 0)
+        self.assertGreater(s_pos["engineering_score"], s_neg["engineering_score"])
+
+    def test_empirical_recalibration_prefers_proven_heat_levers_over_cold_arms(self):
+        proven = (
+            [{"outcome": "saved", "family": "idol_stage", "modules": ["taut_bust_ripple"], "moderation_load": 4}] * 9
+            + [{"outcome": "saved", "family": "idol_stage", "modules": ["zettai_ratio_lock"], "moderation_load": 4}] * 10
+        )
+        cal = ed.build_calibration_model(proven, self.pack)
+        self.assertLess(cal["modules"]["taut_bust_ripple"]["block_prob"], cal["modules"]["tongue_tip_lip_tease"]["block_prob"])
+        self.assertLess(cal["modules"]["zettai_ratio_lock"]["block_prob"], 0.10)
 
 
 if __name__ == "__main__":

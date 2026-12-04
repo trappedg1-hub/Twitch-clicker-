@@ -207,7 +207,7 @@ back-view `sideboob` + ямочки Венеры).
 | `bunny_ears`, `bare_hip`, `three-quarter_view` | **0 постов** на Danbooru (`bunny_ears → rabbit_ears` активный алиас; остальные два — мёртвые теги). Внесены в `aliases_or_deprecated`, чтобы никогда не уйти в генератор. |
 | `sideless_outfit` (7 855) | Без поясницы/боковых строп легко читается как отсутствие нижнего белья; брать только с явным непрозрачным низом, в первой волне не нужен. |
 
-## 8. Что изменить в `ecchi_director` (предложение v4.2, ещё не применено)
+## 8. Что изменено в `ecchi_director` (применено в v4.2.0 / v4.2.1, коммиты `3a4d6b2` / `951835f`)
 
 1. **Две метрики вместо одной смешанной:**
    - `expected_usable_index` — оставить для оценки шанса получить пригодный ассет кресла;
@@ -226,16 +226,15 @@ back-view `sideboob` + ямочки Венеры).
    не нарисовался (как `open_chest_window` на `max_11`), не должен считаться подтверждённым
    источником «жара» — только источником нагрузки.
 
-## 9. Первый проверочный заход (4 пластины для A/B против текущих киперов)
+## 9. Итог проверочного квартета v4.2.1 (прогоны 41–44, выполнено и внесено в журнал)
 
-| # | Контур | Семья × поза | Герой-фокус + поддержка | Что проверяем |
-|---|---|---|---|---|
-| 1 | Seat | `idol_stage × crossed_leg_pose` (сапоги на каблуке) | `underbust` бюстье + `cutout_above_navel`; поддержка: `skindentation_thigh`, S-curve сидя | Полный кадр 5 колёс при заметно более смелом крое, чем `cosplay_bodice`; ожидаемая нагрузка 3–4 |
-| 2 | Seat | `fantasy_dancer × edge_perch_lean` (или `overhead_stretch`) | `center_opening` халтер + `pelvic_curtain` поверх непрозрачных шорт; поддержка: `hip_bone_lowrise_v`, `manhwa_neon_rim` | Проходит ли `center_opening` в бюджете 4–5 и держит ли `pelvic_curtain`+шорты силуэт кресла |
-| 3 | Pin-up (`cowboy_shot`) | Дерзость `d1_stretch` / `d1_cross_legs` в костюме текущего тира | `underboob_cutout` ИЛИ `plunging_neckline` + наклон `lean_forward_collarbone` + `half-closed_eyes` | Чистый замер «градуса» без 4-метрового анти-зума: сравнить 1-в-1 с `hot-assets` |
-| 4 | Pin-up (rear-3/4) | Дерзость высокого Heat / клип в галерею | `bare_back` + `dimples_of_venus` + `sideboob` силуэт + `nagashime` через плечо (без мокрого блеска сзади и без поднятых подошв) | Back-view, которого нет в киперах; ориентир — `hot-assets/03_midnight_pool` |
+План из v4.2 заменён фактическим квартетом `deliverables/ecchi-heat-v42/` (обзорный лист `sheet_v42.png`), собранным под реальную кривую нагрузки (`budget=5`, `level=max`, `policy=mean`, `hero + ≤3 supports`). Все 4 пластины прошли фильтр **4/4 с первой попытки** (`34/44 = 77.3%` по журналу), `leftover_green = 0.0`:
 
-Критерий успеха захода: минимум **2/2 seat-пластины `stage_usable = true`** (или 1/2 при явной
-диагностике среза) и слепое визуальное сравнение 7 старых киперов против новой четвёрки по шкале
-«силуэт/крой → пластика → взгляд → блеск». После записи 4 прогонов в `ecchi_runs.jsonl`
-пересчитать `moderation_load` новых модулей по факту, а не по оценке из таблицы.
+| Прогон | Плашка | Кадр | Герой + поддержка | Нагрузка / жар | Результат аудита |
+|---|---|---|---|---|---|
+| 41 | `heat_13` `idol_stage × crossed_leg_pose` | seat | `underboob_cutout_arc` + `zettai_ratio_lock`, `skindentation_thigh`, `taut_bust_ripple` | load 4 / heat 65.7 | **`stage_usable = true`** (сверху 122 px, снизу 10 px, все 5 колёс целы); накладные ушки заменены гарнитурой на шее |
+| 42 | `heat_14` `fantasy_dancer × overhead_stretch` | seat + длинный `custom_pose` | `underarm_hollow_stretch` + `pelvic_curtain_hip_frame`, `hip_bone_lowrise_v`, `manhwa_neon_rim` | load 3 / heat 56.7 | **`pinup_usable = true`, `stage_usable = false`**: колени разъехались (замок стоял за 55-м словом), база кресла срезана (`bottom = 0`) |
+| 43 | `heat_15` `bunny_hostess × edge_perch_lean` | pinup (уши банни) | `lean_forward_collarbone` + `half_lidded_tease_gaze`, `sideboob_back_silhouette` | load 4 / heat 57.6 | `pinup_usable = true`, но ушко упёрлось в `top = 0`, спинка ушла в сетку из-за `no mesh grid` |
+| 44 | `heat_16` `backless_club_dress × lookback_perch` | rear-3/4 pinup | `dimples_of_venus_lowback` + `sideways_nagashime_glance`, `nape_ear_exposure`, `sideboob_back_silhouette` | load 3 / heat 57.7 | **`pinup_usable = true`** (сверху 74 px), впервые подтверждён живой rear-3/4 back-view |
+
+Два кипера (`heat_13` seat и `heat_16` rear pinup) готовы к сравнению со старыми киперами по шкале «силуэт/крой → пластика → взгляд → блеск». Дефекты `heat_14` и `heat_15` разобраны в исследовании инженерного и художественного промптинга и устранены в **v4.3.0** — см. **`docs/ecchi-prompt-engineering.md`** (семантические позитивы вместо отрицаний, base-up скелет позы, 12% headroom для высоких ушей, фронт-лоадинг booru в первое 75-токенное окно CLIP, пересчёт калибровки на 44 прогонах).

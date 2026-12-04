@@ -75,7 +75,7 @@ RUNS_PATH = Path(__file__).with_name("ecchi_runs.jsonl")
 CANON_LOCK_PATH = ROOT / "docs" / "canon-lock.md"
 PROMPT_LAB_PATH = ROOT / "experiments" / "prompt-lab" / "build_workflow.py"
 
-VERSION = "4.2.1"
+VERSION = "4.3.0"
 LEVEL_ORDER = ["mild", "standard", "spicy", "max"]
 TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10}
 # v4.2 hero-focus compiler: 1 hero cut/silhouette + at most 3 supporting erotic modules
@@ -598,12 +598,18 @@ def crop_load_of(
     hand_action: str | None,
     pack: dict[str, Any],
     pose_id: str | None = None,
+    custom_pose: str = "",
 ) -> int:
     """Framing/zoom pressure (stage clipping risk given the image passes moderation)."""
     family = pack.get("families", {}).get(family_id, {})
     pose = pack.get("seat_poses", {}).get(pose_id or "", {})
     load = int(family.get("crop_load", 0))
     load += int(pose.get("crop_load", 1 if pose_id == "custom" else 0))
+    # v4.3.0 (run-42 heat_14): long free-form pose overrides bury structural knee/base
+    # anchors past the early attention window -> M-pose + clipped 5-caster base.
+    long_words = int(pack.get("prompt_engineering", {}).get("long_custom_pose_words", 45))
+    if len(custom_pose.split()) > long_words:
+        load += 1
     load += sum(int(m.get("crop_load", 0)) for m in modules)
     if pose_id:
         tokens = context_tokens(family_id, view, pose_id, hand_action, {m["id"] for m in modules}, pack)
@@ -1428,7 +1434,7 @@ def plan_selection(
                 )
                 for m in pack["modules"]
             }
-        current_crop_load = crop_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+        current_crop_load = crop_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose, custom_pose=brief.custom_pose)
         p_before = estimate_plate_block_prob(
             selected_ids, current_load, cal, brief.policy, p_overrides, family=brief.family
         )
@@ -1466,7 +1472,8 @@ def plan_selection(
             idx_after = weighted_index(current_axes([*selected, mod]), pack)
             delta_index = round(idx_after - idx, 2)
             next_crop_load = crop_load_of(
-                brief.family, view, [*selected, mod], hand_action, pack, pose_id=brief.pose
+                brief.family, view, [*selected, mod], hand_action, pack, pose_id=brief.pose,
+                custom_pose=brief.custom_pose,
             )
             p_after = estimate_plate_block_prob(
                 selected_ids | {mod["id"]}, next_load, cal, brief.policy, p_overrides, family=brief.family
@@ -1574,7 +1581,7 @@ def plan_selection(
             h_load = moderation_load_of(brief.family, view, selected, h, pack, pose_id=brief.pose)
             if budget >= 0 and h_load > budget:
                 continue
-            h_crop = crop_load_of(brief.family, view, selected, h, pack, pose_id=brief.pose)
+            h_crop = crop_load_of(brief.family, view, selected, h, pack, pose_id=brief.pose, custom_pose=brief.custom_pose)
             pb = estimate_plate_block_prob(final_ids, h_load, cal, brief.policy, family=brief.family)
             pcrop = (
                 estimate_plate_crop_prob(final_ids, h_crop, cal, brief.policy, family=brief.family)
@@ -1639,6 +1646,166 @@ def select_modules(
 ) -> tuple[list[dict[str, Any]], str, str, str | None]:
     plan = plan_selection(brief, pack, runs=runs)
     return plan["selected"], plan["view"], plan["foot"], plan["hand_action"]
+
+
+NEGATION_TOKEN_RE = re.compile(r"\b(no|not|never|zero|without)\b", re.I)
+
+
+def split_long_sentences(text: str, max_words: int = 36) -> str:
+    """v4.3.0 user custom_pose clause splitter (never applied to fixed module prose).
+
+    Breaks run-on free-text overrides at subordinate boundaries (`so`, `while`, `, and`,
+    `;`) once a sentence exceeds `max_words`, keeping every syntactic unit intact so
+    structural anchors are not stranded past the early attention window (SynGen / AnE).
+    """
+    out_sentences: list[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        sent = sent.strip()
+        if not sent:
+            continue
+        terminal = sent[-1] if sent[-1] in ".!?" else ""
+        body = sent[:-1] if terminal else sent
+        if len(body.split()) <= max_words:
+            out_sentences.append(body + (terminal or "."))
+            continue
+        # Zero-width lookahead keeps `so` / `while` attached to the subordinate clause.
+        parts = re.split(r"(?:,\s*|\s+)(?=(?:so|while)\s+)|;\s*", body)
+        buf = ""
+        for part in parts:
+            part = part.strip(" ,")
+            if not part:
+                continue
+            joiner = (" " if re.match(r"^(?:so|while)\b", part, re.I) else ", ") if buf else ""
+            candidate = buf + joiner + part
+            if buf and len(candidate.split()) > max_words:
+                out_sentences.append(buf + ".")
+                buf = part
+            else:
+                buf = candidate
+        if buf:
+            out_sentences.append(buf + (terminal or "."))
+    return " ".join(s[0].upper() + s[1:] if s else s for s in out_sentences)
+
+
+def apply_semantic_positives(text: str, pack: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
+    """v4.3.0 Google 'semantic negative prompts' pass for NON-CANON generated blocks only.
+
+    Replaces inline negations ('no mesh grid', 'do NOT zoom', 'knees do NOT fall open')
+    that prime the exact unwanted tokens in multimodal generators with positive spatial
+    or material descriptions of the desired state. Canon STYLE/IDENTITY/HAIR/BODY locks
+    and framing='canon' CAMERA lock bypass this pass and remain byte-identical.
+    """
+    pe = pack.get("prompt_engineering", {})
+    applied: list[dict[str, str]] = []
+    out = text
+    for rw in pe.get("semantic_negatives", []):
+        pat = re.compile(rw["pattern"], flags=re.I)
+        m = pat.search(out)
+        if m:
+            out = pat.sub(rw["replacement"], out)
+            applied.append({"id": rw["id"], "matched": m.group(0), "replacement": rw["replacement"]})
+    return out, applied
+
+
+def _estimate_booru_tokens(tag: str) -> int:
+    """Conservative CLIP BPE estimate: ~1.35 subwords/word + comma separator."""
+    return max(1, math.ceil(len(tag.split()) * 1.35)) + 1
+
+
+def prompt_diagnostics(
+    arena_prompt: str,
+    pack: dict[str, Any],
+    *,
+    booru_positive: str = "",
+    hero: str | None = None,
+    framing: str = "seat",
+) -> dict[str, Any]:
+    """v4.3.0 prompt-engineering & art-direction audit on compiled (or free-text) prompts.
+
+    Measures failure mechanisms documented by Google/OpenAI/Diffusers & Attend-and-Excite/
+    SynGen: inline negations outside canon locks, over-long clauses (>36 words) that bury
+    structural anchors, and whether hero + pose land inside the first 75-token CLIP window.
+    """
+    pe = pack.get("prompt_engineering", {})
+    locks = canon_sections()
+    generated = arena_prompt
+    if "STYLE LOCK" in arena_prompt and "BODY LOCK" in arena_prompt:
+        for key in ("STYLE", "IDENTITY", "HAIR", "BODY"):
+            generated = generated.replace(locks[key], "")
+        if framing == "canon":
+            generated = generated.replace(locks["CAMERA"], "")
+    neg_matches = list(NEGATION_TOKEN_RE.finditer(generated))
+    neg_snippets = [
+        generated[max(0, m.start() - 22): m.end() + 32].replace("\n", " ")
+        for m in neg_matches[:8]
+    ]
+    max_clause_words = int(pe.get("max_clause_words", 36))
+    pose_block = ""
+    if "POSE:" in generated:
+        pose_block = generated.split("POSE:", 1)[1].split("\n\n", 1)[0]
+    else:
+        pose_block = generated
+    clauses = [c.strip() for c in re.split(r"[,;.]\s+", pose_block) if c.strip()]
+    clause_lens = [len(c.split()) for c in clauses]
+    long_clauses = [c for c in clauses if len(c.split()) > max_clause_words]
+
+    hero_in_first_window: bool | None = None
+    pose_in_first_window: bool | None = None
+    first_window_tags: list[str] = []
+    est_tokens_total = 0
+    if booru_positive:
+        tag_lines = [ln for ln in booru_positive.splitlines() if ln and not ln.startswith("Miya ")]
+        tags = [t.strip() for line in tag_lines for t in line.split(",") if t.strip()]
+        est_tokens_total = sum(_estimate_booru_tokens(t) for t in tags) + 2
+        used = 2
+        for t in tags:
+            cost = _estimate_booru_tokens(t)
+            if used + cost > 75:
+                break
+            used += cost
+            first_window_tags.append(t)
+        by_id = {m["id"]: m for m in pack["modules"]}
+        if hero and hero in by_id:
+            hero_tags = {
+                t for t in by_id[hero].get("booru", [])
+                if t not in CROP_TAG_REPLACEMENTS and t not in {"taut clothes"}
+            }
+            if hero_tags:
+                hero_in_first_window = bool(hero_tags & set(first_window_tags))
+
+    score = 100
+    warnings: list[str] = []
+    if neg_matches:
+        penalty = min(36, 4 * len(neg_matches))
+        score -= penalty
+        warnings.append(f"{len(neg_matches)} inline negation(s) outside canon locks prime unwanted tokens (-{penalty})")
+    if long_clauses:
+        penalty = min(24, 8 * len(long_clauses))
+        score -= penalty
+        warnings.append(f"{len(long_clauses)} pose clause(s) exceed {max_clause_words} words (catastrophic-neglect risk, -{penalty})")
+    if hero_in_first_window is False:
+        score -= 15
+        warnings.append("hero cut tags miss the first ~75-token CLIP window (-15)")
+    if arena_prompt and "TASK:" not in arena_prompt and "STYLE LOCK" in arena_prompt:
+        score -= 8
+        warnings.append("missing TASK / reference-role lead before canon locks (-8)")
+    if framing == "seat" and re.search(r"extended forward over the seat edge|toward the camera", pose_block, re.I):
+        score -= 8
+        warnings.append("seat pose pushes legs/feet toward the lens (foreshortening crop trap, -8)")
+
+    return {
+        "engineering_score": max(0, score),
+        "words": len(arena_prompt.split()),
+        "generated_negation_count": len(neg_matches),
+        "negation_snippets": neg_snippets,
+        "max_clause_words": max(clause_lens, default=0),
+        "long_clauses": long_clauses[:4],
+        "booru_est_tokens": est_tokens_total if booru_positive else None,
+        "booru_first_window_tags": len(first_window_tags) if booru_positive else None,
+        "hero_in_first_clip_window": hero_in_first_window,
+        "has_task_lead": arena_prompt.startswith("TASK:"),
+        "warnings": warnings,
+    }
 
 
 def apply_editorial_register(text: str, pack: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
@@ -1776,7 +1943,13 @@ VOID_LEAD = (
 )
 
 
-def pinup_camera_lock(view: str, pinup_crop: str = "cowboy", selected_ids: set[str] | None = None) -> str:
+def pinup_camera_lock(
+    view: str,
+    pinup_crop: str = "cowboy",
+    selected_ids: set[str] | None = None,
+    tall_headgear: bool = False,
+    pack: dict[str, Any] | None = None,
+) -> str:
     """v4.2 closer dare/reaction cut-in framing: no 5-caster rule, no anti-zoom on chest/face."""
     ids = selected_ids or set()
     if view == "back" or pinup_crop == "rear":
@@ -1816,12 +1989,22 @@ def pinup_camera_lock(view: str, pinup_crop: str = "cowboy", selected_ids: set[s
         if (view == "back" or pinup_crop == "rear")
         else "her face, expression, collarbones and costume cutouts"
     )
+    pe = (pack or {}).get("prompt_engineering", {})
+    fill_pct = int(pe.get(
+        "pinup_tall_fill_pct" if tall_headgear else "pinup_default_fill_pct",
+        70 if tall_headgear else 78,
+    ))
+    top_pct = int(pe.get(
+        "pinup_tall_top_margin_pct" if tall_headgear else "pinup_default_top_margin_pct",
+        12 if tall_headgear else 6,
+    ))
+    tallest = "the tallest ear or hat tip" if tall_headgear else "the highest point of her head or hair"
     return (
         f"CAMERA LOCK: {VOID_LEAD}; {shot}: "
-        f"her seated figure fills about 82% of the canvas height so {read_focus} read crisply; "
+        f"her seated figure fills about {fill_pct}% of the canvas height so {read_focus} read crisply; "
         "her complete head, hair, any headband ears, shoulders, "
-        "elbows and hands stay fully inside the frame with at least 5% flat green margin above the "
-        "highest point and along both sides (never crop her head, ears, hair, elbows or hands); "
+        f"elbows and hands stay fully inside the frame with at least {top_pct}% flat green margin above "
+        f"{tallest} and at least 6% along both sides (never crop her head, ears, hair, elbows or hands); "
         "legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large "
         "and unobstructed in the upper quarter, vertical 2:3 composition."
     )
@@ -1873,7 +2056,27 @@ def compile_brief(
     hg_text = headgear_clause(hg)
     if hg_text and hg_text.split()[0] not in raw_costume.lower() and "witch hat" not in raw_costume.lower():
         raw_costume = f"{raw_costume}; {hg_text}"
-    raw_pose = brief.custom_pose.strip() or pose["arena_pose"]
+    pe = pack.get("prompt_engineering", {})
+    tall_headgear = hg == "witch_hat" or "rabbit ears" in family.get("booru_tags", [])
+    max_clause_w = int(pe.get("max_clause_words", 36))
+    raw_pose = (
+        split_long_sentences(brief.custom_pose.strip(), max_clause_w)
+        if brief.custom_pose.strip() else pose["arena_pose"]
+    )
+    # v4.3.0 base-up art direction: when a long free-form custom pose overrides a seated
+    # pose (other than already-stacked crossed_leg_pose), state the closed-knee hip-to-ankle
+    # skeleton FIRST as its own sentence so upper-body arm gestures never drift into M-pose.
+    if (
+        brief.custom_pose.strip()
+        and len(brief.custom_pose.split()) > int(pe.get("long_custom_pose_words", 45))
+        and brief.framing == "seat"
+        and view == "front"
+        and brief.pose != "crossed_leg_pose"
+        and pe.get("closed_knee_skeleton")
+    ):
+        raw_pose = f"{pe['closed_knee_skeleton']}. " + split_long_sentences(
+            f"Upper-body gesture: {brief.custom_pose.strip()}", max_clause_w
+        )
 
     def mod_prose(m: dict[str, Any]) -> str:
         if brief.hero == m["id"] and m.get("hero_prose"):
@@ -1922,7 +2125,8 @@ def compile_brief(
     editorial_lead = pack.get("editorial_register", {}).get("costume_lead", "").strip()
     costume_body = raw_costume.rstrip(".") + "".join(f"; {c.rstrip('.')}" for c in costume_mods) + "."
     costume_text = f"{editorial_lead}: {costume_body}" if editorial_lead else costume_body
-    pose_text = ", ".join(pose_sentences) + "."
+    pose_sep = ". " if ". " in pose_sentences[0] else ", "
+    pose_text = pose_sep.join(pose_sentences) + "."
     if brief.background == "chroma":
         if brief.framing == "pinup":
             bg_text = (
@@ -1945,19 +2149,38 @@ def compile_brief(
         bg_text = brief.background.rstrip(".") + "."
 
     fabric_text = build_fabric_physics_clause(brief, selected_ids, pack)
-    pre_lint = "\n".join([costume_text, fabric_text, pose_text, bg_text])
-    editorial_text, editorial_rewrites = apply_editorial_register(pre_lint, pack)
-    linted, rewrites = lint_and_sanitize(editorial_text, pack)
-    # Split back on paragraph boundaries after sanitization.
-    c_line, f_line, p_line, b_line = linted.split("\n", 3)
-
     if brief.framing == "canon":
-        camera = locks["CAMERA"]
+        camera_raw = locks["CAMERA"]
     elif brief.framing == "pinup":
-        camera = pinup_camera_lock(view, brief.pinup_crop, selected_ids)
+        camera_raw = pinup_camera_lock(view, brief.pinup_crop, selected_ids, tall_headgear=tall_headgear, pack=pack)
     else:
-        camera = seat_camera_lock(view, selected_ids)
+        camera_raw = seat_camera_lock(view, selected_ids)
+
+    # Generated (non-canon) blocks run through semantic-positive rewriting FIRST; canon
+    # STYLE/IDENTITY/HAIR/BODY (and framing='canon' CAMERA) bypass every rewrite pass.
+    if brief.framing == "canon":
+        pre_lint = "\n".join([costume_text, fabric_text, pose_text, bg_text])
+        positive_text, semantic_rewrites = apply_semantic_positives(pre_lint, pack)
+        editorial_text, editorial_rewrites = apply_editorial_register(positive_text, pack)
+        linted, rewrites = lint_and_sanitize(editorial_text, pack)
+        c_line, f_line, p_line, b_line = linted.split("\n", 3)
+        camera = camera_raw
+        lead_blocks: list[str] = []
+    else:
+        pre_lint = "\n".join([camera_raw, costume_text, fabric_text, pose_text, bg_text])
+        positive_text, semantic_rewrites = apply_semantic_positives(pre_lint, pack)
+        editorial_text, editorial_rewrites = apply_editorial_register(positive_text, pack)
+        linted, rewrites = lint_and_sanitize(editorial_text, pack)
+        camera, c_line, f_line, p_line, b_line = linted.split("\n", 4)
+        lead_blocks = []
+        if pe.get("intent_lead"):
+            lead_blocks.append(pe["intent_lead"])
+        prio_key = "pinup_tall" if (brief.framing == "pinup" and tall_headgear) else brief.framing
+        prio = pe.get("priority_by_framing", {}).get(prio_key)
+        if prio:
+            lead_blocks.append(prio)
     arena_prompt = "\n\n".join([
+        *lead_blocks,
         locks["STYLE"],
         locks["IDENTITY"],
         locks["HAIR"],
@@ -1983,7 +2206,9 @@ def compile_brief(
         else "covered"
     )
     final_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
-    final_crop_load = crop_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+    final_crop_load = crop_load_of(
+        brief.family, view, selected, hand_action, pack, pose_id=brief.pose, custom_pose=brief.custom_pose
+    )
     nuances = active_nuances(
         context_tokens(brief.family, view, brief.pose, hand_action, {m["id"] for m in selected}, pack), pack
     )
@@ -2078,7 +2303,11 @@ def compile_brief(
         "seeded_signatures": plan["seeded_signatures"],
         "stop_reason": plan["stop_reason"],
         "hand_reoptimized": plan.get("hand_reoptimized"),
+        "semantic_positive_rewrites": semantic_rewrites,
         "editorial_rewrites": editorial_rewrites,
+        "engineering": prompt_diagnostics(
+            arena_prompt, pack, booru_positive=booru["positive"], hero=brief.hero, framing=brief.framing
+        ),
         "active_synergies": [{"id": r["id"], "gain": r["gain"], "axis": r["axis"], "note": r["note"]} for r in nuances["synergies"]],
         "active_load_nuances": [{"id": r["id"], "extra_load": r["extra_load"], "note": r["note"]} for r in nuances["conditional_loads"]],
         "prompt_sha256": hashlib.sha256(arena_prompt.encode("utf-8")).hexdigest(),
@@ -2151,39 +2380,55 @@ def build_booru_prompt(
 ) -> dict[str, str]:
     rating_name = pack["levels"][brief.level]["booru_rating"]
     rating = rating_name if dialect == "anima" else f"rating:{rating_name}"
-    groups: list[list[str]] = [
-        ["masterpiece", "best quality", "highres", rating],
-        ["1girl", "solo", "mature female", "long hair", "black hair", "blunt bangs", "purple eyes", "tareme", "black nails"],
-        list(pack["families"][brief.family]["booru_tags"]),
-        list(pack["seat_poses"][brief.pose]["booru_tags"]),
-        list(pack.get("fabric_profiles", {}).get(pack["families"][brief.family].get("fabric"), {}).get("booru", [])),
-    ]
+    # v4.3.0 CLIP 75-token front-loading (Diffusers / Attend-and-Excite): quality incantations
+    # stay minimal (dropped entirely on SDXL-style dialects), and the first content window leads
+    # with subject -> framing -> HERO cut -> structural pose -> costume, before identity/support
+    # detail that previously pushed `underboob cutout` out of chunk 1 on heat_13.
+    groups: list[list[str]] = (
+        [["masterpiece", "best quality", "highres", rating]]
+        if dialect == "anima" else [["highres", rating]]
+    )
+    subject_core = ["1girl", "solo", "mature female"]
+    identity_tail = ["long hair", "black hair", "blunt bangs", "purple eyes", "tareme", "black nails"]
+    family_tags = list(pack["families"][brief.family]["booru_tags"])
+    pose_tags = list(pack["seat_poses"][brief.pose]["booru_tags"])
     hg = brief.headgear or default_headgear(brief.family)
     if hg == "headset":
-        groups[1].append("headset")
+        identity_tail.append("headset")
     elif hg == "neck_headset":
-        groups[1].append("headphones around neck")
-    elif hg == "witch_hat" and "witch hat" not in groups[2]:
-        groups[2].append("witch hat")
+        identity_tail.append("headphones around neck")
+    elif hg == "witch_hat" and "witch hat" not in family_tags:
+        identity_tail.append("witch hat")
 
-    mod_tags: list[str] = []
+    hero_tags: list[str] = []
+    support_tags: list[str] = []
     for mod in selected:
-        if not mod.get("omit_booru"):
-            mod_tags.extend(mod.get("booru", []))
+        if mod.get("omit_booru"):
+            continue
+        if brief.hero and mod["id"] == brief.hero:
+            hero_tags.extend(mod.get("booru", []))
+        else:
+            support_tags.extend(mod.get("booru", []))
     if hand_action:
-        mod_tags.extend(pack["hand_actions"][hand_action].get("booru", []))
-    groups.append(mod_tags)
+        support_tags.extend(pack["hand_actions"][hand_action].get("booru", []))
+    support_tags.extend(
+        pack.get("fabric_profiles", {}).get(pack["families"][brief.family].get("fabric"), {}).get("booru", [])
+    )
     if brief.framing == "pinup":
         crop_tag = "upper body" if brief.pinup_crop == "bust" else "cowboy shot"
-        bg_group = ["green background", "simple background", "on chair", "gaming chair", crop_tag] if brief.background == "chroma" else ["indoors", "on chair", crop_tag]
-        groups.append(bg_group)
+        framing_lead = [crop_tag]
+        bg_tail = ["green background", "simple background", "on chair", "gaming chair"] if brief.background == "chroma" else ["indoors", "on chair"]
     elif brief.background == "chroma":
-        groups.append(["green background", "simple background", "full body", "on chair", "gaming chair"])
+        framing_lead = ["full body"]
+        bg_tail = ["green background", "simple background", "on chair", "gaming chair"]
     else:
-        groups.append(["indoors", "full body", "on chair"])
+        framing_lead = ["full body"]
+        bg_tail = ["indoors", "on chair"]
 
     # View guard (clean-room rule): `from behind` never ships front-only cleavage tags.
-    flat = dedupe_and_subsume([t for g in groups[1:] for t in g])
+    flat = dedupe_and_subsume(
+        subject_core + framing_lead + hero_tags + pose_tags + family_tags + identity_tail + support_tags + bg_tail
+    )
     if brief.framing == "seat":
         # Focus / upper-body / lower-body tags are close-up crop framings on Danbooru;
         # they fight `full body` and chop off chair casters. Map them to anatomy tags.
@@ -2285,6 +2530,7 @@ def score_text(text: str, pack: dict[str, Any] | None = None) -> dict[str, Any]:
         "matched_levers": [m["id"] for m in matched],
         "blocked_violations": detected_blocks,
         "soft_risk_hits": [r["rule_id"] for r in rewrites],
+        "engineering": prompt_diagnostics(text, pack),
     }
 
 

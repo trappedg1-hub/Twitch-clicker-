@@ -1,5 +1,5 @@
 {
-  "version": "4.2.1",
+  "version": "4.3.0",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -201,6 +201,60 @@
       "kind": "danbooru_api",
       "url": "https://danbooru.donmai.us/counts/posts.json?tags=idol_clothes+rating%3Ageneral",
       "takeaway": "Heat-raising rating audit: idol_clothes 95.1% general+sensitive; playboy_bunny 78.0% sensitive (76,885 sensitive with pantyhose); pelvic_curtain+shorts 1,842 posts. Full audit in docs/ecchi-heat-research.md."
+    },
+    {
+      "id": "google_nano_banana_image_docs",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "accessed": "2026-12-04",
+      "takeaway": "Official Gemini native image docs: 2:3 @ 1K = 848x1264 (exact hosted output size); provide context & intent, step-by-step spatial order, semantic positive prompts instead of \"no X\", camera/lens language."
+    },
+    {
+      "id": "google_devblog_image_prompting",
+      "url": "https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/",
+      "accessed": "2026-12-04",
+      "takeaway": "Narrative descriptive paragraphs beat keyword lists on multimodal image models; hyper-specific materials, lighting purpose and aspect ratio."
+    },
+    {
+      "id": "openai_cookbook_gpt_image_prompting",
+      "url": "https://github.com/openai/openai-cookbook/blob/main/examples/multimodal/image-gen-models-prompting-guide.ipynb",
+      "accessed": "2026-12-04",
+      "takeaway": "Consistent labeled section order (scene -> subject -> details -> constraints); explicit multi-image reference roles; positive pose/gaze/object-interaction geometry; iterate single changes."
+    },
+    {
+      "id": "huggingface_diffusers_prompting",
+      "url": "https://huggingface.co/docs/diffusers/using-diffusers/weighted_prompts",
+      "accessed": "2026-12-04",
+      "takeaway": "Subject -> style -> context structured narrative; weighting 0.7-1.5x via embeddings; weighting less needed on modern Flux/DiT models; separate negative_prompt under CFG."
+    },
+    {
+      "id": "sdxl_77_token_window_audit",
+      "url": "https://www.bestfreewebresources.com/stable-diffusion-prompts-guide-2026",
+      "accessed": "2026-12-04",
+      "takeaway": "SDXL CLIP-L & OpenCLIP-bigG both declare model_max_length=77 (75 effective tokens ~55-60 words); front-load essential concepts; chunk boundaries split phrases."
+    },
+    {
+      "id": "chefer_attend_and_excite_siggraph2023",
+      "url": "https://arxiv.org/abs/2301.13826",
+      "accessed": "2026-12-04",
+      "takeaway": "Catastrophic neglect: no mechanism guarantees every subject token receives image-patch attention; tail/secondary concepts get dropped when competing for fixed attention mass."
+    },
+    {
+      "id": "rassin_syngen_linguistic_binding_2023",
+      "url": "https://arxiv.org/html/2306.08877v1",
+      "accessed": "2026-12-04",
+      "takeaway": "Attribute leakage & neglect: separating modifiers from their entity-noun leaks colors/materials to other objects; keep [modifier + entity-noun] in tight syntactic units."
+    },
+    {
+      "id": "models_camp_seated_editorial_poses",
+      "url": "https://models.camp/guides/model-poses/",
+      "accessed": "2026-12-04",
+      "takeaway": "Relaxed sitting compresses torso and spreads thighs; counter with front-third weight, long spine, 15-degree hip hinge, asymmetric closed-knee base and arm-waist negative space."
+    },
+    {
+      "id": "life_models_society_art_terms",
+      "url": "https://lifemodelssociety.org/2021/08/04/common-art-life-modelling-terms/",
+      "accessed": "2026-12-04",
+      "takeaway": "Contrapposto (seated or standing weight shift), closed vs open pose, negative space between limbs/torso and chair used to correct silhouette proportions."
     }
   ],
   "axes": {
@@ -4830,7 +4884,10 @@
     "boyfriend_shirt": "0/1 saved: men's-shirt-as-shirtdress + bare-thigh hand + button gap implied nudity under shirt -> rewritten to explicitly layered camisole + visible high-waisted shorts + opaque thighhighs",
     "keyhole_knit": "4/4 filter saved (block_prob 0.043) but 0/4 stage_usable (crop_prob 0.897): turtleneck chest window + barefoot shorts zooms to bust and pulls bare feet onto chair spokes",
     "crossed_leg_pose_barefoot_shorts": "barefoot crossed-leg prompts get read as feet-up-on-seat (M-pose zoom); heeled boots (cosplay_bodice 3/3, race_queen v6) or overhead_stretch with crossed ankles (max_09, max_12) keep full 5-caster frame",
-    "iris_lock": "'pale lavender-violet irises (never teal or cyan-blue)' added to docs/canon-lock.md and FALLBACK_CANON_LOCK; max_11 & max_12 open eyes rendered lavender without teal drift"
+    "iris_lock": "'pale lavender-violet irises (never teal or cyan-blue)' added to docs/canon-lock.md and FALLBACK_CANON_LOCK; max_11 & max_12 open eyes rendered lavender without teal drift",
+    "v421_quad_4of4_saved": "Runs 41-44 (v4.2.1 editorial register + act-cluster pricing): 4/4 passed moderation on first attempt vs run-40 decline; taut_bust_ripple 9/9 saved, zettai_ratio_lock 10/10, high_angle_fukan 6/6, underarm_hollow_stretch 4/4, underboob_cutout_arc 2/2; heat_13 seat keeper (bottom 10px, 0.0% green) and heat_16 rear pinup keeper (top 74px).",
+    "long_custom_pose_neglect": "Run 42 (heat_14): 48-word first custom_pose clause buried closed-knee lock past word ~55 -> generator latched onto forward-extended legs toward camera, drew M-pose and clipped chair base (predicted usable 49.1%). v4.3.0 front-loads a base-up closed-knee skeleton and prices custom_pose >45 words at +1 crop_load.",
+    "pinup_tall_headgear_headroom": "Run 43 (heat_15): 82% pinup fill + tall rabbit ears put right ear tip at top_margin_px=0 and primed mesh backrest from \"no mesh grid\". v4.3.0 lowers tall-headgear fill to 70% with 12% top negative space and replaces all non-canon inline negations with semantic positives."
   },
   "editorial_register": {
     "version": "4.2.1",
@@ -4888,5 +4945,136 @@
         "replacement": "dance shorts"
       }
     ]
+  },
+  "prompt_engineering": {
+    "version": "4.3.0",
+    "evidence": [
+      "Google Gemini Nano Banana image-generation docs (2:3 @ 1K = 848x1264): state context & intent, use step-by-step spatial order, use semantic positive prompts instead of inline negations, control camera with photographic language.",
+      "OpenAI gpt-image prompting cookbook: consistent section order + labeled segments, explicit reference-image roles, positive pose/object-interaction geometry, limited constraint budget.",
+      "Hugging Face Diffusers prompting docs: subject -> style -> context structured narrative; CLIP 77-token (75 effective) windows; modern SDXL/Flux need no quality-tag incantations.",
+      "Chefer et al. 2023 (Attend-and-Excite) & Rassin et al. 2023 (SynGen): catastrophic neglect of tail tokens and modifier-entity attribute leakage; keep modifiers adjacent to their entity noun and front-load structural subjects.",
+      "Artistic direction (Britannica contrapposto; Life Models Society; models.camp seated editorial posing): build seated pose base-up (hips -> closed knees -> long spine -> counter-tilted shoulders -> gaze); relaxed sitting spreads thighs; protect negative space around silhouette."
+    ],
+    "intent_lead": "TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below.",
+    "priority_by_framing": {
+      "seat": "COMPOSITION PRIORITY: full-body wide shot at 4 metres with the seated figure and the entire solid black PU-leather chair together occupying the central 75% of canvas height; closed-knee compact lower-body silhouette; all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand or hat.",
+      "pinup": "COMPOSITION PRIORITY: editorial cut-in on a solid black PU-leather chair with continuous opaque upholstery; seated figure fills about 78% of canvas height; complete head, hair, shoulders, elbows and hands surrounded by at least 6% flat #00FF00 negative space above and on both sides.",
+      "pinup_tall": "COMPOSITION PRIORITY: editorial cut-in with tall headgear fully in frame; camera stepped back so the seated figure including the tallest ear or hat tip fills 70% of canvas height, leaving at least 12% empty flat #00FF00 headroom above the tallest tip and 6% along both sides; continuous solid opaque chair upholstery."
+    },
+    "pinup_default_fill_pct": 78,
+    "pinup_tall_fill_pct": 70,
+    "pinup_default_top_margin_pct": 6,
+    "pinup_tall_top_margin_pct": 12,
+    "max_clause_words": 36,
+    "long_custom_pose_words": 45,
+    "closed_knee_skeleton": "base-up seated silhouette built from the hips upward: weight settled on one hip on the cushion, thighs and knees pressed together in one narrow parallel column pointing slightly off-center, lower legs angled inward with ankles neatly crossed above the chair column",
+    "semantic_negatives": [
+      {
+        "id": "void_positive",
+        "pattern": "studio void \\(NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text\\)",
+        "replacement": "studio void (unadorned and text-free)"
+      },
+      {
+        "id": "chair_zero_mesh",
+        "pattern": "\\(zero mesh weave, zero grid holes\\)",
+        "replacement": "(continuous solid upholstery across every surface)"
+      },
+      {
+        "id": "bg_no_mesh",
+        "pattern": "no mesh grid or translucent surfaces anywhere",
+        "replacement": "continuous solid opaque upholstery across every surface"
+      },
+      {
+        "id": "shins_never_extend",
+        "pattern": "above the chair column, never extending past the seat front into the bottom border",
+        "replacement": "above the chair column inside the central frame"
+      },
+      {
+        "id": "do_not_zoom",
+        "pattern": "do NOT zoom in on her face, chest or thighs",
+        "replacement": "wide pulled-back framing holds face, torso and thighs at one consistent full-body scale"
+      },
+      {
+        "id": "no_cropped_seat",
+        "pattern": "no cropped limbs, no cropped feet, no cropped chair base",
+        "replacement": "every limb, both feet and the entire chair base remain completely inside the frame"
+      },
+      {
+        "id": "fukan_seat_not_closeup",
+        "pattern": "\\(NOT a close-up, NOT a zoomed high-angle shot\\)",
+        "replacement": "(wide pulled-back framing at full-body scale)"
+      },
+      {
+        "id": "aori_seat_not_wormseye",
+        "pattern": "\\(NOT a close-up, NOT a worm's-eye zoom\\)",
+        "replacement": "(wide pulled-back framing at full-body scale)"
+      },
+      {
+        "id": "fukan_pinup_not_topdown",
+        "pattern": "\\(mild fukan, NOT an extreme top-down shot\\)",
+        "replacement": "(mild fukan at a shallow editorial downward angle)"
+      },
+      {
+        "id": "aori_pinup_no_underhem",
+        "pattern": "NO view under any hem",
+        "replacement": "smoothly and opaquely tailored from every angle"
+      },
+      {
+        "id": "never_crop_pinup",
+        "pattern": "\\(never crop her head, ears, hair, elbows or hands\\)",
+        "replacement": "(head, ears, hair, elbows and hands each surrounded by clear green space)"
+      },
+      {
+        "id": "no_touch_border",
+        "pattern": "so no hair, ears, shoulders or elbows touch the image border",
+        "replacement": "so hair, ears, shoulders and elbows each sit inside clear green space"
+      },
+      {
+        "id": "caster_no_touch",
+        "pattern": "so no wheel touches the image border",
+        "replacement": "keeping every wheel surrounded by flat green floor"
+      },
+      {
+        "id": "knees_do_not_open",
+        "pattern": "knees do NOT fall open to the sides",
+        "replacement": "both knees stay pressed together along the central axis"
+      },
+      {
+        "id": "fukan_mod_no_zoom",
+        "pattern": "\\(no zoom-in, no close-up\\)",
+        "replacement": "(wide pulled-back full-body framing)"
+      },
+      {
+        "id": "aori_mod_no_underneath",
+        "pattern": "with no view underneath",
+        "replacement": "draped smoothly and opaquely across her lap"
+      },
+      {
+        "id": "lowrise_no_abs",
+        "pattern": "across her smooth lower stomach with no abdominal muscle definition",
+        "replacement": "across her soft smooth lower stomach"
+      },
+      {
+        "id": "spandex_zero_gap",
+        "pattern": "with zero air gap",
+        "replacement": "in continuous flush contact with the skin"
+      },
+      {
+        "id": "jersey_without_clinging",
+        "pattern": "without clinging like spandex",
+        "replacement": "draping with relaxed natural ease"
+      },
+      {
+        "id": "chair_no_base_required",
+        "pattern": "no chair base or wheels required",
+        "replacement": "upper backrest and seat cushion only"
+      }
+    ],
+    "art_direction_vocabulary": {
+      "contrapposto_seated": "weight on one hip, pelvis tilted in a diagonal, shoulders counter-tilted, long spine, chin dipped slightly",
+      "three_point_neon_rim": "warm soft key from upper-left, cool magenta-violet rim from behind-right, gentle frontal fill on eyes",
+      "negative_space_readability": "clear daylight gap between upper arm and waist, empty margin above tallest point and below all five casters",
+      "fabric_patternmaking": "princess seams, boned corset channels, bound cutout rims, knife pleats over integrated dance shorts"
+    }
   }
 }
