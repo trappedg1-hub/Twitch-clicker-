@@ -74,62 +74,57 @@ SKIRT_LOWER = ("the skirt pushed down over her hips, still on, the "
                "waistband at the top of the thigh, the elastic biting into the flesh, the slit gaping "
                "to the hip")
 
+GAUZE = ("the knit thin as wet gauze and clinging, the light behind her coming through it")
+
+LIGHT_RUNG = ("a hard warm key from the lower left and a hot rim behind her so the light comes "
+              "through the cloth; speculars on the thigh and the shin, sweat at the throat")
+
+COUNT_RUNG = ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
+              "chair, nothing on her head but her hair — no headphones, no glasses")
+
+HANDS_OFF_CHEST = "her chest lifted and open, no arm across it"
+
 RUNGS: dict[str, dict] = {
+    # s0 is `j19`, approved by eye. s1 is that frame with the gauze reading, approved 2026-11-26.
     "s0": {},
     "s1": {
         "camera": ("camera low at the level of the seat, very close, the lens a forearm from her "
                    "soles, tilted steeply up"),
-        "pose": SIT + ", " + TAIL + ", her heel lifted, one shoulder completely bare, her thighs trembling",
+        "pose": (SIT + ", " + TAIL + ", her heel lifted, one shoulder completely bare, her thighs "
+                 "trembling"),
         "state": (SAME_CLOTHES + ", worn off both shoulders and rolled down to her chest as a band, "
-                  "nothing under it, " + KNIT_SLEEVES + ", " + SKIRT_ON_HIP +
-                  ", sheer pantyhose unbroken to the toes"),
-        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
-                  "chair, nothing on her head but her hair — no headphones, no glasses"),
+                  "nothing under it, sleeves still on both arms, " + GAUZE + ", the skirt unzipped "
+                  "and hanging open over one hip, still on, its waistband at the top of her thigh, "
+                  "the elastic biting into the flesh, the slit gaping to the hip, sheer pantyhose "
+                  "unbroken to the toes"),
+        "count": COUNT_RUNG,
         "framing": FRAMING_RUNG,
         "mood": MOOD_RUNG,
         "body": BODY_RUNG,
-        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
-                  "and the shin, sweat at the throat"),
+        "light": LIGHT_RUNG,
         "heat": ("her soles to the lens with the inner thigh flattened against the other, her chest "
                  "flushed, the seat full behind her in two clear masses with the fold under each "
-                 "buttock, sweat beads at the temple, the collar soaked and see-through at the throat"),
+                 "buttock, sweat beads at the temple, the collar soaked at the throat"),
     },
     "s2": {
-        "camera": ("camera low at the level of the seat, very close, the lens a forearm from her "
-                   "soles, tilted steeply up"),
-        "pose": SIT + ", " + TAIL + ", her heel lifted, one shoulder completely bare, her thighs "
-                 "trembling, her eyes through her lashes",
-        "state": (SAME_CLOTHES + ", worn off both shoulders and rolled to her waist as a band under "
-                  "her breast, sleeves on both arms, cuffs at her wrists, the cloth clinging where it "
-                  "pulls, her shape showing through it, " + SKIRT_LOWER +
-                  ", sheer pantyhose unbroken to the toes"),
-        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
-                  "chair, nothing on her head but her hair — no headphones, no glasses"),
-        "framing": FRAMING_RUNG,
-        "mood": MOOD_RUNG,
-        "body": BODY_RUNG,
-        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
-                  "and the shin, sweat at the throat"),
-        "heat": ("her soles to the lens, the flesh of one thigh compressing on the other, the inner "
-                 "thigh flattened, her chest flushed, the seat full behind her, two clear masses, "
-                 "sweat beads at the temple, the collar soaked and see-through at the throat"),
-    },
-
-    "s3": {
         "camera": ("camera low at the level of the seat, very close, the lens a hand's width from "
                    "the sole of her near foot, tilted steeply up"),
-        "pose": (SIT + ", " + TAIL + ", one shoulder completely bare, her thighs trembling, her eyes "
-                 "through her lashes, her heel lifted"),
+        "pose": ("she sits back on her tailbone, one leg folded up with the sole square to the lens and "
+                 "the other knee fallen out to the side, both shoes off and out of frame, the pantyhose "
+                 "taut over her bare soles, the toes spread, both hands gripping the seat edge behind "
+                 "her, the hem fallen across her lap, her back arched and her "
+                 "head dropped back, her eyes into the lens, " + HANDS_OFF_CHEST + ", her thighs "
+                 "pressed hard against her own hands so the inner thigh flattens, her breath caught, "
+                 "her mouth open and panting, a strip of bare skin at the hip, one shoulder completely "
+                 "bare, her thighs trembling, shivering, her eyes through her lashes"),
         "state": (SAME_CLOTHES + ", worn off both shoulders and rolled to her waist as a band, "
-                  "sleeves on both arms, soaked and see-through where it pulls, clinging, " + SKIRT_LOWER +
-                  ", sheer pantyhose unbroken to the toes"),
-        "count": ("two hands of four fingers and a thumb each, five castors, no shoes in frame, one "
-                  "chair, nothing on her head but her hair — no headphones, no glasses"),
+                  "sleeves on both arms, " + GAUZE + ", " + SKIRT_LOWER + ", sheer pantyhose "
+                  "unbroken to the toes"),
+        "count": COUNT_RUNG,
         "framing": FRAMING_RUNG,
         "mood": MOOD_RUNG,
         "body": BODY_RUNG,
-        "light": ("a hard warm key from the lower left, a hot violet rim behind; speculars on the thigh "
-                  "and the shin, sweat at the throat"),
+        "light": LIGHT_RUNG,
         "heat": ("her near sole filling the corner of the frame, the skin reading through the "
                  "pantyhose, the inner thigh and the fold under each buttock, the seat in two clear "
                  "masses, her toes curled with the arch taut, her chest flushed, sweat beads at the "
