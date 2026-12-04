@@ -1,0 +1,265 @@
+{
+  "set": "stream-seat-assets",
+  "character": "Miya (`miya_nyash`) — adult streamer heroine",
+  "canon": [
+    "docs/character-canon.md",
+    "docs/canon-lock.md"
+  ],
+  "references": [
+    "public/art/heroine_t1_s2.webp",
+    "deliverables/test_bikini_breath_full.png"
+  ],
+  "contentLevel": "ecchi-leaning non-explicit stream pin-up (swimwear, witch cosplay, crop camisole, off-shoulder crop tee; no explicit nudity)",
+  "keying": "All green connected components >= 40 px (outer background + enclosed pockets between chair spokes, armrests and limbs), despill from scripts/key_plate.py, premultiplied Lanczos fit to 1024x1526.",
+  "previewSheet": {
+    "file": "preview_sheet.jpg",
+    "size": [
+      2074,
+      640
+    ],
+    "sha256": "1d465449953f0992e7bed696eaf14657f4d59a57325fb46809099165f77115f3"
+  },
+  "pipelineGate": "Keyed WebPs are Lanczos-resized previews. Before shipping to public/art, run 5K AI upscale (scripts/upscale_5k.py) so the Laplacian detail ratio is >= 1.05, align head row to the slot's face anchors, and outpaint the bottom front caster on seat_01 and seat_04.",
+  "plates": [
+    {
+      "id": "seat_01",
+      "description": "Open grey zip hoodie off shoulders + pink string bikini, tailor-sit on chair, bare feet, headset on.",
+      "fullChairBaseInFrame": false,
+      "opaqueBbox1024x1526": [
+        25,
+        21,
+        1014,
+        1526
+      ],
+      "suggestedAnatomy": {
+        "torso": [
+          530,
+          600,
+          110,
+          85
+        ],
+        "leg": [
+          210,
+          960,
+          90,
+          70
+        ],
+        "torsoKind": "chest"
+      },
+      "assets": [
+        {
+          "file": "seat_01_open_hoodie_bikini.png",
+          "kind": "chroma-key-master",
+          "size": [
+            848,
+            1264
+          ],
+          "bytes": 1885885,
+          "sha256": "18f75ae68fec5c6e1949464de8cd6ffc5b86a25d42faf2c08e7090994ad2dd38"
+        },
+        {
+          "file": "keyed/seat_01_open_hoodie_bikini_1024x1526.webp",
+          "kind": "keyed-rgba-webp",
+          "size": [
+            1024,
+            1526
+          ],
+          "bytes": 161286,
+          "sha256": "696c0ee5e966d26fe4c983402a30e10bbdc80cf2a5d41df2d18c80fb6ca09fb6"
+        }
+      ]
+    },
+    {
+      "id": "seat_02",
+      "description": "Day-1 finale witch cosplay: hat, satin ribbon-laced bodice, pleated mini skirt, thigh-highs, heeled ankle boots, legs crossed.",
+      "fullChairBaseInFrame": true,
+      "opaqueBbox1024x1526": [
+        78,
+        11,
+        879,
+        1512
+      ],
+      "suggestedAnatomy": {
+        "torso": [
+          515,
+          545,
+          100,
+          80
+        ],
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ],
+        "torsoKind": "chest"
+      },
+      "assets": [
+        {
+          "file": "seat_02_witch_cosplay_seat.png",
+          "kind": "chroma-key-master",
+          "size": [
+            848,
+            1264
+          ],
+          "bytes": 1624456,
+          "sha256": "74477b27737591e044dc961767fdf5af02527702646bcea0adfc56fbfe56bfa0"
+        },
+        {
+          "file": "keyed/seat_02_witch_cosplay_seat_1024x1526.webp",
+          "kind": "keyed-rgba-webp",
+          "size": [
+            1024,
+            1526
+          ],
+          "bytes": 127984,
+          "sha256": "95392151bded6c2cee4c2cb8975dd00d445b6dcaa4e660b8810b3a1014f4d82b"
+        }
+      ]
+    },
+    {
+      "id": "seat_03",
+      "description": "White crop camisole with slipped strap, black dolphin shorts, white over-knee socks, chin in hands on front edge of seat.",
+      "fullChairBaseInFrame": true,
+      "opaqueBbox1024x1526": [
+        159,
+        81,
+        888,
+        1518
+      ],
+      "suggestedAnatomy": {
+        "torso": [
+          530,
+          600,
+          85,
+          65
+        ],
+        "leg": [
+          360,
+          810,
+          65,
+          70
+        ],
+        "torsoKind": "chest"
+      },
+      "assets": [
+        {
+          "file": "seat_03_camisole_kneesocks.png",
+          "kind": "chroma-key-master",
+          "size": [
+            848,
+            1264
+          ],
+          "bytes": 1692976,
+          "sha256": "bc7973418bd6e8d8f3cda07743cb2804f15190bb12a717c7aa75adcf22474114"
+        },
+        {
+          "file": "keyed/seat_03_camisole_kneesocks_1024x1526.webp",
+          "kind": "keyed-rgba-webp",
+          "size": [
+            1024,
+            1526
+          ],
+          "bytes": 133176,
+          "sha256": "ae844b92869450dfc29f0d083e46c2ee1bc72a324935af996fc110b40dec1e56"
+        }
+      ]
+    },
+    {
+      "id": "seat_04",
+      "description": "Rear three-quarter look-back over backrest, black/crimson string bikini, open white shirt slipped off back, bare soles.",
+      "fullChairBaseInFrame": false,
+      "opaqueBbox1024x1526": [
+        65,
+        41,
+        993,
+        1526
+      ],
+      "suggestedAnatomy": {
+        "torso": [
+          520,
+          545,
+          85,
+          75
+        ],
+        "leg": [
+          520,
+          1000,
+          90,
+          75
+        ],
+        "torsoKind": "back"
+      },
+      "assets": [
+        {
+          "file": "seat_04_lookback_swim_shirt.png",
+          "kind": "chroma-key-master",
+          "size": [
+            848,
+            1264
+          ],
+          "bytes": 1892483,
+          "sha256": "1387c4374f2d45cdc37a8bfddf85e70b66aeb8f9a3d061057aad07ee82622393"
+        },
+        {
+          "file": "keyed/seat_04_lookback_swim_shirt_1024x1526.webp",
+          "kind": "keyed-rgba-webp",
+          "size": [
+            1024,
+            1526
+          ],
+          "bytes": 179580,
+          "sha256": "5c12f4a1183e4de5e06e848e1f945e794db928fa7b7f7d1f0371e9e116ec179a"
+        }
+      ]
+    },
+    {
+      "id": "seat_05",
+      "description": "Pastel-pink off-shoulder crop tee riding up during overhead stretch, black shorts, wink, bare soles crossed in foreground.",
+      "fullChairBaseInFrame": true,
+      "opaqueBbox1024x1526": [
+        135,
+        20,
+        908,
+        1520
+      ],
+      "suggestedAnatomy": {
+        "torso": [
+          525,
+          625,
+          95,
+          75
+        ],
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ],
+        "torsoKind": "covered"
+      },
+      "assets": [
+        {
+          "file": "seat_05_overhead_stretch_crop.png",
+          "kind": "chroma-key-master",
+          "size": [
+            848,
+            1264
+          ],
+          "bytes": 1674365,
+          "sha256": "fc8170c3c189800826abd221b3a78bc9ee337fdeebda4c21d71a4a5002349ea2"
+        },
+        {
+          "file": "keyed/seat_05_overhead_stretch_crop_1024x1526.webp",
+          "kind": "keyed-rgba-webp",
+          "size": [
+            1024,
+            1526
+          ],
+          "bytes": 125124,
+          "sha256": "c8c54b5d82a939683a1fe5aace7f484ba8b17ed7ae942d4cf83451acaf24b5e5"
+        }
+      ]
+    }
+  ]
+}
