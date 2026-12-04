@@ -28,7 +28,7 @@
     "art:forge": "python3 tools/promptforge/forge.py",
     "art:lint": "python3 tools/promptforge/lint.py",
     "art:comfy": "python3 tools/promptforge/comfy.py",
-    "test:promptforge": "python3 tests/promptforge_test.py && python3 tests/promptforge_tools_test.py",
+    "test:promptforge": "python3 tools/promptforge/intercept.py --selftest && python3 tools/promptforge/ablate.py --selftest && python3 tests/promptforge_test.py && python3 tests/promptforge_tools_test.py",
     "art:qc": "python3 tools/promptforge/qc.py deliverables/day8/final/t8_s*.png",
     "art:lora": "python3 tools/promptforge/lora_dataset.py",
     "art:cloud": "python3 tools/promptforge/cloud.py",
@@ -51,7 +51,9 @@
     "art:polish": "python3 tools/promptforge/polish.py --all",
     "art:classes": "python3 tools/promptforge/costume_classes.py --ladder",
     "art:tension": "python3 tools/promptforge/pose_theory.py --presets",
-    "art:plate": "python3 tools/promptforge/readability.py"
+    "art:plate": "python3 tools/promptforge/readability.py",
+    "art:intercept": "python3 tools/promptforge/intercept.py",
+    "art:ablate": "python3 tools/promptforge/ablate.py"
   },
   "dependencies": {
     "@openbone/pixi": "^0.4.12",
