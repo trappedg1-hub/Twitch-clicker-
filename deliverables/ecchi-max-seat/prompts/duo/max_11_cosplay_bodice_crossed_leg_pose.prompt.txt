@@ -1,0 +1,36 @@
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text); front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away on a solid opaque black PU-leather gaming chair with a fully padded solid backrest and solid seat cushion (zero mesh weave, zero grid holes): the camera is stepped far back so the seated figure and the entire chair together occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips end completely inside the frame above the chair column, never extending past the seat front into the bottom border; the complete five-spoke star base and all five caster wheels sit well above the bottom edge over a wide empty band of flat green floor; generous empty green headroom above the highest point (hands or hat); do NOT zoom in on her face, chest or thighs; no cropped limbs, no cropped feet, no cropped chair base, vertical 2:3 composition.
+
+COSTUME: black-and-violet witch cosplay: tall pointed witch hat with violet band, fitted strapless black satin bodice with violet criss-cross front lacing and subtle tension ripples across the bust, short flared pleated mini skirt, opaque black thigh-high stockings, black velvet choker and heeled ankle boots; a clean-edged chest window frames the upper curve of the cleavage above a taut band of stretched fabric, with fine tension creases radiating from the cutout rim; fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam; the snug stocking bands indent the soft upper-thigh flesh with a subtle skindentation bulge right above the elastic rim; a crisp 4:1:2.5 zettai ryouiki proportion between short hem, bare upper-thigh band and legwear length above the knee keeps the eye on the thigh band; a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim; both shoulders and the hollow of the collarbones are fully uncovered above the top edge of the garment, drawing the eye along the neck-to-shoulder line.
+
+FABRIC PHYSICS: Structured bodice physics: boned satin resists stretch, converting bust volume into short horizontal tension ripples between the criss-cross lacing eyelets and a crisp specular line along the upper bodice rim; opaque thighhighs stay soft-matte; the pleated miniskirt flares into sharp knife-fold shadows over the crossed thigh while the bodice holds its rigid hourglass line.
+
+POSE: seated deep in the chair with her legs crossed tightly at the upper thigh, the upper knee stacked vertically directly above the lower knee and pointing toward the viewer (knees do NOT fall open to the sides), folding the full thigh silhouette into one clean diagonal while both shins angle inward so her crossed foot and lower foot hang compactly above the chair column, fully inside the central frame, one hand hooked lightly beneath the top elastic band of her thighhigh, tugging it upward so the cuff presses a deeper soft indentation into her upper thigh, one lavender eye closed in a slow wink while the other locks directly onto the lens, lightly biting the edge of her glossy lower lip with a sliver of upper teeth showing.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space including between the chair spokes and beneath all five wheels; solid opaque black PU-leather chair with a fully padded solid backrest and seat, no mesh grid or translucent surfaces anywhere; crisp silhouette edges; wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters so no wheel touches the image border; her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches.

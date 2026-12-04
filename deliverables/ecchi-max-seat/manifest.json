@@ -11,20 +11,29 @@
   ],
   "generatorTool": {
     "cli": "scripts/ecchi_director.py",
-    "taxonomyVersion": "4.1.0",
-    "ledgerRuns": 34,
-    "seatAuditedRuns": 21,
-    "seatStageUsableRuns": 8
+    "taxonomyVersion": "4.1.1",
+    "ledgerRuns": 39,
+    "seatAuditedRuns": 25,
+    "seatStageUsableRuns": 10,
+    "latestDuoPlan": "prompts/duo/plan.json"
   },
   "contentLevel": "top-tier manga/manhwa non-explicit ecchi fanservice: zettai ryouiki + skindentation, covered-navel lycra tension, underarm stretch, lip-bite/wink/fluster, thigh straps, fabric physics; no exposed nipples/genitalia, no sex acts, no filter evasion.",
   "keying": "scripts/key_plate.py BFS matte over all chroma components (border + enclosed pockets >=24 px with pure-chroma seed), 1px erode + Gaussian 0.6 feather, despill, premultiplied Lanczos to 1024x1526 RGBA WebP.",
   "previewSheet": {
     "file": "preview_sheet.jpg",
     "size": [
-      1908,
-      705
+      2298,
+      634
     ],
-    "sha256": "e66252db822b5432fd029d9f6a1f72c27563e20c4343d3da318c51c0936e32de"
+    "sha256": "bbdec55246492dc0ee3ae03b625889a8714e848b79cc43ee57a702225a041e90"
+  },
+  "previewDuo": {
+    "file": "preview_duo.jpg",
+    "size": [
+      1072,
+      963
+    ],
+    "sha256": "789f37c4b3db4517bb2b2d87afec323e9112fa0cb14a1a2a6cbd3011461567a4"
   },
   "pipelineGate": "Keyed WebPs are Lanczos-resized stage plates. Before promoting to public/art: (1) run scripts/upscale_5k.py so Laplacian detail ratio >= 1.05; (2) hue-correct max_08 open iris from teal drift to lavender-violet; (3) author blink/emotion patches + faceAnchors per slot head row; (4) verify suggestedAnatomy boxes on aligned plates.",
   "plates": [
@@ -311,6 +320,121 @@
         ]
       },
       "retouchNotes": "Socks rendered toeless showing black toenails — consistent with canon black nail polish."
+    },
+    {
+      "id": "11",
+      "slug": "max_11_cosplay_bodice_crossed_leg_pose",
+      "family": "cosplay_bodice",
+      "pose": "crossed_leg_pose",
+      "bottomSilhouette": "skirt_dress",
+      "ecchiIndexAtRender": 73.3,
+      "moderationLoad": 4,
+      "handAction": "legwear_band_adjust",
+      "selectedModules": [
+        "single_wink_tease",
+        "open_chest_window",
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "taut_bust_ripple",
+        "skindentation_thigh",
+        "zettai_ratio_lock",
+        "thigh_strap_ring",
+        "lower_lip_nip",
+        "collarbone_shoulder_window"
+      ],
+      "ledgerIndex": 38,
+      "raw": {
+        "file": "max_11_cosplay_bodice_crossed_leg_pose.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "16dff164dc3ce2fe7b5ab29999895a4bf287573dfdfc4460b12feab187527da4"
+      },
+      "keyed": {
+        "file": "keyed/max_11_cosplay_bodice_crossed_leg_pose_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 126912,
+        "sha256": "39086ccec6f8893e11580e134ec906d83e3399c9d48de40f51f3ddec30446bdb"
+      },
+      "prompt": {
+        "file": "prompts/duo/max_11_cosplay_bodice_crossed_leg_pose.prompt.txt",
+        "sha256": "1cfbc0919d1cb6e821ce39b59a396ed611fb1c094760b7fe4b724b3dc26f3e55"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 13,
+      "keyedTopMarginPx": 11,
+      "suggestedAnatomy": {
+        "leg": [
+          460,
+          845,
+          70,
+          80
+        ]
+      },
+      "retouchNotes": null
+    },
+    {
+      "id": "12",
+      "slug": "max_12_athletic_stretch_overhead_stretch",
+      "family": "athletic_stretch",
+      "pose": "overhead_stretch",
+      "bottomSilhouette": "shorts_pants",
+      "ecchiIndexAtRender": 72.0,
+      "moderationLoad": 4,
+      "handAction": null,
+      "selectedModules": [
+        "single_wink_tease",
+        "underarm_hollow_stretch",
+        "five_caster_margin",
+        "headroom_face_patch_lane",
+        "crop_rideup",
+        "shorts_hem_bite",
+        "midriff_waist_window",
+        "taut_bust_ripple",
+        "lower_lip_nip",
+        "thigh_strap_ring",
+        "choker_pendant_drop"
+      ],
+      "ledgerIndex": 35,
+      "raw": {
+        "file": "max_12_athletic_stretch_overhead_stretch.png",
+        "size": [
+          848,
+          1264
+        ],
+        "sha256": "f0d24b43fead8a25544748952a7b2e4d33331b6994a63df0490820b9791e8dcb"
+      },
+      "keyed": {
+        "file": "keyed/max_12_athletic_stretch_overhead_stretch_1024x1526.webp",
+        "size": [
+          1024,
+          1526
+        ],
+        "bytes": 133446,
+        "sha256": "f8598cdc7d1d61556c2337bc03aac84553dc26b280d824d28ef9514f49cb290e"
+      },
+      "prompt": {
+        "file": "prompts/duo/max_12_athletic_stretch_overhead_stretch.prompt.txt",
+        "sha256": "09943b5855e47b0287903872d32cc88ae6ce5e2aab9ecdb7cc97f13f1b269da9"
+      },
+      "fullChairBaseInFrame": true,
+      "stageUsable": true,
+      "keyedBottomMarginPx": 7,
+      "keyedTopMarginPx": 30,
+      "suggestedAnatomy": {
+        "leg": [
+          435,
+          965,
+          75,
+          80
+        ]
+      },
+      "retouchNotes": "Overhead stretch kept full 5-caster base; generator opened knees slightly outward while ankles stayed neatly crossed above the column."
     }
   ]
 }

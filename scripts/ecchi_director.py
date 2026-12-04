@@ -39,7 +39,7 @@ import math
 import random
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from statistics import NormalDist
 from typing import Any
@@ -142,7 +142,7 @@ IDENTITY LOCK — the face must be identical to the reference and must not be re
 soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
 large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
 that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
-soft puffy under-eye pad; pale lavender-violet irises with a dark rim, a light crescent along the
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
 bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
 with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
 small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
@@ -1618,16 +1618,11 @@ def compile_brief(
     } | set(pack["hand_actions"].get(hand_action or "", {}).get("fetish_tags", [])))
     return {
         "brief": {
-            "family": brief.family,
-            "pose": brief.pose,
-            "level": brief.level,
-            "seed": brief.seed,
+            **asdict(brief),
             "view": view,
             "foot": foot,
             "headgear": hg,
             "hand_action": hand_action,
-            "policy": brief.policy,
-            "fetish": list(brief.fetish),
         },
         "ecchi_index": final_index,
         "expected_save_prob": expected_save_prob,

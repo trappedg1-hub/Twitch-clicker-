@@ -1169,6 +1169,55 @@ class FetishAndUsabilityTests(unittest.TestCase):
         p_hem = ed.estimate_plate_crop_prob(stage_ids, 1, cal, policy="mean", family="zettai_lounge")
         self.assertGreater(p_bare, p_hem + 0.15)
 
+    def test_hand_and_underarm_prose_do_not_assume_stockings_or_sleeveless_top(self):
+        self.assertNotIn("stocking", self.pack["hand_actions"]["thigh_hand_press"]["prose"].lower())
+        underarm = next(m for m in self.pack["modules"] if m["id"] == "underarm_hollow_stretch")
+        self.assertNotIn("sleeveless", underarm["prose"].lower())
+        r = ed.compile_brief(
+            ed.Brief(
+                family="athletic_stretch", pose="overhead_stretch", level="max", seed=13,
+                modules=["underarm_hollow_stretch"], fetish=["underarm"],
+            ),
+            self.pack, runs=[],
+        )
+        pose_block = r["arena_prompt"].split("POSE:", 1)[1]
+        self.assertIn("open armholes", pose_block)
+        self.assertNotIn("sleeveless armholes", pose_block)
+
+    def test_boyfriend_shirt_is_explicitly_layered_and_shirtdress_soft_rewritten(self):
+        costume = self.pack["families"]["boyfriend_shirt"]["arena_costume"]
+        self.assertIn("opaque fitted black camisole", costume)
+        self.assertIn("clearly visible high-waisted black lounge shorts", costume)
+        self.assertNotIn("worn as a short shirtdress", costume)
+        self.assertNotIn("tiny black lounge shorts", costume)
+        cleaned, records = ed.lint_and_sanitize(
+            "oversized white shirt worn as a short shirtdress with nothing underneath", self.pack
+        )
+        self.assertNotIn("shirtdress", cleaned.lower())
+        self.assertNotIn("nothing underneath", cleaned.lower())
+        self.assertTrue(any(rec["rule_id"] == "implied_nudity_shirtdress" for rec in records))
+        # Iris drift guard must live in both the repo canon lock and the fallback constant.
+        self.assertIn("never teal or cyan-blue", ed.canon_sections()["IDENTITY"])
+        self.assertIn("never teal or cyan-blue", ed.FALLBACK_CANON_LOCK)
+
+    def test_plan_brief_roundtrip_preserves_forced_modules_and_budget(self):
+        from dataclasses import fields as dc_fields
+        bfields = {f.name for f in dc_fields(ed.Brief)}
+        original = ed.Brief(
+            family="cosplay_bodice", pose="crossed_leg_pose", level="max", seed=13,
+            hand_action="legwear_band_adjust", fetish=["legwear", "mouth_gaze"],
+            modules=["single_wink_tease", "open_chest_window"], moderation_budget=5,
+        )
+        first = ed.compile_brief(original, self.pack, runs=self.warm_runs)
+        self.assertEqual(first["brief"]["modules"], ["single_wink_tease", "open_chest_window"])
+        self.assertEqual(first["brief"]["moderation_budget"], 5)
+        replay = ed.compile_brief(
+            ed.Brief(**{k: v for k, v in first["brief"].items() if k in bfields}),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertEqual(replay["arena_prompt"], first["arena_prompt"])
+        self.assertEqual(replay["prompt_sha256"], first["prompt_sha256"])
+
 
 if __name__ == "__main__":
     unittest.main()

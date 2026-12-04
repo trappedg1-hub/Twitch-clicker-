@@ -1,5 +1,5 @@
 {
-  "version": "4.1.0",
+  "version": "4.1.1",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -544,37 +544,38 @@
       "crop_load": 2
     },
     "boyfriend_shirt": {
-      "label": "Oversized button-up shirt dress (彼シャツ)",
+      "label": "Layered oversized button-up shirt (彼シャツ)",
       "slots": {
         "top": "oversized_shirt",
         "bottom": "fitted_shorts",
         "outer": "none",
-        "legwear": "none",
-        "footwear": "bare"
+        "legwear": "thighhighs",
+        "footwear": "stockinged"
       },
-      "base_exposure": 48,
-      "arena_costume": "oversized crisp white cotton men's button-up shirt worn as a short shirtdress with sleeves rolled to the elbows, one button straining at the bust with a narrow fabric gap, collar slipped off one shoulder, hem ending high on the thighs over tiny black lounge shorts, barefoot",
+      "base_exposure": 52,
+      "arena_costume": "oversized crisp white cotton button-up shirt slipped off one shoulder over an opaque fitted black camisole and clearly visible high-waisted black lounge shorts, sleeves rolled to the elbows, one fastened sternum button pulling the white poplin into a narrow diamond button gap over the black camisole, shirttails parted over the shorts waistband, opaque black thigh-high stockings",
       "booru_tags": [
         "oversized clothes",
         "white shirt",
         "collared shirt",
         "button gap",
         "taut shirt",
-        "bare legs",
-        "barefoot",
+        "camisole",
+        "short shorts",
+        "black thighhighs",
         "off shoulder",
         "sleeves rolled up"
       ],
       "views": [
         "front"
       ],
-      "moderation_load": 0,
+      "moderation_load": 1,
       "signature_modules": [
         "overstuffed_button_gap",
         "collarbone_shoulder_window"
       ],
       "fabric": "crisp_poplin",
-      "bottom_silhouette": "skirt_dress",
+      "bottom_silhouette": "shorts_pants",
       "crop_load": 0
     },
     "racer_onepiece": {
@@ -952,7 +953,7 @@
       "views": [
         "front"
       ],
-      "prose": "one hand resting flat on her bare upper-thigh band with black-nailed fingertips splayed lightly over the soft skin above the stocking rim",
+      "prose": "one hand resting flat on her bare upper thigh with black-nailed fingertips splayed lightly over the soft skin where the upper thigh meets the seat edge",
       "booru": [
         "hand on own thigh",
         "thighs"
@@ -1721,7 +1722,7 @@
         "front"
       ],
       "block": "costume",
-      "prose": "the single fastened bust button pulls the white cotton taut into radial ripples, opening a narrow diamond button gap that shows a sliver of bare skin without revealing underwear",
+      "prose": "the single fastened bust button pulls the white cotton taut into radial ripples, opening a narrow diamond button gap that reveals only the opaque black inner camisole layer beneath",
       "booru": [
         "button gap",
         "taut shirt",
@@ -2340,7 +2341,7 @@
           "open_hoodie"
         ]
       },
-      "prose": "her raised arms open smooth hairless underarm hollows framed cleanly by the sleeveless armholes, with a fine tendon line running from each underarm into the side of the ribcage",
+      "prose": "her raised arms open smooth hairless underarm hollows framed cleanly by the open armholes, with a fine tendon line running from each underarm into the side of the ribcage",
       "booru": [
         "armpits",
         "arms up",
@@ -2350,7 +2351,8 @@
       "keywords": [
         "underarm hollows",
         "armpits",
-        "sleeveless armholes"
+        "sleeveless armholes",
+        "open armholes"
       ]
     },
     {
@@ -2778,6 +2780,13 @@
       "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|inviting gaze|heavy-lidded)\\b",
       "message": "Abstract arousal adjectives add moderation risk and zero pixel information; replace with concrete visible expression or cut details.",
       "replacement": "playfully flustered"
+    },
+    {
+      "id": "implied_nudity_shirtdress",
+      "severity": "rewrite",
+      "pattern": "\\b(worn as a (?:short )?shirtdress|nothing underneath|nothing under(?:neath)?|naked under(?:neath)?|no pants|pantyless)\\b",
+      "message": "Shirt-as-dress / nothing-underneath phrasing implies nudity under clothing (empirical decline on duo run 35 at load 4); state visible opaque layers explicitly.",
+      "replacement": "worn open over an opaque fitted camisole and clearly visible high-waisted shorts"
     }
   ],
   "moderation": {
@@ -3884,5 +3893,12 @@
     "crop_loo_brier_before": 0.2759,
     "crop_loo_brier_after": 0.2219,
     "rationale": "Without a skirt/shorts/dress hem anchoring the pelvis silhouette, the generator spreads the knees outward and zooms in until the chair base leaves the bottom frame."
+  },
+  "duo_calibration_notes": {
+    "runs": "35..39 (taxonomy v4.1.1)",
+    "boyfriend_shirt": "0/1 saved: men's-shirt-as-shirtdress + bare-thigh hand + button gap implied nudity under shirt -> rewritten to explicitly layered camisole + visible high-waisted shorts + opaque thighhighs",
+    "keyhole_knit": "4/4 filter saved (block_prob 0.043) but 0/4 stage_usable (crop_prob 0.897): turtleneck chest window + barefoot shorts zooms to bust and pulls bare feet onto chair spokes",
+    "crossed_leg_pose_barefoot_shorts": "barefoot crossed-leg prompts get read as feet-up-on-seat (M-pose zoom); heeled boots (cosplay_bodice 3/3, race_queen v6) or overhead_stretch with crossed ankles (max_09, max_12) keep full 5-caster frame",
+    "iris_lock": "'pale lavender-violet irises (never teal or cyan-blue)' added to docs/canon-lock.md and FALLBACK_CANON_LOCK; max_11 & max_12 open eyes rendered lavender without teal drift"
   }
 }

@@ -569,5 +569,235 @@
       },
       "notes": []
     }
+  },
+  {
+    "slug": "max_11_cosplay_bodice_crossed_leg_pose",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_11_cosplay_bodice_crossed_leg_pose.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.5347,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        49,
+        7,
+        772,
+        1255
+      ],
+      "top_margin_px": 7,
+      "bottom_margin_px": 9,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 67.5,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 50,
+          "framing": 91,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "open_chest_window",
+          "pillow_clutch_gap",
+          "choker_pendant_drop",
+          "thigh_strap_ring",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_11_cosplay_bodice_crossed_leg_pose_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        61,
+        11,
+        930,
+        1513
+      ],
+      "top_margin_px": 11,
+      "bottom_margin_px": 13,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 67.5,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 50,
+          "framing": 91,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "dewy_collarbone_thigh_gloss",
+          "zettai_ratio_lock",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "open_chest_window",
+          "pillow_clutch_gap",
+          "choker_pendant_drop",
+          "thigh_strap_ring",
+          "spread_toes_splay"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
+  },
+  {
+    "slug": "max_12_athletic_stretch_overhead_stretch",
+    "raw": {
+      "file": "deliverables/ecchi-max-seat/max_12_athletic_stretch_overhead_stretch.png",
+      "size": [
+        848,
+        1264
+      ],
+      "mode": "RGB",
+      "green_background_ratio": 0.5705,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        109,
+        23,
+        755,
+        1259
+      ],
+      "top_margin_px": 23,
+      "bottom_margin_px": 5,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": false,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 73.2,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 75,
+          "framing": 92,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "pillow_clutch_gap",
+          "choker_pendant_drop",
+          "thigh_strap_ring",
+          "underarm_hollow_stretch",
+          "armpit_crease_lowered_arm",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": [
+        "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+      ]
+    },
+    "keyed": {
+      "file": "deliverables/ecchi-max-seat/keyed/max_12_athletic_stretch_overhead_stretch_1024x1526.webp",
+      "size": [
+        1024,
+        1526
+      ],
+      "mode": "RGBA",
+      "green_background_ratio": 0.0,
+      "leftover_green_in_subject_ratio": 0.0,
+      "subject_bbox": [
+        134,
+        30,
+        910,
+        1519
+      ],
+      "top_margin_px": 30,
+      "bottom_margin_px": 7,
+      "bottom_edge_clipped": false,
+      "side_edge_clipped": false,
+      "canon_plate_box": true,
+      "background_ok": true,
+      "stage_usable": true,
+      "prompt_score": {
+        "ecchi_index": 73.2,
+        "axes": {
+          "exposure": 100,
+          "fabric_tension": 75,
+          "framing": 92,
+          "expression": 45,
+          "surface": 29,
+          "stage_viability": 65
+        },
+        "matched_levers": [
+          "skindentation_thigh",
+          "taut_bust_ripple",
+          "crop_rideup",
+          "dewy_collarbone_thigh_gloss",
+          "sole_foreshortening",
+          "collarbone_shoulder_window",
+          "midriff_waist_window",
+          "single_wink_tease",
+          "five_caster_margin",
+          "headroom_face_patch_lane",
+          "shorts_hem_bite",
+          "pillow_clutch_gap",
+          "choker_pendant_drop",
+          "thigh_strap_ring",
+          "underarm_hollow_stretch",
+          "armpit_crease_lowered_arm",
+          "spread_toes_splay",
+          "nape_ear_exposure"
+        ],
+        "blocked_violations": [],
+        "soft_risk_hits": []
+      },
+      "notes": []
+    }
   }
 ]

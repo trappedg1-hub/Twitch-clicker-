@@ -20,7 +20,7 @@ IDENTITY LOCK — the face must be identical to the reference and must not be re
 soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
 large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
 that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
-soft puffy under-eye pad; pale lavender-violet irises with a dark rim, a light crescent along the
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
 bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
 with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
 small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
