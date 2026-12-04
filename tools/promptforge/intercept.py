@@ -47,7 +47,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 # The master frame the plate pipeline consumes, before `key_plate.py`.
 MASTER = (848, 1264)
@@ -154,6 +154,12 @@ def classify(im: Image.Image) -> tuple[str, str, list[str]]:
 
     if box is None or share < 0.05:
         return "reshoot", "no_green", [f"green share {share:.2f}"]
+    # An empty chair keys perfectly and passes every geometric check — but there is nobody in
+    # it. Skin is the one signal that says a woman is in the frame at all.
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    skin = ((r > 140) & (r - g > 8) & (g - b > 2)).mean()
+    if skin < 0.02:
+        return "reshoot", "no_figure", [f"skin share {skin:.3f} — prop only"]
 
     l, t, r, b = box
     fill = (b - t + 1) / h
@@ -244,9 +250,10 @@ def refit(im: Image.Image, fill: float = TARGET_FILL, size: tuple[int, int] = MA
     if box is None:
         return subject.resize(size, Image.LANCZOS)
     l, t, r, b = box
-    sh = b - t + 1
-    target_h = int(H * fill)
-    scale = target_h / max(sh, 1)
+    sh, sw = b - t + 1, r - l + 1
+    # Fit BOTH axes: scaling by height alone makes a wide subject touch the side edges, which
+    # is its own defect (tight_side) and used to bounce straight back out of the gate.
+    scale = min(H * fill / max(sh, 1), W * (1 - 2 * MARGIN) / max(sw, 1))
     new_w = max(1, int(subject.width * scale))
     new_h = max(1, int(subject.height * scale))
     scaled = subject.resize((new_w, new_h), Image.LANCZOS)
@@ -254,6 +261,30 @@ def refit(im: Image.Image, fill: float = TARGET_FILL, size: tuple[int, int] = MA
     x = (W - new_w) // 2
     y = (H - new_h) // 2
     canvas.paste(scaled, (x, y))
+    return canvas
+
+
+def normalise(im: Image.Image, size: tuple[int, int] = MASTER) -> Image.Image:
+    """A frame that already passes, but came back at 896x1200 or 768x1376. Crop to the target
+    aspect around the subject, then resize — no bars, no lost fill."""
+    W, H = size
+    target = W / H
+    w, h = im.size
+    box = subject_box(subject_mask(im))
+    cx = (box[0] + box[2]) // 2 if box else w // 2
+    cy = (box[1] + box[3]) // 2 if box else h // 2
+    if abs(w / h - target) < 0.01:
+        return im.resize(size, Image.LANCZOS)
+    if w / h > target:
+        # wider than a plate: crop the sides, the figure is complete and centred
+        new_w = int(h * target)
+        l = max(0, min(w - new_w, cx - new_w // 2))
+        return im.crop((l, 0, l + new_w, h)).resize(size, Image.LANCZOS)
+    # taller than a plate: crop the bottom and the feet go with it. Scale down and pad instead —
+    # a slightly smaller full figure beats a big one without legs.
+    scaled = im.resize((int(w * H / h), H), Image.LANCZOS)
+    canvas = _green_canvas(size, green_fill(im))
+    canvas.paste(scaled, ((W - scaled.width) // 2, 0))
     return canvas
 
 
@@ -311,6 +342,53 @@ def strip_footnote(im: Image.Image, keep: np.ndarray, gap: float = 0.012) -> np.
     return keep
 
 
+def trim_dark_band(im: Image.Image, band: float = 0.25) -> Image.Image:
+    """Some sheets come back with a footer: a black strip carrying the caption. It is a
+    contiguous run of near-black rows at the bottom, and it is not part of the picture."""
+    a = np.asarray(im.convert("RGB")).astype(int)
+    h = a.shape[0]
+    dark = (a.mean(axis=2) < 60).mean(axis=1) > 0.85
+    y = h - 1
+    while y >= 0 and dark[y]:
+        y -= 1
+    cut = h - 1 - y
+    if cut >= 3 and cut <= h * band:
+        return im.crop((0, 0, im.width, h - cut))
+    return im
+
+
+def trim_footnote(im: Image.Image, max_band: float = 0.12) -> Image.Image:
+    """Contact sheets carry a caption line under the figures, and it usually sits inside the
+    column of the woman we keep, so a crop to her still ships a plate with a sentence across
+    the bottom. Two attempts failed before this: repainting "dark" pixels took the vignetted
+    green for ink, and repainting "non-green" pixels left the anti-aliased halo as smudges.
+
+    What works is structural, not per-pixel: the caption is a band of sparse ink separated
+    from the figure by clean screen. Find the last row that carries a body (>= 30% non-green),
+    require clean rows right below it, and cut everything under that row — only when the cut
+    is short enough to be a caption and not a leg.
+    """
+    a = np.asarray(im.convert("RGB")).astype(int)
+    h, w, _ = a.shape
+    nongreen = (a[:, :, 1] - np.maximum(a[:, :, 0], a[:, :, 2])) < 25
+    share = nongreen.mean(axis=1)
+    last_body = -1
+    for y in range(h - 1, -1, -1):
+        if share[y] >= 0.30:
+            last_body = y
+            break
+    if last_body < 0 or last_body >= h - 4:
+        return im
+    below = share[last_body + 1:]
+    if below.size / h > max_band:
+        return im
+    if below[:3].max() > 0.02:            # legs continue: not a caption
+        return im
+    if below.max() < 0.004:               # nothing there: nothing to cut
+        return im
+    return im.crop((0, 0, w, last_body + 1))
+
+
 def pad_for(im: Image.Image, verdict: str, repair: str) -> Image.Image:
     """Give a clipped-but-complete subject breathing room on the side that is tight."""
     mask = subject_mask(im)
@@ -361,7 +439,7 @@ def repair(path: Path, out: Path, allow_salvage: bool = False) -> dict:
         result = salvage(im)
         applied = "salvage"
     elif before.repair in ("two", "landscape"):
-        result = refit(dominant_window(im))
+        result = refit(trim_footnote(dominant_window(trim_dark_band(im))))
         applied = "dominant_figure" if before.repair == "two" else "crop_landscape"
     elif before.repair == "far":
         result = refit(im)
@@ -370,12 +448,20 @@ def repair(path: Path, out: Path, allow_salvage: bool = False) -> dict:
         result = refit(pad_for(im, before.verdict, before.repair))
         applied = "pad_then_refit"
     else:
-        result = refit(im) if im.size != MASTER else im
+        result = normalise(im) if im.size != MASTER else im
         applied = "none" if im.size == MASTER else "normalise"
 
     out.parent.mkdir(parents=True, exist_ok=True)
     result.save(out)
     after = gate(out)
+    # Second pass: a repair can leave the subject against the edge it was pushed to (a tight
+    # crop after a crop). One more pad+refit either clears it or proves it needs a re-shoot.
+    if after.verdict != "ok" and after.repair in ("tight_side", "tight_top", "far"):
+        again = refit(pad_for(Image.open(out).convert("RGB"),
+                              after.verdict, after.repair))
+        again.save(out)
+        after = gate(out)
+        applied += "+pass2"
     return {"path": str(path), "before": before.__dict__, "after": after.__dict__,
             "applied": applied, "out": str(out)}
 
