@@ -97,12 +97,12 @@ ARCHETYPES: dict[str, dict] = {
     "office_advisor": {
         "level": "L2",
         "family": "office_siren",
-        "size": "office lady 30k+, necktie 90k, glasses 200k+",
+        "size": "office lady 30k+, necktie 90k, pencil skirt 5.8k",
         "text": ("a charcoal pinstripe blazer cut a full size too big, worn open over a fitted "
                  "black fine-gauge knit that follows her waist, its sleeves pushed to the elbow; "
                  "a narrow black tie knotted loose at the open collar, its blade hanging to her "
                  "sternum; a black pencil skirt to just below the knee, low on the hip, one back "
-                 "slit; thin rectangular glasses with a black frame"),
+                 "slit"),
         "footwear": "black pointed-toe kitten heels, both feet on the floor, the straps buckled",
         "why": "blazer oversized against skirt skin-tight is the whole trick — no skin needed",
     },
@@ -144,8 +144,7 @@ ARCHETYPES: dict[str, dict] = {
         "size": "turtleneck 20k, maxi skirt with slit 5k",
         "text": ("a black fine-gauge turtleneck tight to the ribs and the waist, the sleeves long; "
                  "a long black wool skirt with a single side slit to mid-thigh, its waistband high, "
-                 "the slit closed at rest and opening only when she moves her leg; thin "
-                 "rectangular glasses with a silver frame"),
+                 "the slit closed at rest and opening only when she moves her leg"),
         "footwear": "black pointed-toe kitten heels, both feet on the floor",
         "why": "a covered outfit with one moving edge — the slit shows a stocking seam, not skin",
     },

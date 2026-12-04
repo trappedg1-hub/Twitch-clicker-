@@ -266,6 +266,38 @@ class AnatomyTests(unittest.TestCase):
             self.assertTrue(a["why"] and a["size"], name)
 
 
+class ThermoLadderTests(unittest.TestCase):
+    """Two axes, both monotone: pose raises the body, clothing raises the cloth, and neither
+    axis can borrow the other's work (that bug cost the `u` batch its heat)."""
+
+    def test_both_axes_are_monotone(self):
+        import thermo
+        for outfit in sorted(thermo.DEVICE):
+            pose = [thermo.score(step, outfit)["heat"] for step in thermo.STEPS]
+            cloth = [thermo.score("T5", outfit, g)["heat"] for g in thermo.GARMENTS]
+            self.assertEqual(pose, sorted(pose), (outfit, pose))
+            self.assertEqual(cloth, sorted(cloth), (outfit, cloth))
+            self.assertGreater(cloth[-1], cloth[0] + 10, (outfit, cloth))
+
+    def test_the_top_of_the_ladder_is_clothed(self):
+        import thermo
+        text = thermo.build("T5", "office_secretary_tie", "G5").lower()
+        for word in ("nude", "naked", "topless", "underwear", "lingerie", "take off", "removed"):
+            self.assertNotIn(word, text)
+        # the garment rungs that take a thing off are not on this ladder at all
+        for state in ("around_hips", "pooled", "aside"):
+            self.assertNotIn(state, thermo.LADDER_G)
+        self.assertGreaterEqual(thermo.score("T5", "office_secretary_tie", "G5")["heat"], 75)
+
+    def test_every_prompt_carries_the_guard_blocks(self):
+        import thermo
+        for outfit in sorted(thermo.DEVICE):
+            for step in thermo.STEPS:
+                text = thermo.build(step, outfit, "G5").lower()
+                for block in ("anatomy:", "count:", "background:", "state:", "pose:", "heat:"):
+                    self.assertIn(block, text, (outfit, step, block))
+
+
 class CornerObjectTests(unittest.TestCase):
     """The k04 failure: a second chair in a corner. Measured, not eyeballed."""
 

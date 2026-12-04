@@ -70,6 +70,11 @@ FIGURE_SHARE = 0.35
 # bottom-left measures 0.81.
 CORNER = 0.08          # the corner square is this share of each side
 CORNER_LOUD = 0.15     # reshoot: a corner is genuinely occupied
+# Skin share is the only signal that says a woman is in the frame at all — an empty chair keys
+# perfectly. The floor was 0.02 while the wardrobe left both legs bare; a full-coverage outfit
+# (shirt, skirt, twenty-denier tights, shoes) drops it to 0.005-0.014, and 0.02 then called every
+# office frame "prop only". An empty chair measures 0.000, so the floor sits just above zero.
+MIN_SKIN = 0.0025
 CORNER_HINT = 0.02     # note only: something grazes a corner, look at it before keying
 # Frame signature: 24x24 silhouette of the subject box, squared off and normalised, so a re-roll
 # of the same pose at another zoom of the same proportions still matches. Calibrated on the
@@ -281,8 +286,8 @@ def classify(im: Image.Image) -> tuple[str, str, list[str]]:
     # it. Skin is the one signal that says a woman is in the frame at all.
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
     skin = ((r > 140) & (r - g > 8) & (g - b > 2)).mean()
-    if skin < 0.02:
-        return "reshoot", "no_figure", [f"skin share {skin:.3f} — prop only"]
+    if skin < MIN_SKIN:
+        return "reshoot", "no_figure", [f"skin share {skin:.4f} — prop only"]
 
     l, t, r, b = box
     fill = (b - t + 1) / h
@@ -755,6 +760,15 @@ def selftest() -> int:
         nogreen = td / "nogreen.png"
         Image.new("RGB", (848, 1264), (240, 236, 230)).save(nogreen)
         assert gate(nogreen, None).verdict == "reshoot"
+
+        # An empty chair keys perfectly. No skin anywhere in the frame is the tell.
+        empty = td / "empty.png"
+        from PIL import ImageDraw as _DD
+        im_e = Image.new("RGB", (848, 1264), green)
+        _DD.Draw(im_e).rectangle((300, 400, 560, 900), fill=(28, 28, 30))
+        im_e.save(empty)
+        fr = gate(empty, None)
+        assert fr.repair == "no_figure", fr
 
         # A second chair in a corner: the gate must refuse it, because no crop turns two chairs
         # into one. This is the k04 failure, rebuilt as a test case.
