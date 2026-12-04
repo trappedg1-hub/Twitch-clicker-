@@ -930,3 +930,25 @@ waistband over the skirt, no midriff» в следующем заходе.
 «the knit thin enough to read the shape of her through it», без «see-through»/«nothing under».
 
 Леджер: 179 попыток, r29 — девяностая плашка.
+
+## §46 — юбка тоже на три размера меньше
+
+Юбка в `GARMENT_TEXT[office_knit_slit][G5]` догнала трикотаж:
+
+> the skirt three sizes too small too, stretched skin-tight over the hip and the seat and thin at the
+> strain so the shape under it reads through, nothing worn under it, the slit open to the hip
+
+Бюджет вырос до 4075 при 4000 — резал не смысл, а повторы: убрал «the seat full behind her with the
+fold under each buttock» из `HEAT` (это уже в `BODY` и `POSE`), «one long lit line» → «one lit line»,
+вернул «worn off both shoulders» и «bunched at her elbows» — без них `intensity` падал 3.3 → 2.6
+(это маркеры `state`, а не украшение). Итог: **3971 символ, heat 84, intensity 3.3, `--selftest` ok**.
+
+**r30** (`j12`): трикотаж и юбка натянуты, ткань тонкая на натяжении и по посадке читается, под
+вещами ничего, ворот под грудью, обе кисти в кадре — правая на дальнем подлокотнике, левая на
+ближнем, рука грудь не прикрывает. Обе туфли, кресло целиком, макушка под кромкой, чулки одним
+полотном.
+
+Остаток: в `r30` трикотаж и юбка слились в одно полотно (пояс не читается) — это не брак, но
+следующая сборка просит «the skirt with its own waistband sitting on the hip over the knit».
+
+Леджер: 181 попытка, r30 — девяносто первая плашка.

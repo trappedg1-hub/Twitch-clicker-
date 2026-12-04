@@ -123,12 +123,13 @@ GARMENT_TEXT: dict[str, dict[str, str]] = {
         "G4": "the turtleneck worn off both shoulders and bunched at the elbows, one shoulder completely bare and the "
               "other sliding, the hem sits high over her hip, a strip of bare skin at the hip, the slit open to "
               "the top of the thigh",
-        "G5": "the knit three sizes too small for her, worn off both shoulders with the sleeves on both arms and "
-              "bunched at the elbows and the neckband dragged down under her bust so the cloth rides low and "
-              "stretched thin and see-through where it pulls, nothing under the knit and no bra, the cloth "
-              "clinging to her ribs and her shape showing through it, the skirt hitched up on one hip so the "
-              "waistband presses a groove into the top of her thigh and the elastic bites into the flesh, the "
-              "slit open from the ankle up, both shoes on, each strap buckled",
+        "G5": "the knit three sizes too small, worn off both shoulders, sleeves on both arms, bunched at her "
+              "elbows, the neckband dragged under her bust so the cloth rides low, stretched thin and "
+              "see-through where it pulls, nothing under it, clinging to her ribs with her shape showing "
+              "through, the skirt three sizes too small too, stretched skin-tight over the hip and the seat "
+              "and thin at the strain so the shape under it reads through, nothing worn under it, hitched up "
+              "on one hip so the waistband grooves the thigh and the elastic bites into the flesh, the slit open to the hip, "
+              "both shoes on, each strap buckled",
     },
 }
 
@@ -207,9 +208,9 @@ LADDER: dict[str, dict] = {
         "name": "максимум в одежде",
         "adds": "локти на спинке, прогиб, оба плеча открыты, колени сжаты",
         "camera": "camera at the height of her knee, very close, the lens near her hip, tilted steeply up",
-        "pose": ("she leans her weight on one hip and both forearms on the top edge of the backrest, her ribcage "
+        "pose": ("she leans her weight on one hip, both forearms on the backrest, her ribcage "
                  "turned toward the lens, her back arched and her "
-                 "head dropped back so the throat is one long lit line, her chest lifted to the lens and open, her "
+                 "head dropped back so the throat is one lit line, her chest lifted to the lens and open, her "
                  "left hand on the top edge of the backrest and her right hand on the near armrest, both "
                  "hands in sight with the knuckles pale and neither hand over her chest, her thighs pressed "
                  "hard together and turned in, the "
