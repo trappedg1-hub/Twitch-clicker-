@@ -36,7 +36,8 @@ def despill(img: Image.Image, threshold: int = GREEN_DOMINANCE) -> tuple[Image.I
 
 
 def hue_despill(img: Image.Image, hue_lo: int = 55, hue_hi: int = 175,
-                sat_floor: float = 0.10, keep: float = 0.12) -> tuple[Image.Image, int]:
+                sat_floor: float = 0.10, keep: float = 0.12,
+                region: tuple[int, int, int, int] | None = None) -> tuple[Image.Image, int]:
     """Neutralise green *casts* inside the matte, not just bright screen green.
 
     The chair is mesh, so the screen shows through it as olive rather than #3CB821 — green-dominant
@@ -55,6 +56,14 @@ def hue_despill(img: Image.Image, hue_lo: int = 55, hue_hi: int = 175,
     sat = hsv[..., 1] / 255.0
 
     mask = (hue >= hue_lo) & (hue <= hue_hi) & (sat > sat_floor) & (alpha > 0)
+    if region is not None:
+        # Restrict the pass to one rectangle. The hue band covers olives as well as
+        # skin in the shade, so on a finished frame the fix is scoped to the patch
+        # that actually carries the cast (here: the gap under the chair seat).
+        y0, y1, x0, x1 = region
+        box = np.zeros_like(mask)
+        box[max(0, y0):y1, max(0, x0):x1] = True
+        mask &= box
     hsv[..., 1] = np.where(mask, hsv[..., 1] * keep, hsv[..., 1])
 
     out_rgb = np.array(Image.fromarray(np.clip(hsv, 0, 255).astype(np.uint8), "HSV").convert("RGB"))
@@ -62,24 +71,64 @@ def hue_despill(img: Image.Image, hue_lo: int = 55, hue_hi: int = 175,
     return Image.fromarray(out, "RGBA"), int(mask.sum())
 
 
+def punch_holes(img: Image.Image, region: tuple[int, int, int, int],
+                feather: int = 1) -> tuple[Image.Image, int]:
+    """Open the matte where the screen was seen *through* a gap in the chair.
+
+    The gap between the seat and the pedestal is real background, but the corner
+    flood never reaches it, so it survives as an olive patch inside the mate.
+    Inside the given rectangle, green-leaning pixels become transparent; the edge
+    is feathered by a pixel so the cut does not read as a hard sticker.
+    """
+    arr = np.array(img.convert("RGBA"), dtype=np.int16)
+    r, g, b, a = (arr[..., i] for i in range(4))
+    mask = (g - b > 12) & (g >= r) & (a > 0)
+    scoped = np.zeros_like(mask)
+    y0, y1, x0, x1 = region
+    scoped[max(0, y0):y1, max(0, x0):x1] = True
+    mask &= scoped
+    out = arr.copy()
+    out[..., 3] = np.where(mask, 0, a)
+    n = int(mask.sum())
+    out_img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA")
+    if feather and n:
+        from PIL import ImageFilter
+        alpha = out_img.split()[3].filter(ImageFilter.GaussianBlur(feather))
+        out_img.putalpha(alpha)
+    return out_img, n
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("plate")
     ap.add_argument("--threshold", type=int, default=GREEN_DOMINANCE)
     ap.add_argument("--hue", action="store_true", help="also neutralise olive/green cast (mesh bleed)")
+    ap.add_argument("--region", default=None, metavar="Y0,Y1,X0,X1",
+                    help="limit the --hue pass to one rectangle (keeps skin out of it)")
+    ap.add_argument("--out", default=None, help="write to this path instead of overwriting")
+    ap.add_argument("--holes", default=None, metavar="Y0,Y1,X0,X1",
+                    help="inside this rectangle turn green-leaning pixels transparent (chair gaps)")
     ap.add_argument("--write", action="store_true", help="overwrite the plate in place")
     args = ap.parse_args()
 
     img = Image.open(args.plate)
+    region = tuple(int(v) for v in args.region.split(",")) if args.region else None
     fixed, n = despill(img, args.threshold)
     if args.hue:
-        fixed, n_hue = hue_despill(fixed)
+        fixed, n_hue = hue_despill(fixed, region=region)
         n += n_hue
         print(f"{args.plate}: hue band neutralised on {n_hue} px")
+    if args.holes:
+        fixed, n_holes = punch_holes(fixed, tuple(int(v) for v in args.holes.split(",")))
+        n += n_holes
+        print(f"{args.plate}: {n_holes} px opened as background")
     total = img.size[0] * img.size[1]
     print(f"{args.plate}: {n} px neutralised ({n / total * 100:.2f} % of the canvas)")
 
-    if args.write:
+    if args.out:
+        fixed.save(args.out)
+        print(f"written: {args.out}")
+    elif args.write:
         fixed.save(args.plate)
         print(f"written: {args.plate}")
     return 0
