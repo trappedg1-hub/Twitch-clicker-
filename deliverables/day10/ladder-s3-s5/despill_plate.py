@@ -52,7 +52,7 @@ def hue_despill(img: Image.Image, hue_lo: int = 55, hue_hi: int = 175,
 
     hsv_img = Image.fromarray(rgb, "RGB").convert("HSV")
     hsv = np.array(hsv_img, dtype=np.float32)
-    hue = hsv[..., 0] * (255.0 / 360.0)  # PIL stores hue as 0..255
+    hue = hsv[..., 0] * (360.0 / 255.0)  # PIL stores hue as 0..255 over 0..360 deg
     sat = hsv[..., 1] / 255.0
 
     mask = (hue >= hue_lo) & (hue <= hue_hi) & (sat > sat_floor) & (alpha > 0)
@@ -67,6 +67,39 @@ def hue_despill(img: Image.Image, hue_lo: int = 55, hue_hi: int = 175,
     hsv[..., 1] = np.where(mask, hsv[..., 1] * keep, hsv[..., 1])
 
     out_rgb = np.array(Image.fromarray(np.clip(hsv, 0, 255).astype(np.uint8), "HSV").convert("RGB"))
+    out = np.dstack([out_rgb, alpha.astype(np.uint8)]).astype(np.uint8)
+    return Image.fromarray(out, "RGBA"), int(mask.sum())
+
+
+def olive_despill(img: Image.Image, sat_floor: float = 0.30, keep: float = 0.15,
+                  region: tuple[int, int, int, int] | None = None) -> tuple[Image.Image, int]:
+    """Take the chroma-green out of the chair mesh.
+
+    The mesh is a real object, so it cannot be punched out of the matte: what has to
+    go is the green *cast* the screen put on it. Skin, tights and hair sit at other
+    hues and at lower saturation, so the mask is narrowed to strongly saturated
+    olive/green only, and the hue band is desaturated instead of the channel clamped.
+    """
+    rgba = img.convert("RGBA")
+    arr = np.array(rgba, dtype=np.float32)
+    rgb = arr[..., :3].astype(np.uint8)
+    alpha = arr[..., 3]
+    hsv = np.array(Image.fromarray(rgb, "RGB").convert("HSV"), dtype=np.float32)
+    hue = hsv[..., 0] * (360.0 / 255.0)  # PIL hue is 0..255 over 0..360 deg
+    sat = hsv[..., 1] / 255.0
+    r, g, b = rgb[..., 0].astype(np.int16), rgb[..., 1].astype(np.int16), rgb[..., 2].astype(np.int16)
+    mask = (hue >= 55) & (hue <= 175) & (sat > sat_floor) & (g >= r) & (alpha > 0)
+    if region is not None:
+        y0, y1, x0, x1 = region
+        box = np.zeros_like(mask)
+        box[max(0, y0):y1, max(0, x0):x1] = True
+        mask &= box
+    hsv[..., 1] = np.where(mask, hsv[..., 1] * keep, hsv[..., 1])
+    shifted = np.array(Image.fromarray(np.clip(hsv, 0, 255).astype(np.uint8), "HSV").convert("RGB"))
+    # Only masked pixels are written back: the uint8 RGB->HSV->RGB round trip shifts
+    # every pixel a little, and a whole-frame shift is exactly the "gamma is off" bug.
+    out_rgb = rgb.copy()
+    out_rgb[mask] = shifted[mask]
     out = np.dstack([out_rgb, alpha.astype(np.uint8)]).astype(np.uint8)
     return Image.fromarray(out, "RGBA"), int(mask.sum())
 
@@ -106,6 +139,9 @@ def main() -> int:
     ap.add_argument("--region", default=None, metavar="Y0,Y1,X0,X1",
                     help="limit the --hue pass to one rectangle (keeps skin out of it)")
     ap.add_argument("--out", default=None, help="write to this path instead of overwriting")
+    ap.add_argument("--olive", type=float, default=None, metavar="SAT",
+                    help="desaturate saturated olive/green only (mesh cast); SAT e.g. 0.30")
+    ap.add_argument("--olive-region", default=None, metavar="Y0,Y1,X0,X1")
     ap.add_argument("--holes", default=None, metavar="Y0,Y1,X0,X1",
                     help="inside this rectangle turn green-leaning pixels transparent (chair gaps)")
     ap.add_argument("--write", action="store_true", help="overwrite the plate in place")
@@ -118,6 +154,11 @@ def main() -> int:
         fixed, n_hue = hue_despill(fixed, region=region)
         n += n_hue
         print(f"{args.plate}: hue band neutralised on {n_hue} px")
+    if args.olive is not None:
+        oreg = tuple(int(v) for v in args.olive_region.split(",")) if args.olive_region else None
+        fixed, n_olive = olive_despill(fixed, sat_floor=args.olive, region=oreg)
+        n += n_olive
+        print(f"{args.plate}: olive cast neutralised on {n_olive} px")
     if args.holes:
         fixed, n_holes = punch_holes(fixed, tuple(int(v) for v in args.holes.split(",")))
         n += n_holes
