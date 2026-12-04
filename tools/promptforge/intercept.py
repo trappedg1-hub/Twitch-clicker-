@@ -22,6 +22,13 @@ and repairs the classes that can be repaired in post:
                 or the castors are missing pixels. Diverted instead: `--salvage`
                 writes a waist-up close crop so the frame is not wasted.
     no_green    the background is not the screen        -> NOT repairable, re-shoot.
+    extra_object a second chair, a caption block or a
+                prop fills a corner of the screen      -> NOT repairable, re-shoot: the
+                                                          frame is a composition that a
+                                                          crop cannot rescue
+    dup_frame   the silhouette is a near-copy of a frame
+                already shot (or already rejected)     -> NOT repairable, re-shoot a
+                                                          *different* pose
     ok          nothing to do, the frame passes as-is
 
 Nothing here touches the content of the prompt: the tool never rewrites wording to
@@ -57,6 +64,20 @@ MARGIN = 0.03          # green breathing room left around the subject on a refit
 GREEN_DOM = 35         # g - max(r, b) at or above this is screen, not paint
 # A column run narrower than this share of the subject width is a stray arm, not a woman.
 FIGURE_SHARE = 0.35
+# The plate contract leaves green in every corner. A corner this full is not the woman and not
+# the chair — it is a second chair, a caption block, or a prop. Calibrated on the day-10 set:
+# every good frame measures 0.000 in all four corners; the frame with a second chair in the
+# bottom-left measures 0.81.
+CORNER = 0.08          # the corner square is this share of each side
+CORNER_LOUD = 0.15     # reshoot: a corner is genuinely occupied
+CORNER_HINT = 0.02     # note only: something grazes a corner, look at it before keying
+# Frame signature: 24x24 silhouette of the subject box, squared off and normalised, so a re-roll
+# of the same pose at another zoom of the same proportions still matches. Calibrated on the
+# day-10 plates: distinct plates sit 0.087-0.21 apart, and a plate against the source frame it
+# was cut from measured 0.003.
+SIG_GRID = 24
+DUP_LOUD = 0.035       # below this the shot is the same shot again
+SIG_LEDGER = Path(__file__).resolve().parents[2] / "deliverables/day10/redraw/rejects.jsonl"
 
 
 @dataclass
@@ -88,6 +109,27 @@ def green_mask(im: Image.Image) -> np.ndarray:
 
 def subject_mask(im: Image.Image) -> np.ndarray:
     return ~green_mask(im)
+
+
+def subject_from_alpha(im: Image.Image) -> np.ndarray | None:
+    """A keyed plate has no screen left in it — its subject is whatever kept its alpha.
+
+    Signatures and corner checks have to work on both ends of the pipeline (raw green frame in,
+    keyed master out), and a plate run through the green mask comes back as "everything is the
+    subject", which makes every plate look like every other plate.
+    """
+    if im.mode not in ("RGBA", "LA", "PA") and "transparency" not in im.info:
+        return None
+    alpha = np.asarray(im.convert("RGBA"))[..., 3]
+    if alpha.min() > 8:          # fully opaque: nothing was keyed out
+        return None
+    return alpha > 128
+
+
+def body_mask(im: Image.Image) -> np.ndarray:
+    """The subject on either side of the key: alpha when the frame is keyed, else the screen."""
+    alpha = subject_from_alpha(im)
+    return alpha if alpha is not None else subject_mask(im)
 
 
 def green_fill(im: Image.Image) -> tuple[int, int, int]:
@@ -142,6 +184,87 @@ def subject_box(mask: np.ndarray) -> tuple[int, int, int, int] | None:
     return int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
 
 
+def corner_share(im: Image.Image, k: float = CORNER) -> dict[str, float]:
+    """Subject share inside each of the four corner squares."""
+    subj = body_mask(im)
+    h, w = subj.shape
+    ch, cw = max(1, int(h * k)), max(1, int(w * k))
+    return {
+        "top_left": float(subj[:ch, :cw].mean()),
+        "top_right": float(subj[:ch, -cw:].mean()),
+        "bottom_left": float(subj[-ch:, :cw].mean()),
+        "bottom_right": float(subj[-ch:, -cw:].mean()),
+    }
+
+
+def frame_signature(im: Image.Image, n: int = SIG_GRID) -> list[int] | None:
+    """Scale- and zoom-independent silhouette: subject box, squared off, resampled to n x n.
+
+    The box is padded to a square before the resize, so the *shape* survives: a narrow upright
+    figure and a wide one must not collapse into the same solid block once the crop is stretched
+    to fill a square.
+    """
+    subj = body_mask(im)
+    ys, xs = np.nonzero(subj)
+    if ys.size < 64:
+        return None
+    crop = subj[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    side = max(crop.shape)
+    square = np.zeros((side, side), dtype=bool)
+    top = (side - crop.shape[0]) // 2
+    left = (side - crop.shape[1]) // 2
+    square[top:top + crop.shape[0], left:left + crop.shape[1]] = crop
+    small = Image.fromarray((square * 255).astype("uint8")).resize((n, n), Image.BILINEAR)
+    return [int(v) for v in (np.asarray(small) > 127).ravel()]
+
+
+def signature_distance(a: list[int], b: list[int]) -> float:
+    return float(np.mean(np.asarray(a, dtype=np.int8) != np.asarray(b, dtype=np.int8)))
+
+
+def load_signatures(path: Path = SIG_LEDGER) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = []
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(row.get("sig"), list) and row["sig"]:
+            rows.append(row)
+    return rows
+
+
+def record_signature(path: Path, label: str, verdict: str, ledger: Path = SIG_LEDGER) -> dict:
+    """Append one frame to the signature ledger. Idempotent on (label, signature)."""
+    sig = frame_signature(Image.open(path))
+    if sig is None:
+        raise SystemExit(f"{path}: no subject in the frame, nothing to record")
+    row = {"label": label, "source": Path(path).name, "verdict": verdict, "sig": sig}
+    rows = load_signatures(ledger)
+    for old in rows:
+        if old.get("label") == label and old.get("sig") == sig:
+            return old
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    with ledger.open("a") as fh:
+        fh.write(json.dumps(row, separators=(",", ":")) + "\n")
+    return row
+
+
+def nearest_frame(sig: list[int], rows: list[dict]) -> tuple[dict | None, float]:
+    """Closest recorded frame to this signature, and its distance."""
+    best, dist = None, 1.0
+    for row in rows:
+        d = signature_distance(sig, row["sig"])
+        if d < dist:
+            best, dist = row, d
+    return best, dist
+
+
 # ---------------------------------------------------------------------- gate
 
 def classify(im: Image.Image) -> tuple[str, str, list[str]]:
@@ -179,6 +302,15 @@ def classify(im: Image.Image) -> tuple[str, str, list[str]]:
         widths = [x[1] - x[0] for x in runs]
         notes.append(f"{figures} column runs, widths {widths}")
         return "repairable", "two", notes
+    # One woman, one chair, green in every corner. When a corner is full, the frame carries a
+    # second object — and no crop saves a composition that was never asked for.
+    corners = corner_share(im)
+    worst_side, worst = max(corners.items(), key=lambda kv: kv[1])
+    if worst >= CORNER_LOUD:
+        notes.append(f"{worst_side} corner is {worst:.2f} filled — a second object is in frame")
+        return "reshoot", "extra_object", notes
+    if worst >= CORNER_HINT:
+        notes.append(f"{worst_side} corner {worst:.2f} — check it is a castor, not a second chair")
     if fill < MIN_FILL:
         notes.append(f"figure fills {fill:.2f} of the height")
         return "repairable", "far", notes
@@ -196,10 +328,24 @@ def classify(im: Image.Image) -> tuple[str, str, list[str]]:
     return "ok", "none", notes
 
 
-def gate(path: Path) -> Frame:
+def gate(path: Path, ledger: Path | None = SIG_LEDGER) -> Frame:
     im = Image.open(path)
     im.load()
     verdict, repair, notes = classify(im)
+    # A shot is not only wrong or right — it can be the *same* shot again. The signature is
+    # normalised to the subject box, so a re-roll of one pose at another zoom still matches, and
+    # the ledger keeps every frame that was already spent, approved or rejected.
+    sig = frame_signature(im)
+    if sig is not None and ledger is not None:
+        # The frame's own ledger row is not a duplicate of itself.
+        rows = [r for r in load_signatures(ledger)
+                if r.get("source") != Path(path).name]
+        near, dist = nearest_frame(sig, rows)
+        if near is not None:
+            notes.append(f"silhouette {dist:.3f} from {near['label']} ({near['verdict']})")
+            if dist < DUP_LOUD and verdict in ("ok", "repairable"):
+                verdict, repair = "reshoot", "dup_frame"
+                notes.append("this is the same shot again — change the pose, not the seed")
     mask = subject_mask(im)
     box = subject_box(mask)
     h = im.height
@@ -424,7 +570,7 @@ def salvage(im: Image.Image, size: tuple[int, int] = MASTER) -> Image.Image:
 
 def repair(path: Path, out: Path, allow_salvage: bool = False) -> dict:
     im = Image.open(path).convert("RGB")
-    before = gate(path)
+    before = gate(path, None)
     result = im
     applied = before.repair
 
@@ -482,6 +628,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, help="where the repaired master goes")
     ap.add_argument("--batch", type=Path, help="directory of frames: repair everything it can")
     ap.add_argument("--salvage", action="store_true", help="waist-up crops allowed")
+    ap.add_argument("--record", nargs=2, metavar=("LABEL", "FILE"),
+                    help="remember this frame's silhouette in the ledger")
+    ap.add_argument("--near", type=Path, help="closest recorded frame to this one")
+    ap.add_argument("--ledger", type=Path, default=SIG_LEDGER, help="signature ledger")
+    ap.add_argument("--verdict", default="recorded",
+                    help="what happened to the frame being recorded (rejected / approved / …)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
@@ -490,9 +642,26 @@ def main(argv: list[str] | None = None) -> int:
         return selftest()
 
     rows: list[dict] = []
+    if args.record:
+        label, file = args.record
+        row = record_signature(Path(file), label, args.verdict, args.ledger)
+        print(f"recorded {label} <- {row['source']}")
+        return 0
+    if args.near:
+        sig = frame_signature(Image.open(args.near))
+        if sig is None:
+            print(f"{args.near}: no subject")
+            return 1
+        near, dist = nearest_frame(sig, load_signatures(args.ledger))
+        if near is None:
+            print("ledger is empty")
+            return 0
+        print(f"{args.near.name}: nearest {near['label']} ({near['verdict']}) at {dist:.3f}"
+              f"{' — same shot' if dist < DUP_LOUD else ''}")
+        return 0
     if args.gate:
         for p in args.gate:
-            rows.append(gate(p).__dict__)
+            rows.append(gate(p, args.ledger).__dict__)
     if args.repair:
         out = args.out or args.repair.with_name(args.repair.stem + "_fixed.png")
         rows.append(repair(args.repair, out, args.salvage))
@@ -536,39 +705,39 @@ def selftest() -> int:
 
         good = td / "good.png"
         canvas().save(good)
-        assert gate(good).verdict == "ok", gate(good)
+        assert gate(good, None).verdict == "ok", gate(good, None)
 
         far = td / "far.png"
         canvas(box=(360, 400, 500, 800)).save(far)
-        assert gate(far).repair == "far"
+        assert gate(far, None).repair == "far"
         r = repair(far, td / "far_fixed.png")
         assert r["after"]["verdict"] == "ok", r["after"]
         assert r["after"]["fill"] > 0.9
 
         two = td / "two.png"
         canvas(extra=(640, 200, 800, 1120)).save(two)
-        assert gate(two).repair == "two"
+        assert gate(two, None).repair == "two"
         r = repair(two, td / "two_fixed.png")
         assert r["after"]["figures"] == 1, r["after"]
         assert r["after"]["verdict"] in ("ok", "salvage"), r["after"]
 
         cut = td / "cut.png"
         canvas(box=(300, 40, 560, 1263)).save(cut)
-        assert gate(cut).repair == "cut_bottom"
+        assert gate(cut, None).repair == "cut_bottom"
         r = repair(cut, td / "cut_salvaged.png", allow_salvage=True)
         assert r["applied"] == "salvage", r
         assert r["after"]["verdict"] == "ok", r["after"]
 
         crown = td / "crown.png"
         canvas(box=(300, 0, 560, 1180)).save(crown)
-        assert gate(crown).repair == "tight_top"
+        assert gate(crown, None).repair == "tight_top"
         r = repair(crown, td / "crown_fixed.png")
         assert r["after"]["touches"]["top"] is False, r["after"]
 
         land = td / "land.png"
         canvas(size=(1408, 768), box=(380, 40, 700, 730),
                extra=(760, 40, 1080, 730)).save(land)
-        assert gate(land).repair == "landscape", gate(land)
+        assert gate(land, None).repair == "landscape", gate(land)
         r = repair(land, td / "land_fixed.png")
         assert r["after"]["size"] == MASTER, r["after"]
 
@@ -580,14 +749,32 @@ def selftest() -> int:
         r = repair(sheet, td / "sheet_fixed.png")
         assert r["applied"] == "crop_landscape", r
         fixed = Image.open(td / "sheet_fixed.png")
-        assert gate(td / "sheet_fixed.png").verdict in ("ok", "salvage"), gate(td / "sheet_fixed.png")
+        assert gate(td / "sheet_fixed.png", None).verdict in ("ok", "salvage"), gate(td / "sheet_fixed.png", None)
         assert r["after"]["verdict"] in ("ok", "salvage"), r["after"]
 
         nogreen = td / "nogreen.png"
         Image.new("RGB", (848, 1264), (240, 236, 230)).save(nogreen)
-        assert gate(nogreen).verdict == "reshoot"
-    print("selftest ok: gate names the defect, repair fixes far/two/tight, "
-          "cut_bottom is diverted, no_green is refused")
+        assert gate(nogreen, None).verdict == "reshoot"
+
+        # A second chair in a corner: the gate must refuse it, because no crop turns two chairs
+        # into one. This is the k04 failure, rebuilt as a test case.
+        corner = td / "corner.png"
+        canvas(extra=(0, 1150, 70, 1263)).save(corner)  # narrow: a prop, not a second woman
+        fr = gate(corner, None)
+        assert fr.verdict == "reshoot" and fr.repair == "extra_object", fr
+        assert any("corner" in n for n in fr.notes), fr.notes
+
+        # A re-roll of a frame already spent: same silhouette, different file. The ledger is what
+        # turns "this looks familiar" into a number.
+        led = td / "sig.jsonl"
+        record_signature(good, "good", "ok", led)
+        dup = td / "dup.png"
+        canvas().save(dup)
+        fr = gate(dup, led)
+        assert fr.repair == "dup_frame", fr
+        assert any("silhouette" in n for n in fr.notes), fr.notes
+    print("selftest ok: gate names the defect, repair fixes far/two/tight, cut_bottom is "
+          "diverted, no_green is refused, a corner object and a duplicate silhouette are caught")
     return 0
 
 

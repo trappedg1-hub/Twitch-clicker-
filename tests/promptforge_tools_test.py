@@ -242,9 +242,110 @@ class AnatomyTests(unittest.TestCase):
     def test_wardrobe_lib_outfits_carry_no_lingerie_words(self):
         import wardrobe_lib
         for name in wardrobe_lib.ARCHETYPES:
-            text = wardrobe_lib.outfit(name, "sheer_plain")
-            self.assertNotIn("bralette", text.lower(), name)
-            self.assertIn("zero shoes", text.lower(), name)
+            text = wardrobe_lib.outfit(name, "sheer_plain").lower()
+            self.assertNotIn("bralette", text, name)
+            # every row states its footwear: barefoot for the kigurumi days, kitten heels for the
+            # office-siren family. A row that says nothing about the feet is the bug this guards.
+            self.assertTrue("zero shoes" in text or "kitten heels" in text, name)
+
+    def test_office_siren_family_is_clothed_and_has_no_hood(self):
+        import wardrobe_lib
+        office = {n: a for n, a in wardrobe_lib.ARCHETYPES.items()
+                  if a.get("family") == "office_siren"}
+        self.assertEqual(len(office), 5, "the researched family is five variants")
+        for name, a in office.items():
+            text = wardrobe_lib.outfit(name).lower()
+            # the look is a worn outfit: a top layer, a skirt or a dress, and shoes.
+            self.assertTrue(any(w in text for w in ("skirt", "dress")), name)
+            self.assertIn("kitten heels", text, name)
+            # a kigurumi on the floor next to a corporate look is two outfits in one frame.
+            self.assertNotIn("kigurumi", text, name)
+            # the trend's own failure mode: underwear as a visible element.
+            for word in ("lingerie", "garter", "thigh-high", "underwear"):
+                self.assertNotIn(word, text, name)
+            self.assertTrue(a["why"] and a["size"], name)
+
+
+class CornerObjectTests(unittest.TestCase):
+    """The k04 failure: a second chair in a corner. Measured, not eyeballed."""
+
+    GREEN = (60, 190, 55)
+    FILL = (232, 214, 205)
+
+    def _frame(self, extra=None):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (848, 1264), self.GREEN)
+        d = ImageDraw.Draw(im)
+        d.rectangle((300, 60, 560, 1180), fill=self.FILL)
+        if extra:
+            d.rectangle(extra, fill=self.FILL)
+        return im
+
+    def test_clean_frame_has_empty_corners(self):
+        import intercept
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "clean.png"
+            self._frame().save(path)
+            from PIL import Image
+            corners = intercept.corner_share(Image.open(path))
+            for side, share in corners.items():
+                self.assertLess(share, intercept.CORNER_HINT, side)
+            frame = intercept.gate(path, None)
+            self.assertEqual(frame.verdict, "ok", frame.notes)
+
+    def test_object_in_a_corner_is_refused_not_repaired(self):
+        import intercept
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "corner.png"
+            self._frame(extra=(0, 1150, 70, 1263)).save(path)   # narrow: a prop, not a woman
+            frame = intercept.gate(path, None)
+            self.assertEqual(frame.verdict, "reshoot")
+            self.assertEqual(frame.repair, "extra_object")
+            self.assertTrue(any("corner" in n for n in frame.notes), frame.notes)
+
+
+class DuplicateFrameTests(unittest.TestCase):
+    """A spent shot that comes back again must be named as a repeat, not passed as new."""
+
+    GREEN = (60, 190, 55)
+    FILL = (232, 214, 205)
+
+    def _save(self, path, box=(300, 60, 560, 1180)):
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (848, 1264), self.GREEN)
+        ImageDraw.Draw(im).rectangle(box, fill=self.FILL)
+        im.save(path)
+        return path
+
+    def test_copy_of_a_recorded_frame_is_flagged(self):
+        import intercept
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            ledger = td / "sig.jsonl"
+            first = self._save(td / "first.png")
+            intercept.record_signature(first, "first", "rejected", ledger)
+            copy = self._save(td / "copy.png")
+            # a re-roll lands at another zoom of the same proportions: the signature is normalised
+            # to the subject box, so it still matches
+            near = self._save(td / "near.png", box=(320, 184, 528, 1080))
+            self.assertEqual(intercept.gate(copy, ledger).repair, "dup_frame")
+            self.assertEqual(intercept.gate(near, ledger).repair, "dup_frame")
+
+    def test_a_different_pose_is_not_flagged(self):
+        import intercept
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            ledger = td / "sig.jsonl"
+            intercept.record_signature(self._save(td / "a.png"), "a", "rejected", ledger)
+            other = self._save(td / "b.png", box=(380, 60, 470, 1180))    # narrow silhouette
+            self.assertNotEqual(intercept.gate(other, ledger).repair, "dup_frame")
+
+    def test_the_repo_ledger_parses(self):
+        import intercept
+        rows = intercept.load_signatures()
+        for row in rows:
+            self.assertTrue(row["label"] and row["source"], row)
+            self.assertEqual(len(row["sig"]), intercept.SIG_GRID ** 2, row["label"])
 
 
 class ReadabilityTests(unittest.TestCase):

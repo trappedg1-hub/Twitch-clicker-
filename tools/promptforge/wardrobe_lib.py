@@ -88,6 +88,67 @@ STOCKINGS: dict[str, dict] = {
 # worth testing.
 
 ARCHETYPES: dict[str, dict] = {
+    # --- office siren family -------------------------------------------------
+    # Researched wardrobe, not invented: the look is late-90s corporate tailoring worn one
+    # notch wrong (see docs/wardrobe-office-siren.md for the sources and what they say).
+    # The rule the trend itself runs on is "one provocative element per outfit, against
+    # otherwise serious tailoring" — so every variant below changes exactly one thing:
+    # the collar, the tie, the slit, the blazer shoulder, or the knit's fit.
+    "office_advisor": {
+        "level": "L2",
+        "family": "office_siren",
+        "size": "office lady 30k+, necktie 90k, glasses 200k+",
+        "text": ("a charcoal pinstripe blazer cut a full size too big, worn open over a fitted "
+                 "black fine-gauge knit that follows her waist, its sleeves pushed to the elbow; "
+                 "a narrow black tie knotted loose at the open collar, its blade hanging to her "
+                 "sternum; a black pencil skirt to just below the knee, low on the hip, one back "
+                 "slit; thin rectangular glasses with a black frame"),
+        "footwear": "black pointed-toe kitten heels, both feet on the floor, the straps buckled",
+        "why": "blazer oversized against skirt skin-tight is the whole trick — no skin needed",
+    },
+    "office_secretary_tie": {
+        "level": "L2",
+        "family": "office_siren",
+        "size": "office lady 30k+, dress shirt 60k, necktie loose 4k",
+        "text": ("a white oxford shirt buttoned only at the third button so the collar stands open "
+                 "in a wide V, its sleeves rolled twice to the forearm, the cotton crisp and "
+                 "unstretched; a slim black tie pulled loose and off-centre at the open collar; "
+                 "a black pencil skirt sitting low on the hip bone, the hem at the top of the knee"),
+        "footwear": "black pointed-toe kitten heels, both feet on the floor",
+        "why": "the office siren signature — unbuttoned past compliance, everything else correct",
+    },
+    "office_slip_blazer": {
+        "level": "L3",
+        "family": "office_siren",
+        "size": "slip dress 20k, blazer 40k",
+        "text": ("a black satin slip dress with a bias cut, opaque and matte at twenty-two momme, "
+                 "thin straps, the hem at mid-thigh, the fabric moving with her instead of "
+                 "clinging; a black pinstripe blazer over it, slipped off both shoulders and "
+                 "hanging from her elbows, the lining turned out at one cuff"),
+        "footwear": "black pointed-toe kitten heels, one heel lifted off the floor",
+        "why": "the blazer is the garment that does the work — it falls off, and the dress does not",
+    },
+    "office_shirt_dress": {
+        "level": "L2",
+        "family": "office_siren",
+        "size": "shirt dress 12k, belt 40k",
+        "text": ("a white oxford shirt-dress belted hard at the waist with a black leather belt, "
+                 "the collar open one button, the hem at mid-thigh, the shoulders falling a "
+                 "centimetre past her own; a black tie worn as a narrow ribbon loose at the collar"),
+        "footwear": "black pointed-toe kitten heels, both feet on the floor",
+        "why": "one button and one belt — a dress that is office-correct everywhere except the neck",
+    },
+    "office_knit_slit": {
+        "level": "L3",
+        "family": "office_siren",
+        "size": "turtleneck 20k, maxi skirt with slit 5k",
+        "text": ("a black fine-gauge turtleneck tight to the ribs and the waist, the sleeves long; "
+                 "a long black wool skirt with a single side slit to mid-thigh, its waistband high, "
+                 "the slit closed at rest and opening only when she moves her leg; thin "
+                 "rectangular glasses with a silver frame"),
+        "footwear": "black pointed-toe kitten heels, both feet on the floor",
+        "why": "a covered outfit with one moving edge — the slit shows a stocking seam, not skin",
+    },
     "swimsuit_one_piece": {
         "level": "L4",
         "size": "one-piece swimsuit 190k / black one-piece 14-20k",
@@ -399,19 +460,27 @@ def focus_index(text: str) -> dict:
     return {k: any(w in low for w in v) for k, v in words.items()}
 
 
-def outfit(name: str, stockings: str = "sheer_plain", hood: bool = True) -> str:
-    """Compose a full OUTFIT block: archetype + hosiery, palette locked to the canon."""
+def outfit(name: str, stockings: str = "sheer_plain", hood: bool | None = None) -> str:
+    """Compose a full OUTFIT block: archetype + hosiery, palette locked to the canon.
+
+    `hood` defaults to on for the kigurumi days and off for the office-siren family: a corporate
+    look with a kigurumi folded at the foot of the chair is two outfits in one frame.
+    """
     if name not in ARCHETYPES:
         raise KeyError(f"unknown archetype {name!r}; try --list")
     if stockings not in STOCKINGS:
         raise KeyError(f"unknown stockings {stockings!r}; try --stockings-table")
     a = ARCHETYPES[name]
+    if hood is None:
+        hood = a.get("family") != "office_siren"
     parts = ["OUTFIT: " + a["text"]]
     if hood:
         parts.append("the black ribbed kigurumi jumpsuit of fine ribbed jersey with its hood and "
                      "two rounded ears set aside in a heap at the foot of the chair, out of the frame")
     parts.append(STOCKINGS[stockings]["text"] + ", matte black, nothing shiny")
-    parts.append("Zero shoes, zero socks, zero footwear.")
+    # An office-siren row states its own footwear — kitten heels are part of the outfit the trend is
+    # built on, and "zero shoes" is the wrong sentence for it. Every other archetype stays barefoot.
+    parts.append(a.get("footwear", "Zero shoes, zero socks, zero footwear."))
     return "; ".join(parts[:-1]) + ". " + parts[-1]
 
 
@@ -420,6 +489,11 @@ def listing() -> str:
     for name, a in ARCHETYPES.items():
         lines.append(f"  {name:22s} {a['level']:4s} [{a['size']}]")
         lines.append(f"  {'':22s} {a['why']}")
+    office = [n for n, a in ARCHETYPES.items() if a.get("family") == "office_siren"]
+    lines.append(f"office siren family: {len(office)} variants — "
+                 "docs/wardrobe-office-siren.md")
+    for name in office:
+        lines.append(f"  {name:22s} {ARCHETYPES[name]['why']}")
     lines.append("hosiery:")
     for name, s in STOCKINGS.items():
         lines.append(f"  {name:16s} [{s['tags']}]  {s['note']}")
