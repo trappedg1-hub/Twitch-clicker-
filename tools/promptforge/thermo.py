@@ -41,7 +41,7 @@ HEAD = """One single illustration, one figure, vertical portrait — one woman i
 
 Reference 1 is the canon: same woman, same face, same lineart and palette. Only the clothes differ.
 
-FRAMING: the whole figure in frame — crown near the top, both feet clear of the bottom edge.
+FRAMING: the whole figure in frame — crown well clear of the top edge with green above it, both feet clear of the bottom edge.
 
 CAMERA: {camera}
 
@@ -128,7 +128,8 @@ GARMENT_TEXT: dict[str, dict[str, str]] = {
               "wrists, nothing under it, the cloth see-through where it pulls and clinging, her shape "
               "showing through, the skirt unzipped and hanging open, sliding down over one hip, still on, its "
               "waistband riding at the top of her thigh and the elastic biting into the flesh, the slit "
-              "gaping open to the hip, both shoes on, each strap buckled",
+              "gaping open to the hip, sheer pantyhose running unbroken from the waist down with no top edge on "
+              "the thigh, both shoes on, each strap buckled",
     },
 }
 
