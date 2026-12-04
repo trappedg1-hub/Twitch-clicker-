@@ -112,8 +112,7 @@ GARMENT_TEXT: dict[str, dict[str, str]] = {
         "G5": "the blouse worn off both shoulders and bunched at her elbows, one shoulder completely bare, the skirt "
               "hitched up on one hip so the waistband presses a shallow groove into the top of her thigh and the "
               "elastic bites into the flesh, a strip of bare skin at the hip, her shape showing through the cloth "
-              "where it pulls and the damp patch at the open collar darker where it meets the skin, one shoe half "
-              "off the heel with the foot still in it",
+              "where it pulls, both shoes on, each strap buckled across the instep",
     },
     "office_knit_slit": {
         "G1": "the turtleneck straight at the waistband, the slit closed at rest, the cuffs at the wrist",
@@ -124,11 +123,12 @@ GARMENT_TEXT: dict[str, dict[str, str]] = {
         "G4": "the turtleneck worn off both shoulders and bunched at the elbows, one shoulder completely bare and the "
               "other sliding, the hem sits high over her hip, a strip of bare skin at the hip, the slit open to "
               "the top of the thigh",
-        "G5": "the turtleneck worn off both shoulders and dragged up over the ribs and bunched at the elbows, one "
-              "shoulder completely bare, the "
-              "skirt hitched up on one hip so the waistband presses a shallow groove into the top of her thigh "
-              "and the elastic bites into the flesh, the slit open from the ankle up, her shape showing through "
-              "the knit at the ribs and the hip, one shoe half off the heel with the foot still in it",
+        "G5": "the knit three sizes too small for her, worn off both shoulders with the sleeves on both arms and "
+              "bunched at the elbows and the neckband dragged down under her bust so the cloth rides low and "
+              "stretched thin and see-through where it pulls, nothing under the knit and no bra, the cloth "
+              "clinging to her ribs and her shape showing through it, the skirt hitched up on one hip so the "
+              "waistband presses a groove into the top of her thigh and the elastic bites into the flesh, the "
+              "slit open from the ankle up, both shoes on, each strap buckled",
     },
 }
 
@@ -209,8 +209,10 @@ LADDER: dict[str, dict] = {
         "camera": "camera at the height of her knee, very close, the lens near her hip, tilted steeply up",
         "pose": ("she leans her weight on one hip and both forearms on the top edge of the backrest, her ribcage "
                  "turned toward the lens, her back arched and her "
-                 "head dropped back so the throat is one long lit line, her chest lifted to the lens, both hands "
-                 "gripping the frame with the knuckles pale, her thighs pressed hard together and turned in, the "
+                 "head dropped back so the throat is one long lit line, her chest lifted to the lens and open, her "
+                 "left hand on the top edge of the backrest and her right hand on the near armrest, both "
+                 "hands in sight with the knuckles pale and neither hand over her chest, her thighs pressed "
+                 "hard together and turned in, the "
                  "seat full behind her with the fold under each buttock, her standing leg trembling, one heel "
                  "lifted off the floor with the arch taut and the toes curled, the ankles crossed"),
         "mood": ("her eyes half-lowered lids and looking into the lens, then shut, her mouth open and gasping, her lip "
@@ -218,13 +220,11 @@ LADDER: dict[str, dict] = {
                  "the heat in her cheeks, a bead of sweat running down the throat to the collarbone"),
         "light": ("a hard warm key from the lower left, a hot violet rim behind; hard speculars on the thigh "
                   "and the shin, sweat at the throat and the temple"),
-        "heat": ("her chest lifted to the lens and her back arched so the ribs show, her thighs squeezed "
-                 "together hard so the inner thigh flattens against the other and the flesh of one compresses "
-                 "on the other, the seat full behind her with a fold under each buttock and two clear masses, "
-                 "the inside of the raised thigh drawn smooth and shining in the key, the thighs cut by the "
-                 "slit of the skirt, her chest lifts toward the lens, the collarbones and the toes in the key, "
-                 "her toes curled in the shoe and the standing leg trembling under the arch, sweat beads at the temple "
-                 "and damp at the temple, the damp patch at the collar darker where it meets the skin"),
+        "heat": ("her back arched so the ribs show under the pulled knit, her thighs squeezed together hard "
+                 "so the inner thigh flattens and the flesh of one compresses on the other, the seat full "
+                 "behind her with a fold under each buttock and two clear masses, the raised thigh smooth and "
+                 "shining in the key, sweat at the temple, the damp patch at the collar darker where it "
+                 "meets the skin"),
     },
 }
 
@@ -266,7 +266,8 @@ def build(step: str, outfit: str, garment: str = "G1", stockings: str = "sheer_p
     wore = wardrobe_lib.ARCHETYPES[outfit]["text"]
     text = HEAD.format(camera=s["camera"])
     text += "\nOUTFIT: " + wore
-    text += ("; sheer black stockings at twenty denier with a seam, matte black, nothing shiny; black "
+    text += ("; sheer black stockings at twenty denier with a seam, one continuous piece on each leg from "
+             "the waist to the toe — no band, no cuff, no garter — matte black, nothing shiny; black "
              "pointed-toe kitten heels with a strap across each instep.")
     text += f"\nSTATE: {GARMENT_TEXT[outfit][garment]}."
     text += f"\nMOOD: {s['mood']}\n\nPOSE: {s['pose']}."

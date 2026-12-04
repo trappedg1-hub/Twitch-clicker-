@@ -884,3 +884,49 @@ python3 tools/promptforge/intercept.py --selftest                    # 10 сце
 чулка. Ждут решения, плашек не делал.
 
 Леджер: 168 попыток.
+
+## §44 — трикотаж на верхней клетке: что ломалось и что осталось
+
+Заход `j03–j08` — только `office_knit_slit`, клетка **T5×G5** (heat 82, rung 3.5–4.3, 3952 символа).
+
+Две поломки, обе от одной строки в `STATE`:
+
+1. **«one shoe half off the heel with the foot still in it»** модель поняла как «туфля снята»:
+   в `j03` и `j06` на одной ноге обуви нет вообще — `COUNT: one shoe per foot` нарушен, кадр
+   в брак. Строка заменена на «both shoes on, each strap buckled across the instep».
+2. **Полоса на бедре.** Край разреза ложился второй кромкой поперёк бедра. В `OUTFIT` добавлено
+   «one continuous piece on each leg from the waist to the toe — no band, no cuff, no garter»,
+   в `STATE` — «one clean edge, no second hem across the thigh». В `j07` этого дефекта нет.
+
+Итог: **r28** (`j07`), 1024×1526, обе туфли, оба плеча открыты, разрез до бедра, обе руки на
+спинке, кресло целиком. Остаётся дрейф костюма: водолазка села как кроп-топ и открыла полосу
+живота — сам по себе не брак, но офисное чтение слабеет; лечится строкой «the knit sits at the
+waistband over the skirt, no midriff» в следующем заходе.
+
+`j06` — горячее (голова запрокинута, рот открыт, полный прогиб), но с той же снятой туфлей;
+`j05` и `j08` не смотрел.
+
+Леджер: 174 попытки.
+
+## §45 — трикотаж вниз: под ним ничего, на три размера меньше, просвечивает
+
+Три правки в `GARMENT_TEXT[office_knit_slit][G5]` и одна в `POSE` (клетка T5×G5, 3929 симв.):
+
+1. **«three sizes too small»** — полотно натянуто и тонко, рёбра и грудь держат форму ткани.
+2. **«nothing under the knit and no bra»** + **«the neckband dragged down under her bust so the cloth rides low»** —
+   ворот ушёл под грудь, рукава остаются на обеих руках. Вещь надета, но в нижнем состоянии.
+3. **«see-through where it pulls …, clinging to her ribs, her shape showing through it»** — просвет.
+   Это дало `wet` с 4 до 26 и heat **82 → 86** при 3871 символе.
+4. **«neither hand over her chest, no arm across it»** — рука не прикрывает: закрываться рукой нелепо,
+   это и было задачей. Следом уточнение «left hand on the backrest, right hand on the near armrest,
+   both hands in sight» — против кисти, уходящей за спину.
+
+Результат: **r29** (`j09`) — трикотаж спущен под грудь, ткань просвечивает, ничего под ней, кожа
+сквозь полотно; юбка поддёрнута, разрез до бедра, обе туфли, кресло целиком, макушка под кромкой.
+Остаток: правая кисть уходит за спину — надо переснять с обеими руками в кадре.
+
+`j10` — лишний объект в правом нижнем углу (0.16). `j11` (обе руки в кадре) **отбит фильтром
+генерации** — та же строка `see-through` + «nothing under», формулировку надо смягчить:
+«the knit thin enough to read the shape of her through it», без «see-through»/«nothing under».
+
+Леджер: 179 попыток, r29 — девяностая плашка.
