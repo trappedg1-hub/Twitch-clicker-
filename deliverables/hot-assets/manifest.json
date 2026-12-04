@@ -1,0 +1,81 @@
+{
+  "character": "Miya (`miya_nyash`) — adult streamer heroine",
+  "canon": [
+    "docs/character-canon.md",
+    "docs/canon-lock.md"
+  ],
+  "references": [
+    "public/art/heroine_t1_s2.webp",
+    "deliverables/test_bikini_breath_full.png"
+  ],
+  "contentLevel": "non-explicit pin-up / fanservice (same ceiling as existing public/art Day 5 plates); no explicit nudity",
+  "pipelineNote": "Raw generator output is 848x1264. Before promoting any chair plate into public/art, run 5K AI upscale (scripts/upscale_5k.py, Laplacian gate >= 1.05) and verify full chair base is in frame.",
+  "files": [
+    {
+      "file": "01_sunset_bikini_barefoot.png",
+      "kind": "scene",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 2412037,
+      "sha256": "74e8cfe9648f5fe76bcaddc1c96263120f4a51bd37ff52cea649cbaa26756a23",
+      "description": "Sunset beach lounger, glossy pink side-tie bikini, crossed ankles with bare soles toward camera, gold anklet."
+    },
+    {
+      "file": "02_neon_room_knit_barefoot.png",
+      "kind": "chroma-key",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 1900482,
+      "sha256": "7eae7136f73970aa742bd054a1fac1631ca3a30cd203709b710e3a07b1ae53e9",
+      "description": "Off-shoulder cream knit sweater, grey lounge shorts, headset around neck, bare feet tucked on black leather gaming chair against green screen."
+    },
+    {
+      "file": "02_neon_room_knit_barefoot_1024x1526.webp",
+      "kind": "keyed-plate-preview",
+      "size": [
+        1024,
+        1526
+      ],
+      "bytes": 163062,
+      "sha256": "befa3dabbcbc9d66ec4701384ef3c0879dae023b561c0db1a1d23f9e4d142bc7",
+      "description": "RGBA WebP keyed from 02 (connected-component green matte + despill). Preview only: front chair caster is clipped at the bottom edge and still needs 5K AI upscale before public/art."
+    },
+    {
+      "file": "03_midnight_pool_swimsuit.png",
+      "kind": "scene",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 2487502,
+      "sha256": "eb7602592e7ada047fecc7988d7c9b5f70edb7c5e91ec40343ff08c5f9984f4b",
+      "description": "Rooftop neon night pool, backless glossy black one-piece with crimson straps, looking back over shoulder, bare feet in glowing water."
+    },
+    {
+      "file": "04_morning_stretch_barefoot.png",
+      "kind": "scene",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 2283411,
+      "sha256": "3c7b3b8cafa00453d6a8dc0069f9fbee64b4ce85824c3c77bc6bc594297ad1d9",
+      "description": "Day-4 high-bun hair variant, lavender crop top and mauve bike shorts, seated butterfly stretch with bare soles together in foreground."
+    },
+    {
+      "file": "05_balcony_crimson_dress.png",
+      "kind": "scene",
+      "size": [
+        848,
+        1264
+      ],
+      "bytes": 2502410,
+      "sha256": "fd541159d5c3618e56f1b4abd1cf94fb4d721d3cec8b7189e038099a6943452a",
+      "description": "Blue-hour balcony, crimson satin sundress, seated on stool holding strappy heels, bare feet dangling in clear view."
+    }
+  ]
+}
