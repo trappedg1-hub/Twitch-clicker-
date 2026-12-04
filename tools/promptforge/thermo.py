@@ -123,13 +123,12 @@ GARMENT_TEXT: dict[str, dict[str, str]] = {
         "G4": "the turtleneck worn off both shoulders and bunched at the elbows, one shoulder completely bare and the "
               "other sliding, the hem sits high over her hip, a strip of bare skin at the hip, the slit open to "
               "the top of the thigh",
-        "G5": "the knit three sizes too small, worn off both shoulders, sleeves on both arms, bunched at her "
-              "elbows, the neckband dragged under her bust so the cloth rides low, stretched thin and "
-              "see-through where it pulls, nothing under it, clinging to her ribs with her shape showing "
-              "through, the skirt three sizes too small too, stretched skin-tight over the hip and the seat "
-              "and thin at the strain so the shape under it reads through, nothing worn under it, hitched up "
-              "on one hip so the waistband grooves the thigh and the elastic bites into the flesh, the slit open to the hip, "
-              "both shoes on, each strap buckled",
+        "G5": "the knit three sizes too small, worn off both shoulders and rolled down her arms to "
+              "her waist, worn there as a band round her middle, sleeves still on both arms, cuffs at her "
+              "wrists, nothing under it, the cloth see-through where it pulls and clinging, her shape "
+              "showing through, the skirt unzipped and hanging open, sliding down over one hip, still on, its "
+              "waistband riding at the top of her thigh and the elastic biting into the flesh, the slit "
+              "gaping open to the hip, both shoes on, each strap buckled",
     },
 }
 

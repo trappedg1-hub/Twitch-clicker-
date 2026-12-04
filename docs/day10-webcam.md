@@ -952,3 +952,28 @@ fold under each buttock» из `HEAT` (это уже в `BODY` и `POSE`), «one
 следующая сборка просит «the skirt with its own waistband sitting on the hip over the knit».
 
 Леджер: 181 попытка, r30 — девяносто первая плашка.
+
+## §47 — снятие, но вещь остаётся надетой
+
+Заказ: «снятие, раскрывай». Это не раздевание, а **нижнее состояние надетого**: вещь стянута до
+предела, но не снята. Строка в `STATE`:
+
+> the knit three sizes too small, worn off both shoulders and rolled down her arms to her waist, worn
+> there as a band round her middle, sleeves still on both arms, cuffs at her wrists, nothing under it,
+> the cloth see-through where it pulls and clinging … the skirt unzipped and hanging open, sliding
+> down over one hip, still on, its waistband riding at the top of her thigh and the elastic biting
+> into the flesh, the slit gaping open to the hip
+
+3873 символа (планка 4000), heat **84**, intensity **3.3**, `--selftest` ok. Метрики снова
+просели, когда из текста ушли маркеры `state`: без «worn off both shoulders» и «hanging open»
+intensity падал до 1.7 (`dressed`) — это не вкус, это цена формулировки.
+
+Кадры: `j14` — сильнее по спуску (полоса трикотажа на груди, юбка на бёдрах), но **макушка
+срезана верхней кромкой**, брак по FRAMING. **`j15` → r31**: ворот остаётся на шее, трикотаж
+скатан в band поперёк груди, рукава до запястий, юбка расстёгнута и висит на одном бедре, чулки
+одним полотном, обе туфли, кресло целиком, макушка под кромкой, обе кисти на спинке.
+
+Остаток `r31`: под расстёгнутой юбкой читается верхняя кромка чулок — «полоса» на бедре;
+лечится строкой «the stockings rise to the waistband, no band showing».
+
+Леджер: 183 попытки, r31 — девяносто вторая плашка.
