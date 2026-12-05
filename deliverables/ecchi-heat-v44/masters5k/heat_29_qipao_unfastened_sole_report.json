@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
+    "size": [
+      848,
+      1264
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 551.01
+  },
+  "master": {
+    "file": "deliverables/ecchi-heat-v44/masters5k/heat_29_qipao_unfastened_sole_5k.webp",
+    "size": [
+      3392,
+      5056
+    ]
+  },
+  "game": {
+    "file": "deliverables/ecchi-heat-v44/game/heat_29_qipao_unfastened_sole_1024x1526.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 966.28
+  },
+  "detail_keep": 1.754,
+  "min_detail_keep": 1.05,
+  "backend": "onnx+reattach",
+  "alpha_blur": 1.2,
+  "passed": true
+}

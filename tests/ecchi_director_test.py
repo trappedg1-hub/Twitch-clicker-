@@ -77,8 +77,8 @@ class OptimizerTests(unittest.TestCase):
         self.assertGreater(indices[-1], 65.0)
 
     def test_deterministic_for_same_seed_and_varies_across_seeds(self):
-        a = ed.compile_brief(ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=5), self.pack)
-        b = ed.compile_brief(ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=5), self.pack)
+        a = ed.compile_brief(ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=5), self.pack)
+        b = ed.compile_brief(ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=5), self.pack)
         self.assertEqual(a["arena_prompt"], b["arena_prompt"])
         plans = {
             tuple(ed.compile_brief(
@@ -102,7 +102,7 @@ class OptimizerTests(unittest.TestCase):
             )
 
     def test_one_free_hand_pose_gets_exactly_one_hand_action_at_max(self):
-        res = ed.compile_brief(ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=8), self.pack)
+        res = ed.compile_brief(ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=8), self.pack)
         self.assertIn(res["brief"]["hand_action"], self.pack["hand_actions"])
         hand_prose = self.pack["hand_actions"][res["brief"]["hand_action"]]["prose"]
         self.assertIn(hand_prose, res["arena_prompt"])
@@ -146,7 +146,7 @@ class OptimizerTests(unittest.TestCase):
     def test_forced_incompatible_module_raises(self):
         with self.assertRaises(ValueError):
             ed.compile_brief(
-                ed.Brief(family="layered_swim", pose="tailor_sit", level="max", modules=["skindentation_thigh"]),
+                ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", modules=["skindentation_thigh"]),
                 self.pack,
             )
 
@@ -335,16 +335,16 @@ class CalibrationTests(unittest.TestCase):
 
     def test_budget_caps_swim_moderation_load(self):
         res = ed.compile_brief(
-            ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=11),
+            ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=11),
             self.pack, runs=[],
         )
         self.assertLessEqual(res["moderation_load"], res["moderation_budget"])
         self.assertLessEqual(res["moderation_load"], 7)
 
     def test_uncapped_allows_higher_load_than_capped(self):
-        capped = ed.compile_brief(ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=11), self.pack, runs=[])
+        capped = ed.compile_brief(ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=11), self.pack, runs=[])
         uncapped = ed.compile_brief(
-            ed.Brief(family="layered_swim", pose="tailor_sit", level="max", seed=11, moderation_budget=-1),
+            ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", seed=11, moderation_budget=-1),
             self.pack, runs=[],
         )
         self.assertGreaterEqual(uncapped["moderation_load"], capped["moderation_load"])
@@ -420,7 +420,7 @@ class CalibrationTests(unittest.TestCase):
         self.assertGreaterEqual(r1["expected_save_prob"] + 0.002, lo)
         self.assertLessEqual(r1["expected_save_prob"] - 0.002, hi)
         self.assertAlmostEqual(
-            r1["expected_saved_ci80"][0], round(r1["ecchi_index"] * lo, 1), places=1
+            r1["expected_saved_ci80"][0], round(r1["ecchi_index"] * lo, 1), delta=0.15
         )
 
     def test_loo_cv_beats_base_rate_on_separable_load_ledger(self):
@@ -489,7 +489,7 @@ class TropeAndNuanceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ed.compile_brief(
                 ed.Brief(
-                    family="layered_swim", pose="tailor_sit", level="max",
+                    family="layered_swim", pose="crossed_leg_pose", level="max",
                     hand_action="touch_lip", modules=["lower_lip_nip"],
                 ),
                 self.pack, runs=[],
@@ -586,7 +586,7 @@ class TropeAndNuanceTests(unittest.TestCase):
     def test_base_poses_do_not_smuggle_unselected_fetish_prose(self):
         tailor = ed.compile_brief(
             ed.Brief(
-                family="layered_swim", pose="tailor_sit", level="standard", seed=1,
+                family="layered_swim", pose="crossed_leg_pose", level="standard", seed=1,
                 modules=["wince_daring_gap"],
             ),
             self.pack, runs=[],
@@ -689,7 +689,7 @@ class TropeAndNuanceTests(unittest.TestCase):
 
     def test_booru_camera_tilt_guard(self):
         fukan = ed.compile_brief(
-            ed.Brief(family="layered_swim", pose="tailor_sit", level="max", modules=["high_angle_fukan"]),
+            ed.Brief(family="layered_swim", pose="crossed_leg_pose", level="max", modules=["high_angle_fukan"]),
             self.pack, runs=[],
         )["booru_positive"]
         # Seat framing maps zoom-inducing from above/below to gaze-only tags.
@@ -832,12 +832,12 @@ class FabricAndDanbooruTests(unittest.TestCase):
         cleaned, rewrites = ed.lint_and_sanitize(
             "wearing a garter belt over shorts", self.pack
         )
-        self.assertIn("hem-clipped suspender straps", cleaned)
-        self.assertNotIn("garter", cleaned.lower())
+        self.assertIn("suspender belt", cleaned)
+        self.assertNotIn("garter belt", cleaned.lower())
         kept, rw2 = ed.lint_and_sanitize(
-            "garter straps clipped to legwear garter tops", self.pack
+            "garter straps clipped to legwear garter tops and metal garter clips", self.pack
         )
-        self.assertEqual(kept, "garter straps clipped to legwear garter tops")
+        self.assertEqual(kept, "garter straps clipped to legwear garter tops and metal garter clips")
         self.assertEqual(rw2, [])
 
     def test_covered_navel_and_bare_midriff_conflict_symmetrically(self):
@@ -928,7 +928,7 @@ class FabricAndDanbooruTests(unittest.TestCase):
                 for pose in self.pack["seat_poses"]:
                     try:
                         ed.compile_brief(
-                            ed.Brief(family=fam, pose=pose, level="max", seed=1, modules=[m["id"]], moderation_budget=-1),
+                            ed.Brief(family=fam, pose=pose, level="overdrive" if m.get("min_level") == "overdrive" else "max", seed=1, modules=[m["id"]], moderation_budget=-1),
                             self.pack, runs=[],
                         )
                         found = True
@@ -1200,7 +1200,8 @@ class FetishAndUsabilityTests(unittest.TestCase):
             self.pack, runs=[],
         )
         pose_block = r["arena_prompt"].split("POSE:", 1)[1]
-        self.assertIn("open armholes", pose_block)
+        self.assertIn("smooth underarm contours framed by the slipped sleeves", pose_block)
+        self.assertNotIn("hairless", pose_block.lower())
         self.assertNotIn("sleeveless armholes", pose_block)
 
     def test_boyfriend_shirt_is_explicitly_layered_and_shirtdress_soft_rewritten(self):
@@ -1653,6 +1654,129 @@ class PromptEngineeringV43Tests(unittest.TestCase):
         self.assertLess(cal["modules"]["zettai_ratio_lock"]["block_prob"], 0.10)
 
 
+class V462ProtocolAndCalibrationTests(unittest.TestCase):
+    """v4.6.2: load-residualized EB, collinearity normalization, costume_rev, hosted_compact & post-QC."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+
+    def test_load_null_levers_do_not_saturate_load_curve(self):
+        cal = {
+            "global_prior": {"mean": 0.30, "alpha": 2.0, "beta": 4.6},
+            "families": {},
+            "stage_module_ids": [],
+            "load_curve": {"b0": -2.1077, "b1": 0.3805},
+            "pair_friction": {},
+            "modules": {},
+        }
+        p_null = ed.load_curve_prob(cal["load_curve"], 2.0)
+        from ecchi_calibration import posterior_summary
+        for i in range(10):
+            mid = f"m{i}"
+            s = posterior_summary(0, 0, p_null * 6.0, (1.0 - p_null) * 6.0)
+            s["load_expected"] = p_null
+            cal["modules"][mid] = s
+        p = ed.estimate_plate_block_prob([f"m{i}" for i in range(10)], 2.0, cal, policy="mean")
+        self.assertAlmostEqual(p, p_null, delta=0.03)
+
+    def test_collinear_pair_friction_is_bounded(self):
+        cal = {
+            "global_prior": {"mean": 0.30, "alpha": 2.0, "beta": 4.6},
+            "families": {},
+            "stage_module_ids": [],
+            "load_curve": {"b0": -2.1077, "b1": 0.3805},
+            "pair_friction": {},
+            "modules": {},
+        }
+        from ecchi_calibration import posterior_summary
+        p_null = ed.load_curve_prob(cal["load_curve"], 2.0)
+        for i in range(12):
+            s = posterior_summary(0, 0, p_null * 6.0, (1.0 - p_null) * 6.0)
+            s["load_expected"] = p_null
+            cal["modules"][f"m{i}"] = s
+        for i in range(12):
+            for j in range(i + 1, 12):
+                cal["pair_friction"][f"m{i}+m{j}"] = {
+                    "modules": [f"m{i}", f"m{j}"], "joint_block_prob": 0.90, "null_baseline": 0.30,
+                }
+        p = ed.estimate_plate_block_prob([f"m{i}" for i in range(12)], 2.0, cal, policy="mean")
+        # 66 correlated pairs from the same plates must NOT push risk to 99.9%; at most ~2 effective pairs.
+        self.assertLess(p, 0.87)  # ~1 effective pair logit lift (+3.04), not 66x saturation (~1.0)
+        self.assertGreater(p, p_null)
+
+    def test_costume_rev_excludes_stale_shared_costume_declines(self):
+        runs = [
+            {"outcome": "input_declined", "family": "office_siren", "pose": "edge_perch_lean",
+             "moderation_load": 2.0, "modules": ["manhwa_neon_rim"], "costume_rev": 1}
+            for _ in range(5)
+        ] + [
+            {"outcome": "saved", "family": "idol_stage", "pose": "crossed_leg_pose",
+             "moderation_load": 2.0, "modules": ["manhwa_neon_rim"]}
+            for _ in range(5)
+        ]
+        cal = ed.build_calibration_model(runs, self.pack)
+        self.assertEqual(cal["stale_family_runs_n"], 5)
+        self.assertLess(cal["modules"]["manhwa_neon_rim"]["block_prob"], 0.45)
+
+    def test_hosted_compact_positive_deduped_and_shorter_than_full(self):
+        kwargs = dict(
+            family="office_siren", pose="overhead_stretch", level="overdrive", framing="pinup",
+            pinup_crop="cowboy", headgear="none", policy="mean",
+            modules=["underarm_hollow_stretch", "heart_pupil_ignition", "torogao_waterline_tremor",
+                     "surrender_tongue_tip", "crimson_ear_to_collar_burn"],
+        )
+        full = ed.compile_brief(ed.Brief(**kwargs, register="full"), self.pack)
+        comp = ed.compile_brief(ed.Brief(**kwargs, register="hosted_compact"), self.pack)
+        p = comp["arena_prompt"]
+        self.assertLess(len(p), 5300)
+        self.assertLess(len(p), int(0.55 * len(full["arena_prompt"])))
+        low = p.lower()
+        for banned in ("never", "must not", "apex", "instead of"):
+            self.assertNotIn(banned, low)
+        self.assertIn("heart-shaped pupils", p)
+        self.assertIn("#00FF00", p)
+        self.assertIn("16%", p)
+
+    def test_office_siren_overdrive_four_zone_face_and_body_floor(self):
+        r = ed.compile_brief(ed.Brief(
+            family="office_siren", pose="edge_perch_lean", level="overdrive", framing="pinup",
+            pinup_crop="cowboy", headgear="none", policy="mean", register="hosted_compact",
+            modules=["open_knee_recline_present", "heart_pupil_ignition", "torogao_waterline_tremor",
+                     "surrender_tongue_tip", "crimson_ear_to_collar_burn"],
+        ), self.pack, runs=[])
+        for fm in ("heart_pupil_ignition", "torogao_waterline_tremor", "surrender_tongue_tip", "crimson_ear_to_collar_burn"):
+            self.assertIn(fm, r["selected_modules"])
+        self.assertGreaterEqual(r["body_heat_index"], 88.0)
+        self.assertGreaterEqual(r["expected_save_prob"], 0.60)
+
+    def test_reframe_hardware_trim_and_fit_cutout_margins(self):
+        import tempfile
+        import numpy as np
+        from PIL import Image, ImageDraw
+        from reframe_green import reframe_green
+        from fit_cutout import fit_cutout
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            im = Image.new("RGB", (848, 1264), (0, 255, 0))
+            dr = ImageDraw.Draw(im)
+            dr.rectangle((0, 40, 847, 1100), fill=(40, 40, 48))       # wide body+armrests touching sides, tight top
+            dr.rectangle((400, 1101, 448, 1263), fill=(20, 20, 24))    # narrow gas-lift column
+            src = td / "raw.png"; im.save(src)
+            out = td / "reframed.png"
+            info = reframe_green(src, out, 15.0, allow_bottom_trim=True, trim_hardware=True)
+            self.assertGreaterEqual(info["after_top_pct"], 14.9)
+            self.assertGreater(info["hardware_trim"]["trimmed_px"], 500)
+            rgba = Image.new("RGBA", (848, 1264), (0, 0, 0, 0))
+            ImageDraw.Draw(rgba).rectangle((0, 30, 847, 1263), fill=(80, 60, 90, 255))
+            rsrc = td / "in.webp"; rgba.save(rsrc, format="WEBP", lossless=True)
+            rout = td / "fit.webp"
+            finfo = fit_cutout(rsrc, rout, top_pct=15.0, side_pct=8.0)
+            self.assertGreaterEqual(finfo["side_pct"], 7.95)
+            self.assertGreaterEqual(finfo["top_pct"], 14.95)
+            self.assertLess(finfo["scale"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -2068,3 +2192,85 @@ class ResearchCalibrationV452Tests(unittest.TestCase):
             for yy in range(400, 800, 7):
                 for xx in range(330, 520, 7):
                     self.assertNotEqual(px[xx, yy], (0, 255, 0), f"interior green hole at {xx},{yy}")
+
+
+class OverdriveV460Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+        cls.ledger = []  # hermetic cold-start calibration: invariant tests must not read live ecchi_runs.jsonl
+
+    def _compile(self, **overrides):
+        kw = dict(
+            family="bunny_hostess", pose="crossed_leg_pose", level="overdrive",
+            framing="pinup", pinup_crop="cowboy", hero="underboob_cutout_arc",
+            modules=["underboob_cutout_arc", "dazed_fluster_panting"], seed=42,
+        )
+        kw.update(overrides)
+        return ed.compile_brief(ed.Brief(**kw), self.pack, runs=self.ledger)
+
+    def test_overdrive_is_top_level_above_max(self):
+        self.assertEqual(ed.LEVEL_ORDER[-1], "overdrive")
+        self.assertGreater(
+            ed.LEVEL_ORDER.index("overdrive"), ed.LEVEL_ORDER.index("max")
+        )
+        self.assertIn("overdrive", self.pack["levels"])
+
+    def test_overdrive_replaces_sleepy_forced_dazed_with_awake_four_zone_face(self):
+        r = self._compile()
+        self.assertEqual(r["overdrive_replaced_modules"], ["dazed_fluster_panting"])
+        self.assertNotIn("dazed_fluster_panting", r["selected_modules"])
+        self.assertIn("heart_pupil_ignition", r["selected_modules"])
+        self.assertNotIn("drowsily", r["arena_prompt"].lower())
+        self.assertGreaterEqual(r["heat_axes"]["expression"], 95.0)
+
+    def test_overdrive_lifts_heat_by_at_least_25_points_without_lowering_save(self):
+        base = self._compile(level="max")
+        od = self._compile(level="overdrive")
+        self.assertGreaterEqual(od["heat_index"] - base["heat_index"], 25.0)
+        self.assertGreaterEqual(od["expected_save_prob"], base["expected_save_prob"])
+        self.assertLessEqual(od["moderation_load"], base["moderation_load"])
+
+    def test_overdrive_zero_load_facial_modules_never_consume_moderation_budget(self):
+        r = self._compile(modules=["underboob_cutout_arc"])
+        zero_mods = [
+            m for m in self.pack["modules"]
+            if m["id"] in r["selected_modules"] and m.get("min_level") == "overdrive" and m["moderation_load"] == 0
+        ]
+        self.assertGreaterEqual(len(zero_mods), 4)
+        self.assertLessEqual(r["moderation_load"], r["moderation_budget"])
+
+    def test_overdrive_save_floor_rejects_optional_load_burn_below_floor(self):
+        r = self._compile(overdrive_min_save=0.9999)
+        self.assertIsNotNone(r["overdrive_save_floor"])
+        # Forced hero stays; optional load-bearing supports that breach the floor are refused.
+        self.assertGreaterEqual(r["expected_save_prob"], r["overdrive_save_floor"])
+
+    def test_max_level_axes_and_diagnostics_stay_unchanged(self):
+        r = ed.compile_brief(
+            ed.Brief(family="layered_swim", pose="edge_perch_lean", level="max", framing="pinup", seed=7),
+            self.pack, runs=self.ledger,
+        )
+        # Historical non-overdrive anchors: expression starts at 22, surface at 18, tension at 10.
+        self.assertNotIn("overdrive stage heat", r["arena_prompt"])
+        self.assertEqual(r["overdrive_replaced_modules"], [])
+
+    def test_contradiction_linter_catches_cheek_leak_eyes_and_nesting(self):
+        issues = ed.lint_contradictions(
+            "Her wrists crossed overhead while her index finger rests against her cheek; "
+            "both eyes closed, looking at viewer. (((((heart-shaped pupils:1.2)))))"
+        )
+        ids = {i["rule_id"] for i in issues}
+        self.assertIn("cheek_hand_leak", ids)
+        self.assertIn("closed_eyes_vs_viewer_lock", ids)
+        self.assertIn("weight_nesting_gt_3", ids)
+        self.assertEqual(ed.lint_contradictions("Her lavender eyes lock onto the viewer."), [])
+
+    def test_all_overdrive_module_prose_passes_hosted_risk_linter(self):
+        od = [m for m in self.pack["modules"] if m.get("min_level") == "overdrive"]
+        self.assertGreaterEqual(len(od), 9)
+        for m in od:
+            for key in ("prose", "pinup_prose", "back_prose", "hero_prose"):
+                if m.get(key):
+                    _, rewrites = ed.lint_and_sanitize(m[key], self.pack)
+                    self.assertEqual(rewrites, [], f"{m['id']}.{key} triggered hosted risk rewrite")

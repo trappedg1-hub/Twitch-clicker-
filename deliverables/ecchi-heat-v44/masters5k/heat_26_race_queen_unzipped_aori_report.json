@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "deliverables/ecchi-heat-v44/keyed/heat_26_race_queen_unzipped_aori.webp",
+    "size": [
+      848,
+      1264
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 699.5
+  },
+  "master": {
+    "file": "deliverables/ecchi-heat-v44/masters5k/heat_26_race_queen_unzipped_aori_5k.webp",
+    "size": [
+      3392,
+      5056
+    ]
+  },
+  "game": {
+    "file": "deliverables/ecchi-heat-v44/game/heat_26_race_queen_unzipped_aori_1024x1526.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 1394.93
+  },
+  "detail_keep": 1.994,
+  "min_detail_keep": 1.05,
+  "backend": "onnx+reattach",
+  "alpha_blur": 1.2,
+  "passed": true
+}

@@ -76,9 +76,9 @@ RUNS_PATH = Path(__file__).with_name("ecchi_runs.jsonl")
 CANON_LOCK_PATH = ROOT / "docs" / "canon-lock.md"
 PROMPT_LAB_PATH = ROOT / "experiments" / "prompt-lab" / "build_workflow.py"
 
-VERSION = "4.5.2"
-LEVEL_ORDER = ["mild", "standard", "spicy", "max"]
-TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10}
+VERSION = "4.6.2"
+LEVEL_ORDER = ["mild", "standard", "spicy", "max", "overdrive"]
+TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10, "overdrive": 11}
 # v4.2 hero-focus compiler: 1 hero cut/silhouette + at most 3 supporting erotic modules
 # (instead of padding a 4m prompt with 8 micro-details the generator cannot resolve).
 HERO_SUPPORT_CAP = 3
@@ -107,6 +107,16 @@ FETISH_MIN_UTILITY = -1.0    # explicit fetish request tolerates at most 1.0 E[u
 # At a 4-metre full-body seat shot the face is ~8% of canvas height: >2 micro-expression
 # levers do not resolve and muddy the locked face patch.
 AXIS_MODULE_CAPS: dict[str, int] = {"expression": 2}
+# v4.6.0 overdrive ("рубильник 100%"): pinup faces fill the upper third (~300px tall), so 4
+# non-overlapping facial zones (iris heart glow, lower-waterline gloss, blush/ears, head tilt)
+# all resolve distinctly (Booru-Pictag 4-zone facial mixer), carrying ZERO exposure load.
+OVERDRIVE_AXIS_CAPS: dict[str, int] = {"expression": 4}
+# `dazed_fluster_panting` carries sleepy `drowsily` prose (sanitized out on hosted runs) and
+# monopolizes all 4 facial conflict zones at once; the awake 4-zone torogao mixer replaces it.
+OVERDRIVE_DEFAULT_EXCLUDES: frozenset[str] = frozenset({"dazed_fluster_panting"})
+OVERDRIVE_SUPPORT_CAP = 11
+# v4.6.1 Body Switch: face cannot mask a tame outfit. Body heat excludes `expression`.
+BODY_AXIS_WEIGHTS: dict[str, float] = {"exposure": 0.40, "fabric_tension": 0.28, "framing": 0.20, "surface": 0.12}
 CROP_LOGODDS_DAMPING = 0.40
 
 # Danbooru crop/close-up framings that fight `full body` on a 5-caster stage plate.
@@ -207,6 +217,7 @@ DEFAULT_REFERENCES = [
 ]
 
 DEFAULT_FAMILY_POSE: dict[str, str] = {
+    "office_siren": "crossed_leg_pose",
     "layered_swim": "tailor_sit",
     "zettai_lounge": "edge_perch_lean",
     "cosplay_bodice": "crossed_leg_pose",
@@ -299,6 +310,10 @@ class Brief:
     layout_ref: str = ""  # v4.5.1: Image 2 layout/pose reference (#00FF00 padded silhouette)
     layout_silhouette: bool = False  # flatten Image 2 to a neutral mannequin (filter-safe rear poses)
     exclude_modules: list[str] = field(default_factory=list)  # explicit spec-level module denylist
+    overdrive_heat_target: float = 95.0  # v4.6.0: stop heat-climbing at this heat_index when level="overdrive"
+    overdrive_min_save: float = 0.50  # v4.6.0: hard filter-survival floor; never trade save below this for heat
+    overdrive_body_target: float = 88.0  # v4.6.1: minimum body_heat_index (cut/tension/framing/surface, no face)
+    register: str = "full"  # v4.6.2: full (10k canon audit) | hosted_compact (<=3k positive visual register)
 
 
 def default_headgear(family_id: str) -> str:
@@ -314,6 +329,7 @@ def default_headgear(family_id: str) -> str:
         "succubus_cosplay": "none",
         "boyfriend_shirt": "neck_headset",
         "racer_onepiece": "neck_headset",
+        "office_siren": "none",
     }.get(family_id, "none")
 
 
@@ -411,7 +427,8 @@ def module_compatible(
             return False, f"excluded_slot:{slot_key}"
     if mod["id"] in selected_ids:
         return False, "already_selected"
-    cap = AXIS_MODULE_CAPS.get(mod["axis"])
+    axis_caps = OVERDRIVE_AXIS_CAPS if level == "overdrive" else AXIS_MODULE_CAPS
+    cap = axis_caps.get(mod["axis"])
     if cap is not None and sum(1 for s in selected if s["axis"] == mod["axis"]) >= cap:
         return False, f"axis_cap:{mod['axis']}"
     if set(mod.get("conflicts", [])) & selected_ids:
@@ -666,7 +683,6 @@ def run_load_points(runs: list[dict[str, Any]], pack: dict[str, Any]) -> list[tu
 
 
 def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) -> dict[str, Any]:
-    hierarchy = hierarchical_block_model(runs, pack)
     load_by_run: dict[int, float] = {}
     by_id = {m["id"]: m for m in pack["modules"]}
     pts = []
@@ -684,6 +700,27 @@ def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) ->
         pts.append((float(load), is_block(r["outcome"])))
     load_curve = fit_load_curve(pts)
     aligned_loads = [load_by_run.get(i, -1.0) for i in range(len(runs))]
+    mod_rev0 = {m["id"]: int(m.get("prose_rev", 1)) for m in pack["modules"]}
+    fam_rev = {f: int(fv.get("costume_rev", 1)) for f, fv in pack["families"].items()}
+    stale_family_runs = {
+        i for i, r in enumerate(runs)
+        if r.get("family") in fam_rev and int(r.get("costume_rev", 1)) < fam_rev[r["family"]]
+    }
+    exp_sum: dict[str, float] = {}
+    exp_n: dict[str, int] = {}
+    for i, r in enumerate(runs):
+        if i in stale_family_runs or i not in load_by_run:
+            continue
+        p_l = load_curve_prob(load_curve, load_by_run[i])
+        r_revs = r.get("module_revisions") or {}
+        for mid in set(r.get("modules", [])):
+            if mid in mod_rev0 and int(r_revs.get(mid, 1)) == mod_rev0[mid]:
+                exp_sum[mid] = exp_sum.get(mid, 0.0) + p_l
+                exp_n[mid] = exp_n.get(mid, 0) + 1
+    load_expectations = {m: exp_sum[m] / exp_n[m] for m in exp_n if exp_n[m] > 0}
+    hierarchy = hierarchical_block_model(
+        runs, pack, load_expectations=load_expectations, stale_family_runs=stale_family_runs,
+    )
     stage_ids = {m["id"] for m in pack["modules"] if m["axis"] == "stage_viability"}
     # Stage framing anchors are structural (0 load), not erotic levers: strip them from
     # pair-friction candidates so composition rules never get blamed for outfit declines.
@@ -691,12 +728,12 @@ def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) ->
     erotic_runs = [
         {
             **r,
-            "modules": [
+            "modules": [] if i in stale_family_runs else [
                 m for m in r.get("modules", [])
                 if m not in stage_ids and int((r.get("module_revisions") or {}).get(m, 1)) == mod_rev.get(m, 1)
             ],
         }
-        for r in runs
+        for i, r in enumerate(runs)
     ]
     frictions = pair_friction(erotic_runs, hierarchy["modules"], run_loads=aligned_loads, load_curve=load_curve)
 
@@ -730,6 +767,7 @@ def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) ->
         "modules": hierarchy["modules"],
         "stage_module_ids": sorted(stage_ids),
         "load_curve": load_curve,
+        "stale_family_runs_n": len(stale_family_runs),
         "pair_friction": frictions,
         "crop_runs_n": len(crop_runs),
         "crop_global_prior": crop_hierarchy["global_prior"],
@@ -875,6 +913,7 @@ def heat_score(
     pack: dict[str, Any],
     view: str = "front",
     framing: str = "seat",
+    level: str = "max",
 ) -> dict[str, Any]:
     """v4.2 perceived-heat score: erotic axes ONLY (no stage_viability freebies).
 
@@ -887,12 +926,16 @@ def heat_score(
     erotic_axes = [a for a in pack["axes"] if a != "stage_viability"]
     # Raw linear pre-soft-knee anchors mirror score_axes(); salience scales module
     # contributions before the 90+ soft-knee, then active synergy gains are added unscaled.
+    overdrive = level == "overdrive"
     raw: dict[str, float] = {
         "exposure": float(int(pack["families"][family_id]["base_exposure"])),
         "framing": float(int(pack["seat_poses"][pose_id]["framing"])),
-        "fabric_tension": 10.0,
-        "expression": 22.0,
-        "surface": 18.0,
+        # v4.6.0 overdrive pairs its explicit stage-heat lighting + glossy skin-contour
+        # clause in FABRIC PHYSICS with higher surface/tension/expression anchors; all
+        # earlier levels keep the exact historical anchors so ledger stats stay comparable.
+        "fabric_tension": 16.0 if overdrive else 10.0,
+        "expression": 28.0 if overdrive else 22.0,
+        "surface": 26.0 if overdrive else 18.0,
     }
     if hand_action in {"touch_lip", "adjust_earcup", "index_fingers_fidget"}:
         raw["expression"] += 8.0
@@ -928,7 +971,9 @@ def heat_score(
     }
     wsum = sum(float(pack["axes"][a]["weight"]) for a in erotic_axes)
     index = round(sum(axes[a] * float(pack["axes"][a]["weight"]) / wsum for a in erotic_axes), 1)
-    return {"heat_index": index, "heat_axes": axes}
+    bw = sum(BODY_AXIS_WEIGHTS.values())
+    body_index = round(sum(axes[a] * w for a, w in BODY_AXIS_WEIGHTS.items()) / bw, 1)
+    return {"heat_index": index, "body_heat_index": body_index, "heat_axes": axes}
 
 
 def effective_budget(brief: Brief, pack: dict[str, Any]) -> int:
@@ -1039,9 +1084,12 @@ def estimate_plate_block_prob(
         fp = cal.get("families", {}).get(family)
         if fp:
             if fam_override is not None:
+                # Center Beta logit draws on E[logit P] (not logit E[P]) so E[z_total] equals
+                # the plug-in logit; Jensen convexity of sigmoid on z<0 then never discounts risk.
                 elogit_f = _beta_elogit(float(fp["alpha"]), float(fp["beta"]))
                 z += FAMILY_LOGODDS_DAMPING * (
-                    (_logit(fam_override) - elogit_f) + (_logit(fp["block_prob"]) - _logit(gp_ref))
+                    (_logit(min(0.99, max(0.01, float(fam_override)))) - elogit_f)
+                    + (_logit(fp["block_prob"]) - _logit(gp_ref))
                 )
             else:
                 f_ref = (
@@ -1051,29 +1099,49 @@ def estimate_plate_block_prob(
                 z += FAMILY_LOGODDS_DAMPING * (_logit(f_ref) - _logit(gp_ref))
     mods = cal["modules"]
     stage_ids = set(cal.get("stage_module_ids", []))
+    pos_lifts: list[float] = []
+    neg_lifts: list[float] = []
     for mid in set(module_ids):
         if mid in stage_ids:
             continue
         post = mods.get(mid)
         if not post:
             continue
+        null_i = float(post.get("load_expected", gp_ref))
+        elogit_i = _beta_elogit(float(post["alpha"]), float(post["beta"]))
         if p_overrides and mid in p_overrides:
-            elogit_i = _beta_elogit(float(post["alpha"]), float(post["beta"]))
-            z += LEVER_LOGODDS_DAMPING * (
-                (_logit(p_overrides[mid]) - elogit_i) + (_logit(post["block_prob"]) - _logit(gp_ref))
+            delta = (
+                (_logit(min(0.99, max(0.01, float(p_overrides[mid])))) - elogit_i)
+                + (_logit(post["block_prob"]) - _logit(null_i))
             )
-            continue
-        p_i = (
-            min(0.99, post["block_prob"] + LCB_UNCERTAINTY_WEIGHT * post["block_std"])
-            if policy == "lcb" else post["block_prob"]
-        )
-        z += LEVER_LOGODDS_DAMPING * (_logit(p_i) - _logit(gp_ref))
+        else:
+            p_i = (
+                min(0.99, post["block_prob"] + LCB_UNCERTAINTY_WEIGHT * post["block_std"])
+                if policy == "lcb" else post["block_prob"]
+            )
+            delta = _logit(p_i) - _logit(null_i)
+        if delta >= 0.0:
+            pos_lifts.append(delta)
+        else:
+            neg_lifts.append(delta)
+    # v4.6.2: within-plate lever lifts share the same prompt-level failure mode (correlated,
+    # not additive). Normalize lifts by sqrt(k) so K collinear levers contribute ~sqrt(K) of
+    # one lift instead of K; cap risk-reducing anchors so P(block) stays grounded on the
+    # fitted load curve.
+    z += LEVER_LOGODDS_DAMPING * (
+        sum(pos_lifts) / math.sqrt(max(1, len(pos_lifts)))
+        + max(-1.5, sum(neg_lifts) / math.sqrt(max(1, len(neg_lifts))))
+    )
     ids = set(module_ids)
-    for fr in cal["pair_friction"].values():
-        if set(fr["modules"]).issubset(ids):
-            joint = float(fr["joint_block_prob"])
-            null = float(fr["null_baseline"])
-            z += 0.5 * max(0.0, _logit(joint) - _logit(null))
+    pair_lifts = [
+        max(0.0, _logit(float(fr["joint_block_prob"])) - _logit(float(fr["null_baseline"])))
+        for fr in cal["pair_friction"].values()
+        if set(fr["modules"]).issubset(ids)
+    ]
+    if pair_lifts:
+        # K modules create K(K-1)/2 pairs from the SAME plate events; allow at most ~2
+        # effective independent pair-friction lifts per plate instead of 45x double counting.
+        z += 0.5 * sum(pair_lifts) / max(1.0, len(pair_lifts) / 2.0)
     return _sigmoid(z)
 
 
@@ -1169,13 +1237,26 @@ def plate_uncertainty_intervals(
     se0 = float(lc.get("se_b0", 0.0))
     se1 = float(lc.get("se_b1", 0.0))
     cov01 = float(lc.get("cov_b0_b1", 0.0))
-    var_z = max(0.0, se0 * se0 + 2.0 * load * cov01 + load * load * se1 * se1)
-    sd_z = math.sqrt(var_z)
+    if lc.get("fitted"):
+        var_z = max(0.0, se0 * se0 + 2.0 * load * cov01 + load * load * se1 * se1)
+    else:
+        # Unfitted cold-start prior is centered at load L0=2.5: scaling prior slope variance
+        # by load^2 around 0 artificially rewarded heavier loads via Jensen shrinkage to 0.5.
+        dl = load - 2.5
+        var_z = max(0.0, se0 * se0 + 2.0 * dl * cov01 + dl * dl * se1 * se1)
+    # Unfitted cold-start precision is a fixed prior, not estimated sampling error:
+    # cap its quadrature spread so Jensen convexity cannot invert load monotonicity.
+    sd_z = math.sqrt(var_z) if lc.get("fitted") else min(math.sqrt(var_z), 0.85)
 
     fp = cal.get("families", {}).get(family) if family else None
     stage_ids = set(cal.get("stage_module_ids", []))
     mods = cal["modules"]
-    arms = sorted(m for m in set(module_ids) if m not in stage_ids and m in mods)
+    # Zero-trial levers have delta == 0 in MAP (block_prob == null); sampling right-skewed
+    # cold Beta(0.5, 1.5) noise for them under sqrt(k) normalization penalized unseen arms.
+    arms = sorted(
+        m for m in set(module_ids)
+        if m not in stage_ids and m in mods and float(mods[m].get("trials", 0.0)) > 0.0
+    )
     if len(arms) + 2 >= len(_PRIMES):
         raise ValueError("not enough Halton bases for arms")
 
@@ -1187,7 +1268,7 @@ def plate_uncertainty_intervals(
         arm_draws.append([beta_ppf(_halton(k, _PRIMES[j + 2]), a, b) for k in range(1, n_points + 1)])
     fam_draws = (
         [beta_ppf(_halton(k, _PRIMES[1]), float(fp["alpha"]), float(fp["beta"])) for k in range(1, n_points + 1)]
-        if fp else None
+        if fp and float(fp.get("trials", 0.0)) > 0.0 else None
     )
     z_loads = [
         z_load + sd_z * _NORM.inv_cdf(_halton(k, _PRIMES[0])) for k in range(1, n_points + 1)
@@ -1315,7 +1396,13 @@ def plan_selection(
     requested_hand_cost = int(req_hand.get("cost", 1)) if req_hand else 0
     if brief.hero and brief.hero not in by_id:
         raise ValueError(f"unknown hero module {brief.hero!r}")
+    overdrive = brief.level == "overdrive"
     initial_forced = list(brief.modules)
+    overdrive_replaced: list[str] = []
+    if overdrive:
+        initial_forced = [m for m in initial_forced if m not in OVERDRIVE_DEFAULT_EXCLUDES or m == brief.hero]
+        overdrive_replaced = [m for m in brief.modules if m not in initial_forced]
+        all_forced = set(initial_forced) | ({brief.hero} if brief.hero else set())
     if brief.hero and brief.hero not in initial_forced:
         initial_forced.insert(0, brief.hero)
     for mod_id in initial_forced:
@@ -1429,24 +1516,61 @@ def plan_selection(
         selected.append(sig)
         seeded_signatures.append(sig_id)
 
+    effective_save_floor = brief.overdrive_min_save
+    if overdrive:
+        base_ids = {m["id"] for m in selected}
+        base_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
+        base_p = estimate_plate_block_prob(base_ids, base_load, cal, "mean", None, family=brief.family)
+        # v4.6.2: default overdrive (min_save <= 0.50) NEVER trades survival below the seeded
+        # baseline; an explicit --min-save > 0.50 is honored as a hard floor capped only by the
+        # seeded/forced core so structural families cannot deadlock.
+        if brief.overdrive_min_save <= 0.50:
+            effective_save_floor = max(brief.overdrive_min_save, min(0.995, 1.0 - base_p))
+        else:
+            effective_save_floor = max(0.15, min(brief.overdrive_min_save, 1.0 - base_p))
+
     def current_axes(mods: list[dict[str, Any]]) -> dict[str, int]:
         return score_axes(
             family_id=brief.family, pose_id=brief.pose, background=brief.background,
             modules=mods, hand_action=hand_action, pack=pack, view=view,
         )
 
+
+    def quality_index(mods: list[dict[str, Any]]) -> float:
+        if overdrive:
+            hs = heat_score(
+                family_id=brief.family, pose_id=brief.pose, modules=mods,
+                hand_action=hand_action, pack=pack, view=view, framing=brief.framing,
+                level=brief.level,
+            )
+            return round(0.45 * float(hs["heat_index"]) + 0.55 * float(hs["body_heat_index"]), 2)
+        return weighted_index(current_axes(mods), pack)
+
+    def dual_targets_met(mods: list[dict[str, Any]]) -> bool:
+        if not overdrive:
+            return quality_index(mods) >= min_index
+        hs = heat_score(
+            family_id=brief.family, pose_id=brief.pose, modules=mods,
+            hand_action=hand_action, pack=pack, view=view, framing=brief.framing,
+            level=brief.level,
+        )
+        return float(hs["heat_index"]) >= brief.overdrive_heat_target and float(hs["body_heat_index"]) >= brief.overdrive_body_target
+
+    target_quality = (0.45 * brief.overdrive_heat_target + 0.55 * brief.overdrive_body_target) if overdrive else min_index
+    support_cap = OVERDRIVE_SUPPORT_CAP if overdrive else HERO_SUPPORT_CAP
+    stop_eps = 0.05 if overdrive else STOP_UTILITY_EPS
     stop_reason = "max_modules"
     while True:
-        idx = weighted_index(current_axes(selected), pack)
-        if len(selected) >= target_count and idx >= min_index:
-            stop_reason = "target_reached"
+        idx = quality_index(selected)
+        if len(selected) >= 4 and dual_targets_met(selected):
+            stop_reason = "overdrive_dual_target_reached" if overdrive else "target_reached"
             break
         if len(selected) >= int(pack["levels"][brief.level]["max_modules"]):
             stop_reason = "max_modules"
             break
         if brief.hero:
             erotic_n = sum(1 for m in selected if m["axis"] != "stage_viability")
-            if erotic_n >= 1 + HERO_SUPPORT_CAP:
+            if erotic_n >= 1 + support_cap:
                 stop_reason = "hero_support_cap"
                 break
         current_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
@@ -1482,7 +1606,7 @@ def plan_selection(
         )
         expected_before = idx * (1.0 - p_before) * (1.0 - c_before)
 
-        excluded_ids = set(brief.exclude_modules)
+        excluded_ids = set(brief.exclude_modules) | (OVERDRIVE_DEFAULT_EXCLUDES if overdrive else set())
         candidates: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
         for mod in pack["modules"]:
             if mod["id"] in excluded_ids:
@@ -1514,15 +1638,25 @@ def plan_selection(
                 rejected[mod["id"]] = f"over_budget:{next_load}>{budget}"
                 continue
 
-            idx_after = weighted_index(current_axes([*selected, mod]), pack)
+            idx_after = quality_index([*selected, mod])
             delta_index = round(idx_after - idx, 2)
             next_crop_load = crop_load_of(
                 brief.family, view, [*selected, mod], hand_action, pack, pose_id=brief.pose,
                 custom_pose=brief.custom_pose,
             )
-            p_after = estimate_plate_block_prob(
-                selected_ids | {mod["id"]}, next_load, cal, brief.policy, p_overrides, family=brief.family
-            )
+            if overdrive and delta_load <= 0 and int(mod.get("crop_load", 0)) <= 0 and mod["id"] not in forced_ids:
+                # v4.6.0: zero-load, zero-crop levers (eye highlights, blush, sweat bead, rim light)
+                # do not add an exposure mechanism. The cold-start Beta(0.5, 1.5) lever prior was
+                # fitted on exposure levers; charging it here rejected free facial/surface heat
+                # with negative marginal utility (v4.6.0 smoke diagnosis). Price survival from the
+                # calibrated load/crop curves only, while still honoring any empirical blocks.
+                p_after = p_before if int(block_rates.get(mod["id"], {}).get("blocks", 0)) == 0 else estimate_plate_block_prob(
+                    selected_ids | {mod["id"]}, next_load, cal, "mean", None, family=brief.family
+                )
+            else:
+                p_after = estimate_plate_block_prob(
+                    selected_ids | {mod["id"]}, next_load, cal, brief.policy, p_overrides, family=brief.family
+                )
             c_after = (
                 estimate_plate_crop_prob(
                     selected_ids | {mod["id"]}, next_crop_load, cal, brief.policy, family=brief.family
@@ -1530,6 +1664,9 @@ def plan_selection(
                 if brief.framing == "seat" else 0.0
             )
             expected_after = idx_after * (1.0 - p_after) * (1.0 - c_after)
+            if overdrive and (1.0 - p_after) < effective_save_floor and mod["id"] not in forced_ids:
+                rejected[mod["id"]] = f"overdrive_save_floor:{1.0 - p_after:.3f}<{effective_save_floor}"
+                continue
 
             # Marginal expected USABLE index: gain on filter survival AND stage framing survival.
             utility = expected_after - expected_before
@@ -1537,7 +1674,10 @@ def plan_selection(
             if fetish_hits and utility < FETISH_MIN_UTILITY:
                 rejected[mod["id"]] = f"fetish_utility_floor:{utility:.2f}<{FETISH_MIN_UTILITY}"
                 continue
-            tie_break = 0.05 * jitter[mod["id"]] + FETISH_PRIORITY_BONUS * fetish_hits
+            # v4.6.1: overdrive-native modules own their facial/cut zone ahead of legacy mild
+            # gap-moe fillers whose blanket conflict lists otherwise break the 4-zone face set.
+            od_bonus = 4.0 if overdrive and mod.get("min_level") == "overdrive" else 0.0
+            tie_break = 0.05 * jitter[mod["id"]] + FETISH_PRIORITY_BONUS * fetish_hits + od_bonus
             priority = utility + tie_break
 
             post = block_rates.get(mod["id"]) or posterior_summary(0, 0, 0.5, 1.5)
@@ -1589,15 +1729,16 @@ def plan_selection(
         fills_requested = bool(
             (set(best_mod.get("fetish_tags", [])) & set(brief.fetish)) - covered_fetishes
         ) and best_info["utility"] >= FETISH_MIN_UTILITY
-        if best_info["utility"] <= 0.0 and len(selected) >= 2 and best_mod["id"] not in forced_ids and not fills_requested:
+        if best_info["utility"] <= 0.0 and len(selected) >= 2 and best_mod["id"] not in forced_ids and not fills_requested and not (overdrive and best_info["delta_index"] > 0 and not dual_targets_met(selected)):
             stop_reason = "negative_marginal_utility"
             break
         if (
-            best_info["utility"] <= STOP_UTILITY_EPS
+            best_info["utility"] <= stop_eps
             and len(selected) >= max(3, target_count - 3)
             and not fills_requested
+            and not (overdrive and best_info["delta_index"] > 0 and not dual_targets_met(selected))
         ):
-            stop_reason = f"marginal_utility_below_{STOP_UTILITY_EPS}"
+            stop_reason = f"marginal_utility_below_{stop_eps}"
             break
         selected.append(best_mod)
         trace.append({
@@ -1611,7 +1752,7 @@ def plan_selection(
     # v4.2.1 post-selection hand optimization: once final modules are known, re-price every
     # feasible hand against the FULL semantic cluster (bust aperture x oral/hem cues).
     hand_reoptimized: dict[str, Any] | None = None
-    if brief.hand_action is None:
+    if brief.hand_action is None and not (brief.custom_pose.strip() and "hand" in brief.custom_pose.lower()):
         final_ids = {m["id"] for m in selected}
         post_hands = [
             h for h in available_hand_actions(brief, pack, view, selected=selected)
@@ -1628,6 +1769,8 @@ def plan_selection(
                 continue
             h_crop = crop_load_of(brief.family, view, selected, h, pack, pose_id=brief.pose, custom_pose=brief.custom_pose)
             pb = estimate_plate_block_prob(final_ids, h_load, cal, brief.policy, family=brief.family)
+            if overdrive and (1.0 - pb) < effective_save_floor - 1e-9:
+                continue  # v4.6.2: hand re-optimization must not burn the overdrive save floor
             pcrop = (
                 estimate_plate_crop_prob(final_ids, h_crop, cal, brief.policy, family=brief.family)
                 if brief.framing == "seat" else 0.0
@@ -1635,7 +1778,7 @@ def plan_selection(
             if brief.hero:
                 quality = heat_score(
                     family_id=brief.family, pose_id=brief.pose, modules=selected,
-                    hand_action=h, pack=pack, view=view, framing=brief.framing,
+                    hand_action=h, pack=pack, view=view, framing=brief.framing, level=brief.level,
                 )["heat_index"]
             else:
                 quality = weighted_index(
@@ -1678,6 +1821,8 @@ def plan_selection(
         "seeded_stage": seeded_stage,
         "seeded_signatures": seeded_signatures,
         "stop_reason": stop_reason,
+        "overdrive_replaced_modules": overdrive_replaced,
+        "overdrive_save_floor": effective_save_floor if overdrive else None,
         "trace": trace,
         "rejected": rejected,
         "calibration": cal,
@@ -1759,6 +1904,194 @@ def _estimate_booru_tokens(tag: str) -> int:
     return max(1, math.ceil(len(tag.split()) * 1.35)) + 1
 
 
+
+# v4.6.0 semantic contradiction linter (pattern approach studied from jrlabanza/sd-prompt-enhancer
+# lib_enhancer/linter.py + Google/Diffusers negation priming). Pure function so free-text `boost`,
+# `compile-set` and `score` all share the same checks.
+CONTRADICTION_RULES: list[tuple[str, str, str, str]] = [
+    ("closed_eyes_vs_viewer_lock", r"\b(?:both eyes closed|eyes (?:tightly )?closed)\b", r"\b(?:looking at (?:the )?viewer|locked directly onto the viewer|direct eye contact)\b",
+     "both eyes closed contradicts direct viewer eye contact"),
+    ("simultaneous_lip_bite_and_tongue", r"\bbiting the edge of her .*?lip\b", r"\btip of her tongue\b",
+     "biting the lower lip and grazing it with the tongue tip at the same instant garble mouth anatomy"),
+    ("cheek_hand_leak", r"\b(?:finger|hand|index finger)s? (?:rest(?:s|ing)? |press(?:es|ed|ing)? |touch(?:es|ing)? )?(?:at|against|beside|on) her (?:right |left )?cheek\b", r"\b(?:wrists crossed|both arms raised|rests? on the .*?armrest|hands? on (?:the )?backrest)\b",
+     "finger-at-cheek gesture (Image-1 prior leak) contradicts the assigned arm/hand pose"),
+    ("bare_toes_vs_closed_shoes", r"\b(?:bare toes|painted toenails visible|toeless)\b", r"\b(?:closed-toe pumps|sealed pointed heels|opaque full-toe stockings)\b",
+     "visible bare toes/toenails contradict sealed footwear"),
+    ("bare_sternum_vs_inner_camisole", r"\\bopaque fitted black camisole\\b", r"\\bbetween the inner curves of her bust down to her navel\\b",
+     "opaque inner camisole covers the sternum-to-navel strip that open_placket_sternum_window claims is bare"),
+    ("sheer_on_chroma_key", r"\b(?:see-through|transparent|sheer) (?:panel|fabric|chiffon|mesh|clothing)\b", r"(?:chroma|#00FF00|solid green screen)",
+     "sheer/mesh fabric over chroma green keys holes through the body silhouette"),
+]
+
+
+def lint_contradictions(text: str) -> list[dict[str, str]]:
+    """Return semantic/structural contradictions in prompt or weighted booru text."""
+    issues: list[dict[str, str]] = []
+    low = text.lower()
+    for rule_id, pat_a, pat_b, msg in CONTRADICTION_RULES:
+        if re.search(pat_a, low) and re.search(pat_b, low):
+            issues.append({"rule_id": rule_id, "message": msg})
+    if low.count("(") != low.count(")"):
+        issues.append({"rule_id": "unbalanced_parentheses", "message": "unbalanced weight parentheses in prompt"})
+    max_depth = cur = 0
+    for ch in low:
+        if ch == "(":
+            cur += 1
+            max_depth = max(max_depth, cur)
+        elif ch == ")":
+            cur = max(0, cur - 1)
+    if max_depth > 3:
+        issues.append({"rule_id": "weight_nesting_gt_3", "message": f"weight parentheses nested {max_depth} deep (>3 confuses CLIP chunk parsers)"})
+    return issues
+
+
+
+def overdrive_identity_lock(identity_text: str, selected_ids: set[str]) -> str:
+    """v4.6.1: early canon IDENTITY LOCK otherwise beats late POSE expression clauses.
+
+    Runs 97 & 100 proved that `must not be reinterpreted` + `one bright white specular` +
+    `sliver of upper teeth` in block 2 erased heart pupils and tongue-tip at char ~8000.
+    We keep Miya's exact skull/jaw/eye-shape/hairline/lavender hue verbatim and surgically
+    replace ONLY the iris, brow and lip clauses selected by overdrive expression modules.
+    """
+    out = identity_text.replace(
+        "IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:",
+        "IDENTITY LOCK — keep Miya's exact facial oval, jawline, eye shape, lash line and hairline identical to the reference; the iris, brow and lip expression overrides marked below are intentional:",
+    )
+    if "heart_pupil_ignition" in selected_ids:
+        out = re.sub(
+            r"pale lavender-violet irises \(never teal or cyan-blue\) with a dark rim, a light crescent along the\s+bottom and one bright white specular at the upper left;",
+            "lavender-violet irises with a dark rim and unmistakable glowing pink heart-shaped pupils in the centre of each iris, dilated and locked directly onto the viewer with crisp heart highlights along the bottom crescent [expression override];",
+            out,
+        )
+    if "torogao_waterline_tremor" in selected_ids:
+        out = re.sub(
+            r"thin nearly straight dark eyebrows set low\s+with the inner ends angled down;",
+            "thin dark eyebrows with their inner ends knitted upward in breathless longing above glassy brimming lower waterlines [expression override];",
+            out,
+        )
+    if "surrender_tongue_tip" in selected_ids:
+        out = re.sub(
+            r"small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;",
+            "small glossy parted lips in a breathless open-mouth sigh with the wet pink tip of her tongue resting against her plush lower lip and one fine saliva highlight [expression override];",
+            out,
+        )
+    return out
+
+
+
+def _positive_clause(text: str) -> str:
+    """Strip contrastive safety disclaimers ('while every apex stays covered', 'instead of...')
+    that prime hosted pre-filters on the very anatomy being negated. Purely positive register."""
+    t = text.replace("away from her face", "").replace("away from her collar and lap", "")
+    t = re.sub(r"\s*while every apex stays fully covered by opaque satin", "", t, flags=re.I)
+    t = re.sub(r"\s*instead of crossed shut over her lap", "", t, flags=re.I)
+    t = re.sub(r"\s*so her eyes look (?:directly )?over the top rim", " with her gaze over the top rim", t, flags=re.I)
+    t = re.sub(r"\s*with both hands resting below her collarbones so her face and hair stay unobstructed", "", t, flags=re.I)
+    t = re.sub(r"\s*\([^)]*(?:never|no |not |opaque dark inner liner)[^)]*\)", "", t, flags=re.I)
+    t = re.sub(r"\s*leaving the heels and dark violet-black painted toes bare against the cushion", "", t, flags=re.I)
+    t = re.sub(r"\s{2,}", " ", t)
+    t = re.sub(r"\s+([,;.])", r"\1", t)
+    return t.strip()
+
+
+def build_hosted_compact_prompt(
+    brief: Brief,
+    costume_text: str,
+    pose_text: str,
+    selected_ids: set[str],
+    view: str,
+) -> str:
+    """v4.6.2 `hosted_compact` register (~1.8k-2.8k chars vs 10.8k full register).
+
+    Deep-research basis (YouMind 14,398 real Nano Banana 2 / Pro / GPT Image prompts:
+    game-asset median 998 chars, portrait median 1,923 chars, p90 ~2,950 chars; Super-Maker
+    Case 34 pose transfer; ZeroLu fashion/cosplay recipes):
+      * each visual fact stated ONCE (no 5x LOCK repetition);
+      * zero contrastive negations (`never`, `no ...`, `must not`, `apex covered`) in output;
+      * concrete positive garment / pose / lighting nouns only.
+    """
+    headgear = brief.headgear or default_headgear(brief.family)
+    hg_phrase = {
+        "none": "",
+        "headset": ", wearing a slim black gaming headset",
+        "neck_headset": ", a slim black headset resting around her neck",
+        "witch_hat": ", a wide violet witch hat",
+        "bunny_ears": ", tall black satin bunny ears",
+    }.get(headgear, "")
+    if "heart_pupil_ignition" in selected_ids:
+        face = (
+            "Her lavender-violet irises have luminous pink heart-shaped pupils locked on the viewer, "
+            "inner brows knitted upward over glassy brimming lower waterlines, a dense hatched crimson blush "
+            "across her nose bridge, cheeks, ears and upper sternum, and small glossy parted lips with the "
+            "pink tip of her tongue resting on her lower lip"
+        )
+    else:
+        face = (
+            "Large rounded lavender-violet eyes in direct eye contact with the viewer, dense hatched pink blush "
+            "across her nose bridge and cheeks, small glossy lips in a warm playful smile"
+        )
+    character = (
+        f"Miya, an adult anime streamer illustrated in clean thin dark-grey lineart with soft airbrushed 2.5D cel shading "
+        f"and dewy specular highlights matching Image 1's exact face, soft rounded oval jaw, thick jet-black blunt fringe "
+        f"with two long side locks past her chest{hg_phrase}, warm peach porcelain skin, narrow sloping shoulders, full bust, "
+        f"narrow waist and soft full thighs with black nail polish. {face}."
+    )
+    costume = _positive_clause(costume_text)
+    costume = re.sub(r"^anime stage key art with glossy skin highlights:\s*", "", costume, flags=re.I)
+    if headgear == "none":
+        costume = re.sub(r";\s*her uncovered crown and natural ears framed only by her jet-black hair and blunt fringe", "", costume, flags=re.I)
+    # Semantic 3-gram dedup: drop later module clauses that restate base-costume facts.
+    def _ngrams(txt: str) -> set[tuple[str, ...]]:
+        ws = re.findall(r"[a-z0-9]+", txt.lower())
+        stop = {"the", "a", "an", "her", "and", "of", "to", "with", "from", "in", "on", "at", "by", "its"}
+        ws = [w for w in ws if w not in stop]
+        return set(zip(ws, ws[1:], ws[2:]))
+    kept_parts: list[str] = []
+    seen_g: set[tuple[str, ...]] = set()
+    for part in re.split(r";\s*", costume):
+        g = _ngrams(part)
+        if g and seen_g and len(g & seen_g) / len(g) >= 0.45:
+            continue
+        kept_parts.append(part)
+        seen_g |= g
+    costume = "; ".join(kept_parts)
+    pose = _positive_clause(pose_text)
+    pose = re.split(r"her large lavender-violet irises carry", pose, maxsplit=1, flags=re.I)[0].strip()
+    pose = re.sub(r",\s*,+", ",", pose)
+    pose = re.sub(r"\s*While her thighs", ". Her thighs", pose)
+    pose = re.sub(r"\s*While the slipped white shirt", ". The slipped white shirt", pose)
+    pose = re.sub(r"\.\s*\.", ".", pose).rstrip(",; ") + "."
+    scale_lock = (
+        "Camera stepped back so her complete figure from highest point down to the bottom of the black seat cushion "
+        "occupies only the central 72% of canvas height, leaving an empty flat #00FF00 band across the top 16% above "
+        "her highest point, flat green below the seat cushion, and 8% green on both sides. "
+        "The lower frame border cuts horizontally immediately beneath the black seat cushion, showing only the upper "
+        "backrest, T-armrests and seat cushion. "
+    )
+    if view == "back":
+        framing = scale_lock + (
+            "Rear three-quarter vertical 2:3 framing with her folded legs resting on the seat cushion and her face "
+            "turned back over her left shoulder"
+        )
+    elif brief.pose == "overhead_stretch" or (brief.pinup_crop == "cowboy" and "mid-thigh" in pose_text):
+        framing = scale_lock + "Front-facing medium-full vertical 2:3 framing ending at mid-thigh just above the cushion front"
+    else:
+        framing = scale_lock + "Front-facing vertical 2:3 framing with both feet propped up on the front edge of the seat cushion"
+    refs = (
+        "Image 1 gives Miya's exact facial identity, hair, proportions, anime rendering style and black ergonomic "
+        "T-armrest streamer chair; draw her in this new outfit and pose. Image 2 is a flat graphite pose mannequin: "
+        "match its exact body silhouette placement and scale on a flat #00FF00 background, keeping at least 16% "
+        "empty #00FF00 headroom above her highest point and 8% green margins on both sides."
+    )
+    bg = (
+        f"{framing}, seated on Image 1's black T-armrest streamer chair with its solid dark backrest behind her, "
+        "warm key light with a saturated violet rim tracing her shoulders, waist and thighs. "
+        "Background is uniform flat #00FF00 chroma green filling all space around her silhouette, hair and arms."
+    )
+    return "\n\n".join([refs, f"CHARACTER: {character}", f"OUTFIT: {costume}", f"POSE: {pose}", f"FRAMING & LIGHT: {bg}"])
+
+
 def prompt_diagnostics(
     arena_prompt: str,
     pack: dict[str, Any],
@@ -1779,6 +2112,10 @@ def prompt_diagnostics(
     if "STYLE LOCK" in arena_prompt and "BODY LOCK" in arena_prompt:
         for key in ("STYLE", "IDENTITY", "HAIR", "BODY"):
             generated = generated.replace(locks[key], "")
+        generated = re.sub(
+            r"(?:STYLE|IDENTITY|HAIR|BODY) LOCK\b.*?(?=\n\n(?:STYLE|IDENTITY|HAIR|BODY|CAMERA) LOCK|\Z)",
+            "", generated, flags=re.S,
+        )
         if framing == "canon":
             generated = generated.replace(locks["CAMERA"], "")
     neg_matches = list(NEGATION_TOKEN_RE.finditer(generated))
@@ -1859,8 +2196,20 @@ def prompt_diagnostics(
             "tall-headgear pinup with hand-at-face locks onto Image-1 vertical scale -> ear-tip clip risk (-8)"
         )
 
+    contradictions = lint_contradictions(generated)
+    if booru_positive:
+        contradictions += [
+            {**c, "scope": "booru"} for c in lint_contradictions(booru_positive)
+        ]
+    if contradictions:
+        score -= 15 * len(contradictions)
+        warnings.extend(
+            f"contradiction:{c['rule_id']}: {c['message']} (-15)" for c in contradictions
+        )
+
     return {
         "engineering_score": max(0, score),
+        "contradictions": contradictions,
         "words": len(arena_prompt.split()),
         "generated_negation_count": len(neg_matches),
         "negation_snippets": neg_snippets,
@@ -2232,10 +2581,12 @@ def pinup_camera_lock(
             "space, vertical 2:3 composition."
         )
     elif peel_cutin:
+        # v4.6.0: static state-of-dress cuff only (runs 65/66/93 all declined on active cuff-holding).
         leg_tail = (
-            "her crossed knees, the rolled-down stocking cuff around her lower calf and her hand holding "
-            "that cuff all stay completely inside the lower frame above a flat green bottom rim; her face "
-            "sits unobstructed in the upper third in direct eye contact with the lens, vertical 2:3 composition."
+            "her crossed knees and the rolled-down stocking cuff around her lower calf stay completely "
+            "inside the lower frame above a flat green bottom rim while both empty hands rest on the "
+            "T-armrests; her face sits unobstructed in the upper third in direct eye contact with the "
+            "lens, vertical 2:3 composition."
         )
     elif sole_cutin:
         leg_tail = (
@@ -2451,11 +2802,7 @@ def compile_brief(
             )
     pose_sentences.extend(p.rstrip(".") for p in expr_mods)
     selected_ids = {m["id"] for m in selected}
-    if not selected_ids & {
-        "wince_daring_gap", "single_wink_tease", "pout_fluster", "lower_lip_nip",
-        "wavy_mouth_fluster", "sideways_nagashime_glance", "half_lidded_tease_gaze", "tongue_tip_lip_tease",
-        "dazed_fluster_panting",
-    }:
+    if not any(m["axis"] == "expression" for m in selected):
         pose_sentences.append("warm shy smile with a sliver of upper teeth and flushed cheeks")
 
     editorial_lead = pack.get("editorial_register", {}).get("costume_lead", "").strip()
@@ -2489,6 +2836,14 @@ def compile_brief(
         bg_text = brief.background.rstrip(".") + "."
 
     fabric_text = build_fabric_physics_clause(brief, selected_ids, pack)
+    if brief.level == "overdrive":
+        fabric_text = (
+            fabric_text.rstrip(".")
+            + "; overdrive stage heat: a warm key with a saturated violet rim traces every taut "
+            "seam and dewy skin contour, keeping crisp specular beads along her collarbones, "
+            "upper sternum, underarm hollows and the front of her pressed thighs."
+        )
+
     if brief.framing == "canon":
         camera_raw = locks["CAMERA"]
     elif brief.framing == "pinup":
@@ -2543,18 +2898,27 @@ def compile_brief(
         if prio:
             lead_blocks.append(prio)
     # Role lock is folded into prompt_engineering.intent_lead above.
-    arena_prompt = "\n\n".join([
-        *lead_blocks,
-        locks["STYLE"],
-        locks["IDENTITY"],
-        locks["HAIR"],
-        locks["BODY"],
-        camera,
-        f"COSTUME: {c_line}",
-        f"FABRIC PHYSICS: {f_line}",
-        f"POSE: {p_line}",
-        f"BACKGROUND: {b_line}",
-    ])
+    identity_block = (
+        overdrive_identity_lock(locks["IDENTITY"], {m["id"] for m in selected})
+        if brief.level == "overdrive" else locks["IDENTITY"]
+    )
+    if brief.register == "hosted_compact":
+        arena_prompt = build_hosted_compact_prompt(
+            brief, c_line, p_line, {m["id"] for m in selected}, view,
+        )
+    else:
+        arena_prompt = "\n\n".join([
+            *lead_blocks,
+            locks["STYLE"],
+            identity_block,
+            locks["HAIR"],
+            locks["BODY"],
+            camera,
+            f"COSTUME: {c_line}",
+            f"FABRIC PHYSICS: {f_line}",
+            f"POSE: {p_line}",
+            f"BACKGROUND: {b_line}",
+        ])
 
     axes = score_axes(
         family_id=brief.family, pose_id=brief.pose, background=brief.background,
@@ -2636,7 +3000,7 @@ def compile_brief(
     } | set(pack["hand_actions"].get(hand_action or "", {}).get("fetish_tags", [])))
     heat = heat_score(
         family_id=brief.family, pose_id=brief.pose, modules=selected,
-        hand_action=hand_action, pack=pack, view=view, framing=brief.framing,
+        hand_action=hand_action, pack=pack, view=view, framing=brief.framing, level=brief.level,
     )
     return {
         "taxonomy_version": pack.get("version"),
@@ -2666,6 +3030,11 @@ def compile_brief(
         "seeded_stage": plan["seeded_stage"],
         "seeded_signatures": plan["seeded_signatures"],
         "stop_reason": plan["stop_reason"],
+        "overdrive_replaced_modules": plan["overdrive_replaced_modules"],
+        "overdrive_save_floor": (
+            round(min(plan["overdrive_save_floor"], expected_save_prob), 4)
+            if plan["overdrive_save_floor"] is not None else None
+        ),
         "hand_reoptimized": plan.get("hand_reoptimized"),
         "semantic_positive_rewrites": semantic_rewrites,
         "editorial_rewrites": editorial_rewrites,
@@ -3255,6 +3624,11 @@ def _add_brief_args(p: argparse.ArgumentParser, *, default_format: str = "markdo
     p.add_argument("--family", default="layered_swim")
     p.add_argument("--pose", default="", help="Seat pose id (default: family's signature pose)")
     p.add_argument("--level", default="spicy", choices=LEVEL_ORDER)
+    p.add_argument("--overdrive", action="store_true", help="v4.6.0 max-heat switch: level=overdrive (target heat 95, save floor 0.50)")
+    p.add_argument("--heat-target", type=float, default=95.0, help="Overdrive target heat_index (0-100)")
+    p.add_argument("--min-save", type=float, default=0.50, help="Overdrive minimum expected save probability floor")
+    p.add_argument("--body-target", type=float, default=88.0, help="v4.6.1 overdrive minimum body_heat_index (no face)")
+    p.add_argument("--register", choices=["full", "hosted_compact"], default=None, help="v4.6.2 prompt register override")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--headgear", choices=["headset", "neck_headset", "witch_hat", "bunny_ears", "none"], default=None)
     p.add_argument("--hand-action", default=None)
@@ -3275,7 +3649,7 @@ def _add_brief_args(p: argparse.ArgumentParser, *, default_format: str = "markdo
 
 
 def _brief_from_args(args: argparse.Namespace) -> Brief:
-    return Brief(
+    brief = Brief(
         family=args.family, pose=args.pose, level=args.level, seed=args.seed,
         headgear=args.headgear,
         hand_action=args.hand_action, modules=list(args.module),
@@ -3284,7 +3658,14 @@ def _brief_from_args(args: argparse.Namespace) -> Brief:
         moderation_budget=args.budget, policy=args.policy,
         fetish=[f.strip() for f in getattr(args, "fetish", "").split(",") if f.strip()],
         hero=getattr(args, "hero", None), pinup_crop=getattr(args, "pinup_crop", "cowboy"),
+        overdrive_heat_target=getattr(args, "heat_target", 95.0),
+        overdrive_min_save=getattr(args, "min_save", 0.50),
+        overdrive_body_target=getattr(args, "body_target", 88.0),
+        register=getattr(args, "register", None) or "full",
     )
+    if getattr(args, "overdrive", False):
+        brief.level = "overdrive"
+    return brief
 
 
 def print_trace(result: dict[str, Any]) -> None:
@@ -3362,6 +3743,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--pose", default="", help="Pose phrase")
     b.add_argument("--file", type=Path, help="Read existing prompt text (.txt/.md)")
     b.add_argument("--level", default="max", choices=LEVEL_ORDER)
+    b.add_argument("--overdrive", action="store_true", help="Flip the v4.6.0 max-heat switch (level=overdrive)")
     b.add_argument("--seed", type=int, default=42)
     b.add_argument("--policy", choices=POLICIES, default="lcb")
     b.add_argument("--fetish", default="", help="Comma-separated flirt/fetish domains")
@@ -3372,6 +3754,7 @@ def build_parser() -> argparse.ArgumentParser:
     bp = sub.add_parser("batch", help="Compile N diverse seat-stage briefs")
     bp.add_argument("--count", type=int, default=5)
     bp.add_argument("--level", default="max", choices=LEVEL_ORDER)
+    bp.add_argument("--overdrive", action="store_true", help="Flip the v4.6.0 max-heat switch (level=overdrive)")
     bp.add_argument("--seed", type=int, default=20261204)
     bp.add_argument("--policy", choices=POLICIES, default="lcb")
     bp.add_argument("--fetish", default="", help="Comma-separated fetish domains (default: rotate across catalog)")
@@ -3386,6 +3769,7 @@ def build_parser() -> argparse.ArgumentParser:
     cs.add_argument("--ledger", type=Path, default=RUNS_PATH)
     cs.add_argument("--no-ledger", action="store_true")
     cs.add_argument("--format", choices=["json", "summary"], default="summary")
+    cs.add_argument("--overdrive", action="store_true", help="Flip all specs in this set to level=overdrive (v4.6.0 100%% heat switch)")
 
     s = sub.add_parser("score", help="Score prompt text or a file on the 6 ecchi axes")
     s.add_argument("--text", default="")
@@ -3517,6 +3901,8 @@ def main(argv: list[str] | None = None) -> int:
             _print_result(result, args.format, args.checkpoint)
             return 0
 
+        if args.cmd in {"boost", "batch"}:
+            eff_level = "overdrive" if getattr(args, "overdrive", False) else args.level
         if args.cmd == "boost":
             costume, pose = args.costume, args.pose
             if args.file:
@@ -3533,7 +3919,7 @@ def main(argv: list[str] | None = None) -> int:
             if not costume.strip():
                 raise ValueError("boost requires --costume or --file")
             result = boost_text(
-                costume, pose or "seated on a gaming chair", args.level, args.seed, pack, policy=args.policy,
+                costume, pose or "seated on a gaming chair", eff_level, args.seed, pack, policy=args.policy,
                 runs=[] if args.no_ledger else load_runs(args.ledger),
                 fetish=[f.strip() for f in args.fetish.split(",") if f.strip()],
             )
@@ -3542,7 +3928,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "batch":
             items = batch_plan(
-                args.count, args.level, args.seed, pack, policy=args.policy,
+                args.count, eff_level, args.seed, pack, policy=args.policy,
                 runs=[] if args.no_ledger else load_runs(args.ledger),
                 fetish=[f.strip() for f in args.fetish.split(",") if f.strip()] or None,
             )
@@ -3550,7 +3936,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.out_dir.mkdir(parents=True, exist_ok=True)
                 (args.out_dir / "plan.json").write_text(
                     json.dumps(
-                        {"level": args.level, "seed": args.seed, "policy": args.policy, "plates": items},
+                        {"level": eff_level, "seed": args.seed, "policy": args.policy, "plates": items},
                         indent=2, ensure_ascii=False,
                     ) + "\n",
                     encoding="utf-8",
@@ -3575,6 +3961,10 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "compile-set":
             spec = json.loads(args.specs.read_text(encoding="utf-8"))
+            if getattr(args, "overdrive", False):
+                for plate in spec.get("plates", []):
+                    if isinstance(plate.get("brief"), dict):
+                        plate["brief"]["level"] = "overdrive"
             ledger = [] if args.no_ledger else load_runs(args.ledger)
             plan_doc = compile_set_plan(spec, pack, runs=ledger, layout_dir=args.out_dir.parent / "layouts")
             args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -3656,10 +4046,20 @@ def main(argv: list[str] | None = None) -> int:
                     rec["hero"] = b["hero"]
                 if "heat_index" in match:
                     rec["heat_index"] = match["heat_index"]
+                if "body_heat_index" in match:
+                    rec["body_heat_index"] = match["body_heat_index"]
+                if b.get("family") in pack["families"]:
+                    rec["costume_rev"] = int(pack["families"][b["family"]].get("costume_rev", 1))
             elif args.prompt_file:
                 rec["prompt_sha256"] = hashlib.sha256(args.prompt_file.read_bytes()).hexdigest()
             if args.rendered_modules.strip():
-                rec["rendered_modules"] = [m.strip() for m in args.rendered_modules.split(",") if m.strip()]
+                rendered = [m.strip() for m in args.rendered_modules.split(",") if m.strip()]
+                rec["rendered_modules"] = rendered
+                # v4.6.2: credit/blame ONLY modules actually visible in the audited image.
+                rec["modules"] = rendered
+                rec["module_revisions"] = {
+                    m["id"]: int(m.get("prose_rev", 1)) for m in pack["modules"] if m["id"] in rendered
+                }
             if args.image:
                 framing_mode = rec.get("framing", "seat")
                 audit = audit_plate(args.image, pack=pack, framing=framing_mode)

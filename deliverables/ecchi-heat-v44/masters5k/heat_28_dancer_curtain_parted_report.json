@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "deliverables/ecchi-heat-v44/keyed/heat_28_dancer_curtain_parted.webp",
+    "size": [
+      1024,
+      1526
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 517.25
+  },
+  "master": {
+    "file": "deliverables/ecchi-heat-v44/masters5k/heat_28_dancer_curtain_parted_5k.webp",
+    "size": [
+      4096,
+      6104
+    ]
+  },
+  "game": {
+    "file": "deliverables/ecchi-heat-v44/game/heat_28_dancer_curtain_parted_1024x1526.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 1544.64
+  },
+  "detail_keep": 2.986,
+  "min_detail_keep": 1.05,
+  "backend": "onnx+reattach",
+  "alpha_blur": 1.2,
+  "passed": true
+}

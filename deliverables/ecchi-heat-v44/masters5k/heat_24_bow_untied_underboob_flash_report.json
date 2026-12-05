@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "deliverables/ecchi-heat-v44/keyed/heat_24_bow_untied_underboob_flash.webp",
+    "size": [
+      848,
+      1264
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 672.36
+  },
+  "master": {
+    "file": "deliverables/ecchi-heat-v44/masters5k/heat_24_bow_untied_underboob_flash_5k.webp",
+    "size": [
+      3392,
+      5056
+    ]
+  },
+  "game": {
+    "file": "deliverables/ecchi-heat-v44/game/heat_24_bow_untied_underboob_flash_1024x1526.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 1156.22
+  },
+  "detail_keep": 1.72,
+  "min_detail_keep": 1.05,
+  "backend": "onnx+reattach",
+  "alpha_blur": 1.2,
+  "passed": true
+}

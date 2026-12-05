@@ -286,6 +286,8 @@ def hierarchical_block_model(
     runs: list[dict[str, Any]],
     pack: dict[str, Any] | None = None,
     outcome_fn: Callable[[dict[str, Any]], int] | None = None,
+    load_expectations: dict[str, float] | None = None,
+    stale_family_runs: set[int] | None = None,
 ) -> dict[str, Any]:
     """Two-level empirical Bayes: global -> family -> module.
 
@@ -314,9 +316,15 @@ def hierarchical_block_model(
     mod_rev: dict[str, int] = {
         m["id"]: int(m.get("prose_rev", 1)) for m in (pack or {}).get("modules", [])
     }
-    for rec in runs:
+    stale_fam = stale_family_runs or set()
+    for run_idx, rec in enumerate(runs):
         y = int(label(rec))
         fam = rec.get("family", "")
+        # v4.6.2: a rewritten fixed shared costume (`costume_rev`) shifts the prompt text of
+        # every module in that plate (runs 102-106). Keep the run in global_prior + load_curve,
+        # but never blame its co-occurring modules or the revised family baseline for it.
+        if run_idx in stale_fam:
+            continue
         in_fam = fam in known_families
         if in_fam:
             fam_k[fam] = fam_k.get(fam, 0) + y
@@ -352,6 +360,13 @@ def hierarchical_block_model(
     mod_conc = min(12.0, max(1.5, m_a + m_b))
 
     def prior_for(mid: str) -> tuple[float, float]:
+        # v4.6.2: shrink levers toward their OWN load-conditional null (mean P_curve(load_r)
+        # over the runs where the lever appeared), not the unconditional/cross-family mean.
+        # Otherwise high-load plates make every co-occurring zero-load lever look risky and
+        # double-count the load effect already carried by `z_load`.
+        if load_expectations and mid in load_expectations:
+            p_mean = min(0.95, max(0.02, float(load_expectations[mid])))
+            return (p_mean * mod_conc, (1.0 - p_mean) * mod_conc)
         fams = mod_fams.get(mid)
         if fams:
             p_mean = sum(families[f]["block_prob"] for f in fams) / len(fams)
@@ -365,7 +380,12 @@ def hierarchical_block_model(
     for mid in sorted(module_ids):
         a0, b0 = prior_for(mid)
         s = posterior_summary(mod_k.get(mid, 0), mod_n.get(mid, 0), a0, b0)
-        s["shrinkage"] = "family_eb" if mid in mod_fams else "global_eb"
+        if load_expectations and mid in load_expectations:
+            s["shrinkage"] = "load_eb"
+            s["load_expected"] = round(float(load_expectations[mid]), 4)
+            s["excess_over_load"] = round(float(s["block_prob"]) - float(load_expectations[mid]), 4)
+        else:
+            s["shrinkage"] = "family_eb" if mid in mod_fams else "global_eb"
         s["prose_rev"] = mod_rev.get(mid, 1)
         if mid in stale_rev_n:
             s["stale_rev_trials_excluded"] = stale_rev_n[mid]

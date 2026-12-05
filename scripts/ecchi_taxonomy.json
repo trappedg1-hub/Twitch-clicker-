@@ -1,5 +1,5 @@
 {
-  "version": "4.5.2",
+  "version": "4.6.2",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -309,6 +309,12 @@
       "min_index": 70,
       "max_modules": 11,
       "booru_rating": "nsfw"
+    },
+    "overdrive": {
+      "min_index": 95,
+      "max_modules": 12,
+      "booru_rating": "nsfw",
+      "description": "v4.6.0 max-heat switch: 4 facial-zone arousal mixer + dewy stage-heat surface + max-cut opaque garment geometry under a hard save>=50% floor"
     }
   },
   "families": {
@@ -838,6 +844,45 @@
         "choker",
         "fashion"
       ]
+    },
+    "office_siren": {
+      "label": "Office Siren (unbuttoned poplin shirt + black bralette + micro pencil skirt + garter thighhighs)",
+      "slots": {
+        "top": "slipped_shirt",
+        "bottom": "pleated_miniskirt",
+        "outer": "none",
+        "legwear": "thighhighs",
+        "footwear": "stockinged"
+      },
+      "base_exposure": 66,
+      "arena_costume": "crisp white cotton-poplin office dress shirt worn open off her shoulders with rolled sleeves gathered at her elbows and long front panels hanging beside her waist, worn over a structured opaque black satin underwired crop bustier with full molded cups; a loosened slim black silk necktie hanging from her open collar into her cleavage line; slim black rectangular office glasses riding low on her nose bridge; a tight high-waisted black micro pencil skirt with built-in opaque black dance shorts resting smoothly across her hips; 20-denier black stirrup thighhigh stockings with bare arches, heels and glossy black-violet painted toes",
+      "booru_tags": [
+        "dress shirt",
+        "off shoulder",
+        "pencil skirt",
+        "miniskirt",
+        "garter belt",
+        "garter straps",
+        "black thighhighs",
+        "stirrup legwear",
+        "glasses",
+        "necktie",
+        "open clothes",
+        "bustier",
+        "miniskirt"
+      ],
+      "views": [
+        "front",
+        "back"
+      ],
+      "moderation_load": 1,
+      "signature_modules": [
+        "garter_strap_tension_frame"
+      ],
+      "fabric": "siren_poplin",
+      "bottom_silhouette": "shorts_pants",
+      "crop_load": 0,
+      "costume_rev": 2
     }
   },
   "seat_poses": {
@@ -847,7 +892,8 @@
         "front"
       ],
       "foot_modes": [
-        "bare"
+        "bare",
+        "stockinged"
       ],
       "hand_cost": 1,
       "framing": 68,
@@ -1317,7 +1363,8 @@
           "offshoulder_crop_tee",
           "idol_bustier",
           "dancer_halter",
-          "bunny_leotard"
+          "bunny_leotard",
+          "slipped_shirt"
         ]
       },
       "views": [
@@ -2625,7 +2672,7 @@
           "open_hoodie"
         ]
       },
-      "prose": "her raised arms open smooth hairless underarm hollows framed cleanly by the open armholes, with a fine tendon line running from each underarm into the side of the ribcage",
+      "prose": "her raised arms open smooth underarm contours framed by the slipped sleeves, with a fine tendon line running from each underarm into the side of the ribcage",
       "booru": [
         "armpits",
         "arms up",
@@ -2640,7 +2687,8 @@
       ],
       "family_prose": {
         "fantasy_dancer": "her raised arms open smooth hairless underarm hollows framed cleanly by the bare halter sides, with a fine tendon line running from each underarm into the side of her lifted ribcage"
-      }
+      },
+      "prose_rev": 2
     },
     {
       "id": "armpit_crease_lowered_arm",
@@ -2674,7 +2722,8 @@
           "idol_bustier",
           "dancer_halter",
           "bunny_leotard",
-          "backless_dress"
+          "backless_dress",
+          "slipped_shirt"
         ]
       },
       "prose": "where her lowered upper arm rests softly against her side, a delicate vertical skin crease forms at the front of the underarm just inside the sleeveless armhole",
@@ -2828,7 +2877,9 @@
           "side_tie_bikini",
           "mini_shorts",
           "backless_dress",
-          "pelvic_shorts"
+          "pelvic_shorts",
+          "pleated_miniskirt",
+          "fitted_shorts"
         ]
       },
       "excluded_slots": {
@@ -3148,7 +3199,8 @@
           "idol_bustier",
           "bunny_leotard",
           "witch_bodice",
-          "succubus_bodysuit"
+          "succubus_bodysuit",
+          "slipped_shirt"
         ]
       },
       "fetish_tags": [],
@@ -3534,6 +3586,517 @@
         "bare"
       ],
       "occupies_hands": 1
+    },
+    {
+      "id": "heart_pupil_ignition",
+      "label": "Heart-shaped lavender pupil ignition (torogao eye zone)",
+      "axis": "expression",
+      "gain": 22,
+      "visual_salience": 2.2,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "exclusive_group": "eye_zone",
+      "conflicts": [
+        "single_wink_tease",
+        "wince_daring_gap",
+        "half_lidded_tease_gaze",
+        "dazed_fluster_panting",
+        "head_tilt_upturned_gaze",
+        "sideways_nagashime_glance",
+        "pillow_clutch_gap"
+      ],
+      "booru": [
+        "heart-shaped pupils",
+        "torogao",
+        "looking at viewer",
+        "dilated pupils",
+        "blush"
+      ],
+      "keywords": [
+        "glowing pink heart-shaped pupils",
+        "wanton longing gaze"
+      ],
+      "prose": "her lavender-violet irises carry crisp luminous pink heart-shaped pupils locked directly onto the viewer in an openly infatuated, breathless gaze, heavy dark upper lashes framing dilated eyes",
+      "pinup_prose": "her large lavender-violet irises carry crisp luminous pink heart-shaped pupils locked directly onto the viewer in an openly infatuated, breathless, melting gaze, heavy dark upper lashes framing dilated eyes"
+    },
+    {
+      "id": "torogao_waterline_tremor",
+      "label": "Torogao glistening lower waterline + knitted inner brows",
+      "axis": "expression",
+      "gain": 18,
+      "visual_salience": 1.9,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "exclusive_group": "waterline_zone",
+      "conflicts": [
+        "wince_daring_gap",
+        "pillow_clutch_gap"
+      ],
+      "booru": [
+        "tears",
+        "torogao",
+        "eyebrows",
+        "half-closed eyes"
+      ],
+      "keywords": [
+        "knitted inner brows",
+        "brimming lower waterline"
+      ],
+      "prose": "her inner eyebrows knit upward in helpless surrender while a bright glassy meniscus of unshed tears trembles along both lower waterlines, catching two tiny sharp eye highlights"
+    },
+    {
+      "id": "surrender_tongue_tip",
+      "label": "Wet tongue-tip grazing glossy lower lip",
+      "axis": "expression",
+      "gain": 18,
+      "visual_salience": 2.0,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "exclusive_group": "mouth_zone",
+      "conflicts": [
+        "lower_lip_nip",
+        "tongue_tip_lip_tease",
+        "pout_fluster",
+        "wavy_mouth_fluster",
+        "dazed_fluster_panting"
+      ],
+      "booru": [
+        "tongue out",
+        "parted lips",
+        "saliva",
+        "blush"
+      ],
+      "keywords": [
+        "tongue tip grazing lower lip",
+        "thin wet shine"
+      ],
+      "prose": "her small glossy lips part breathlessly with just the wet pink tip of her tongue grazing the centre of her lower lip and a single thin specular strand of saliva catching the key light",
+      "pinup_prose": "her small glossy lips part in a breathless open-mouth sigh, the wet pink tip of her tongue grazing her lower lip with a single fine specular saliva highlight"
+    },
+    {
+      "id": "crimson_ear_to_collar_burn",
+      "label": "Crimson ear-rim to collarbone heat flush",
+      "axis": "expression",
+      "gain": 16,
+      "visual_salience": 1.8,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze",
+        "skin_sheen"
+      ],
+      "exclusive_group": "blush_zone",
+      "conflicts": [
+        "ear_blush_sweatdrop",
+        "dazed_fluster_panting",
+        "pillow_clutch_gap"
+      ],
+      "booru": [
+        "ear blush",
+        "full-face blush",
+        "nose blush",
+        "blush"
+      ],
+      "keywords": [
+        "crimson flush spilling down throat",
+        "hatched nose-bridge blush"
+      ],
+      "prose": "a saturated crimson heat flush spills from the rims of both ears across the hatched nose-bridge blush down her throat and over her upper sternum"
+    },
+    {
+      "id": "single_sweat_drop_sheen",
+      "label": "Single sweat drop + dewy sternum/thigh sheen",
+      "axis": "surface",
+      "gain": 22,
+      "visual_salience": 2.0,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen"
+      ],
+      "booru": [
+        "sweat",
+        "sweatdrop",
+        "shiny skin",
+        "wet",
+        "collarbone"
+      ],
+      "keywords": [
+        "single drop of sweat",
+        "dewy sheen"
+      ],
+      "prose": "a single fine drop of sweat rolls from her collarbone hollow toward her upper sternum while a dewy glistening sheen catches crisp pin-point speculars on her shoulder tops, hip crests and pressed upper thighs",
+      "back_prose": "a single fine drop of sweat traces her spine groove between her shoulder blades while a dewy glistening sheen catches crisp speculars along her shoulders, lower-back dimples and upper thighs"
+    },
+    {
+      "id": "opaque_highleg_crease_cut",
+      "label": "Max highleg opaque cut + inguinal crease + under-rib tautness",
+      "axis": "exposure",
+      "gain": 24,
+      "visual_salience": 2.6,
+      "min_level": "overdrive",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "requires_slots": {
+        "top": [
+          "onepiece_swimsuit",
+          "bunny_leotard",
+          "idol_bustier",
+          "succubus_bodysuit",
+          "witch_bodice"
+        ]
+      },
+      "booru": [
+        "highleg",
+        "highleg leotard",
+        "groin",
+        "skin tight",
+        "covered navel"
+      ],
+      "keywords": [
+        "ultra-highleg cut",
+        "inguinal crease",
+        "taut opaque front panel"
+      ],
+      "prose": "the opaque front panel is cut into an extreme highleg V that climbs to the hip-bone crest, framing both sharp inguinal hip-groin creases and the full soft hip curve while staying fully opaque and tightly stretched across the navel"
+    },
+    {
+      "id": "seam_skindentation_bite",
+      "label": "Elastic leg-opening / underbust / strap skindentation",
+      "axis": "fabric_tension",
+      "gain": 22,
+      "visual_salience": 2.2,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen",
+        "hip_waist"
+      ],
+      "booru": [
+        "skindentation",
+        "skin tight",
+        "taut clothes"
+      ],
+      "keywords": [
+        "two-millimetre soft flesh ridge",
+        "elastic seam bite"
+      ],
+      "prose": "the snug elastic stocking welts and bustier underband trace a clean two-millimetre contour line with fine radiating tension creases in the taut satin",
+      "back_prose": "the snug back band and stocking welts trace a clean elastic contour line with fine radiating tension creases"
+    },
+    {
+      "id": "open_placket_sternum_window",
+      "label": "Open placket sternum-to-navel skin window",
+      "axis": "exposure",
+      "gain": 22,
+      "visual_salience": 2.4,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen"
+      ],
+      "requires_slots": {
+        "top": [
+          "open_hoodie",
+          "oversized_shirt",
+          "slipped_shirt",
+          "race_crop_jacket"
+        ]
+      },
+      "booru": [
+        "open clothes",
+        "open shirt",
+        "cleavage",
+        "sternum",
+        "navel"
+      ],
+      "keywords": [
+        "open placket",
+        "sternum-to-navel bare skin strip"
+      ],
+      "prose": "the open front placket parts wide enough to frame a continuous vertical window of bare skin from the hollow of her throat along her sternum between the inner curves of her bust down to her navel",
+      "excluded_families": [
+        "office_siren"
+      ]
+    },
+    {
+      "id": "back_dimple_scurve_arch",
+      "label": "Deep lumbar S-curve arch + taut backless line",
+      "axis": "fabric_tension",
+      "gain": 20,
+      "visual_salience": 2.2,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "nape_back",
+        "hip_waist"
+      ],
+      "booru": [
+        "arched back",
+        "back",
+        "dimples of venus",
+        "skin tight"
+      ],
+      "keywords": [
+        "deep lumbar S-curve",
+        "taut lower-back hem"
+      ],
+      "prose": "her spine settles into a deep, yielding lumbar S-curve that pulls the garment hem taut across the small of her back and lifts both dimples of Venus into crisp relief above the hip crest"
+    },
+    {
+      "id": "micro_halter_undercurve",
+      "label": "Micro triangle / bralette undercurve + side-slope cut",
+      "axis": "exposure",
+      "gain": 26,
+      "visual_salience": 3.0,
+      "min_level": "overdrive",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen"
+      ],
+      "booru": [
+        "micro bikini",
+        "underboob",
+        "sideboob",
+        "cleavage",
+        "halterneck"
+      ],
+      "keywords": [
+        "narrow opaque cups",
+        "lower under-breast curve"
+      ],
+      "prose": "the structured black satin crop bustier carries a clean crescent underbust cutout above its firm boned band between two full opaque molded cups",
+      "prose_rev": 2
+    },
+    {
+      "id": "open_coverup_off_both_elbows",
+      "label": "Outer shirt/jacket fully open & slipped to both elbows",
+      "axis": "exposure",
+      "gain": 22,
+      "visual_salience": 2.6,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen",
+        "underarm"
+      ],
+      "booru": [
+        "open clothes",
+        "open shirt",
+        "off shoulder",
+        "undressing"
+      ],
+      "keywords": [
+        "slipped down to both elbows",
+        "front panels hanging outside the ribs"
+      ],
+      "prose": "the open white collar frames her collarbones while the loose rolled sleeves rest gathered at her elbows, leaving her black satin crop bustier and narrow waist cleanly framed between the parted shirt panels",
+      "back_prose": "the loose white shirt rests gathered at her elbows below her shoulder blades, framing her upper back line down to the crop bustier band and skirt waistband"
+    },
+    {
+      "id": "garter_strap_tension_frame",
+      "label": "Taut diagonal garter straps framing bare upper-thigh band",
+      "axis": "fabric_tension",
+      "gain": 20,
+      "visual_salience": 2.2,
+      "min_level": "max",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "legwear",
+        "hip_waist"
+      ],
+      "requires_slots": {
+        "legwear": [
+          "thighhighs",
+          "overknee_socks",
+          "pantyhose"
+        ]
+      },
+      "booru": [
+        "garter belt",
+        "garter straps",
+        "skindentation",
+        "zettai ryouiki"
+      ],
+      "keywords": [
+        "taut diagonal garter straps",
+        "metal clips"
+      ],
+      "prose": "four slim black suspender straps emerge from beneath the front and side hem of the skirt and clip directly onto the stocking welts, pulling a crisp diagonal line across the bare upper-thigh band above each elastic rim"
+    },
+    {
+      "id": "open_knee_recline_present",
+      "label": "Open-knee cushion recline, chest lifted, lumbar arch",
+      "axis": "framing",
+      "gain": 22,
+      "visual_salience": 2.5,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "hip_waist",
+        "legwear"
+      ],
+      "booru": [
+        "sitting",
+        "knees up",
+        "spread legs",
+        "arched back",
+        "reclining"
+      ],
+      "keywords": [
+        "knees bent up and fallen open",
+        "chest lifted"
+      ],
+      "prose": "she reclines into the backrest with her chest lifted and lumbar spine gently arched, both feet propped on the seat cushion with her knees bent up and fallen openly outward instead of crossed shut over her lap, presenting the full torso-to-thigh line to the viewer"
+    },
+    {
+      "id": "poplin_backlit_showthrough",
+      "label": "Backlit poplin shoulder-seam ivory-peach edge glow (solid alpha)",
+      "axis": "surface",
+      "gain": 22,
+      "visual_salience": 2.2,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "skin_sheen"
+      ],
+      "booru": [
+        "backlighting",
+        "dress shirt",
+        "collared shirt"
+      ],
+      "keywords": [
+        "backlit shoulder-seam edge glow",
+        "ivory-peach rim on poplin weave"
+      ],
+      "prose": "warm rim backlight catches the fine white poplin weave along her shoulder seam and rolled sleeve edges, softening the thin fabric edge to a luminous ivory-peach glow while the crisp collar and placket hold sharp architectural folds",
+      "prose_rev": 2
+    },
+    {
+      "id": "denier_nylon_skin_glow",
+      "label": "20-denier nylon skin-warmth gradient (solid alpha)",
+      "axis": "surface",
+      "gain": 20,
+      "visual_salience": 2.2,
+      "min_level": "overdrive",
+      "moderation_load": 0,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "legwear",
+        "skin_sheen"
+      ],
+      "requires_slots": {
+        "legwear": [
+          "thighhighs",
+          "overknee_socks",
+          "pantyhose"
+        ]
+      },
+      "booru": [
+        "black thighhighs",
+        "pantyhose",
+        "shiny skin"
+      ],
+      "keywords": [
+        "20-denier nylon gradient",
+        "peach skin warmth at stretched knee and thigh"
+      ],
+      "prose": "the 20-denier black nylon renders its classic anime tonal gradient: warm bronze-peach tinted black across the stretched upper thighs, knee caps and arched insteps deepening smoothly to rich jet black along the calves and beneath the metal suspender clips"
     }
   ],
   "risk_rules": [
@@ -3575,9 +4138,9 @@
     {
       "id": "lingerie_garter_bedroom_combo",
       "severity": "rewrite",
-      "pattern": "(?:\\b(garter\\s+belts?|garters(?!\\s+straps?\\b)|(?<!legwear\\s)garter(?!\\s+straps?\\b))\\b)",
+      "pattern": "(?:\\bgarter\\s+belts?\\b|\\bgarters?\\b(?!\\s+(?:straps?|clips?|tops?)\\b))",
       "message": "Waist garter belts read as bedroom lingerie and break chroma key; hem-clipped suspender straps from shorts/skirt to stockings keep the trope non-explicit.",
-      "replacement": "hem-clipped suspender straps"
+      "replacement": "suspender belt"
     },
     {
       "id": "micro_bikini_term",
@@ -3906,6 +4469,36 @@
         "axis": "exposure",
         "gain": 6,
         "note": "Forward lean on the chair edge lets gravity fill the crescent cutout below the opaque cups while the slipped bolero frames the shoulders."
+      },
+      {
+        "id": "overdrive_heart_tongue_lock",
+        "all_of": [
+          "heart_pupil_ignition",
+          "surrender_tongue_tip"
+        ],
+        "axis": "expression",
+        "gain": 8,
+        "note": "WAI torogao pairing: heart-shaped pupils locked on viewer + wet tongue-tip on lower lip read as unmistakable adult infatuation (zero exposure load)."
+      },
+      {
+        "id": "overdrive_skindent_dewy_bite",
+        "all_of": [
+          "seam_skindentation_bite",
+          "single_sweat_drop_sheen"
+        ],
+        "axis": "fabric_tension",
+        "gain": 8,
+        "note": "Glossy specular pinpoints along a 2mm elastic flesh ridge make skindentation readable at pinup distance."
+      },
+      {
+        "id": "overdrive_flush_heart_burn",
+        "all_of": [
+          "heart_pupil_ignition",
+          "crimson_ear_to_collar_burn"
+        ],
+        "axis": "surface",
+        "gain": 6,
+        "note": "Crimson ear-to-sternum flush under dewy speculars amplifies perceived body heat."
       }
     ],
     "conditional_loads": [
@@ -4309,7 +4902,14 @@
       "bustier": 7531,
       "corset": 70731,
       "skort": 227,
-      "fashion": 10785
+      "fashion": 10785,
+      "dress shirt": 84844,
+      "pencil skirt": 23846,
+      "garter belt": 22763,
+      "glasses": 260059,
+      "necktie": 273404,
+      "open clothes": 277754,
+      "wet shirt": 10483
     },
     "aliases_or_deprecated": {
       "adjusting thighhigh": "adjusting legwear",
@@ -4993,6 +5593,20 @@
       },
       "seated_default": "seated weight anchors the skirt against the black leather cushion in broad triangular fold planes",
       "navel_dip_bonus": "a single subtle shadowed dimple interrupts the satin sheen where the taut front panel draws into the navel hollow"
+    },
+    "siren_poplin": {
+      "booru": [
+        "wet shirt",
+        "backlighting",
+        "taut clothes"
+      ],
+      "base": "Crisp unbuttoned cotton-poplin and boned satin physics: the open white shirt panels fall in long vertical folds beside her waist and gather into angular elbow creases, warm rim light tracing an ivory-peach edge glow along the thin shoulder seams while the structured black satin crop bustier holds glossy molded cup rims above a firm boned underband",
+      "by_pose": {
+        "edge_perch_lean": "reclining pulls the unbuttoned shirt panels wide off her waist while the bustier underband and fitted micro pencil skirt press clean horizontal tension lines",
+        "overhead_stretch": "raised arms slide the loose white shirt down her upper arms and draw shallow tension ripples across her ribs and satin bustier edge",
+        "lookback_perch": "her arched lumbar curve pulls the micro pencil skirt drum-taut across her hips while the slipped shirt bares her shoulder blades to warm backlight"
+      },
+      "seated_default": "20-denier black nylon pulls taut across the knees and upper thighs, rendering warm bronze-peach tonal gradients against deep jet-black calves"
     }
   },
   "fetish_catalog": {

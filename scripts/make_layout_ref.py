@@ -31,6 +31,8 @@ def build_layout_ref(
     top_margin_pct: float = 14.0,
     silhouette: bool = False,
     max_width_pct: float = 80.0,
+    trim_column: bool = False,
+    crop_below_pct: float | None = None,
 ) -> dict[str, int | tuple[int, int]]:
     img = Image.open(source).convert("RGBA")
     w, h = size
@@ -51,6 +53,35 @@ def build_layout_ref(
         keyed = kp.despill(rgb)
         keyed.putalpha(kp.build_matte(rgb))
         img = keyed
+
+    if crop_below_pct is not None:
+        from PIL import ImageDraw as _ID
+        a = img.getchannel("A")
+        _ID.Draw(a).rectangle((0, round(img.height * crop_below_pct / 100.0), img.width, img.height), fill=0)
+        img.putalpha(a)
+    if trim_column:
+        # v4.6.1 (run 97 gas-lift leak): game sprites carry a narrow central chair column below
+        # the wide seat cushion; erase central runs < 26% width below the seat row so Image 2
+        # stops pulling the gas-lift cylinder into pinup cut-ins while keeping off-center feet.
+        import numpy as np
+        a = np.asarray(img.getchannel("A")).copy()
+        opaque = a >= 32
+        widths = opaque.sum(axis=1)
+        wide_rows = np.where(widths >= 0.55 * max(1, widths.max()))[0]
+        if wide_rows.size:
+            seat_bottom = int(wide_rows[-1])
+            hh, ww = opaque.shape
+            for yy in range(seat_bottom + max(2, hh // 60), hh):
+                row = opaque[yy]
+                xx = np.where(row)[0]
+                if not xx.size:
+                    continue
+                splits = np.where(np.diff(xx) > 1)[0] + 1
+                for run in np.split(xx, splits):
+                    cx = 0.5 * (run[0] + run[-1])
+                    if run.size < 0.26 * ww and abs(cx - 0.5 * ww) < 0.16 * ww:
+                        a[yy, run] = 0
+            img.putalpha(Image.fromarray(a, "L"))
 
     bbox = img.getchannel("A").getbbox()
     if bbox is None:
@@ -102,8 +133,10 @@ def main() -> int:
     p.add_argument("--fill-pct", type=float, default=74.0)
     p.add_argument("--top-margin-pct", type=float, default=14.0)
     p.add_argument("--silhouette", action="store_true", help="Flatten subject to a neutral graphite mannequin")
+    p.add_argument("--trim-column", action="store_true", help="Erase narrow central chair gas-lift column below seat cushion")
+    p.add_argument("--crop-below", type=float, default=None, help="Zero alpha below this %% of source height before scaling")
     args = p.parse_args()
-    info = build_layout_ref(args.source, args.out, (args.width, args.height), args.fill_pct, args.top_margin_pct, silhouette=args.silhouette)
+    info = build_layout_ref(args.source, args.out, (args.width, args.height), args.fill_pct, args.top_margin_pct, silhouette=args.silhouette, trim_column=args.trim_column, crop_below_pct=args.crop_below)
     print(info)
     return 0
 

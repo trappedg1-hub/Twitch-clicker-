@@ -1,0 +1,36 @@
+{
+  "source": {
+    "file": "deliverables/ecchi-heat-v44/keyed/heat_27_bunny_underbust_squeeze.webp",
+    "size": [
+      848,
+      1264
+    ]
+  },
+  "baseline": {
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 302.03
+  },
+  "master": {
+    "file": "deliverables/ecchi-heat-v44/masters5k/heat_27_bunny_underbust_squeeze_5k.webp",
+    "size": [
+      3392,
+      5056
+    ]
+  },
+  "game": {
+    "file": "deliverables/ecchi-heat-v44/game/heat_27_bunny_underbust_squeeze_1024x1526.webp",
+    "size": [
+      1024,
+      1526
+    ],
+    "detail": 569.29
+  },
+  "detail_keep": 1.885,
+  "min_detail_keep": 1.05,
+  "backend": "onnx+reattach",
+  "alpha_blur": 1.2,
+  "passed": true
+}

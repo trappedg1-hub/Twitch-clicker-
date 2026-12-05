@@ -1,0 +1,125 @@
+[
+  {
+    "run": 114,
+    "stage": "stage_b",
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run111_siren_04.png",
+      "deliverables/ecchi-siren-v46/layouts/siren_03_aori_straddle_lean_back.png"
+    ],
+    "prompt_file": "run114_siren_03_aori_straddle_lean_back.txt",
+    "note": "T2I r112 had declined; transfer passed. Keeper r114 (later queued for wider-knee refinement)."
+  },
+  {
+    "run": 115,
+    "stage": "stage_b",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run111_siren_04.png",
+      "deliverables/ecchi-siren-v46/layouts/siren_08_kneel_forward_collarbone_tie.png"
+    ],
+    "prompt_file": "run115_siren_08_kneel_forward_collarbone_tie.txt",
+    "note": "T2I r113 had declined; transfer passed. Superseded by r122 keeper."
+  },
+  {
+    "run": 120,
+    "stage": "stage_c",
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run111_siren_04.png"
+    ],
+    "prompt_file": "run120_siren_10_finale_open_knee_max_heat.txt",
+    "note": "PASS on first try; promoted keeper top=15.1%."
+  },
+  {
+    "run": 122,
+    "stage": "stage_c",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run115_siren_08_transfer.png"
+    ],
+    "prompt_file": "run122_siren_08_kneel_forward_collarbone_tie.txt",
+    "note": "PASS; reframe_green --trim-hardware removed 7715 gas-lift px; keeper top=18.2%."
+  },
+  {
+    "run": 124,
+    "stage": "stage_c",
+    "slug": "siren_05_rear_kneel_lookback_back",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run108_siren_01.png"
+    ],
+    "prompt_file": "run124_siren_05_rear_kneel_lookback_back.txt",
+    "note": "PASS (r116 had declined on 'kneeling backward facing backrest' wording); fit_cutout scale=0.8396 fixed T-armrest side clip."
+  },
+  {
+    "run": 125,
+    "stage": "stage_c",
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run108_siren_01.png"
+    ],
+    "prompt_file": "run125_siren_01_open_knee_bralette_recline.txt",
+    "note": "PASS after r123 (legs+underbust combined) declined; hardware trim removed 20735 gas-lift px; keeper top=18.5%."
+  },
+  {
+    "run": 126,
+    "stage": "stage_c",
+    "slug": "siren_02_stirrup_soles_lens",
+    "outcome": "saved",
+    "images": [
+      ".qa-out/raw_run108_siren_01.png"
+    ],
+    "prompt_file": "run126_siren_02_stirrup_soles_lens.txt",
+    "note": "PASS (r118 2-image fusion with heat_29 donor was output_blocked); hardware trim 7539 px; keeper top=16.1%."
+  },
+  {
+    "run": 127,
+    "stage": "stage_c_queued",
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "queued",
+    "images": [
+      ".qa-out/raw_run114_siren_03_transfer.png"
+    ],
+    "prompt_file": "run127_siren_06_butterfly_fukan_tie_cleavage.txt",
+    "note": "Queued: turn image-generation limit (10) reached at run 126."
+  },
+  {
+    "run": 128,
+    "stage": "stage_c_queued",
+    "slug": "siren_09_forearm_backrest_rear_scurve",
+    "outcome": "queued",
+    "images": [
+      ".qa-out/raw_run124_siren_05_edit.png"
+    ],
+    "prompt_file": "run128_siren_09_forearm_backrest_rear_scurve.txt",
+    "note": "Queued: turn image-generation limit (10) reached at run 126."
+  },
+  {
+    "run": 129,
+    "stage": "stage_c_queued",
+    "slug": "siren_07_unclipped_suspender_stocking_peel",
+    "outcome": "queued",
+    "images": [
+      "deliverables/ecchi-siren-v46/raw/siren_02_stirrup_soles_lens.png"
+    ],
+    "prompt_file": "run129_siren_07_unclipped_suspender_stocking_peel.txt",
+    "note": "Queued for next turn: single-delta garter-unclip / rolled-welt fetish beat (siren_07)."
+  },
+  {
+    "run": 130,
+    "stage": "stage_c_queued",
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "queued",
+    "images": [
+      "deliverables/ecchi-siren-v46/raw/siren_10_finale_open_knee_max_heat.png"
+    ],
+    "prompt_file": "run130_siren_10_finale_open_knee_max_heat.txt",
+    "note": "Queued for next turn: isolated heart-pupil ignition on finale (also apply to siren_08 and siren_05 if pass rate holds)."
+  }
+]

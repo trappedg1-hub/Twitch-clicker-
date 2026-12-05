@@ -1,5 +1,5 @@
 {
-  "note": "v4.4.0 Stage-Canon Hard Fanservice: Image-1 slim T-armrest chair, 5 sole-to-lens cut-ins + active undressing + dazed overheat face on all 10, load<=6, ledger @59",
+  "note": "v4.6.0 overdrive (\"рубильник 100%\"): awake 4-zone torogao mixer + zero-load skindentation/surface heat under save floor; hands locked off neckline/stocking/face on retries (runs 90-96 postmortem).",
   "plates": [
     {
       "slug": "heat_22_sole_lens_hoodie_bikini",
@@ -8,7 +8,7 @@
         "pose": "crossed_leg_pose",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "sole_foreshortening",
         "modules": [
@@ -20,14 +20,16 @@
         "moderation_budget": 6,
         "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
         "custom_costume": "oversized heather-grey off-shoulder cropped streamer sweatshirt slipping off her right shoulder with its wide raw-edge boat neckline draped across her upper arm, worn over a glossy hot-pink halter swim top with full opaque molded cups, high-waisted fitted black athletic shorts hugging her wide hips, barefoot with glossy black-violet painted toenails",
-        "custom_pose": "Seated deep with her thighs crossed tightly at the upper thigh, her folded thighs pressed together to shield her lap. Matching Image 2 leg geometry, her top crossed leg extends toward the camera into the right foreground while her lower foot points downward. Her left palm grips the left T-armrest pad while her right hand pinches the raw-edge boat neckline of her sweatshirt at her sternum.",
+        "custom_pose": "Seated deep with her thighs crossed tightly at the upper thigh, her folded thighs pressed together to shield her lap. Matching Image 2 leg geometry, her top crossed leg extends toward the camera into the right foreground while her lower foot points downward. Her left palm grips the left T-armrest pad and her right palm grips the right T-armrest pad, both hands empty and resting away from her collar and lap.",
         "layout_silhouette": true,
         "exclude_modules": [
-          "shorts_hem_bite",
-          "skindentation_thigh",
+          "midriff_waist_window",
           "outer_layer_elbow_strip",
-          "zipper_sternum_pull",
-          "midriff_waist_window"
+          "shorts_hem_bite",
+          "side_tie_bow_pull",
+          "skindentation_thigh",
+          "tug_hem_down",
+          "zipper_sternum_pull"
         ]
       }
     },
@@ -38,7 +40,7 @@
         "pose": "lookback_kneel",
         "framing": "pinup",
         "pinup_crop": "rear",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "dimples_of_venus_lowback",
         "modules": [
@@ -48,7 +50,7 @@
         "seed": 62,
         "headgear": "none",
         "moderation_budget": 6,
-        "layout_ref": "public/art/heroine_t5_s2.webp",
+        "layout_ref": "deliverables/ecchi-heat-v44/layouts/heat_23_rear80_layout.png",
         "custom_costume": "glossy crimson-and-black backless halter one-piece competition swimsuit suspended from thin neck ties with a completely open bare back from nape to the sacral dimples and a full-coverage opaque seat over opaque fitted dance briefs, an oversized matte white cotton button-up shirt worn open and slipped down off both shoulders to bunch loosely at her elbows, bare feet tucked behind the seat cushion",
         "custom_pose": "Kneeling backward on the black fabric seat cushion facing the backrest at a three-quarter rear angle matching the silhouette of Image 2, both hands gripping the front T-armrest pads with five fingers each. Her lower back arches into a long S-curve from shoulder blades down to the sacral dimples above the opaque swimsuit seat while her hips settle over her folded legs. Her folded bare feet point straight down behind the seat below her hips. She twists her waist to look back over her left shoulder directly into the lens.",
         "layout_silhouette": true,
@@ -71,7 +73,7 @@
         "pose": "crossed_leg_pose",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "underboob_cutout_arc",
         "modules": [
@@ -103,7 +105,7 @@
         "pose": "crossed_leg_pose",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "stocking_peel_calf",
         "modules": [
@@ -113,9 +115,9 @@
         "seed": 64,
         "headgear": "none",
         "moderation_budget": 6,
-        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_26_race_queen_unzipped_aori.webp",
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
         "custom_costume": "adult midnight-violet strapless boned satin idol bustier with a full opaque sweetheart bodice holding a smooth glossy upper bust line, short black pleated stage miniskirt over opaque fitted black dance shorts, detached violet satin opera sleeves, opaque black thighhigh stockings with bare feet",
-        "custom_pose": "Seated forward on the cushion with legs crossed at the upper thigh, leaning her torso slightly toward her top leg while lifting her heavy-lidded lavender eyes up into the lens from under her fringe. Her right thumb and fingers hold the rolled-down left stocking cuff at her lower calf while her left palm rests flat on the left T-armrest pad.",
+        "custom_pose": "Seated forward on the cushion with legs crossed at the upper thigh, leaning her torso slightly toward her top leg while lifting her lavender eyes up into the lens from under her fringe. Her left thighhigh stocking sits already rolled down in a soft static cuff below her left knee, untouched. Her left palm rests flat on the left T-armrest pad and her right palm rests flat on the right T-armrest pad, both hands empty and held well away from her stockings.",
         "exclude_modules": [
           "underboob_cutout_arc",
           "boned_underbust_lift",
@@ -134,7 +136,7 @@
         "family": "race_queen",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "low_angle_aori",
         "modules": [
@@ -156,7 +158,7 @@
         "family": "bunny_hostess",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "underboob_cutout_arc",
         "modules": [
@@ -178,7 +180,7 @@
         "pose": "overhead_stretch",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "pelvic_curtain_hip_frame",
         "modules": [
@@ -190,8 +192,8 @@
         "headgear": "none",
         "moderation_budget": 6,
         "custom_costume": "adult arcane-dancer stage costume in deep violet satin and gold trim: opaque halter-neck top suspended from a gold-ringed black collar choker with two full opaque high-coverage satin cups, an open midriff span from the underbust hem to the hip belt, a low-slung gold chain hip belt over opaque high-cut black fitted shorts, a violet satin pelvic curtain hanging in front and back panels from the hip belt, and smooth opaque black thighhigh stockings",
-        "custom_pose": "Leaning back into the backrest in a long overhead stretch with both arms raised straight up and wrists crossed above her crown inside the wide top green band, lengthening her ribcage and bare waist. Her thighs and knees press close together side-by-side while both shins tuck straight down below the bottom frame edge. Exactly two arms and two hands are drawn, each wrist connected to its single named hand.",
-        "layout_ref": "deliverables/ecchi-heat-v44/drafts/heat_31_run89_keyed.webp",
+        "custom_pose": "Leaning back into the backrest in a long overhead stretch matching Image 2 arm geometry with both arms raised and wrists crossed above her crown, all ten black-nailed fingers fully drawn inside the wide top green headroom band with clear green space above the highest fingertip, lengthening her ribcage and bare waist. Her thighs and knees press close together side-by-side while both shins tuck straight down below the bottom frame edge. Exactly two arms and two hands are drawn, each wrist connected to its single named hand.",
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_31_racer_zip_stretch_seat.webp",
         "layout_silhouette": true,
         "exclude_modules": [
           "plunging_halter_v",
@@ -209,7 +211,7 @@
         "pose": "crossed_leg_pose",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "sole_foreshortening",
         "modules": [
@@ -232,7 +234,7 @@
         "pose": "crossed_leg_pose",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "overstuffed_button_gap",
         "modules": [
@@ -246,7 +248,7 @@
         "moderation_budget": 6,
         "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
         "custom_costume": "oversized crisp white cotton button-up shirt with a single button fastened just below the bust over an opaque fitted black camisole, slipped off her left shoulder to expose the left collarbone and black camisole strap, high-waisted fitted black shorts, opaque black stirrup thighhigh stockings",
-        "custom_pose": "Seated deep with thighs crossed tightly at the upper thigh shielding her lap, torso tilted slightly forward. Her right black-nailed hand pinches the open shirt collar edge beside her bare left collarbone while her left palm rests flat on the front edge of the seat cushion beside her thigh.",
+        "custom_pose": "Seated deep with thighs crossed tightly at the upper thigh shielding her lap, torso tilted slightly forward, matching Image 2 framing where the bottom border sits flush against the underside of the black seat cushion. Her right palm grips the right T-armrest pad and her left palm grips the left T-armrest pad, both empty black-nailed hands held low beside her hips away from her face and collar.",
         "exclude_modules": [
           "collarbone_shoulder_window",
           "open_chest_window"
@@ -261,7 +263,7 @@
         "pose": "overhead_stretch",
         "framing": "pinup",
         "pinup_crop": "cowboy",
-        "level": "max",
+        "level": "overdrive",
         "policy": "mean",
         "hero": "front_zip_swim_pull",
         "modules": [
