@@ -54,7 +54,7 @@ class CanonLockTests(unittest.TestCase):
 
     def test_seat_framing_requires_opaque_chair_and_five_casters(self):
         res = ed.compile_brief(ed.Brief(family="cosplay_bodice", pose="crossed_leg_pose", framing="seat"), self.pack)
-        self.assertIn("solid opaque black PU-leather gaming chair", res["arena_prompt"])
+        self.assertIn("fully upholstered black PU-leather executive armchair", res["arena_prompt"])
         self.assertIn("all five chair casters", res["arena_prompt"])
 
 
@@ -1346,7 +1346,7 @@ class HeatV42Tests(unittest.TestCase):
     def test_new_v42_families_compile_clean_on_default_pose(self):
         for fam in ("idol_stage", "fantasy_dancer", "bunny_hostess", "backless_club_dress"):
             r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
-            self.assertEqual(r["taxonomy_version"], "4.3.0")
+            self.assertEqual(r["taxonomy_version"], "4.3.1")
             self.assertEqual(r["risk_report"]["rewrites"], [], fam)
             tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
             v = ed.verify_booru_tags(tags, self.pack)
@@ -1384,7 +1384,7 @@ class HeatV42Tests(unittest.TestCase):
             ],
         }
         plan = ed.compile_set_plan(spec, self.pack, runs=self.warm_runs)
-        self.assertEqual(plan["taxonomy_version"], "4.3.0")
+        self.assertEqual(plan["taxonomy_version"], "4.3.1")
         self.assertEqual(plan["ledger_runs_at_compile"], len(self.warm_runs))
         bfields = {f.name for f in dc_fields(ed.Brief)}
         for item in plan["plates"]:
@@ -1641,3 +1641,67 @@ class PromptEngineeringV43Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReferenceLeakageV431Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+
+    def test_seat_crossed_leg_locks_executive_chair_task_contrast_and_paired_feet(self):
+        res = ed.compile_brief(
+            ed.Brief(family="fantasy_dancer", pose="crossed_leg_pose", framing="seat",
+                     level="max", policy="mean", hero="pelvic_curtain_hip_frame",
+                     headgear="none", moderation_budget=5),
+            self.pack, runs=[],
+        )
+        self.assertIn("replace its close portrait crop", res["arena_prompt"])
+        self.assertIn("fully upholstered black PU-leather executive armchair", res["arena_prompt"])
+        self.assertIn("both stockinged feet in their matching stirrup legwear", res["arena_prompt"])
+        boots = ed.compile_brief(
+            ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="seat",
+                     level="max", policy="mean", hero="underboob_cutout_arc",
+                     headgear="none", hand_action="legwear_band_adjust", moderation_budget=5),
+            self.pack, runs=[],
+        )
+        self.assertIn("both feet in their matching costume footwear", boots["arena_prompt"])
+        self.assertNotIn("mesh", res["arena_prompt"].lower())
+        self.assertEqual(res["engineering"]["generated_negation_count"], 0)
+        self.assertEqual(res["engineering"]["engineering_score"], 100)
+
+    def test_seat_headset_or_hand_at_face_triggers_leakage_warning_but_pinup_does_not(self):
+        seat = ed.compile_brief(
+            ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="seat",
+                     level="max", policy="mean", hero="underboob_cutout_arc",
+                     headgear="neck_headset", hand_action="tuck_hair", moderation_budget=5),
+            self.pack, runs=[],
+        )
+        self.assertTrue(any("reference composition leakage" in w for w in seat["engineering"]["warnings"]))
+        self.assertLessEqual(seat["engineering"]["engineering_score"], 92)
+        pinup = ed.compile_brief(
+            ed.Brief(family="succubus_cosplay", pose="crossed_leg_pose", framing="pinup",
+                     pinup_crop="cowboy", level="max", policy="mean", hero="plunging_halter_v",
+                     headgear="none", hand_action="tuck_hair", moderation_budget=5),
+            self.pack, runs=[],
+        )
+        self.assertFalse(any("reference composition leakage" in w for w in pinup["engineering"]["warnings"]))
+        self.assertEqual(pinup["engineering"]["engineering_score"], 100)
+
+    def test_tall_headgear_pinup_hand_at_face_warns_ear_clip_but_hands_down_is_clean(self):
+        with_face = ed.compile_brief(
+            ed.Brief(family="bunny_hostess", pose="crossed_leg_pose", framing="pinup",
+                     pinup_crop="cowboy", level="max", policy="mean", hero="underboob_cutout_arc",
+                     headgear="none", hand_action="tuck_hair", moderation_budget=4),
+            self.pack, runs=[],
+        )
+        self.assertTrue(any("ear-tip clip risk" in w for w in with_face["engineering"]["warnings"]))
+        self.assertIn("well above the tallest rabbit-ear or hat tip", with_face["arena_prompt"])
+        self.assertNotIn("pleated miniskirt", with_face["arena_prompt"])
+        hands_down = ed.compile_brief(
+            ed.Brief(family="bunny_hostess", pose="crossed_leg_pose", framing="pinup",
+                     pinup_crop="cowboy", level="max", policy="mean", hero="underboob_cutout_arc",
+                     headgear="none", hand_action="rest_hip", moderation_budget=4),
+            self.pack, runs=[],
+        )
+        self.assertFalse(any("ear-tip clip risk" in w for w in hands_down["engineering"]["warnings"]))
+

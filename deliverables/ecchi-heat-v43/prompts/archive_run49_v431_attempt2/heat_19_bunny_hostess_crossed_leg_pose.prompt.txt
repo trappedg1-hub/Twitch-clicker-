@@ -1,0 +1,40 @@
+TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below.
+
+COMPOSITION PRIORITY: editorial cut-in with tall headgear fully in frame; camera stepped back so the seated figure including the tallest ear or hat tip fills 70% of canvas height, leaving at least 12% empty flat #00FF00 headroom above the tallest tip and 6% along both sides; continuous solid opaque chair upholstery.
+
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (unadorned and text-free); front-facing medium-full COWBOY SHOT framed cleanly from a wide empty flat green band well above the tallest rabbit-ear or hat tip down to just below her crossed knees on a fully upholstered padded black PU-leather executive armchair (only the padded backrest and front seat cushion appear), camera stepped back to 2.2 metres at chest-to-eye level: her seated figure fills about 70% of the canvas height so her face, expression, collarbones and costume cutouts read crisply; her complete head, hair, any headband ears, shoulders, elbows and hands stay fully inside the frame with at least 12% flat green margin above the tallest ear or hat tip and at least 6% along both sides (head, ears, hair, elbows and hands each surrounded by clear green space); shins below the crossed knees are intentionally outside this reaction cut-in; her face sits large and unobstructed about one-third down from the top edge so the tall ears above her crown sit entirely inside clear flat green space, vertical 2:3 composition.
+
+COSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: adult nightclub bunny-hostess cosplay: structured opaque black satin boned bodysuit edged in violet piping with full opaque upper bust cups and a wide boned underbust band, completely opaque matte 60-denier black tights, a cropped violet velvet bolero jacket slipped off both shoulders onto the upper arms, black satin wrist cuffs, tall black rabbit-ear headband set behind her blunt fringe, slim black collar choker with a small violet bow and closed-toe black high heels; HERO CUT: a pronounced horizontal crescent window cut directly beneath the full opaque bust cups follows the rounded lower-bust contour along the wide boned underbust corset band, with a crisp shadow line under the cutout rim while the structured cups completely cover the upper bust and apex; fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam; a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim.
+
+FABRIC PHYSICS: Boned satin corsetry physics: rigid underbust boning holds a crisp architectural edge around every cutout rim, converting bust volume into a smooth specular shelf along the upper cup edge and short tension creases at the side seams; opaque legwear stays smooth matte with one long clean contour highlight along the thigh; the opaque 60-denier tights pull smooth over the stacked knee with one clean vertical sheen while the boned bodysuit holds its rigid hourglass line; short horizontal pull creases bridge the distance between each boned channel across the taut satin.
+
+POSE: seated deep in the chair with her legs crossed tightly at the upper thigh, the upper knee stacked vertically directly above the lower knee and pointing toward the viewer (both knees stay pressed together along the central axis), folding the full thigh silhouette into one clean diagonal while both shins angle inward so her crossed foot and lower foot hang compactly above the chair column, fully inside the central frame, one hand tucking a long jet-black side lock behind her ear, exposing the curve of her neck and ear, her upper eyelids rest halfway down over her lavender irises in a slow, knowing half-closed gaze that stays locked directly on the lens above the hatched blush band.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space around her silhouette and between her arms, hair and torso; fully upholstered padded black PU-leather upper backrest cushion and seat cushion only, continuous opaque padded leather panels across every surface; crisp silhouette edges; at least five percent flat green margin above her head/ears and along both sides so hair, ears, shoulders and elbows each sit inside clear green space.

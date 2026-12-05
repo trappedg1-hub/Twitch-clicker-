@@ -1,0 +1,129 @@
+{
+  "note": "heat-v4.3.x-quintet: heat_17 @v4.3.0 cutoff44 (run45); heat_18 attempt1 @v4.3.1 declined (run46) -> recompiled budget=3 zettai hero + shy fidget hands; heat_18..21 @cutoff46",
+  "plates": [
+    {
+      "slug": "heat_17_idol_stage_crossed_leg_pose",
+      "brief": {
+        "family": "idol_stage",
+        "pose": "crossed_leg_pose",
+        "framing": "seat",
+        "hand_action": "tuck_hair",
+        "headgear": "neck_headset",
+        "hero": "underboob_cutout_arc",
+        "modules": [
+          "thigh_strap_ring",
+          "zettai_ratio_lock",
+          "half_lidded_tease_gaze"
+        ],
+        "fetish": [
+          "legwear",
+          "mouth_gaze"
+        ],
+        "level": "max",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "seed": 31
+      }
+    },
+    {
+      "slug": "heat_18_fantasy_dancer_crossed_leg_pose",
+      "brief": {
+        "family": "fantasy_dancer",
+        "pose": "crossed_leg_pose",
+        "framing": "seat",
+        "hand_action": "index_fingers_fidget",
+        "headgear": "none",
+        "hero": "zettai_ratio_lock",
+        "modules": [
+          "taut_bust_ripple",
+          "half_lidded_tease_gaze",
+          "thigh_strap_ring"
+        ],
+        "fetish": [
+          "legwear",
+          "mouth_gaze"
+        ],
+        "level": "max",
+        "moderation_budget": 3,
+        "policy": "mean",
+        "seed": 32
+      }
+    },
+    {
+      "slug": "heat_19_bunny_hostess_crossed_leg_pose",
+      "brief": {
+        "family": "bunny_hostess",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "hand_action": "tuck_hair",
+        "headgear": "none",
+        "hero": "underboob_cutout_arc",
+        "modules": [
+          "half_lidded_tease_gaze",
+          "thigh_strap_ring"
+        ],
+        "fetish": [
+          "mouth_gaze",
+          "legwear",
+          "skin_sheen"
+        ],
+        "level": "max",
+        "moderation_budget": 4,
+        "policy": "mean",
+        "seed": 33
+      }
+    },
+    {
+      "slug": "heat_20_backless_club_dress_lookback_perch",
+      "brief": {
+        "family": "backless_club_dress",
+        "pose": "lookback_perch",
+        "framing": "pinup",
+        "pinup_crop": "rear",
+        "headgear": "none",
+        "hero": "sideboob_back_silhouette",
+        "modules": [
+          "sideboob_back_silhouette",
+          "dimples_of_venus_lowback",
+          "sideways_nagashime_glance",
+          "thigh_strap_ring"
+        ],
+        "fetish": [
+          "nape_back",
+          "mouth_gaze",
+          "legwear"
+        ],
+        "level": "max",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "seed": 34
+      }
+    },
+    {
+      "slug": "heat_21_succubus_cosplay_crossed_leg_pose",
+      "brief": {
+        "family": "succubus_cosplay",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "hand_action": "tuck_hair",
+        "headgear": "none",
+        "hero": "plunging_halter_v",
+        "modules": [
+          "plunging_halter_v",
+          "covered_navel_dip",
+          "half_lidded_tease_gaze"
+        ],
+        "fetish": [
+          "legwear",
+          "skin_sheen"
+        ],
+        "level": "max",
+        "moderation_budget": 5,
+        "policy": "mean",
+        "seed": 35
+      }
+    }
+  ]
+}

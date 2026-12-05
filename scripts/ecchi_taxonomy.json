@@ -1,5 +1,5 @@
 {
-  "version": "4.3.0",
+  "version": "4.3.1",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -618,7 +618,7 @@
         "open_chest_window",
         "skindentation_thigh"
       ],
-      "fabric": "crushed_satin",
+      "fabric": "succubus_satin",
       "bottom_silhouette": "bare_leg_cutout",
       "crop_load": 2
     },
@@ -786,7 +786,7 @@
       "signature_modules": [
         "underboob_cutout_arc"
       ],
-      "fabric": "boned_idol_satin",
+      "fabric": "boned_bunny_satin",
       "bottom_silhouette": "bare_leg_cutout",
       "crop_load": 2,
       "booru_tags": [
@@ -3105,7 +3105,7 @@
       "exclusive_group": "bust_cutout",
       "fetish_tags": [],
       "prose": "the opaque halter panels plunge from the collar ring in a deep V down to the sternum, framing the inner bust line between two taut satin edges",
-      "hero_prose": "HERO CUT: the collar-suspended halter plunges in a deep, razor-clean V all the way to the sternum between two full opaque satin cups, pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by gold-trimmed satin",
+      "hero_prose": "HERO CUT: the collar-suspended halter plunges in a deep, razor-clean V all the way to the sternum between two full opaque satin cups, pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by violet-trimmed satin",
       "booru": [
         "plunging neckline",
         "halterneck",
@@ -3115,7 +3115,10 @@
         "deep V",
         "plunging neckline",
         "down to the sternum"
-      ]
+      ],
+      "family_prose": {
+        "fantasy_dancer": "the collar-suspended halter plunges in a deep, razor-clean V all the way to the sternum between two full opaque satin cups, pulling the inner edges taut so the entire line of the cleavage and the center of the chest sit openly framed by gold-trimmed satin"
+      }
     },
     {
       "id": "boned_underbust_lift",
@@ -4781,6 +4784,33 @@
         "lookback_kneel": "kneeling against the backrest draws the side bodice taut across the ribs while the skirt hem flares over the opaque safety shorts"
       },
       "seated_default": "the skirt pools in broad triangular satin planes over the opaque safety shorts on the cushion"
+    },
+    "boned_bunny_satin": {
+      "booru": [
+        "satin",
+        "tight clothes"
+      ],
+      "base": "Boned satin corsetry physics: rigid underbust boning holds a crisp architectural edge around every cutout rim, converting bust volume into a smooth specular shelf along the upper cup edge and short tension creases at the side seams; opaque legwear stays smooth matte with one long clean contour highlight along the thigh",
+      "by_pose": {
+        "crossed_leg_pose": "the opaque 60-denier tights pull smooth over the stacked knee with one clean vertical sheen while the boned bodysuit holds its rigid hourglass line",
+        "edge_perch_lean": "leaning forward draws the satin cups into smooth downward tension fans from the underbust band while the bolero sleeves bunch softly at the elbows",
+        "overhead_stretch": "raised arms pull the boned bustier upward into clean horizontal tension ripples beneath the underbust shelf"
+      },
+      "seated_default": "rigid boned channels contrast with the soft bare skin framed inside each cutout edge",
+      "taut_bonus": "short horizontal pull creases bridge the distance between each boned channel across the taut satin"
+    },
+    "succubus_satin": {
+      "booru": [
+        "silk",
+        "tight clothes"
+      ],
+      "base": "Stretch satin bodysuit physics: broad liquid anisotropic highlight ribbons glide from the heart-trimmed halter cups down the taut torso panel while opaque side straps frame the waist cutouts",
+      "by_pose": {
+        "crossed_leg_pose": "crossing one leg over the other pulls the high-cut bodysuit hip and violet-topped thighhigh band into a smooth diagonal sheen over the stacked thigh",
+        "edge_perch_lean": "leaning forward lets gravity pull the bodice satin into soft vertical drapes beneath the bust while the waist stays taut"
+      },
+      "seated_default": "seated weight anchors the skirt against the black leather cushion in broad triangular fold planes",
+      "navel_dip_bonus": "a single subtle shadowed dimple interrupts the satin sheen where the taut front panel draws into the navel hollow"
     }
   },
   "fetish_catalog": {
@@ -4887,7 +4917,9 @@
     "iris_lock": "'pale lavender-violet irises (never teal or cyan-blue)' added to docs/canon-lock.md and FALLBACK_CANON_LOCK; max_11 & max_12 open eyes rendered lavender without teal drift",
     "v421_quad_4of4_saved": "Runs 41-44 (v4.2.1 editorial register + act-cluster pricing): 4/4 passed moderation on first attempt vs run-40 decline; taut_bust_ripple 9/9 saved, zettai_ratio_lock 10/10, high_angle_fukan 6/6, underarm_hollow_stretch 4/4, underboob_cutout_arc 2/2; heat_13 seat keeper (bottom 10px, 0.0% green) and heat_16 rear pinup keeper (top 74px).",
     "long_custom_pose_neglect": "Run 42 (heat_14): 48-word first custom_pose clause buried closed-knee lock past word ~55 -> generator latched onto forward-extended legs toward camera, drew M-pose and clipped chair base (predicted usable 49.1%). v4.3.0 front-loads a base-up closed-knee skeleton and prices custom_pose >45 words at +1 crop_load.",
-    "pinup_tall_headgear_headroom": "Run 43 (heat_15): 82% pinup fill + tall rabbit ears put right ear tip at top_margin_px=0 and primed mesh backrest from \"no mesh grid\". v4.3.0 lowers tall-headgear fill to 70% with 12% top negative space and replaces all non-canon inline negations with semantic positives."
+    "pinup_tall_headgear_headroom": "Run 43 (heat_15): 82% pinup fill + tall rabbit ears put right ear tip at top_margin_px=0 and primed mesh backrest from \"no mesh grid\". v4.3.0 lowers tall-headgear fill to 70% with 12% top negative space and replaces all non-canon inline negations with semantic positives.",
+    "v431_run45_reference_leakage": "v4.3.1 run-45 (heat_17): reference-composition leakage from heroine_t1_s2.webp. Image 1 itself has a headset, raised hand at cheek/ear, mesh chair back, bare foot on seat cushion (M-pose) and a crop cutting off the chair column. Setting headgear=neck_headset + hand_action=tuck_hair on a seat brief re-activated Image 1 anchors and pulled the whole composition back to zoomed M-pose + mesh back + clipped base despite 0 negations. Fix: seat TASK lead explicitly replaces Image 1 crop/chair/leg pose; seat camera/bg use \"fully upholstered black PU-leather executive armchair\" instead of the mesh-primed \"gaming chair\" token; crossed_leg_pose on seat locks both feet in matching costume footwear clear of the cushion; prompt_diagnostics penalizes (-8) headset/hand-at-face anchors on seat.",
+    "v431_runs46_52_fetish_quintet": "Runs 46-52 (heat_18..21): (1) pelvic_curtain_hip_frame as HERO on open fantasy_dancer + legwear_band_adjust was input_declined (run46); at budget=3 with zettai hero + index_fingers_fidget the same seat family became a stage_usable keeper (run47, top=99/bottom=10, 5 casters, solid leather back). (2) executive armchair wording removed mesh backrests 4/4 (runs 47,48,50,51,52 solid). (3) pinup_tall needed framing span anchored above tallest ear tip to below crossed knees + face at 1/3 height; residual ear clip at top=0 on runs 48/50 persisted because tuck_hair locks Image-1 vertical scale — next bunny test uses rest_hip/hands down. (4) Separate fabric profiles boned_bunny_satin and succubus_satin stop cross-family garment leakage. covered_navel_dip now 0/5 blocks (lowest risk hot lever); succubus_cosplay 1/1 saved on first render (run52)."
   },
   "editorial_register": {
     "version": "4.2.1",
