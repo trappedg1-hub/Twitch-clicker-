@@ -6,13 +6,13 @@
 
 | Плашка | Прогон | Стадия протокола | Ключевой жар / фетиш | Фрейминг (848×1264) | 5K ONNX 3392×5056 |
 |---|---:|---|---|---|---|
-| `siren_01_open_knee_bralette_recline` | 125 | C: legs+camera edit из r108 | Стопы на крае подушки, колени в стороны, руки на подлокотниках | top 18.5%, sides 8.0% | v1 готов; halo-free пересчёт в staging |
-| `siren_02_stirrup_soles_lens` | 126 | C: ankle/foot edit из r108 | Обе стременные подошвы и пальцы крупно в объективе, бронзовый градиент бёдер | top 16.1%, sides 8.0% | v1 готов; halo-free пересчёт в staging |
-| `siren_03_aori_straddle_lean_back` | 114 | B: transfer из r111 + манекен | Низкий ракурс aori, опора на прямые руки позади бёдер | top 13.2%, sides 10.9% | v1 готов; halo-free пересчёт в staging |
-| `siren_04_overhead_wrist_cross_underarm` | 111 | A: `hosted_compact` T2I | Скрещённые запястья над макушкой, все 10 пальцев, открытые подмышки | top 15.1%, sides 10.9% | v1 готов; halo-free пересчёт в staging |
-| `siren_05_rear_kneel_lookback_back` | 124 | C: нейтральный rear 3/4 redraw из r108 | Открытая спина/лопатки, застёжка бюстье, разрез юбки с клипсами, стременные подошвы сзади, взгляд через плечо | top 20.9%, sides 8.0% | v1 готов; halo-free пересчёт в staging |
-| `siren_08_kneel_forward_collarbone_tie` | 122 | B (115) → C (122) | Упор ладонями в подушку на коленях, свисающий галстук, **полумесяц под грудью**, поднятый подол, кольца+клипсы | top 18.2%, sides 10.9% | v1 готов; halo-free пересчёт в staging |
-| `siren_10_finale_open_knee_max_heat` | 120 | C: costume+arch edit из r111 | Скрещённые запястья + **полумесяц под грудью** + глубокий прогиб + влажный блеск живота/ключиц | top 15.1%, sides 10.9% | v1 готов; halo-free пересчёт в staging |
+| `siren_01_open_knee_bralette_recline` | 125 | C: legs+camera edit из r108 | Стопы на крае подушки, колени в стороны, руки на подлокотниках | top 18.5%, sides 8.0% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_02_stirrup_soles_lens` | 126 | C: ankle/foot edit из r108 | Обе стременные подошвы и пальцы крупно в объективе, бронзовый градиент бёдер | top 16.1%, sides 8.0% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_03_aori_straddle_lean_back` | 114 | B: transfer из r111 + манекен | Низкий ракурс aori, опора на прямые руки позади бёдер | top 13.2%, sides 10.9% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_04_overhead_wrist_cross_underarm` | 111 | A: `hosted_compact` T2I | Скрещённые запястья над макушкой, все 10 пальцев, открытые подмышки | top 15.1%, sides 10.9% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_05_rear_kneel_lookback_back` | 124 | C: нейтральный rear 3/4 redraw из r108 | Открытая спина/лопатки, застёжка бюстье, разрез юбки с клипсами, стременные подошвы сзади, взгляд через плечо | top 20.9%, sides 8.0% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_08_kneel_forward_collarbone_tie` | 122 | B (115) → C (122) | Упор ладонями в подушку на коленях, свисающий галстук, **полумесяц под грудью**, поднятый подол, кольца+клипсы | top 18.2%, sides 10.9% | готов, halo-free (`alpha_blur=1.2`) |
+| `siren_10_finale_open_knee_max_heat` | 120 | C: costume+arch edit из r111 | Скрещённые запястья + **полумесяц под грудью** + глубокий прогиб + влажный блеск живота/ключиц | top 15.1%, sides 10.9% | готов, halo-free (`alpha_blur=1.2`) |
 
 ## Очередь следующего хода (лимит 10 генераций/ход исчерпан на прогоне 126)
 
