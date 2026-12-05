@@ -71,11 +71,12 @@ except ImportError:  # loaded via importlib.spec_from_file_location in tests
 
 ROOT = Path(__file__).resolve().parents[1]
 PACK_PATH = Path(__file__).with_name("ecchi_taxonomy.json")
+LEXICON_PATH = Path(__file__).with_name("booru_lexicon.json")
 RUNS_PATH = Path(__file__).with_name("ecchi_runs.jsonl")
 CANON_LOCK_PATH = ROOT / "docs" / "canon-lock.md"
 PROMPT_LAB_PATH = ROOT / "experiments" / "prompt-lab" / "build_workflow.py"
 
-VERSION = "4.4.0"
+VERSION = "4.5.2"
 LEVEL_ORDER = ["mild", "standard", "spicy", "max"]
 TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10}
 # v4.2 hero-focus compiler: 1 hero cut/silhouette + at most 3 supporting erotic modules
@@ -239,6 +240,21 @@ def load_pack(path: Path = PACK_PATH) -> dict[str, Any]:
     for level in LEVEL_ORDER:
         if level not in pack["levels"]:
             raise ValueError(f"taxonomy pack missing level {level!r}")
+    # v4.5.0 GitHub research calibration: overlay authoritative danbooru.csv counts/aliases,
+    # context-aware conflict rules, 4-zone expression recipes and per-backend prompt profiles.
+    lex_path = path.with_name("booru_lexicon.json")
+    if lex_path.exists():
+        lex = json.loads(lex_path.read_text(encoding="utf-8"))
+        pack["lexicon"] = lex
+        db = pack.setdefault("danbooru", {})
+        db.setdefault("post_counts", {}).update(lex.get("verified_counts", {}))
+        aliases = db.setdefault("aliases_or_deprecated", {})
+        # Drop legacy inverted/live-tag collapses disproved by danbooru.csv.
+        for bad_src in ("china dress", "succubus", "wink", "winking", "wet skin", "shoes removed"):
+            aliases.pop(bad_src, None)
+        for src, dst in lex.get("verified_aliases", {}).items():
+            if dst:
+                aliases[src] = dst
     return pack
 
 
@@ -268,7 +284,7 @@ class Brief:
     pose: str = ""  # empty -> family's signature pose
     level: str = "spicy"
     seed: int = 42
-    headgear: str | None = None  # headset | neck_headset | witch_hat | none
+    headgear: str | None = None  # headset | neck_headset | witch_hat | bunny_ears | none
     hand_action: str | None = None
     modules: list[str] = field(default_factory=list)
     background: str = "chroma"
@@ -280,6 +296,9 @@ class Brief:
     fetish: list[str] = field(default_factory=list)  # optional domains from pack fetish_catalog
     hero: str | None = None  # v4.2: single hero module emitted first with hero_prose (+ <=3 supports)  # noqa: E501
     pinup_crop: str = "cowboy"  # cowboy (mid-thigh-up) | bust (waist-up) | rear (rear-3/4 hip-up) when framing="pinup"
+    layout_ref: str = ""  # v4.5.1: Image 2 layout/pose reference (#00FF00 padded silhouette)
+    layout_silhouette: bool = False  # flatten Image 2 to a neutral mannequin (filter-safe rear poses)
+    exclude_modules: list[str] = field(default_factory=list)  # explicit spec-level module denylist
 
 
 def default_headgear(family_id: str) -> str:
@@ -303,7 +322,10 @@ def headgear_clause(headgear: str) -> str:
         "headset": "matte black gaming headset worn over her hair",
         "neck_headset": "matte black gaming headset resting around her neck",
         "witch_hat": "tall pointed black witch hat with a violet band and gold buckle",
-        "none": "",
+        "bunny_ears": "tall black satin rabbit-ear headband standing upright behind her blunt fringe",
+        # v4.5.0 (run 71 headset leak): positive uncovered-crown description per Google's
+        # semantic-negative rule; empty string let Image 1's headset bleed into bare-head plates.
+        "none": "her uncovered crown and natural ears framed only by her jet-black hair and blunt fringe",
     }[headgear]
 
 
@@ -371,6 +393,10 @@ def module_compatible(
         return False, "pose"
     if pose_id in mod.get("excluded_poses", []):
         return False, "excluded_pose"
+    if custom_costume.strip():
+        for pat in mod.get("excluded_custom_patterns", []):
+            if re.search(pat, custom_costume, flags=re.I):
+                return False, "custom_pattern_conflict"
     for slot_key, allowed in mod.get("requires_slots", {}).items():
         allowed_list = [allowed] if isinstance(allowed, str) else allowed
         if slots.get(slot_key) not in allowed_list:
@@ -661,8 +687,15 @@ def build_calibration_model(runs: list[dict[str, Any]], pack: dict[str, Any]) ->
     stage_ids = {m["id"] for m in pack["modules"] if m["axis"] == "stage_viability"}
     # Stage framing anchors are structural (0 load), not erotic levers: strip them from
     # pair-friction candidates so composition rules never get blamed for outfit declines.
+    mod_rev = {m["id"]: int(m.get("prose_rev", 1)) for m in pack["modules"]}
     erotic_runs = [
-        {**r, "modules": [m for m in r.get("modules", []) if m not in stage_ids]}
+        {
+            **r,
+            "modules": [
+                m for m in r.get("modules", [])
+                if m not in stage_ids and int((r.get("module_revisions") or {}).get(m, 1)) == mod_rev.get(m, 1)
+            ],
+        }
         for r in runs
     ]
     frictions = pair_friction(erotic_runs, hierarchy["modules"], run_loads=aligned_loads, load_curve=load_curve)
@@ -1385,7 +1418,7 @@ def plan_selection(
             sig, level=brief.level, view=view, foot=foot, slots=slots,
             pose_id=brief.pose, selected=selected, custom_costume=brief.custom_costume, family_id=brief.family,
         )
-        if not ok or sig_id in banned_by_hand:
+        if not ok or sig_id in banned_by_hand or sig_id in set(brief.exclude_modules):
             continue
         next_load = moderation_load_of(
             brief.family, view, [*selected, sig], hand_action, pack, pose_id=brief.pose
@@ -1449,8 +1482,15 @@ def plan_selection(
         )
         expected_before = idx * (1.0 - p_before) * (1.0 - c_before)
 
+        excluded_ids = set(brief.exclude_modules)
         candidates: list[tuple[float, dict[str, Any], dict[str, Any]]] = []
         for mod in pack["modules"]:
+            if mod["id"] in excluded_ids:
+                rejected[mod["id"]] = "spec_excluded"
+                continue
+            if brief.framing == "pinup" and mod["axis"] == "stage_viability":
+                rejected[mod["id"]] = "pinup_no_full_base_anchor"
+                continue
             ok, reason = module_compatible(
                 mod, level=brief.level, view=view, foot=foot,
                 slots=slots, pose_id=brief.pose, selected=selected,
@@ -1659,8 +1699,9 @@ NEGATION_TOKEN_RE = re.compile(r"\b(no|not|never|zero|without)\b", re.I)
 def split_long_sentences(text: str, max_words: int = 36) -> str:
     """v4.3.0 user custom_pose clause splitter (never applied to fixed module prose).
 
-    Breaks run-on free-text overrides at subordinate boundaries (`so`, `while`, `, and`,
-    `;`) once a sentence exceeds `max_words`, keeping every syntactic unit intact so
+    Breaks run-on free-text overrides into standalone clauses at subordinate boundaries
+    (`so`, `while`, `, and`, `;`) once a sentence exceeds `max_words` (v4.5.2: full stops,
+    never semicolon chains; prepositional `with` stays attached to its verb), so
     structural anchors are not stranded past the early attention window (SynGen / AnE).
     """
     out_sentences: list[str] = []
@@ -1689,7 +1730,8 @@ def split_long_sentences(text: str, max_words: int = 36) -> str:
                 buf = candidate
         if buf:
             out_sentences.append(buf + (terminal or "."))
-    return " ".join(s[0].upper() + s[1:] if s else s for s in out_sentences)
+    joined = " ".join(out_sentences)
+    return re.sub(r"(^|(?<=[.!?])\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), joined)
 
 
 def apply_semantic_positives(text: str, pack: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
@@ -1937,6 +1979,81 @@ def canonicalize_booru_tags(tags: list[str], pack: dict[str, Any]) -> list[str]:
     return out
 
 
+def resolve_booru_conflicts(
+    tags: list[str],
+    pack: dict[str, Any],
+    protected: set[str] | None = None,
+) -> tuple[list[str], list[str]]:
+    """v4.5.0 context-aware conflict resolver (Booru-Pictag 222 + Booru-Lexicon 34 + curated).
+
+    `protected` tags (subject_core, framing_lead, hero_tags) win over later support tags.
+    Context exceptions from Booru-Pictag map `{context_tag: [exempted_blocks]}` are honored:
+    e.g. `looking back` exempts `from behind` from `looking at viewer`'s block list, and
+    `toeless legwear` exempts stockings/pantyhose from `barefoot`'s block list.
+    """
+    lex = pack.get("lexicon", {})
+    if not lex:
+        return dedupe_and_subsume(tags), []
+    keep = list(dedupe_and_subsume(tags))
+    prot = set(protected or set())
+    dropped: list[str] = []
+
+    def drop_tag(tag: str, reason: str) -> None:
+        nonlocal keep
+        if tag in keep and tag not in prot:
+            keep = [t for t in keep if t != tag]
+            dropped.append(f"{tag} ({reason})")
+
+    # 1) Curated domain rules (crop vs feet, camera tilt, legwear vs barefoot).
+    for rule in lex.get("curated_rules", []):
+        if not all(t in keep for t in rule["when_all"]):
+            continue
+        if any(t in keep for t in rule.get("unless_any", [])):
+            continue
+        for t in rule["drop"]:
+            drop_tag(t, rule["id"])
+
+    # 2) Booru-Pictag trigger -> blocks with context exceptions. Earlier tags outrank later ones.
+    by_trigger = {r["trigger"]: r for r in lex.get("conflict_rules", [])}
+    for idx, trig in enumerate(list(keep)):
+        rule = by_trigger.get(trig)
+        if not rule:
+            continue
+        blocked = set(rule["blocks"])
+        for ctx, exempted in rule.get("exceptions", {}).items():
+            if ctx in keep:
+                blocked -= set(exempted)
+        if trig == "looking at viewer":
+            # WD14 tagger rule assumes looking_up = ceiling gaze; in fukan/aori eye contact
+            # the head tilts toward the lens, so keep the tilt tag (up/down stay exclusive).
+            blocked -= {"looking up", "looking down"}
+        for other in list(keep):
+            if other == trig or other not in blocked:
+                continue
+            # If both are protected, keep the earlier one unless trig itself is non-protected.
+            if trig not in prot and (other in prot or keep.index(other) < idx):
+                drop_tag(trig, f"blocked by {other}")
+                break
+            drop_tag(other, f"blocked by {trig}")
+
+    # 3) Booru-Lexicon group rules (mutually_exclusive & group_vs_group).
+    for rule in lex.get("group_conflicts", []):
+        ta, tb = set(rule["tags_a"]), set(rule["tags_b"])
+        if rule["mode"] == "mutually_exclusive":
+            present = [t for t in keep if t in ta]
+            for loser in present[1:]:
+                drop_tag(loser, rule["id"])
+        elif ta & set(keep) and tb & set(keep):
+            if rule["id"] == "barefoot_vs_footwear" and (
+                "toeless legwear" in keep or "stirrup legwear" in keep
+            ):
+                tb -= {"pantyhose", "black pantyhose", "white pantyhose", "socks", "bobby socks"}
+            for t in list(keep):
+                if t in tb and t not in prot:
+                    drop_tag(t, rule["id"])
+    return keep, dropped
+
+
 def verify_booru_tags(tags: list[str], pack: dict[str, Any]) -> dict[str, list[str]]:
     """Offline check of emitted tags against the verified Danbooru snapshot."""
     db = pack.get("danbooru", {})
@@ -1975,11 +2092,22 @@ STAGE_CANON_CHAIR = (
     "and tightly woven charcoal backrest texture over an opaque dark inner liner, padded black "
     "fabric seat cushion, central gas-lift column and five-star caster base)"
 )
+STAGE_CANON_CHAIR_UPPER = (
+    "Image 1's exact black ergonomic streamer chair (slim height-adjustable T-shaped armrests "
+    "on thin vertical stems, rounded-rectangle backrest frame with a central lumbar support pad "
+    "and tightly woven charcoal backrest texture over an opaque dark inner liner, padded black "
+    "fabric seat cushion)"
+)
 STAGE_CANON_CHAIR_SHORT = (
     "the same black ergonomic streamer chair (slim T-shaped armrests on thin vertical stems, "
     "rounded backrest frame with central lumbar pad and tightly woven charcoal backrest texture "
     "over an opaque dark inner liner, padded black fabric seat)"
 )
+
+
+def _and_list(or_list: str) -> str:
+    head, sep, tail = or_list.rpartition(" or ")
+    return f"{head} and {tail}" if sep else or_list
 
 
 def pinup_camera_lock(
@@ -1988,43 +2116,65 @@ def pinup_camera_lock(
     selected_ids: set[str] | None = None,
     tall_headgear: bool = False,
     pack: dict[str, Any] | None = None,
+    overhead_arms: bool = False,
+    has_layout: bool = False,
 ) -> str:
-    """v4.2 closer dare/reaction cut-in framing: no 5-caster rule, no anti-zoom on chest/face."""
+    """v4.2 closer dare/reaction cut-in framing: no 5-caster rule, no anti-zoom on chest/face.
+
+    v4.5.1: raised/crossed wrists overhead extend the silhouette above the crown just like
+    bunny ears or a witch hat -> reserve the same 12% top band (`tall_frame`).
+    """
     ids = selected_ids or set()
-    sole_cutin = view != "back" and pinup_crop == "cowboy" and not tall_headgear and bool(
-        ids & {"sole_foreshortening", "spread_toes_splay"}
+    tall_frame = tall_headgear or overhead_arms
+    sole_cutin = view != "back" and pinup_crop == "cowboy" and not tall_frame and bool(
+        ids & {"sole_foreshortening", "spread_toes_splay", "stirrup_toeless_tease"}
     )
+    peel_cutin = view != "back" and pinup_crop == "cowboy" and not tall_frame and "stocking_peel_calf" in ids
+    limb_cutin = sole_cutin or peel_cutin
     if view == "back" or pinup_crop == "rear":
         shot = (
             "rear three-quarter medium-full shot framed from the top of her head down to just below "
-            f"her folded bare feet behind the seat cushion on {STAGE_CANON_CHAIR} "
-            "(upper backrest frame, slim T-armrests and seat cushion visible; no chair base or wheels required), "
+            f"her folded bare feet behind the seat cushion on {STAGE_CANON_CHAIR_UPPER} "
+            "(only the upper backrest frame, slim T-armrests and seat cushion appear inside the frame), "
             "camera at 1.6 metres at shoulder height showing her entire bare back from nape to sacral "
             "dimples, the curve of her hips on the cushion and her face turned back over her shoulder"
         )
     elif pinup_crop == "bust":
         shot = (
-            f"front-facing waist-up medium shot on {STAGE_CANON_CHAIR} "
+            f"front-facing waist-up medium shot on {STAGE_CANON_CHAIR_UPPER} "
             "(rounded backrest frame behind her shoulders only), camera at 1.3 metres at chest height"
         )
     elif tall_headgear:
         shot = (
             "front-facing medium-full COWBOY SHOT framed cleanly from a wide empty flat green band well above "
-            f"the tallest rabbit-ear or hat tip down to just below her crossed knees on {STAGE_CANON_CHAIR} "
+            f"the tallest rabbit-ear or hat tip down to the upper third of her crossed thighs above the knee on {STAGE_CANON_CHAIR_UPPER} "
             "(only the upper backrest frame, slim T-armrests and front seat cushion appear), "
             "camera stepped back to 2.8 metres"
+        )
+    elif overhead_arms:
+        shot = (
+            "front-facing medium-full shot framed cleanly from a wide empty flat green band well above "
+            f"her raised crossed wrists down to mid-thigh on {STAGE_CANON_CHAIR_UPPER} "
+            "(only the upper backrest frame, slim T-armrests and front seat cushion appear), "
+            "camera stepped back to 2.4 metres"
+        )
+    elif peel_cutin:
+        shot = (
+            "front-facing seated cut-in framed from clear green headroom above her head down to mid-calf "
+            f"below both knees on {STAGE_CANON_CHAIR_UPPER} (upper backrest frame, slim T-armrests and seat "
+            "cushion visible; chair column and base outside frame), camera stepped back to 2.2 metres"
         )
     elif sole_cutin:
         shot = (
             "front-facing seated cut-in framed from clear green headroom above her head down to her feet on "
-            f"{STAGE_CANON_CHAIR} (upper backrest frame, slim T-armrests and seat cushion visible; "
+            f"{STAGE_CANON_CHAIR_UPPER} (upper backrest frame, slim T-armrests and seat cushion visible; "
             "chair column and base outside frame), camera at 1.5 metres"
         )
     else:
         shot = (
             "front-facing medium-full COWBOY SHOT framed cleanly from the top of her head down to "
-            f"mid-thigh on {STAGE_CANON_CHAIR} (only the upper backrest frame, slim T-armrests "
-            "and front seat cushion appear; no chair base or wheels required), camera at 1.6 metres"
+            f"mid-thigh on {STAGE_CANON_CHAIR_UPPER} (only the upper backrest frame, slim T-armrests "
+            "and front seat cushion fill the space behind her), camera at 1.6 metres"
         )
     if view != "back" and pinup_crop != "rear" and not sole_cutin:
         if "high_angle_fukan" in ids:
@@ -2034,8 +2184,8 @@ def pinup_camera_lock(
             )
         elif "low_angle_aori" in ids:
             shot += (
-                " at hip height tilted 10 degrees upward (mild aori lengthening the torso and thighs; "
-                "opaque flat hems and fitted shorts fully cover the pelvis, NO view under any hem)"
+                " at hip height tilted 10 degrees upward (mild aori lengthening the torso and thighs, "
+                "with opaque flat hems and fitted shorts resting smoothly over the pelvis)"
             )
         else:
             shot += " at chest-to-eye level"
@@ -2047,15 +2197,20 @@ def pinup_camera_lock(
         else "her face, expression, collarbones and costume details"
     )
     pe = (pack or {}).get("prompt_engineering", {})
+    wide_cutin = tall_frame or limb_cutin or (has_layout and view != "back" and pinup_crop != "rear")
     fill_pct = int(pe.get(
-        "pinup_tall_fill_pct" if tall_headgear else "pinup_default_fill_pct",
-        70 if tall_headgear else 78,
+        "pinup_tall_fill_pct" if wide_cutin else "pinup_default_fill_pct",
+        74 if wide_cutin and not tall_frame else 70 if tall_frame else 78,
     ))
     top_pct = int(pe.get(
-        "pinup_tall_top_margin_pct" if tall_headgear else "pinup_default_top_margin_pct",
-        12 if tall_headgear else 6,
+        "pinup_tall_top_margin_pct" if wide_cutin else "pinup_default_top_margin_pct",
+        12 if wide_cutin else 6,
     ))
-    tallest = "the tallest ear or hat tip" if tall_headgear else "the highest point of her head or hair"
+    tallest = (
+        "the tallest ear or hat tip" if tall_headgear
+        else "her raised crossed wrists above her crown" if overhead_arms
+        else "the highest point of her head or hair"
+    )
     if view == "back" or pinup_crop == "rear":
         leg_tail = (
             "her folded legs, hips on the cushion and bare feet behind her stay completely inside "
@@ -2064,10 +2219,23 @@ def pinup_camera_lock(
         )
     elif tall_headgear:
         leg_tail = (
-            "the lower frame border cuts cleanly just below her crossed knees so all boots, footwear and "
-            "lower shins stay completely outside the canvas; her face sits large and unobstructed about "
+            "the lower frame border cuts horizontally across the upper third of her crossed thighs above "
+            "the knee while her upper thighs fill the lower band; her face sits large and unobstructed about "
             "one-third down from the top edge so the tall ears or hat above her crown sit entirely inside "
             "clear flat green space, vertical 2:3 composition."
+        )
+    elif overhead_arms:
+        leg_tail = (
+            "the lower frame border cuts horizontally across mid-thigh while her upper thighs fill the "
+            "lower band; her face sits large and unobstructed about one-third down from the top edge so "
+            "both raised arms and crossed wrists above her crown sit entirely inside clear flat green "
+            "space, vertical 2:3 composition."
+        )
+    elif peel_cutin:
+        leg_tail = (
+            "her crossed knees, the rolled-down stocking cuff around her lower calf and her hand holding "
+            "that cuff all stay completely inside the lower frame above a flat green bottom rim; her face "
+            "sits unobstructed in the upper third in direct eye contact with the lens, vertical 2:3 composition."
         )
     elif sole_cutin:
         leg_tail = (
@@ -2084,6 +2252,10 @@ def pinup_camera_lock(
         no_crop = "head, ears, hair, elbows, hands or feet"
     elif tall_headgear:
         no_crop = "head, hat tip, ears, hair, elbows or hands"
+    elif overhead_arms:
+        no_crop = "head, raised wrists, hair, elbows or hands"
+    elif peel_cutin:
+        no_crop = "head, ears, hair, elbows, hands, knees or rolled-down stocking cuff"
     elif sole_cutin:
         no_crop = "head, ears, hair, elbows, hands or feet"
     else:
@@ -2093,7 +2265,7 @@ def pinup_camera_lock(
         f"her seated figure fills about {fill_pct}% of the canvas height so {read_focus} read crisply; "
         "her complete head, hair, any headband ears, shoulders, "
         f"elbows and hands stay fully inside the frame with at least {top_pct}% flat green margin above "
-        f"{tallest} and at least 6% along both sides (never crop her {no_crop}); "
+        f"{tallest} and at least 6% along both sides ({_and_list(no_crop)} each surrounded by clear green space); "
         f"{leg_tail}"
     )
 
@@ -2141,10 +2313,25 @@ def compile_brief(
 
     raw_costume = brief.custom_costume.strip() or family["arena_costume"]
     hg_text = headgear_clause(hg)
-    if hg_text and hg_text.split()[0] not in raw_costume.lower() and "witch hat" not in raw_costume.lower():
+    low_costume = raw_costume.lower()
+    has_tall_ears_or_hat = any(k in low_costume for k in ("rabbit-ear", "rabbit ear", "headband", "witch hat"))
+    if hg == "none":
+        if not has_tall_ears_or_hat:
+            raw_costume = f"{raw_costume}; {hg_text}"
+    elif hg == "bunny_ears":
+        if "rabbit" not in low_costume:
+            raw_costume = f"{raw_costume}; {hg_text}"
+    elif hg == "witch_hat":
+        if "witch hat" not in low_costume:
+            raw_costume = f"{raw_costume}; {hg_text}"
+    elif "headset" not in low_costume:
         raw_costume = f"{raw_costume}; {hg_text}"
     pe = pack.get("prompt_engineering", {})
-    tall_headgear = hg == "witch_hat" or "rabbit ears" in family.get("booru_tags", [])
+    tall_headgear = hg in {"witch_hat", "bunny_ears"} or "rabbit ears" in family.get("booru_tags", [])
+    pose_src_probe = (brief.custom_pose.strip() or pose.get("arena_pose", "")).lower()
+    overhead_arms = brief.pose == "overhead_stretch" or bool(
+        re.search(r"\bboth arms raised\b|\bwrists crossed above\b|\barms crossed\b[^.]*\boverhead\b", pose_src_probe)
+    )
     max_clause_w = int(pe.get("max_clause_words", 36))
     raw_pose = (
         split_long_sentences(brief.custom_pose.strip(), max_clause_w)
@@ -2166,6 +2353,37 @@ def compile_brief(
         raw_pose = f"{pe['closed_knee_skeleton']}. " + split_long_sentences(
             f"Upper-body gesture: {brief.custom_pose.strip()}", max_clause_w
         )
+
+    # v4.5.0 (run 71 full-caster leak): a mid-thigh/waist-up pinup cut-in must never carry
+    # seat-pose clauses about feet/boots hanging inside frame above the chair column.
+    if brief.framing == "pinup" and brief.pinup_crop in {"cowboy", "bust"} and view == "front":
+        sole_cutin_preview = brief.pinup_crop == "cowboy" and not tall_headgear and bool(
+            {m["id"] for m in selected} & {"sole_foreshortening", "spread_toes_splay", "stirrup_toeless_tease"}
+        )
+        if not sole_cutin_preview:
+            raw_pose = re.sub(
+                r",?\s*(?:so\s+)?(?:her\s+|both\s+)?crossed foot and lower foot hang compactly above "
+                r"the chair column,?\s*fully inside the central frame",
+                "",
+                raw_pose,
+                flags=re.I,
+            )
+            raw_pose = re.sub(
+                r"[^.]*(?:both heeled feet|both bare feet|feet hang|footwear hanging)[^.]*above the chair column[^.]*\.?",
+                "",
+                raw_pose,
+                flags=re.I,
+            )
+            crop_line = "just below mid-thigh" if brief.pinup_crop == "cowboy" else "below the waist"
+            limb_in_frame = bool({m["id"] for m in selected} & {"sole_foreshortening", "spread_toes_splay", "stirrup_toeless_tease", "stocking_peel_calf"}) and not (tall_headgear or overhead_arms)
+            if (
+                not limb_in_frame
+                and "bottom frame edge" not in raw_pose.lower()
+                and "lower frame border" not in raw_pose.lower()
+            ):
+                raw_pose = raw_pose.strip().rstrip("., ") + (
+                    f"; both shins angle diagonally downward past the lower frame border {crop_line}"
+                )
 
     def mod_prose(m: dict[str, Any]) -> str:
         if brief.hero == m["id"] and m.get("hero_prose"):
@@ -2214,6 +2432,23 @@ def compile_brief(
         )
     if hand_text:
         pose_sentences.append(hand_text.rstrip("."))
+    # v4.5.0 limb ownership lock (prompt-writer-grok + nsfw-prompt 09-pose-library, run 75 3-hand fix):
+    # Image 1 holds a hand at her cheek; unless a face gesture is explicitly requested, pin both
+    # hands below the collarbones and state exact limb counts positively.
+    face_gesture = bool(re.search(
+        r"\b(cheek|mouth|lips?|chin|tuck\w*\s+hair|temple|forehead|behind her head|above her head|overhead)\b",
+        f"{hand_text} {raw_pose}", flags=re.I,
+    ))
+    if view != "back" and "exactly two arms" not in raw_pose.lower():
+        if face_gesture:
+            pose_sentences.append(
+                "exactly two arms and two hands are drawn, each wrist connected to its single named hand"
+            )
+        else:
+            pose_sentences.append(
+                "exactly two arms and two hands are drawn, each wrist connected to its single named hand, "
+                "with both hands resting below her collarbones so her face and hair stay unobstructed"
+            )
     pose_sentences.extend(p.rstrip(".") for p in expr_mods)
     selected_ids = {m["id"] for m in selected}
     if not selected_ids & {
@@ -2227,12 +2462,16 @@ def compile_brief(
     costume_body = raw_costume.rstrip(".") + "".join(f"; {c.rstrip('.')}" for c in costume_mods) + "."
     costume_text = f"{editorial_lead}: {costume_body}" if editorial_lead else costume_body
     pose_sep = ". " if ". " in pose_sentences[0] else ", "
-    pose_text = pose_sep.join(pose_sentences) + "."
+    joined_pose = pose_sep.join(pose_sentences) + "."
+    if pose_sep == ". ":
+        joined_pose = re.sub(r"\.\s+(?=(?:with|which|where)\b)", "; ", joined_pose)
+        joined_pose = re.sub(r"(?<=\.)\s+([a-z])", lambda m: " " + m.group(1).upper(), joined_pose)
+    pose_text = joined_pose
     if brief.background == "chroma":
         if brief.framing == "pinup":
             bg_text = (
                 "flat uniform vibrant green chroma key (#00FF00) filling all background space around "
-                f"her silhouette and between her arms, hair and torso; {STAGE_CANON_CHAIR_SHORT}, "
+                f"her silhouette and between her arms, hair and torso; {STAGE_CANON_CHAIR_UPPER}, "
                 "its opaque dark inner liner behind the woven backrest texture blocking all green bleed; "
                 "crisp silhouette edges; at least five percent flat green margin above her head/ears "
                 "and along both sides so no hair, ears, shoulders or elbows touch the image border"
@@ -2243,7 +2482,7 @@ def compile_brief(
                 f"between the chair spokes and beneath all five wheels; {STAGE_CANON_CHAIR_SHORT}, "
                 "its opaque dark inner liner behind the woven backrest texture blocking all green bleed; crisp silhouette edges"
             )
-        if stage_mods:
+        if stage_mods and brief.framing == "seat":
             bg_text += "; " + "; ".join(s.rstrip(".") for s in stage_mods)
         bg_text += "."
     else:
@@ -2253,7 +2492,11 @@ def compile_brief(
     if brief.framing == "canon":
         camera_raw = locks["CAMERA"]
     elif brief.framing == "pinup":
-        camera_raw = pinup_camera_lock(view, brief.pinup_crop, selected_ids, tall_headgear=tall_headgear, pack=pack)
+        camera_raw = pinup_camera_lock(
+            view, brief.pinup_crop, selected_ids, tall_headgear=tall_headgear, pack=pack,
+            overhead_arms=overhead_arms,
+            has_layout=bool(brief.layout_ref),
+        )
     else:
         camera_raw = seat_camera_lock(view, selected_ids)
 
@@ -2283,17 +2526,23 @@ def compile_brief(
                     "into a distant full-body shot down to the floor beneath all five caster wheels, with her "
                     "bare head and full hair silhouette visible."
                 )
-            else:
+            if brief.layout_ref:
                 task_lead += (
-                    " Image 1 also supplies the chair design (slim T-armrests and lumbar-pad backrest); "
-                    "build a brand-new scene from the COSTUME and POSE sections below rather than repeating "
-                    "the reference shot."
+                    " Image 2 (attached layout reference) locks the EXACT framing, camera distance, "
+                    "seated pose geometry and subject scale: match Image 2's silhouette placement with "
+                    "its wide empty flat #00FF00 band across the top 14% of the canvas above her highest "
+                    "point (head, ears or raised wrists) and clear flat green margins around both sides; "
+                    "Image 2 supplies NO clothing, footwear or headwear."
                 )
             lead_blocks.append(task_lead)
-        prio_key = "pinup_tall" if (brief.framing == "pinup" and tall_headgear) else brief.framing
+        prio_key = (
+            "pinup_tall" if (brief.framing == "pinup" and (tall_headgear or overhead_arms))
+            else brief.framing
+        )
         prio = pe.get("priority_by_framing", {}).get(prio_key)
         if prio:
             lead_blocks.append(prio)
+    # Role lock is folded into prompt_engineering.intent_lead above.
     arena_prompt = "\n\n".join([
         *lead_blocks,
         locks["STYLE"],
@@ -2433,7 +2682,7 @@ def compile_brief(
         "booru_positive": booru["positive"],
         "booru_rating": booru["rating"],
         "negative_prompt": negative_prompt_for(brief),
-        "references": DEFAULT_REFERENCES,
+        "references": [*DEFAULT_REFERENCES, *([brief.layout_ref] if brief.layout_ref else [])],
         "suggested_anatomy": {
             "torso": [530, 600, 95, 75] if view == "front" else [520, 545, 85, 75],
             "leg": pose["anatomy"]["leg"],
@@ -2514,7 +2763,10 @@ def build_booru_prompt(
         identity_tail.append("headphones around neck")
     elif hg == "witch_hat" and "witch hat" not in family_tags:
         identity_tail.append("witch hat")
+    elif hg == "bunny_ears" and "rabbit ears" not in family_tags:
+        identity_tail.extend(["rabbit ears", "fake rabbit ears", "hairband"])
 
+    tall_headgear_booru = hg in {"witch_hat", "bunny_ears"} or "rabbit ears" in family_tags
     hero_tags: list[str] = []
     support_tags: list[str] = []
     for mod in selected:
@@ -2529,9 +2781,19 @@ def build_booru_prompt(
     support_tags.extend(
         pack.get("fabric_profiles", {}).get(pack["families"][brief.family].get("fabric"), {}).get("booru", [])
     )
+    sole_cutin_booru = (
+        brief.framing == "pinup"
+        and brief.pinup_crop == "cowboy"
+        and view != "back"
+        and not tall_headgear_booru
+        and any(m["id"] in {"sole_foreshortening", "spread_toes_splay"} for m in selected)
+    )
     if brief.framing == "pinup":
-        crop_tag = "upper body" if brief.pinup_crop == "bust" else "cowboy shot"
-        framing_lead = [crop_tag]
+        if sole_cutin_booru:
+            framing_lead = ["full body"]
+        else:
+            crop_tag = "upper body" if brief.pinup_crop == "bust" else "cowboy shot"
+            framing_lead = [crop_tag]
         bg_tail = ["green background", "simple background", "on chair", "gaming chair"] if brief.background == "chroma" else ["indoors", "on chair"]
     elif brief.background == "chroma":
         framing_lead = ["full body"]
@@ -2574,6 +2836,10 @@ def build_booru_prompt(
     # Stirrup legwear leaves toes bare: `barefoot` would erase the stocking.
     if "stirrup legwear" in flat:
         flat = [t for t in flat if t != "barefoot"]
+    # v4.5.0 research-calibrated context conflict resolver (222 pictag + 34 lexicon rules).
+    flat, _conflict_drops = resolve_booru_conflicts(
+        flat, pack, protected=set(subject_core + framing_lead + hero_tags)
+    )
     ordered = [", ".join(groups[0]), ", ".join(flat)]
     prose = (
         f"Miya is an adult streamer seated on a solid black leather gaming chair. "
@@ -2784,6 +3050,7 @@ def compile_set_plan(
     spec: dict[str, Any],
     pack: dict[str, Any] | None = None,
     runs: list[dict[str, Any]] | None = None,
+    layout_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Compile an explicit list of `{slug, brief}` specs into a frozen reproducible plan.
 
@@ -2802,6 +3069,22 @@ def compile_set_plan(
         slugs.add(slug)
         raw_brief = entry["brief"]
         brief = raw_brief if isinstance(raw_brief, Brief) else Brief(**{k: v for k, v in raw_brief.items() if k in bfields})
+        if brief.layout_ref and layout_dir is not None:
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from make_layout_ref import build_layout_ref
+
+            src_img = Path(brief.layout_ref)
+            if not src_img.exists():
+                raise FileNotFoundError(f"layout_ref source not found: {src_img}")
+            out_png = Path(layout_dir) / f"{slug}_layout.png"
+            if src_img.suffix.lower() == ".png" and "_layout" in src_img.stem:
+                out_png.parent.mkdir(parents=True, exist_ok=True)
+                if src_img.resolve() != out_png.resolve():
+                    out_png.write_bytes(src_img.read_bytes())
+            else:
+                build_layout_ref(src_img, out_png, fill_pct=74.0, top_margin_pct=14.0, silhouette=brief.layout_silhouette)
+            brief.layout_ref = out_png.as_posix()
         item = compile_brief(brief, pack, runs=ledger)
         item["slug"] = slug
         item["ledger_runs_at_compile"] = len(ledger)
@@ -2973,7 +3256,7 @@ def _add_brief_args(p: argparse.ArgumentParser, *, default_format: str = "markdo
     p.add_argument("--pose", default="", help="Seat pose id (default: family's signature pose)")
     p.add_argument("--level", default="spicy", choices=LEVEL_ORDER)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--headgear", choices=["headset", "neck_headset", "witch_hat", "none"], default=None)
+    p.add_argument("--headgear", choices=["headset", "neck_headset", "witch_hat", "bunny_ears", "none"], default=None)
     p.add_argument("--hand-action", default=None)
     p.add_argument("--module", action="append", default=[], help="Force a module id (repeatable)")
     p.add_argument("--costume", default="", help="Custom costume prose override")
@@ -3125,6 +3408,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--modules", default="", help="Comma-separated module ids when not using --plan")
     r.add_argument("--prompt-file", type=Path)
     r.add_argument("--image", type=Path, help="Rendered plate PNG: auto-audit bottom/side clipping into crop_clipped")
+    r.add_argument("--keyed-image", type=Path, help="Keyed RGBA plate for pinup headroom/side-clip audit labels")
     r.add_argument("--crop-clipped", choices=["true", "false"], help="Manual crop label when Pillow is unavailable")
     r.add_argument("--rendered-modules", default="", help="Comma-separated module ids actually visible in rendered pixels")
     r.add_argument("--note", default="")
@@ -3292,7 +3576,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "compile-set":
             spec = json.loads(args.specs.read_text(encoding="utf-8"))
             ledger = [] if args.no_ledger else load_runs(args.ledger)
-            plan_doc = compile_set_plan(spec, pack, runs=ledger)
+            plan_doc = compile_set_plan(spec, pack, runs=ledger, layout_dir=args.out_dir.parent / "layouts")
             args.out_dir.mkdir(parents=True, exist_ok=True)
             (args.out_dir / "plan.json").write_text(
                 json.dumps(plan_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -3364,6 +3648,10 @@ def main(argv: list[str] | None = None) -> int:
                     "prompt_sha256": match.get("prompt_sha256") or hashlib.sha256(match["arena_prompt"].encode("utf-8")).hexdigest(),
                     "framing": b.get("framing", "seat"),
                 })
+                rec["module_revisions"] = {
+                    m["id"]: int(m.get("prose_rev", 1))
+                    for m in pack["modules"] if m["id"] in match["selected_modules"]
+                }
                 if b.get("hero"):
                     rec["hero"] = b["hero"]
                 if "heat_index" in match:
@@ -3381,8 +3669,14 @@ def main(argv: list[str] | None = None) -> int:
                 if framing_mode == "pinup":
                     # Cut-ins intentionally crop below mid-thigh/waist: head/ears/elbows
                     # and side silhouettes must be intact, chroma must be clean.
-                    rec["top_margin_px"] = audit["top_margin_px"]
-                    rec["pinup_usable"] = bool(audit["pinup_usable"])
+                    pinup_audit = (
+                        audit_plate(args.keyed_image, pack=pack, framing="pinup")
+                        if getattr(args, "keyed_image", None) else audit
+                    )
+                    rec["top_margin_px"] = pinup_audit["top_margin_px"]
+                    rec["pinup_usable"] = bool(pinup_audit["pinup_usable"])
+                    if getattr(args, "keyed_image", None):
+                        rec["side_edge_clipped"] = bool(pinup_audit["side_edge_clipped"])
                 else:
                     rec["crop_clipped"] = bool(audit["bottom_edge_clipped"] or audit["side_edge_clipped"])
                     rec["bottom_edge_clipped"] = bool(audit["bottom_edge_clipped"])
@@ -3398,6 +3692,7 @@ def main(argv: list[str] | None = None) -> int:
                     background="chroma", modules=mods, hand_action=rec.get("hand_action"), pack=pack,
                 )
                 rec["ecchi_index"] = weighted_index(axes, pack)
+            rec["director_version"] = VERSION
             append_run(rec, args.ledger)
             stats = calibration_stats(load_runs(args.ledger), pack)
             print(f"recorded {args.outcome} ({rec['family']}/{rec['pose']}); runs={stats['total_runs']} pass_rate={stats['overall_pass_rate']}")

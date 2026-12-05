@@ -4,22 +4,31 @@
     {
       "slug": "heat_22_sole_lens_hoodie_bikini",
       "brief": {
-        "family": "layered_swim",
+        "family": "athletic_stretch",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "sole_foreshortening",
         "modules": [
-          "dazed_fluster_panting",
-          "outer_layer_elbow_strip"
+          "sole_foreshortening",
+          "dazed_fluster_panting"
         ],
         "seed": 61,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "custom_costume": "glossy hot-pink halter string bikini with opaque triangle cups and matching high-cut side-tie bikini bottoms sitting low on her hip crests above soft lower-stomach V-lines, paired with an unzipped heather-grey streamer hoodie, barefoot",
-        "custom_pose": "seated deep in the chair with her legs crossed tightly at the upper thigh so her folded thighs stay pressed together across her lap. her top crossed leg angles forward in the wide-angle foreground while her lower bare foot stays tucked beneath her opposite knee"
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
+        "custom_costume": "oversized heather-grey off-shoulder cropped streamer sweatshirt slipping off her right shoulder with its wide raw-edge boat neckline draped across her upper arm, worn over a glossy hot-pink halter swim top with full opaque molded cups, high-waisted fitted black athletic shorts hugging her wide hips, barefoot with glossy black-violet painted toenails",
+        "custom_pose": "Seated deep with her thighs crossed tightly at the upper thigh, her folded thighs pressed together to shield her lap. Matching Image 2 leg geometry, her top crossed leg extends toward the camera into the right foreground while her lower foot points downward. Her left palm grips the left T-armrest pad while her right hand pinches the raw-edge boat neckline of her sweatshirt at her sternum.",
+        "layout_silhouette": true,
+        "exclude_modules": [
+          "shorts_hem_bite",
+          "skindentation_thigh",
+          "outer_layer_elbow_strip",
+          "zipper_sternum_pull",
+          "midriff_waist_window"
+        ]
       }
     },
     {
@@ -28,41 +37,63 @@
         "family": "backless_swim",
         "pose": "lookback_kneel",
         "framing": "pinup",
+        "pinup_crop": "rear",
         "level": "max",
         "policy": "mean",
         "hero": "dimples_of_venus_lowback",
         "modules": [
           "dimples_of_venus_lowback",
-          "plantar_arch_point",
           "dazed_fluster_panting"
         ],
         "seed": 62,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "rear",
-        "custom_costume": "glossy hot-pink halter string bikini tied with thin strings at the nape and mid-back with an opaque back band and matching high-cut side-tie bikini bottoms with double ribbon bows on both hip crests, oversized white cotton button-up shirt worn completely open and slipped down her back to bunch at her elbows, barefoot",
-        "custom_pose": "Kneeling backward on the black fabric seat cushion facing the backrest with both forearms resting along the slim T-armrests. She twists her bare waist to look back over one shoulder directly into the lens, her long straight back line open from nape to sacral dimples above the high-cut side-tie bows and the soft curve of her hips on the cushion, her folded bare feet relaxed behind the seat with toes pointed gently downward."
+        "layout_ref": "public/art/heroine_t5_s2.webp",
+        "custom_costume": "glossy crimson-and-black backless halter one-piece competition swimsuit suspended from thin neck ties with a completely open bare back from nape to the sacral dimples and a full-coverage opaque seat over opaque fitted dance briefs, an oversized matte white cotton button-up shirt worn open and slipped down off both shoulders to bunch loosely at her elbows, bare feet tucked behind the seat cushion",
+        "custom_pose": "Kneeling backward on the black fabric seat cushion facing the backrest at a three-quarter rear angle matching the silhouette of Image 2, both hands gripping the front T-armrest pads with five fingers each. Her lower back arches into a long S-curve from shoulder blades down to the sacral dimples above the opaque swimsuit seat while her hips settle over her folded legs. Her folded bare feet point straight down behind the seat below her hips. She twists her waist to look back over her left shoulder directly into the lens.",
+        "layout_silhouette": true,
+        "exclude_modules": [
+          "manhwa_neon_rim",
+          "thigh_strap_ring",
+          "strap_bite_hips",
+          "sideboob_back_silhouette",
+          "back_strap_gap",
+          "side_tie_bow_pull",
+          "sole_foreshortening",
+          "plantar_arch_point"
+        ]
       }
     },
     {
-      "slug": "heat_24_double_sole_bow_pull",
+      "slug": "heat_24_bow_untied_underboob_flash",
       "brief": {
-        "family": "layered_swim",
+        "family": "succubus_cosplay",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
-        "hero": "outer_layer_elbow_strip",
+        "hero": "underboob_cutout_arc",
         "modules": [
-          "sole_foreshortening",
+          "boned_underbust_lift",
           "dazed_fluster_panting"
         ],
         "seed": 63,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "custom_costume": "glossy hot-pink halter string bikini top with opaque triangle cups and matching high-cut side-tie bikini bottoms tied high on her hip crests, heather-grey zip-up hoodie completely unzipped and slipping off both arms, barefoot with glossy black-violet toenails",
-        "custom_pose": "seated on the middle of the chair cushion with her thighs and knees pressed tightly together and drawn up toward her chest, completely shielding her lap. both bare feet rest side by side with ankles touching in the wide-angle lower foreground, toes softly curled"
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_26_race_queen_unzipped_aori.webp",
+        "custom_costume": "glossy midnight-violet and black boned halter stage bodysuit suspended from a slim black collar choker with full opaque molded upper bust cups and a wide structured boned underbust band, an off-shoulder halter cut with an open midriff span between the underbust band and the high-cut opaque hip line over fitted violet dance briefs, smooth opaque black thighhigh stockings",
+        "custom_pose": "",
+        "exclude_modules": [
+          "open_chest_window",
+          "strap_slip_asymmetry",
+          "skindentation_thigh",
+          "side_tie_bow_pull",
+          "outer_layer_elbow_strip",
+          "covered_navel_dip"
+        ],
+        "hand_action": "rest_hip",
+        "layout_silhouette": true
       }
     },
     {
@@ -71,21 +102,30 @@
         "family": "idol_stage",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "stocking_peel_calf",
         "modules": [
-          "underboob_cutout_arc",
-          "boned_underbust_lift",
+          "stocking_peel_calf",
           "dazed_fluster_panting"
         ],
         "seed": 64,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "hand_action": "legwear_band_adjust",
-        "custom_costume": "adult midnight-violet strapless boned satin idol bustier on a structured black underbust shelf with full opaque cups, short black pleated stage miniskirt over opaque fitted black dance shorts, detached violet satin opera sleeves, opaque black thighhigh stockings and black heeled ankle boots",
-        "custom_pose": "seated forward on the cushion with legs crossed at the upper thigh, leaning her torso down toward her top leg while lifting her flustered eyes up into the lens from under her fringe"
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_26_race_queen_unzipped_aori.webp",
+        "custom_costume": "adult midnight-violet strapless boned satin idol bustier with a full opaque sweetheart bodice holding a smooth glossy upper bust line, short black pleated stage miniskirt over opaque fitted black dance shorts, detached violet satin opera sleeves, opaque black thighhigh stockings with bare feet",
+        "custom_pose": "Seated forward on the cushion with legs crossed at the upper thigh, leaning her torso slightly toward her top leg while lifting her heavy-lidded lavender eyes up into the lens from under her fringe. Her right thumb and fingers hold the rolled-down left stocking cuff at her lower calf while her left palm rests flat on the left T-armrest pad.",
+        "exclude_modules": [
+          "underboob_cutout_arc",
+          "boned_underbust_lift",
+          "open_chest_window",
+          "zettai_ratio_lock",
+          "skindentation_thigh",
+          "thigh_strap_ring",
+          "seated_hip_shift_scurve"
+        ],
+        "layout_silhouette": true
       }
     },
     {
@@ -105,8 +145,8 @@
         "headgear": "none",
         "moderation_budget": 6,
         "pinup_crop": "cowboy",
-        "hand_action": "shorts_waistband_hook",
-        "custom_costume": "glossy violet-and-white cropped race-queen jacket with high stand collar and front zipper pulled wide open down to the bottom hem over a glossy violet halter bikini top whose opaque cups frame a deep cleavage window, matching ultra-low-rise high-cut hotpants sitting below both hip crests with an unbuckled black belt hanging loose, opaque black thighhigh stockings and white heeled ankle boots",
+        "hand_action": "rest_hip",
+        "custom_costume": "open-front glossy violet-and-white cropped race-queen jacket with high stand collar and full-length front zipper track over a glossy violet halter crop top with opaque cups, matching low-rise high-cut fitted race shorts resting on both hip crests with a slim black belt with a silver buckle and high-angled leg openings over the outer hips, opaque black thighhigh stockings",
         "custom_pose": ""
       }
     },
@@ -115,20 +155,20 @@
       "brief": {
         "family": "bunny_hostess",
         "pose": "crossed_leg_pose",
-        "framing": "seat",
+        "framing": "pinup",
         "level": "max",
         "policy": "mean",
         "hero": "underboob_cutout_arc",
         "modules": [
           "boned_underbust_lift",
-          "arms_under_bust_frame",
           "dazed_fluster_panting"
         ],
         "seed": 66,
-        "headgear": "none",
+        "headgear": "bunny_ears",
         "moderation_budget": 6,
-        "custom_costume": "adult nightclub bunny-hostess cosplay: structured opaque black satin boned bodysuit edged in violet piping with full opaque upper bust cups and a wide boned underbust band, opaque 60-denier black tights, cropped violet velvet bolero jacket slipped down off both shoulders to her elbows, black wrist cuffs, tall black rabbit-ear headband behind her blunt fringe, slim black collar choker with violet bow and black high heels",
-        "custom_pose": "seated deep with legs crossed tightly at the upper thigh, both heeled feet hanging neatly together in mid-air above the chair column well clear of the cushion. leaning her torso forward over her stacked knee so her folded forearm presses upward beneath the boned underbust shelf while her shoulders roll inward"
+        "custom_costume": "stage bunny costume: structured opaque black satin boned bodysuit edged in deep violet piping with full opaque upper bust cups and a wide boned underbust band, opaque 60-denier black tights hugging her full soft thighs, an open-front cropped deep-violet velvet jacket worn neatly on her shoulders, black wrist cuffs, tall black satin rabbit-ear headband standing upright behind her blunt fringe, slim black collar choker with a small violet bow",
+        "custom_pose": "Seated upright with a slight ten-degree forward tilt from her hips, her thighs crossed tightly with one knee resting over the other in the lower band of the frame. Both shins tuck straight down behind her knees below the bottom frame edge. Her right forearm folds horizontally beneath her bust and her right palm rests flat against her left ribcage, lifting the boned underbust shelf. Her left hand rests palm-down on the front edge of the seat cushion beside her left thigh with five relaxed fingers.",
+        "pinup_crop": "cowboy"
       }
     },
     {
@@ -137,20 +177,29 @@
         "family": "fantasy_dancer",
         "pose": "overhead_stretch",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "pelvic_curtain_hip_frame",
         "modules": [
-          "plunging_halter_v",
+          "pelvic_curtain_hip_frame",
           "underarm_hollow_stretch",
-          "dazed_fluster_panting",
-          "stirrup_toeless_tease"
+          "dazed_fluster_panting"
         ],
         "seed": 67,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "custom_pose": ""
+        "custom_costume": "adult arcane-dancer stage costume in deep violet satin and gold trim: opaque halter-neck top suspended from a gold-ringed black collar choker with two full opaque high-coverage satin cups, an open midriff span from the underbust hem to the hip belt, a low-slung gold chain hip belt over opaque high-cut black fitted shorts, a violet satin pelvic curtain hanging in front and back panels from the hip belt, and smooth opaque black thighhigh stockings",
+        "custom_pose": "Leaning back into the backrest in a long overhead stretch with both arms raised straight up and wrists crossed above her crown inside the wide top green band, lengthening her ribcage and bare waist. Her thighs and knees press close together side-by-side while both shins tuck straight down below the bottom frame edge. Exactly two arms and two hands are drawn, each wrist connected to its single named hand.",
+        "layout_ref": "deliverables/ecchi-heat-v44/drafts/heat_31_run89_keyed.webp",
+        "layout_silhouette": true,
+        "exclude_modules": [
+          "plunging_halter_v",
+          "open_chest_window",
+          "underboob_cutout_arc",
+          "covered_navel_dip",
+          "stirrup_toeless_tease"
+        ]
       }
     },
     {
@@ -159,41 +208,50 @@
         "family": "qipao_slit",
         "pose": "crossed_leg_pose",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "sole_foreshortening",
         "modules": [
+          "sole_foreshortening",
           "qipao_side_slit",
           "dazed_fluster_panting"
         ],
         "seed": 68,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "custom_costume": "glossy crimson-and-black satin qipao minidress with the mandarin collar frog buttons undone down to the sternum into a deep plunging V neckline between two full opaque bust panels, ultra-high side slits parted all the way up to the hip crest over opaque fitted black dance shorts, slipped off one shoulder, barefoot with black-violet toenails",
-        "custom_pose": "seated deep with her thighs crossed tightly at the upper thigh, keeping her lap completely covered by the opaque skirt panel over dance shorts. her top crossed leg angles forward in the wide-angle foreground while her free black-nailed hand holds her open collar edge"
+        "layout_ref": "public/art/heroine_t3_s2.webp",
+        "custom_costume": "glossy crimson-and-black satin china dress minidress with the mandarin collar frog buttons undone down past the sternum into a deep plunging V neckline between two full opaque bust panels, slipped off her right shoulder to bare the right collarbone and shoulder cap, ultra-high side slits parted up to the hip crest over opaque fitted black dance shorts, barefoot with glossy black-violet painted toenails",
+        "custom_pose": "Seated deep with her thighs crossed tightly at the upper thigh so the opaque front skirt panel over dance shorts completely shields her lap, matching Image 2 leg geometry. Her top crossed leg angles toward the camera so her soft bare sole faces the wide-angle lens large in the right foreground with five softly curled black-painted toes, while her lower bare foot points downward in a long plantar-flexed arch. Her left black-nailed hand holds the open frog-button collar edge at her sternum while her right palm rests flat on the right T-armrest pad."
       }
     },
     {
       "slug": "heat_30_shirt_button_stirrup_sole",
       "brief": {
         "family": "boyfriend_shirt",
-        "pose": "knees_up_hug",
+        "pose": "crossed_leg_pose",
         "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "overstuffed_button_gap",
         "modules": [
-          "stirrup_toeless_tease",
-          "sole_foreshortening",
-          "dazed_fluster_panting"
+          "overstuffed_button_gap",
+          "skindentation_thigh",
+          "dazed_fluster_panting",
+          "stirrup_toeless_tease"
         ],
         "seed": 69,
         "headgear": "none",
         "moderation_budget": 6,
-        "pinup_crop": "cowboy",
-        "custom_costume": "oversized crisp white cotton button-up shirt fastened by a single straining button below the bust and slipping off both shoulders over an opaque fitted black camisole, high-waisted fitted black shorts, opaque black stirrup thighhigh stockings leaving heels, arches and black-painted toes bare",
-        "custom_pose": "curled on the chair seat with thighs and knees pressed tightly together drawn up toward her chest, white shirt sliding off one shoulder under one black-nailed hand pulling the collar wider. both stockinged feet angle forward into the wide-angle lower foreground with bare pink arches and neatly separated black-painted toes"
+        "layout_ref": "deliverables/ecchi-heat-v44/keyed/heat_29_qipao_unfastened_sole.webp",
+        "custom_costume": "oversized crisp white cotton button-up shirt with a single button fastened just below the bust over an opaque fitted black camisole, slipped off her left shoulder to expose the left collarbone and black camisole strap, high-waisted fitted black shorts, opaque black stirrup thighhigh stockings",
+        "custom_pose": "Seated deep with thighs crossed tightly at the upper thigh shielding her lap, torso tilted slightly forward. Her right black-nailed hand pinches the open shirt collar edge beside her bare left collarbone while her left palm rests flat on the front edge of the seat cushion beside her thigh.",
+        "exclude_modules": [
+          "collarbone_shoulder_window",
+          "open_chest_window"
+        ],
+        "layout_silhouette": true
       }
     },
     {
@@ -201,20 +259,23 @@
       "brief": {
         "family": "racer_onepiece",
         "pose": "overhead_stretch",
-        "framing": "seat",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
         "level": "max",
         "policy": "mean",
         "hero": "front_zip_swim_pull",
         "modules": [
+          "front_zip_swim_pull",
           "underarm_hollow_stretch",
-          "dazed_fluster_panting",
-          "manhwa_neon_rim"
+          "dazed_fluster_panting"
         ],
         "seed": 70,
         "headgear": "none",
         "moderation_budget": 6,
-        "custom_costume": "glossy midnight-violet high-cut one-piece competition swimsuit with a waterproof front zipper lowered past the sternum to just above the navel between two structured opaque bust cups, ultra-high-cut leg openings riding above both hip crests with soft iliac V-lines, barefoot with glossy black-violet toenails",
-        "custom_pose": "seated deep on the cushion with both arms crossed at the wrists straight overhead, stretching her ribcage long. one bare foot props on the front cushion edge with its pink arch and curled black-painted toes angled toward the viewer while the other bare foot tucks beside it, both feet completely inside the frame above the chair column"
+        "custom_costume": "glossy midnight-violet high-cut one-piece competition swimsuit with a mock collar and a waterproof front zipper track running down the centre between two structured opaque bust cups, high-cut leg openings over opaque fitted violet swim briefs, barefoot",
+        "custom_pose": "Leaning back into the backrest in a long overhead stretch with both arms raised straight up and wrists crossed above her crown inside the wide top green band, lengthening her ribcage and bare waist. Her thighs and knees press close together side-by-side while both shins tuck straight down below the bottom frame edge. Exactly two arms and two hands are drawn, each wrist connected to its single named hand.",
+        "layout_ref": "deliverables/ecchi-heat-v44/drafts/heat_31_run89_keyed.webp",
+        "layout_silhouette": true
       }
     }
   ]

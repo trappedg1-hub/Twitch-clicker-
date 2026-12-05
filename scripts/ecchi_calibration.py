@@ -306,6 +306,14 @@ def hierarchical_block_model(
     mod_k: dict[str, int] = {}
     mod_n: dict[str, int] = {}
     mod_fams: dict[str, set[str]] = {}
+    stale_rev_n: dict[str, int] = {}
+    # v4.5.1: when a module's prose is rewritten to remove a proven filter trigger
+    # (e.g. `dazed_fluster_panting` rev 1 "drowsily/dazed" -> rev 2 `torogao_warm`),
+    # old-revision runs still inform family priors + load curve, but must NOT poison
+    # the rewritten module's own arm posterior (covariate shift on prompt text).
+    mod_rev: dict[str, int] = {
+        m["id"]: int(m.get("prose_rev", 1)) for m in (pack or {}).get("modules", [])
+    }
     for rec in runs:
         y = int(label(rec))
         fam = rec.get("family", "")
@@ -313,7 +321,12 @@ def hierarchical_block_model(
         if in_fam:
             fam_k[fam] = fam_k.get(fam, 0) + y
             fam_n[fam] = fam_n.get(fam, 0) + 1
+        rec_revs = rec.get("module_revisions") or {}
         for mid in set(rec.get("modules", [])):
+            cur_rev = mod_rev.get(mid, 1)
+            if int(rec_revs.get(mid, 1)) != cur_rev:
+                stale_rev_n[mid] = stale_rev_n.get(mid, 0) + 1
+                continue
             mod_k[mid] = mod_k.get(mid, 0) + y
             mod_n[mid] = mod_n.get(mid, 0) + 1
             if in_fam:
@@ -353,6 +366,9 @@ def hierarchical_block_model(
         a0, b0 = prior_for(mid)
         s = posterior_summary(mod_k.get(mid, 0), mod_n.get(mid, 0), a0, b0)
         s["shrinkage"] = "family_eb" if mid in mod_fams else "global_eb"
+        s["prose_rev"] = mod_rev.get(mid, 1)
+        if mid in stale_rev_n:
+            s["stale_rev_trials_excluded"] = stale_rev_n[mid]
         modules[mid] = s
 
     return {

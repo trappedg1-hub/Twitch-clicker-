@@ -1,0 +1,5271 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-04",
+  "sources": {
+    "danbooru_csv": "DominikDoom/a1111-sd-webui-tagcomplete@2706e30 (140,782 rows)",
+    "pictag_conflicts": "echo-xianyu/Booru-Pictag-Get-MCP core/tag_conflicts.py",
+    "lexicon_conflicts": "MeanGreenz/Booru-Lexicon@f5b8b2b conflictAndColorRules.ts",
+    "expression_zones": "MeanGreenz/Booru-Lexicon tagsFaceExpressions.ts",
+    "hosted_empirical": "haremank/nsfw-prompt references/{01-ir,02-lexicon,04-renderers,09-pose-library,13-testlog}.md",
+    "official_cookbooks": [
+      "google-gemini/cookbook",
+      "openai/openai-cookbook",
+      "QwenLM/Qwen-Image-2.1",
+      "Tencent-Hunyuan/HunyuanImage-3.0",
+      "black-forest-labs/flux-3-image-klein"
+    ]
+  },
+  "verified_counts": {
+    "1girl": 6008644,
+    ":3": 116830,
+    "abs": 95078,
+    "adjusting clothes": 25155,
+    "adjusting hair": 20766,
+    "adjusting legwear": 1423,
+    "ahegao": 20098,
+    "ahoge": 648770,
+    "all fours": 58440,
+    "animal ear headband": 68,
+    "ankle boots": 17658,
+    "arched back": 19197,
+    "arched soles": 393,
+    "arm support": 94468,
+    "armpit crease": 19610,
+    "armpits": 242575,
+    "arms under breasts": 5409,
+    "arms up": 188117,
+    "asymmetrical legwear": 37520,
+    "averting eyes": 5592,
+    "back": 92106,
+    "back cutout": 6852,
+    "backless outfit": 25442,
+    "backlighting": 33963,
+    "bare back": 17214,
+    "bare legs": 135470,
+    "bare shoulders": 974908,
+    "barefoot": 370744,
+    "bat hair ornament": 4242,
+    "belt": 344785,
+    "between legs": 37213,
+    "between thighs": 2563,
+    "bike shorts": 51084,
+    "bikini": 501523,
+    "bikini pull": 9224,
+    "bikini tug": 525,
+    "bikini under clothes": 19069,
+    "biting own lip": 5198,
+    "black choker": 152446,
+    "black hair": 1504581,
+    "black nails": 73493,
+    "black thighhighs": 346073,
+    "blonde hair": 1537942,
+    "blue eyes": 1762765,
+    "blue hair": 855605,
+    "blunt bangs": 289395,
+    "blush": 2942792,
+    "blush stickers": 102525,
+    "bob cut": 92876,
+    "bodice": 2281,
+    "bodysuit": 121600,
+    "boots": 455370,
+    "breasts": 3439214,
+    "breasts squeezed together": 26876,
+    "breath": 48956,
+    "brown eyes": 846196,
+    "brown hair": 1487487,
+    "bustier": 5444,
+    "button gap": 7496,
+    "camisole": 43379,
+    "center opening": 20999,
+    "chair": 91462,
+    "cheek rest": 692,
+    "china dress": 56310,
+    "choker": 403663,
+    "cleavage": 1002648,
+    "cleavage cutout": 84795,
+    "closed eyes": 706552,
+    "closed mouth": 1167588,
+    "clothes pull": 81713,
+    "clothes tug": 1110,
+    "clothing cutout": 156265,
+    "collar tug": 502,
+    "collarbone": 788860,
+    "collared shirt": 448465,
+    "competition swimsuit": 30769,
+    "contrapposto": 30005,
+    "corset": 44261,
+    "costume": 4430,
+    "covered collarbone": 7234,
+    "covered navel": 133238,
+    "cowboy shot": 556396,
+    "criss-cross halter": 24004,
+    "crop top": 193861,
+    "cropped jacket": 49205,
+    "cross-laced clothes": 20507,
+    "crossed ankles": 4936,
+    "crossed legs": 76299,
+    "cutout above navel": 2360,
+    "dark skin": 285606,
+    "dark-skinned female": 177835,
+    "demon girl": 80755,
+    "demon horns": 83503,
+    "demon tail": 58132,
+    "demon wings": 41522,
+    "detached sleeves": 425276,
+    "dimples of venus": 6484,
+    "dolphin shorts": 8943,
+    "downturned eyes": 267,
+    "ear blush": 11436,
+    "elbow gloves": 304667,
+    "elbows on knees": 421,
+    "embarrassed": 97268,
+    "fake animal ears": 147225,
+    "fashion": 4730,
+    "feet": 201265,
+    "feet up": 8292,
+    "fidgeting": 1073,
+    "finger in own mouth": 2879,
+    "finger to mouth": 39105,
+    "fingerless gloves": 260809,
+    "fisheye": 5176,
+    "flat chest": 175181,
+    "flustered": 3408,
+    "foot focus": 24400,
+    "foreshortening": 53286,
+    "from above": 98806,
+    "from behind": 232537,
+    "from below": 82958,
+    "front zipper": 418,
+    "full body": 805933,
+    "full-body blush": 134,
+    "full-face blush": 23008,
+    "gaming chair": 1397,
+    "garter straps": 84265,
+    "glint": 26485,
+    "gold trim": 45709,
+    "green background": 42416,
+    "green eyes": 848856,
+    "grey hair": 680558,
+    "grey hoodie": 7278,
+    "hair ornament": 1419302,
+    "hairband": 473325,
+    "half-closed eyes": 94517,
+    "halloween costume": 18482,
+    "halter dress": 8717,
+    "halterneck": 102013,
+    "hand between legs": 26866,
+    "hand between thighs": 34,
+    "hand in own hair": 34029,
+    "hand on headphones": 1187,
+    "hand on headwear": 19588,
+    "hand on own cheek": 24290,
+    "hand on own chin": 18162,
+    "hand on own hip": 153755,
+    "hand on own leg": 3673,
+    "hand on own thigh": 12747,
+    "hand to own mouth": 16946,
+    "head rest": 31461,
+    "head tilt": 139388,
+    "head wings": 64145,
+    "headphones around neck": 13146,
+    "headset": 36348,
+    "heart cutout": 9469,
+    "heart pendant": 1353,
+    "heart-shaped pupils": 87502,
+    "heavy breathing": 37829,
+    "high collar": 40537,
+    "highleg": 113461,
+    "highleg bikini": 15547,
+    "highleg leotard": 53118,
+    "hip bones": 3740,
+    "hip focus": 15302,
+    "hip vent": 14477,
+    "holding pillow": 2643,
+    "huge breasts": 209571,
+    "hugging own legs": 14417,
+    "idol clothes": 7100,
+    "impossible clothes": 27310,
+    "index fingers together": 2363,
+    "indian style": 15386,
+    "indoors": 360433,
+    "jacket pull": 1236,
+    "jitome": 34273,
+    "keyhole": 3399,
+    "knee boots": 65473,
+    "kneeling": 118116,
+    "knees": 9553,
+    "knees up": 55304,
+    "lace-up top": 292,
+    "large breasts": 1579739,
+    "latex": 10637,
+    "leaning forward": 115911,
+    "leather": 13795,
+    "legs apart": 33958,
+    "legs together": 29958,
+    "legwear garter": 3398,
+    "leotard": 207549,
+    "licking lips": 21929,
+    "light blush": 66920,
+    "long eyelashes": 7642,
+    "long hair": 4350743,
+    "looking at viewer": 3315722,
+    "looking back": 281064,
+    "looking down": 96175,
+    "looking to the side": 178749,
+    "looking up": 71434,
+    "lying": 446035,
+    "mandarin collar": 8087,
+    "mature female": 33853,
+    "meme attire": 25188,
+    "micro bikini": 43270,
+    "micro shorts": 12113,
+    "midriff": 300507,
+    "miniskirt": 260491,
+    "muscular": 141587,
+    "muscular female": 24651,
+    "nape": 3294,
+    "navel": 1152822,
+    "navel cutout": 14252,
+    "neck": 2399,
+    "nervous smile": 7051,
+    "no shoes": 92856,
+    "nose blush": 105610,
+    "o-ring": 46880,
+    "o-ring bikini": 12115,
+    "o-ring legwear garter": 62,
+    "o-ring thigh strap": 4031,
+    "off shoulder": 240729,
+    "off-shoulder shirt": 23195,
+    "off-shoulder sweater": 9978,
+    "office chair": 5988,
+    "on back": 252306,
+    "on chair": 21903,
+    "on stomach": 65480,
+    "one eye closed": 431971,
+    "one-piece swimsuit": 136279,
+    "open hoodie": 8031,
+    "open jacket": 239904,
+    "open mouth": 2365905,
+    "open shirt": 116937,
+    "open-chest sweater": 3014,
+    "over-kneehighs": 7814,
+    "oversized clothes": 12594,
+    "own hands together": 78093,
+    "pantyhose": 528923,
+    "pantyhose pull": 11484,
+    "parted lips": 493440,
+    "partially unzipped": 7947,
+    "pelvic curtain": 50887,
+    "pillow hug": 8279,
+    "pink hair": 691036,
+    "pink shirt": 42287,
+    "plantar flexion": 3730,
+    "playboy bunny": 103599,
+    "playing with own hair": 3374,
+    "pleated skirt": 499881,
+    "plunging neckline": 4545,
+    "ponytail": 599087,
+    "pout": 25686,
+    "profile": 129076,
+    "purple eyes": 808160,
+    "purple hair": 645942,
+    "rabbit ears": 229500,
+    "race queen": 9184,
+    "racerback": 1257,
+    "raised eyebrow": 7777,
+    "red dress": 91291,
+    "red eyes": 1275540,
+    "red hair": 520146,
+    "ribbed dress": 3790,
+    "ribbed sweater": 36606,
+    "rolling eyes": 12747,
+    "satin": 1246,
+    "seductive smile": 11002,
+    "see-through legwear": 3131,
+    "seiza": 37851,
+    "shiny clothes": 26489,
+    "shiny legwear": 1552,
+    "shiny skin": 125438,
+    "shiny swimsuit": 808,
+    "shirt slip": 459,
+    "shirt tug": 3725,
+    "shoes": 415943,
+    "short hair": 2261608,
+    "short shorts": 140958,
+    "shorts": 442472,
+    "shorts pull": 7386,
+    "shoulder blades": 13542,
+    "shrug (clothing)": 24205,
+    "shy": 9385,
+    "side cutout": 5881,
+    "side slit": 41906,
+    "side-tie": 34,
+    "side-tie bikini bottom": 95749,
+    "side-tie shorts": 112,
+    "sideboob": 117980,
+    "sideless outfit": 5243,
+    "sideways glance": 26545,
+    "silk": 5802,
+    "simple background": 1821185,
+    "single garter strap": 1389,
+    "single sock": 9077,
+    "single thighhigh": 57134,
+    "sitting": 939842,
+    "skin tight": 40595,
+    "skindentation": 114339,
+    "skirt tug": 3475,
+    "skort": 71,
+    "sleeveless": 426734,
+    "sleeveless dress": 149779,
+    "sleeveless turtleneck": 14529,
+    "sleeves past wrists": 161838,
+    "sleeves rolled up": 40248,
+    "small breasts": 493478,
+    "smile": 2873890,
+    "smug": 22135,
+    "sock pull": 805,
+    "soles": 104004,
+    "solo": 5000954,
+    "spandex": 2873,
+    "spread legs": 253547,
+    "spread toes": 5177,
+    "standing": 901688,
+    "stirrup legwear": 8597,
+    "stomach": 268550,
+    "strap gap": 14221,
+    "strap pull": 6693,
+    "strap slip": 38760,
+    "strapless": 156110,
+    "stretching": 15860,
+    "string bikini": 47685,
+    "string pull": 401,
+    "sweat": 522977,
+    "sweatdrop": 227337,
+    "sweater dress": 9300,
+    "sweater tug": 451,
+    "swimsuit": 660909,
+    "tan": 59141,
+    "tanlines": 31613,
+    "tareme": 36744,
+    "taut clothes": 16782,
+    "taut dress": 2571,
+    "taut shirt": 7476,
+    "taut shorts": 135,
+    "taut sweater": 218,
+    "taut swimsuit": 899,
+    "teasing": 2908,
+    "teeth": 492181,
+    "thick thighs": 101960,
+    "thigh boots": 89723,
+    "thigh focus": 374,
+    "thigh gap": 77701,
+    "thigh strap": 142279,
+    "thighhighs": 1166845,
+    "thighhighs pull": 1897,
+    "thighs": 564823,
+    "tight clothes": 15885,
+    "toe scrunch": 5606,
+    "toeless legwear": 18282,
+    "toenail polish": 26570,
+    "toenails": 51091,
+    "toes": 152446,
+    "toned": 38422,
+    "tongue out": 278625,
+    "torogao": 9003,
+    "towel": 56193,
+    "towel around neck": 6667,
+    "tsurime": 40824,
+    "tucking hair": 4675,
+    "turtleneck": 117747,
+    "turtleneck leotard": 2187,
+    "twintails": 904712,
+    "underboob": 100198,
+    "underboob cutout": 5773,
+    "underbust": 20624,
+    "undressing": 57299,
+    "unzipped": 15809,
+    "upper body": 772446,
+    "upper teeth only": 152212,
+    "upturned eyes": 3224,
+    "virgin killer sweater": 4883,
+    "wariza": 83651,
+    "wavy mouth": 79411,
+    "wet": 148337,
+    "wet clothes": 48823,
+    "white hair": 703094,
+    "white shirt": 844684,
+    "white thighhighs": 213752,
+    "wide hips": 39000,
+    "wince": 15209,
+    "witch": 17925,
+    "witch hat": 100830,
+    "worried": 3592,
+    "yellow eyes": 692125,
+    "zettai ryouiki": 134547,
+    "zipper": 40650,
+    "zipper pull tab": 19692
+  },
+  "low_or_dead_tags": {
+    "adult": 0,
+    "adult woman": 0,
+    "animal ear headband": 68,
+    "ankles": 0,
+    "arched soles": 393,
+    "bare hip": 0,
+    "bikini tug": 525,
+    "black toenails": 0,
+    "cheek rest": 692,
+    "clothes slip": 0,
+    "collar tug": 502,
+    "crisscross halter": 0,
+    "downturned eyes": 267,
+    "elbows on knees": 421,
+    "fake rabbit ears": 0,
+    "feet together": 0,
+    "finger to own mouth": 0,
+    "foot arch": 0,
+    "front zipper": 418,
+    "full-body blush": 134,
+    "hand between own legs": 0,
+    "hand between own thighs": 0,
+    "hand between thighs": 34,
+    "heavy blush": 0,
+    "highleg swimsuit": 0,
+    "keyhole cutout": 0,
+    "lace-up top": 292,
+    "lip gloss": 0,
+    "looking away": 0,
+    "o-ring legwear garter": 62,
+    "rim light": 0,
+    "rim lighting": 0,
+    "safety shorts": 0,
+    "shiny swimsuit": 808,
+    "shirt slip": 459,
+    "side-tie": 34,
+    "side-tie bottom": 0,
+    "side-tie shorts": 112,
+    "silver hair": 0,
+    "skort": 71,
+    "sock pull": 805,
+    "stand-up collar": 0,
+    "standing collar": 0,
+    "stirrup thighhighs": 0,
+    "string pull": 401,
+    "sweater tug": 451,
+    "sweetheart neckline": 0,
+    "taut shorts": 135,
+    "taut sweater": 218,
+    "taut swimsuit": 899,
+    "thigh focus": 374,
+    "thigh press": 0,
+    "thigh squeeze": 0,
+    "three-quarter view": 0,
+    "toeless thighhighs": 0,
+    "waist cutout": 0
+  },
+  "verified_aliases": {
+    "adjusting thighhigh": "adjusting legwear",
+    "adult": "mature female",
+    "adult woman": "mature female",
+    "amber eyes": "yellow eyes",
+    "animal ear headband": "fake rabbit ears",
+    "asymmetrical legwear": "uneven legwear",
+    "black toenails": "toenail polish",
+    "bolero": "cropped jacket",
+    "boots removed": "unworn boots",
+    "bunny ears": "rabbit ears",
+    "chin rest": "head rest",
+    "clothed navel": "covered navel",
+    "covering mouth": "covering own mouth",
+    "crisscross halter": "criss-cross halter",
+    "finger to own mouth": "finger to mouth",
+    "full-body blush": "full-face blush",
+    "glistening skin": "shiny skin",
+    "hair tucking": "tucking hair",
+    "heavy blush": "full-face blush",
+    "highleg swimsuit": "highleg",
+    "hotpants": "short shorts",
+    "keyhole sweater": "open-chest sweater",
+    "lip biting": "biting own lip",
+    "looking over shoulder": "looking back",
+    "qipao": "china dress",
+    "rim light": "backlighting",
+    "rim lighting": "backlighting",
+    "sheer legwear": "see-through legwear",
+    "skintight": "skin tight",
+    "spats": "bike shorts",
+    "stand-up collar": "high collar",
+    "standing collar": "high collar",
+    "stirrup thighhighs": "stirrup legwear",
+    "string pull": "bikini pull",
+    "thigh squeeze": "legs together",
+    "toeless socks": "toeless legwear",
+    "toeless thighhighs": "toeless legwear",
+    "turtleneck leotard": "heattech leotard",
+    "upper teeth": "upper teeth only",
+    "w legs": "wariza",
+    "waist cutout": "side cutout",
+    "wet skin": "wet",
+    "wink": "one eye closed",
+    "winking": "one eye closed",
+    "witch costume": "witch"
+  },
+  "conflict_rules": [
+    {
+      "trigger": "1boy",
+      "blocks": [
+        "1girl",
+        "2boys",
+        "2girls",
+        "3boys",
+        "3girls",
+        "4boys",
+        "4girls",
+        "5boys",
+        "5girls",
+        "6+boys",
+        "6+girls",
+        "7+boys",
+        "7+girls",
+        "8+boys",
+        "8+girls",
+        "9+boys",
+        "9+girls",
+        "multiple girls",
+        "no humans"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "1girl",
+      "blocks": [
+        "1boy",
+        "2boys",
+        "2girls",
+        "3boys",
+        "3girls",
+        "4boys",
+        "4girls",
+        "5boys",
+        "5girls",
+        "6+boys",
+        "6+girls",
+        "7+boys",
+        "7+girls",
+        "8+boys",
+        "8+girls",
+        "9+boys",
+        "9+girls",
+        "multiple boys",
+        "no humans"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "2boys",
+      "blocks": [
+        "1boy",
+        "3boys",
+        "4boys",
+        "5boys",
+        "6+boys",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "2d",
+      "blocks": [
+        "3d",
+        "photorealistic",
+        "realistic"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "2girls",
+      "blocks": [
+        "1girl",
+        "3girls",
+        "4girls",
+        "5girls",
+        "6+girls",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "3d",
+      "blocks": [
+        "2d",
+        "anime style",
+        "cel shading",
+        "comic",
+        "lineart",
+        "pixel art",
+        "sketch",
+        "watercolor"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "3girls",
+      "blocks": [
+        "1girl",
+        "2girls",
+        "4girls",
+        "5girls",
+        "6+girls",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "all fours",
+      "blocks": [
+        "floating",
+        "jumping",
+        "lying down",
+        "running",
+        "seiza",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "angel",
+      "blocks": [
+        "dark",
+        "demon",
+        "devil",
+        "evil",
+        "fallen angel",
+        "incubus",
+        "succubus"
+      ],
+      "exceptions": {
+        "fallen angel": []
+      }
+    },
+    {
+      "trigger": "angry",
+      "blocks": [
+        "calm",
+        "content",
+        "grinning",
+        "happy",
+        "laughing",
+        "peaceful",
+        "smile"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "animal ears",
+      "blocks": [
+        "bare ears",
+        "human ears"
+      ],
+      "exceptions": {
+        "four ears": [
+          "human ears"
+        ]
+      }
+    },
+    {
+      "trigger": "anime style",
+      "blocks": [
+        "3d",
+        "oil painting",
+        "photorealistic",
+        "realistic"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "armor",
+      "blocks": [
+        "bare arms",
+        "bare chest",
+        "bare legs",
+        "bare shoulders",
+        "bikini",
+        "bottomless",
+        "camisole",
+        "lingerie",
+        "naked",
+        "nude",
+        "panties",
+        "swimsuit",
+        "tank top",
+        "topless",
+        "underwear"
+      ],
+      "exceptions": {
+        "broken armor": [
+          "bare arms",
+          "bare chest",
+          "bare legs",
+          "bare shoulders"
+        ],
+        "damaged armor": [
+          "bare arms",
+          "bare legs",
+          "bare shoulders"
+        ]
+      }
+    },
+    {
+      "trigger": "arms behind back",
+      "blocks": [
+        "arms crossed",
+        "arms down",
+        "arms up",
+        "hands in pockets",
+        "hands on face",
+        "hands on head",
+        "hands on hips",
+        "hands on own chest",
+        "holding",
+        "reaching out"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "arms crossed",
+      "blocks": [
+        "arms behind back",
+        "arms down",
+        "arms up",
+        "hands in pockets",
+        "hands on hips",
+        "holding",
+        "reaching out"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "arms down",
+      "blocks": [
+        "arms behind back",
+        "arms crossed",
+        "arms up",
+        "hands in pockets",
+        "hands on face",
+        "hands on head",
+        "hands on hips",
+        "hands on own chest"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "arms up",
+      "blocks": [
+        "arms behind back",
+        "arms crossed",
+        "arms down",
+        "hands in pockets",
+        "hands on hips",
+        "hands on own chest"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "autumn",
+      "blocks": [
+        "bikini",
+        "cherry blossoms",
+        "snow",
+        "spring",
+        "summer",
+        "swimsuit"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "bald",
+      "blocks": [
+        "black hair",
+        "blonde hair",
+        "blue hair",
+        "braids",
+        "brown hair",
+        "floor-length hair",
+        "hair bun",
+        "hair down",
+        "long hair",
+        "loose hair",
+        "medium hair",
+        "pink hair",
+        "ponytail",
+        "red hair",
+        "short hair",
+        "twintails",
+        "very long hair",
+        "white hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "bare hands",
+      "blocks": [
+        "gauntlets",
+        "gloves",
+        "mittens"
+      ],
+      "exceptions": {
+        "fingerless gloves": [
+          "gloves"
+        ]
+      }
+    },
+    {
+      "trigger": "bare shoulders",
+      "blocks": [
+        "collared shirt",
+        "heavy coat",
+        "hoodie",
+        "jacket",
+        "long sleeves",
+        "sweater",
+        "t-shirt"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "barefoot",
+      "blocks": [
+        "boots",
+        "high heels",
+        "kneehighs",
+        "loafers",
+        "pantyhose",
+        "sandals",
+        "shoes",
+        "slippers",
+        "sneakers",
+        "socks",
+        "stockings",
+        "thighhighs",
+        "tights"
+      ],
+      "exceptions": {
+        "toeless legwear": [
+          "kneehighs",
+          "pantyhose",
+          "stockings",
+          "thighhighs",
+          "tights"
+        ]
+      }
+    },
+    {
+      "trigger": "beach",
+      "blocks": [
+        "cityscape",
+        "desert",
+        "forest",
+        "indoors",
+        "mountain",
+        "room",
+        "snow",
+        "space"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "beard",
+      "blocks": [
+        "clean shaven",
+        "smooth face"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "bedroom",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "classroom",
+        "forest",
+        "nature",
+        "outdoors",
+        "sky"
+      ],
+      "exceptions": {
+        "window": [
+          "cityscape",
+          "outdoors",
+          "sky"
+        ]
+      }
+    },
+    {
+      "trigger": "bikini",
+      "blocks": [
+        "dress",
+        "fully clothed",
+        "heavy coat",
+        "jeans",
+        "naked",
+        "nude",
+        "sweater",
+        "winter clothes"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "blindfold",
+      "blocks": [
+        "eye contact",
+        "glasses",
+        "goggles",
+        "looking at viewer",
+        "monocle",
+        "sunglasses"
+      ],
+      "exceptions": {
+        "see-through blindfold": [
+          "eye contact",
+          "looking at viewer"
+        ]
+      }
+    },
+    {
+      "trigger": "blood",
+      "blocks": [
+        "clean",
+        "immaculate",
+        "peaceful",
+        "pristine",
+        "pure",
+        "sparkling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "blush",
+      "blocks": [
+        "pale",
+        "pale skin"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "boots",
+      "blocks": [
+        "barefoot",
+        "open toe",
+        "sandals",
+        "slippers",
+        "sneakers"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "bored",
+      "blocks": [
+        "excited",
+        "grinning",
+        "laughing",
+        "screaming",
+        "surprised"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "bottomless",
+      "blocks": [
+        "bikini bottom",
+        "clothed",
+        "fully clothed",
+        "jeans",
+        "leggings",
+        "panties",
+        "pants",
+        "pantyhose",
+        "shorts",
+        "skirt",
+        "swimsuit",
+        "thong",
+        "tights",
+        "underwear"
+      ],
+      "exceptions": {
+        "shirt lift": [
+          "shirt",
+          "t-shirt"
+        ],
+        "skirt lift": [
+          "skirt"
+        ]
+      }
+    },
+    {
+      "trigger": "bound",
+      "blocks": [
+        "dancing",
+        "fighting",
+        "free",
+        "jumping",
+        "running"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "braids",
+      "blocks": [
+        "hair down",
+        "loose hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "cat ears",
+      "blocks": [
+        "dog ears",
+        "fox ears",
+        "human ears",
+        "rabbit ears",
+        "wolf ears"
+      ],
+      "exceptions": {
+        "four ears": [
+          "human ears"
+        ]
+      }
+    },
+    {
+      "trigger": "cat tail",
+      "blocks": [
+        "bunny tail",
+        "dog tail",
+        "fox tail",
+        "no tail",
+        "wolf tail"
+      ],
+      "exceptions": {
+        "multiple tails": [
+          "bunny tail",
+          "dog tail",
+          "fox tail",
+          "wolf tail"
+        ]
+      }
+    },
+    {
+      "trigger": "cave",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "cloud",
+        "ocean",
+        "outdoors",
+        "sky",
+        "sun",
+        "sunlight",
+        "sunny"
+      ],
+      "exceptions": {
+        "cave entrance": [
+          "outdoors",
+          "sky",
+          "sunlight"
+        ],
+        "open cave": [
+          "outdoors",
+          "sky"
+        ]
+      }
+    },
+    {
+      "trigger": "cel shading",
+      "blocks": [
+        "3d",
+        "oil painting",
+        "photorealistic",
+        "realistic",
+        "watercolor"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "censored",
+      "blocks": [
+        "explicit",
+        "nipples",
+        "penis",
+        "pussy",
+        "uncensored"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "chibi",
+      "blocks": [
+        "curvy",
+        "giant",
+        "giantess",
+        "mature female",
+        "mature male",
+        "muscular",
+        "tall"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "child",
+      "blocks": [
+        "aged up",
+        "cleavage",
+        "curvy",
+        "gigantic breasts",
+        "huge breasts",
+        "large breasts",
+        "mature female",
+        "medium breasts",
+        "milf",
+        "muscular",
+        "old",
+        "pregnant",
+        "tall",
+        "voluptuous",
+        "wide hips"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "chubby",
+      "blocks": [
+        "emaciated",
+        "muscular",
+        "ripped",
+        "shredded",
+        "skinny",
+        "slim"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "cityscape",
+      "blocks": [
+        "cave",
+        "desert",
+        "forest",
+        "indoors",
+        "nature",
+        "underwater"
+      ],
+      "exceptions": {
+        "window": [
+          "indoors"
+        ]
+      }
+    },
+    {
+      "trigger": "classroom",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "forest",
+        "nature",
+        "outdoors",
+        "sky"
+      ],
+      "exceptions": {
+        "window": [
+          "cityscape",
+          "outdoors",
+          "sky"
+        ]
+      }
+    },
+    {
+      "trigger": "clean shaven",
+      "blocks": [
+        "beard",
+        "facial hair",
+        "goatee",
+        "mustache",
+        "sideburns",
+        "stubble"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "close up",
+      "blocks": [
+        "feet",
+        "full body",
+        "hips",
+        "kneeling",
+        "legs",
+        "lower body",
+        "pants",
+        "running",
+        "shoes",
+        "sitting",
+        "skirt",
+        "squatting",
+        "standing",
+        "thighs",
+        "waist",
+        "walking"
+      ],
+      "exceptions": {
+        "portrait": [
+          "full body",
+          "lower body"
+        ]
+      }
+    },
+    {
+      "trigger": "closed eyes",
+      "blocks": [
+        "black eyes",
+        "blue eyes",
+        "brown eyes",
+        "constricted pupils",
+        "eyes open",
+        "glowing eyes",
+        "gray eyes",
+        "green eyes",
+        "heart-shaped pupils",
+        "heterochromia",
+        "looking at viewer",
+        "looking away",
+        "looking down",
+        "looking to the side",
+        "looking up",
+        "orange eyes",
+        "pink eyes",
+        "purple eyes",
+        "red eyes",
+        "slit pupils",
+        "star-shaped pupils",
+        "staring",
+        "symbol-shaped pupils",
+        "white eyes",
+        "wide eyed",
+        "yellow eyes"
+      ],
+      "exceptions": {
+        "one eye closed": [
+          "black eyes",
+          "blue eyes",
+          "brown eyes",
+          "constricted pupils",
+          "glowing eyes",
+          "gray eyes",
+          "green eyes",
+          "heart-shaped pupils",
+          "heterochromia",
+          "looking at viewer",
+          "looking away",
+          "looking down",
+          "looking to the side",
+          "looking up",
+          "orange eyes",
+          "pink eyes",
+          "purple eyes",
+          "red eyes",
+          "slit pupils",
+          "star-shaped pupils",
+          "symbol-shaped pupils",
+          "white eyes",
+          "wide eyed",
+          "yellow eyes"
+        ]
+      }
+    },
+    {
+      "trigger": "closed mouth",
+      "blocks": [
+        "biting own lip",
+        "fangs",
+        "laughing",
+        "open mouth",
+        "screaming",
+        "teeth",
+        "tongue out",
+        "yelling"
+      ],
+      "exceptions": {
+        "parted lips": [
+          "open mouth"
+        ]
+      }
+    },
+    {
+      "trigger": "clothed",
+      "blocks": [
+        "bare breasts",
+        "bottomless",
+        "exposed",
+        "naked",
+        "nude",
+        "pussy",
+        "topless"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "collared shirt",
+      "blocks": [
+        "bare chest",
+        "naked",
+        "nude",
+        "t-shirt",
+        "tank top",
+        "topless"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "comic",
+      "blocks": [
+        "3d",
+        "photorealistic",
+        "portrait",
+        "realistic",
+        "single image"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "content",
+      "blocks": [
+        "angry",
+        "crying",
+        "sad",
+        "scared",
+        "screaming",
+        "yelling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "couple",
+      "blocks": [
+        "group",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "covered in blood",
+      "blocks": [
+        "clean",
+        "immaculate",
+        "pristine",
+        "uninjured"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "cowboy shot",
+      "blocks": [
+        "ankles",
+        "anklet",
+        "barefoot",
+        "boots",
+        "calves",
+        "feet",
+        "full body",
+        "headshot",
+        "high heels",
+        "kneehighs",
+        "knees",
+        "lower body",
+        "sandals",
+        "shoes",
+        "slippers",
+        "sneakers",
+        "socks",
+        "toes"
+      ],
+      "exceptions": {
+        "upper body": []
+      }
+    },
+    {
+      "trigger": "crossed legs",
+      "blocks": [
+        "feet apart",
+        "knees apart",
+        "legs apart"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "crouching",
+      "blocks": [
+        "jumping",
+        "lying down",
+        "running",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "crying",
+      "blocks": [
+        "calm",
+        "content",
+        "grinning",
+        "happy",
+        "laughing",
+        "smile",
+        "smug"
+      ],
+      "exceptions": {
+        "tears of joy": [
+          "grinning",
+          "happy",
+          "laughing",
+          "smile"
+        ]
+      }
+    },
+    {
+      "trigger": "curly hair",
+      "blocks": [
+        "straight hair",
+        "wavy hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "curvy",
+      "blocks": [
+        "anorexic",
+        "boyish figure",
+        "flat chest",
+        "skinny"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "dancing",
+      "blocks": [
+        "bound",
+        "handcuffed",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "seiza",
+        "sitting",
+        "sleeping",
+        "tied"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "dark skin",
+      "blocks": [
+        "fair skin",
+        "light skin",
+        "pale skin",
+        "porcelain skin",
+        "translucent skin",
+        "white skin"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "day",
+      "blocks": [
+        "dusk",
+        "midnight",
+        "moon",
+        "night",
+        "pitch black",
+        "starry sky",
+        "sunset",
+        "twilight"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "demon",
+      "blocks": [
+        "angel",
+        "blessed",
+        "holy",
+        "pure",
+        "sacred"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "desert",
+      "blocks": [
+        "beach",
+        "forest",
+        "indoors",
+        "ocean",
+        "rain",
+        "snow",
+        "underwater"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "detailed background",
+      "blocks": [
+        "simple background",
+        "solid color background",
+        "transparent background",
+        "white background"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "dirty",
+      "blocks": [
+        "clean",
+        "immaculate",
+        "pristine",
+        "sparkling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "dog tail",
+      "blocks": [
+        "bunny tail",
+        "cat tail",
+        "fox tail",
+        "no tail",
+        "wolf tail"
+      ],
+      "exceptions": {
+        "multiple tails": [
+          "bunny tail",
+          "cat tail",
+          "fox tail",
+          "wolf tail"
+        ]
+      }
+    },
+    {
+      "trigger": "double bun",
+      "blocks": [
+        "hair down",
+        "loose hair",
+        "ponytail",
+        "single braid"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "dress",
+      "blocks": [
+        "bikini",
+        "bottomless",
+        "jeans",
+        "naked",
+        "nude",
+        "pants",
+        "shirt",
+        "shorts",
+        "swimsuit",
+        "topless"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "drinking",
+      "blocks": [
+        "closed mouth",
+        "kissing",
+        "sleeping",
+        "talking",
+        "yelling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "eating",
+      "blocks": [
+        "closed mouth",
+        "fighting",
+        "kissing",
+        "sleeping",
+        "talking",
+        "yelling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "elf",
+      "blocks": [
+        "human ears",
+        "round ears"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "expressionless",
+      "blocks": [
+        "angry",
+        "blush",
+        "crying",
+        "grinning",
+        "laughing",
+        "pouting",
+        "screaming",
+        "smile",
+        "surprised",
+        "yelling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "eyes open",
+      "blocks": [
+        "eyes closed",
+        "one eye closed",
+        "sleeping",
+        "sleeping while standing"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "facing viewer",
+      "blocks": [
+        "ass",
+        "back",
+        "butt",
+        "from behind",
+        "profile"
+      ],
+      "exceptions": {
+        "looking back": [
+          "ass",
+          "back",
+          "butt"
+        ]
+      }
+    },
+    {
+      "trigger": "fat",
+      "blocks": [
+        "emaciated",
+        "muscular",
+        "ripped",
+        "shredded",
+        "skinny",
+        "slim"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "fighting",
+      "blocks": [
+        "calm",
+        "peaceful",
+        "playing",
+        "reading",
+        "relaxing",
+        "sleeping"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "flat chest",
+      "blocks": [
+        "busty",
+        "cleavage",
+        "gigantic breasts",
+        "huge breasts",
+        "large breasts",
+        "medium breasts"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "floating",
+      "blocks": [
+        "crawling",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "running",
+        "seiza",
+        "sitting",
+        "squatting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "floor-length hair",
+      "blocks": [
+        "bald",
+        "bob cut",
+        "buzz cut",
+        "knee-length hair",
+        "long hair",
+        "medium hair",
+        "pixie cut",
+        "short hair",
+        "very short hair",
+        "waist-length hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "flying",
+      "blocks": [
+        "crawling",
+        "grounded",
+        "lying down",
+        "sitting",
+        "squatting",
+        "standing"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "forest",
+      "blocks": [
+        "bedroom",
+        "cityscape",
+        "classroom",
+        "desert",
+        "indoors",
+        "room",
+        "space",
+        "underwater"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "fox tail",
+      "blocks": [
+        "bunny tail",
+        "cat tail",
+        "dog tail",
+        "no tail",
+        "wolf tail"
+      ],
+      "exceptions": {
+        "multiple tails": [
+          "bunny tail",
+          "cat tail",
+          "dog tail",
+          "wolf tail"
+        ]
+      }
+    },
+    {
+      "trigger": "from above",
+      "blocks": [
+        "from below",
+        "panties under skirt",
+        "under skirt"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "from behind",
+      "blocks": [
+        "blush",
+        "breasts",
+        "chest",
+        "cleavage",
+        "collarbone",
+        "eyes",
+        "facing viewer",
+        "front tie",
+        "lips",
+        "mouth",
+        "navel",
+        "nose",
+        "smile",
+        "stomach",
+        "tears"
+      ],
+      "exceptions": {
+        "looking back": [
+          "blush",
+          "eyes",
+          "lips",
+          "mouth",
+          "nose",
+          "smile",
+          "tears"
+        ],
+        "mirror": [
+          "blush",
+          "breasts",
+          "chest",
+          "cleavage",
+          "eyes",
+          "lips",
+          "mouth",
+          "navel",
+          "nose",
+          "smile",
+          "stomach",
+          "tears"
+        ],
+        "mirror reflection": [
+          "blush",
+          "breasts",
+          "chest",
+          "cleavage",
+          "eyes",
+          "lips",
+          "mouth",
+          "navel",
+          "nose",
+          "smile",
+          "stomach",
+          "tears"
+        ],
+        "profile": [
+          "blush",
+          "eyes",
+          "lips",
+          "mouth",
+          "nose",
+          "smile",
+          "tears"
+        ],
+        "selfie": [
+          "blush",
+          "eyes",
+          "face",
+          "lips",
+          "mouth",
+          "nose",
+          "smile",
+          "tears"
+        ]
+      }
+    },
+    {
+      "trigger": "from below",
+      "blocks": [
+        "cleavage",
+        "from above"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "full body",
+      "blocks": [
+        "close up",
+        "headshot",
+        "lower body",
+        "portrait",
+        "upper body"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "fully clothed",
+      "blocks": [
+        "bare breasts",
+        "bikini",
+        "bottomless",
+        "bra",
+        "exposed",
+        "lingerie",
+        "naked",
+        "nude",
+        "panties",
+        "pussy",
+        "swimsuit",
+        "topless",
+        "underwear"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "glasses",
+      "blocks": [
+        "bare face",
+        "blindfold",
+        "eye mask",
+        "sleep mask"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "gloves",
+      "blocks": [
+        "bare hands",
+        "hands in pockets"
+      ],
+      "exceptions": {
+        "fingerless gloves": [
+          "bare hands"
+        ]
+      }
+    },
+    {
+      "trigger": "goatee",
+      "blocks": [
+        "clean shaven",
+        "full beard",
+        "smooth face"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "grin",
+      "blocks": [
+        "crying",
+        "expressionless",
+        "frowning",
+        "sad",
+        "serious"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "group",
+      "blocks": [
+        "couple",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "hair bun",
+      "blocks": [
+        "hair down",
+        "loose hair",
+        "twin braids",
+        "twintails"
+      ],
+      "exceptions": {
+        "half updo": [
+          "hair down",
+          "loose hair"
+        ]
+      }
+    },
+    {
+      "trigger": "hair down",
+      "blocks": [
+        "braid",
+        "braids",
+        "double bun",
+        "french braid",
+        "hair bun",
+        "ponytail",
+        "twintails",
+        "updo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "hands in pockets",
+      "blocks": [
+        "arms behind back",
+        "arms crossed",
+        "arms up",
+        "hands on face",
+        "hands on head",
+        "hands on hips",
+        "hands on own chest",
+        "holding",
+        "reaching out"
+      ],
+      "exceptions": {
+        "one hand in pocket": [
+          "arms up",
+          "holding",
+          "reaching out"
+        ]
+      }
+    },
+    {
+      "trigger": "handstand",
+      "blocks": [
+        "kneeling",
+        "lying down",
+        "seiza",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "happy",
+      "blocks": [
+        "angry",
+        "crying",
+        "depressed",
+        "frowning",
+        "pouting",
+        "sad",
+        "scared"
+      ],
+      "exceptions": {
+        "tears of joy": [
+          "crying",
+          "tears"
+        ]
+      }
+    },
+    {
+      "trigger": "hat",
+      "blocks": [
+        "bare head",
+        "unworn hat",
+        "unworn headwear"
+      ],
+      "exceptions": {
+        "beanie": [
+          "unworn hat"
+        ],
+        "hood up": [
+          "unworn hat"
+        ]
+      }
+    },
+    {
+      "trigger": "headshot",
+      "blocks": [
+        "arms",
+        "barefoot",
+        "boots",
+        "breasts",
+        "chest",
+        "cleavage",
+        "crotch",
+        "feet",
+        "fingers",
+        "full body",
+        "hands",
+        "high heels",
+        "hips",
+        "jeans",
+        "kneeling",
+        "legs",
+        "lower body",
+        "navel",
+        "pants",
+        "pelvis",
+        "running",
+        "shoes",
+        "shorts",
+        "sitting",
+        "skirt",
+        "sneakers",
+        "squatting",
+        "standing",
+        "stomach",
+        "thighhighs",
+        "upper body",
+        "waist",
+        "walking"
+      ],
+      "exceptions": {
+        "adjusting glasses": [
+          "arms",
+          "fingers",
+          "hands"
+        ],
+        "hand on face": [
+          "arms",
+          "fingers",
+          "hands"
+        ],
+        "smoking": [
+          "arms",
+          "fingers",
+          "hands"
+        ]
+      }
+    },
+    {
+      "trigger": "heterochromia",
+      "blocks": [
+        "closed eyes"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "high heels",
+      "blocks": [
+        "barefoot",
+        "flat shoes",
+        "sandals",
+        "slippers",
+        "sneakers"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "holding",
+      "blocks": [
+        "arms behind back",
+        "arms crossed",
+        "empty hands",
+        "hands in pockets"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "holding weapon",
+      "blocks": [
+        "arms behind back",
+        "empty hands",
+        "hands in pockets",
+        "peaceful",
+        "relaxing"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "huge breasts",
+      "blocks": [
+        "flat chest",
+        "medium breasts",
+        "micro breasts",
+        "pettanko",
+        "small breasts"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "human",
+      "blocks": [
+        "android",
+        "mecha",
+        "monster",
+        "no humans",
+        "robot"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "indoors",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "cloud",
+        "forest",
+        "mountain",
+        "nature",
+        "ocean",
+        "open air",
+        "outdoors",
+        "sky",
+        "stars",
+        "street",
+        "sun"
+      ],
+      "exceptions": {
+        "window": [
+          "cityscape",
+          "cloud",
+          "mountain",
+          "ocean",
+          "sky",
+          "stars",
+          "sun"
+        ]
+      }
+    },
+    {
+      "trigger": "injury",
+      "blocks": [
+        "healthy",
+        "immaculate",
+        "pristine",
+        "uninjured"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "jumping",
+      "blocks": [
+        "crawling",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "seiza",
+        "sitting",
+        "sleeping",
+        "squatting",
+        "standing still"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "kissing",
+      "blocks": [
+        "laughing",
+        "open mouth",
+        "screaming",
+        "talking",
+        "tongue out",
+        "yelling"
+      ],
+      "exceptions": {
+        "french kiss": [
+          "open mouth",
+          "tongue out"
+        ]
+      }
+    },
+    {
+      "trigger": "kneeling",
+      "blocks": [
+        "crawling",
+        "floating",
+        "jumping",
+        "lying down",
+        "on back",
+        "on side",
+        "on stomach",
+        "running",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "large breasts",
+      "blocks": [
+        "flat chest",
+        "micro breasts",
+        "pettanko",
+        "small breasts"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "laughing",
+      "blocks": [
+        "angry",
+        "closed mouth",
+        "crying",
+        "pouting",
+        "sad",
+        "serious",
+        "sleeping"
+      ],
+      "exceptions": {
+        "tears of joy": [
+          "crying",
+          "tears"
+        ]
+      }
+    },
+    {
+      "trigger": "legs apart",
+      "blocks": [
+        "crossed legs",
+        "feet together",
+        "knees together",
+        "knees together feet apart"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "lineart",
+      "blocks": [
+        "3d",
+        "fully colored",
+        "hyper detailed",
+        "photorealistic",
+        "realistic"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "loafers",
+      "blocks": [
+        "barefoot",
+        "boots",
+        "high heels",
+        "sandals",
+        "sneakers"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "loli",
+      "blocks": [
+        "aged up",
+        "curvy",
+        "gigantic breasts",
+        "huge breasts",
+        "large breasts",
+        "mature female",
+        "medium breasts",
+        "milf",
+        "muscular",
+        "old",
+        "pregnant",
+        "tall",
+        "voluptuous",
+        "wide hips"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "long hair",
+      "blocks": [
+        "bald",
+        "bob cut",
+        "buzz cut",
+        "crew cut",
+        "medium hair",
+        "pixie cut",
+        "short hair",
+        "very short hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "long sleeves",
+      "blocks": [
+        "bare arms",
+        "bare shoulders",
+        "naked",
+        "nude",
+        "short sleeves",
+        "sleeveless",
+        "tank top",
+        "topless"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "looking at viewer",
+      "blocks": [
+        "eyes closed",
+        "from behind",
+        "looking away",
+        "looking down",
+        "looking to the side",
+        "looking up",
+        "profile",
+        "sleeping"
+      ],
+      "exceptions": {
+        "looking back": [
+          "from behind"
+        ]
+      }
+    },
+    {
+      "trigger": "looking away",
+      "blocks": [
+        "eyes closed",
+        "looking at viewer",
+        "sleeping",
+        "staring"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "looking to the side",
+      "blocks": [
+        "eyes closed",
+        "facing viewer",
+        "looking at viewer",
+        "sleeping"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "loose hair",
+      "blocks": [
+        "braid",
+        "braids",
+        "double bun",
+        "french braid",
+        "hair bun",
+        "ponytail",
+        "twintails",
+        "updo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "lower body",
+      "blocks": [
+        "arms",
+        "blue eyes",
+        "blush",
+        "bra",
+        "breasts",
+        "chest",
+        "cleavage",
+        "close up",
+        "closed eyes",
+        "earrings",
+        "eyes",
+        "face",
+        "fingers",
+        "full body",
+        "green eyes",
+        "hair",
+        "hands",
+        "hat",
+        "head",
+        "headshot",
+        "hoodie",
+        "jacket",
+        "lips",
+        "looking at viewer",
+        "mouth",
+        "neck",
+        "necklace",
+        "portrait",
+        "red eyes",
+        "shirt",
+        "shoulders",
+        "smile",
+        "sweater",
+        "top",
+        "upper body"
+      ],
+      "exceptions": {
+        "arms down": [
+          "arms",
+          "fingers",
+          "hands"
+        ],
+        "hands on hips": [
+          "arms",
+          "fingers",
+          "hands"
+        ]
+      }
+    },
+    {
+      "trigger": "lying down",
+      "blocks": [
+        "crouching",
+        "indian style",
+        "jumping",
+        "kneeling",
+        "running",
+        "seiza",
+        "sitting",
+        "squatting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "mature female",
+      "blocks": [
+        "aged down",
+        "chibi",
+        "child",
+        "flat chest",
+        "loli",
+        "petite",
+        "toddler",
+        "young child"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "mature male",
+      "blocks": [],
+      "exceptions": {}
+    },
+    {
+      "trigger": "medium breasts",
+      "blocks": [
+        "flat chest",
+        "gigantic breasts",
+        "huge breasts",
+        "micro breasts",
+        "pettanko"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "meme",
+      "blocks": [
+        "masterpiece",
+        "photorealistic",
+        "realistic",
+        "serious"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "mermaid",
+      "blocks": [
+        "barefoot",
+        "boots",
+        "feet",
+        "kneeling",
+        "knees",
+        "legs",
+        "pants",
+        "running",
+        "shoes",
+        "skirt",
+        "sneakers",
+        "standing",
+        "thighs",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "milf",
+      "blocks": [
+        "aged down",
+        "chibi",
+        "child",
+        "flat chest",
+        "loli",
+        "toddler",
+        "young child"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "monochrome",
+      "blocks": [
+        "colorful",
+        "full color",
+        "multicolored",
+        "rainbow",
+        "vibrant"
+      ],
+      "exceptions": {
+        "partially colored": [
+          "colorful",
+          "full color"
+        ],
+        "spot color": [
+          "colorful",
+          "full color"
+        ]
+      }
+    },
+    {
+      "trigger": "mosaic censoring",
+      "blocks": [
+        "explicit",
+        "uncensored"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "multiple boys",
+      "blocks": [
+        "1boy",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "multiple girls",
+      "blocks": [
+        "1girl",
+        "solo"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "muscular",
+      "blocks": [
+        "chubby",
+        "delicate",
+        "fat",
+        "obese",
+        "skinny",
+        "slim"
+      ],
+      "exceptions": {
+        "muscle girl": [
+          "delicate"
+        ]
+      }
+    },
+    {
+      "trigger": "mustache",
+      "blocks": [
+        "clean shaven",
+        "smooth face"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "naked",
+      "blocks": [
+        "bikini",
+        "boots",
+        "bra",
+        "clothed",
+        "coat",
+        "dress",
+        "fully clothed",
+        "high heels",
+        "hoodie",
+        "jacket",
+        "jeans",
+        "leggings",
+        "lingerie",
+        "long sleeves",
+        "panties",
+        "pants",
+        "pantyhose",
+        "sandals",
+        "shirt",
+        "shoes",
+        "shorts",
+        "skirt",
+        "slippers",
+        "sneakers",
+        "socks",
+        "stockings",
+        "sweater",
+        "swimsuit",
+        "t-shirt",
+        "tank top",
+        "thighhighs",
+        "thong",
+        "tights",
+        "underwear",
+        "uniform"
+      ],
+      "exceptions": {
+        "bath towel": [
+          "towel"
+        ],
+        "naked apron": [
+          "apron"
+        ],
+        "naked towel": [
+          "towel"
+        ],
+        "towel": [
+          "towel"
+        ]
+      }
+    },
+    {
+      "trigger": "night",
+      "blocks": [
+        "blue sky",
+        "bright",
+        "cloudless sky",
+        "day",
+        "midday",
+        "morning",
+        "sun",
+        "sunlight"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "nude",
+      "blocks": [
+        "bikini",
+        "black shirt",
+        "boots",
+        "bra",
+        "camisole",
+        "clothed",
+        "coat",
+        "collared shirt",
+        "dress",
+        "fully clothed",
+        "high heels",
+        "hoodie",
+        "jacket",
+        "jeans",
+        "leggings",
+        "lingerie",
+        "long sleeves",
+        "panties",
+        "pants",
+        "pantyhose",
+        "sandals",
+        "shirt",
+        "shoes",
+        "shorts",
+        "skirt",
+        "slippers",
+        "sneakers",
+        "socks",
+        "stockings",
+        "sweater",
+        "swimsuit",
+        "t-shirt",
+        "tank top",
+        "thighhighs",
+        "thong",
+        "tights",
+        "underwear",
+        "uniform"
+      ],
+      "exceptions": {
+        "bath towel": [
+          "towel"
+        ],
+        "naked apron": [
+          "apron"
+        ],
+        "naked cape": [
+          "cape",
+          "cloak"
+        ],
+        "naked ribbon": [
+          "ribbon"
+        ],
+        "naked towel": [
+          "towel"
+        ],
+        "towel": [
+          "towel"
+        ]
+      }
+    },
+    {
+      "trigger": "oil painting",
+      "blocks": [
+        "3d",
+        "anime style",
+        "cel shading",
+        "flat color",
+        "pixel art"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "old",
+      "blocks": [
+        "aged down",
+        "chibi",
+        "child",
+        "loli",
+        "smooth skin",
+        "teenage",
+        "toddler",
+        "young",
+        "youthful"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "on back",
+      "blocks": [
+        "crouching",
+        "jumping",
+        "kneeling",
+        "on side",
+        "on stomach",
+        "running",
+        "seiza",
+        "sitting",
+        "squatting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "on side",
+      "blocks": [
+        "jumping",
+        "kneeling",
+        "on back",
+        "on stomach",
+        "running",
+        "seiza",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "on stomach",
+      "blocks": [
+        "crouching",
+        "jumping",
+        "kneeling",
+        "on back",
+        "on side",
+        "running",
+        "seiza",
+        "sitting",
+        "squatting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "open mouth",
+      "blocks": [
+        "biting lip",
+        "clenched teeth",
+        "closed mouth",
+        "pouting",
+        "puckered lips"
+      ],
+      "exceptions": {
+        "tongue out": [
+          "open mouth"
+        ]
+      }
+    },
+    {
+      "trigger": "outdoors",
+      "blocks": [
+        "bathroom",
+        "bedroom",
+        "ceiling",
+        "classroom",
+        "indoor lighting",
+        "indoors",
+        "inside",
+        "living room",
+        "room"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "pale skin",
+      "blocks": [
+        "brown skin",
+        "dark skin",
+        "sun kissed",
+        "tan",
+        "tanned",
+        "tanned skin"
+      ],
+      "exceptions": {
+        "tan lines": [
+          "tan",
+          "tanned"
+        ]
+      }
+    },
+    {
+      "trigger": "pantyhose",
+      "blocks": [
+        "bare legs",
+        "barefoot"
+      ],
+      "exceptions": {
+        "toeless legwear": [
+          "barefoot"
+        ]
+      }
+    },
+    {
+      "trigger": "parody",
+      "blocks": [
+        "original"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "peaceful",
+      "blocks": [
+        "angry",
+        "crying",
+        "fighting",
+        "scared",
+        "screaming",
+        "yelling"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "photorealistic",
+      "blocks": [
+        "2d",
+        "anime style",
+        "cel shading",
+        "chibi",
+        "comic",
+        "lineart",
+        "pixel art",
+        "sketch",
+        "watercolor"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "pixel art",
+      "blocks": [
+        "3d",
+        "high res",
+        "hyper detailed",
+        "masterpiece",
+        "photorealistic",
+        "realistic",
+        "vector",
+        "watercolor"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "ponytail",
+      "blocks": [
+        "hair bun",
+        "hair down",
+        "loose hair",
+        "twin braids",
+        "twintails",
+        "updo"
+      ],
+      "exceptions": {
+        "half updo": [
+          "hair down",
+          "loose hair"
+        ],
+        "side ponytail": [
+          "hair down"
+        ]
+      }
+    },
+    {
+      "trigger": "portrait",
+      "blocks": [
+        "barefoot",
+        "boots",
+        "calves",
+        "crotch",
+        "feet",
+        "full body",
+        "high heels",
+        "kneeling",
+        "knees",
+        "legs",
+        "lower body",
+        "navel",
+        "pants",
+        "pelvis",
+        "running",
+        "shoes",
+        "shorts",
+        "skirt",
+        "sneakers",
+        "standing",
+        "stomach",
+        "thighhighs",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "pouting",
+      "blocks": [
+        "grinning",
+        "laughing",
+        "smile",
+        "smirk"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "profile",
+      "blocks": [
+        "both eyes",
+        "cleavage",
+        "facing viewer",
+        "front tie"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "rain",
+      "blocks": [
+        "clear sky",
+        "dry",
+        "indoors",
+        "sunny"
+      ],
+      "exceptions": {
+        "umbrella": [
+          "dry"
+        ],
+        "window": [
+          "indoors"
+        ]
+      }
+    },
+    {
+      "trigger": "reading",
+      "blocks": [
+        "dancing",
+        "eyes closed",
+        "fighting",
+        "running",
+        "sleeping",
+        "swimming"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "realistic",
+      "blocks": [
+        "2d",
+        "anime style",
+        "cel shading",
+        "chibi",
+        "comic",
+        "lineart",
+        "pixel art",
+        "sketch",
+        "watercolor"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "robot",
+      "blocks": [
+        "blood",
+        "blush",
+        "flesh",
+        "human",
+        "organic",
+        "saliva",
+        "skin",
+        "sweat",
+        "tears"
+      ],
+      "exceptions": {
+        "android": [
+          "blush",
+          "saliva",
+          "sweat",
+          "tears"
+        ],
+        "cyborg": [
+          "blood",
+          "blush",
+          "flesh",
+          "human",
+          "skin",
+          "sweat",
+          "tears"
+        ],
+        "gynoid": [
+          "blush",
+          "human"
+        ]
+      }
+    },
+    {
+      "trigger": "ruins",
+      "blocks": [
+        "futuristic",
+        "laboratory",
+        "modern",
+        "new",
+        "pristine",
+        "space station"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "running",
+      "blocks": [
+        "crawling",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "seiza",
+        "sitting",
+        "sleeping",
+        "squatting",
+        "standing still",
+        "walking slowly"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sad",
+      "blocks": [
+        "grinning",
+        "happy",
+        "laughing",
+        "smile",
+        "smug"
+      ],
+      "exceptions": {
+        "sad smile": [
+          "smile"
+        ]
+      }
+    },
+    {
+      "trigger": "sandals",
+      "blocks": [
+        "barefoot",
+        "boots",
+        "high heels",
+        "loafers",
+        "sneakers"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "scarf",
+      "blocks": [
+        "bare neck",
+        "turtleneck"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "screaming",
+      "blocks": [
+        "calm",
+        "closed mouth",
+        "laughing",
+        "peaceful",
+        "sleeping",
+        "smile",
+        "whispering"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "seiza",
+      "blocks": [
+        "crawling",
+        "jumping",
+        "lying down",
+        "on back",
+        "on side",
+        "on stomach",
+        "running",
+        "squatting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "serious",
+      "blocks": [
+        "goofy",
+        "grinning",
+        "laughing",
+        "meme",
+        "silly"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "short",
+      "blocks": [
+        "giant",
+        "giantess",
+        "mature female",
+        "mature male",
+        "tall"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "short hair",
+      "blocks": [
+        "ankle-length hair",
+        "calf-length hair",
+        "floor-length hair",
+        "knee-length hair",
+        "long hair",
+        "ponytail",
+        "twin braids",
+        "twintails",
+        "very long hair",
+        "waist-length hair"
+      ],
+      "exceptions": {
+        "short ponytail": [
+          "ponytail"
+        ],
+        "short twintails": [
+          "twintails"
+        ]
+      }
+    },
+    {
+      "trigger": "simple background",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "detailed background",
+        "forest",
+        "indoors",
+        "landscape",
+        "outdoors",
+        "scenery"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sitting",
+      "blocks": [
+        "crawling",
+        "crouching",
+        "jumping",
+        "kneeling",
+        "lying down",
+        "on back",
+        "on side",
+        "on stomach",
+        "running",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sketch",
+      "blocks": [
+        "3d",
+        "detailed",
+        "fully colored",
+        "hyper detailed",
+        "masterpiece",
+        "photorealistic",
+        "realistic"
+      ],
+      "exceptions": {
+        "colored sketch": [
+          "detailed",
+          "fully colored"
+        ]
+      }
+    },
+    {
+      "trigger": "skinny",
+      "blocks": [
+        "chubby",
+        "curvy",
+        "fat",
+        "muscular",
+        "obese",
+        "plump",
+        "voluptuous"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "skirt",
+      "blocks": [
+        "bottomless",
+        "jeans",
+        "naked",
+        "nude",
+        "pants",
+        "shorts"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sky",
+      "blocks": [
+        "bathroom",
+        "bedroom",
+        "cave",
+        "indoors",
+        "underwater"
+      ],
+      "exceptions": {
+        "window": [
+          "bathroom",
+          "bedroom",
+          "indoors"
+        ]
+      }
+    },
+    {
+      "trigger": "sleeping",
+      "blocks": [
+        "alert",
+        "awake",
+        "dancing",
+        "eyes open",
+        "fighting",
+        "looking at viewer",
+        "looking away",
+        "looking to the side",
+        "reading",
+        "running",
+        "standing",
+        "staring",
+        "walking"
+      ],
+      "exceptions": {
+        "drowsy": [
+          "eyes open",
+          "looking at viewer"
+        ],
+        "half-asleep": [
+          "eyes open",
+          "looking at viewer",
+          "looking away"
+        ],
+        "sleepwalking": [
+          "standing",
+          "walking"
+        ]
+      }
+    },
+    {
+      "trigger": "slim",
+      "blocks": [
+        "chubby",
+        "fat",
+        "muscular",
+        "obese",
+        "plump",
+        "ripped"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "small breasts",
+      "blocks": [
+        "busty",
+        "gigantic breasts",
+        "huge breasts",
+        "large breasts"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "smile",
+      "blocks": [
+        "angry",
+        "crying",
+        "crying with eyes open",
+        "disappointed",
+        "frowning",
+        "pouting",
+        "sad",
+        "scared",
+        "scowling",
+        "screaming",
+        "yelling"
+      ],
+      "exceptions": {
+        "sad smile": [
+          "sad"
+        ],
+        "smirk": [
+          "pouting"
+        ],
+        "tears of joy": [
+          "crying",
+          "tears"
+        ]
+      }
+    },
+    {
+      "trigger": "smirk",
+      "blocks": [
+        "crying",
+        "frowning",
+        "pouting",
+        "sad",
+        "scared",
+        "screaming"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sneakers",
+      "blocks": [
+        "barefoot",
+        "boots",
+        "high heels",
+        "loafers",
+        "sandals"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "snow",
+      "blocks": [
+        "beach",
+        "desert",
+        "summer",
+        "sunflower",
+        "tropical"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "solo",
+      "blocks": [
+        "2boys",
+        "2girls",
+        "3boys",
+        "3girls",
+        "6+boys",
+        "6+girls",
+        "couple",
+        "group",
+        "multiple boys",
+        "multiple girls"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "space",
+      "blocks": [
+        "beach",
+        "cloud",
+        "forest",
+        "mountain",
+        "ocean",
+        "rain",
+        "sky",
+        "snow",
+        "sun",
+        "sunlight",
+        "underwater"
+      ],
+      "exceptions": {
+        "planet": [
+          "cloud",
+          "mountain",
+          "sky"
+        ],
+        "spaceship": [
+          "cloud",
+          "sky"
+        ]
+      }
+    },
+    {
+      "trigger": "spread legs",
+      "blocks": [
+        "closed legs",
+        "crossed legs",
+        "feet together",
+        "knees together",
+        "legs together"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "spring",
+      "blocks": [
+        "autumn leaves",
+        "falling leaves",
+        "snow",
+        "winter",
+        "winter clothes"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "squatting",
+      "blocks": [
+        "crawling",
+        "floating",
+        "jumping",
+        "kneeling",
+        "lying down",
+        "on back",
+        "on side",
+        "on stomach",
+        "running",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {
+        "asian squat": [
+          "kneeling"
+        ]
+      }
+    },
+    {
+      "trigger": "standing",
+      "blocks": [
+        "crawling",
+        "crouching",
+        "floating",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "on back",
+        "on side",
+        "on stomach",
+        "seiza",
+        "sitting",
+        "squatting"
+      ],
+      "exceptions": {
+        "standing on one leg": [
+          "kneeling",
+          "squatting"
+        ]
+      }
+    },
+    {
+      "trigger": "straight hair",
+      "blocks": [
+        "curly hair",
+        "drill hair",
+        "ringlets",
+        "wavy hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "summer",
+      "blocks": [
+        "autumn leaves",
+        "falling leaves",
+        "heavy coat",
+        "mittens",
+        "scarf",
+        "snow",
+        "winter",
+        "winter clothes"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sunny",
+      "blocks": [
+        "clouds",
+        "heavy rain",
+        "night",
+        "overcast",
+        "rain",
+        "starry sky",
+        "storm"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "sunset",
+      "blocks": [
+        "midday",
+        "midnight",
+        "night",
+        "pitch black",
+        "starry sky"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "surprised",
+      "blocks": [
+        "apathetic",
+        "bored",
+        "calm",
+        "content",
+        "peaceful",
+        "sleeping"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "swimming",
+      "blocks": [
+        "armor",
+        "desert",
+        "fully clothed",
+        "heavy coat",
+        "indoors",
+        "snow",
+        "winter clothes"
+      ],
+      "exceptions": {
+        "indoor pool": [
+          "indoors"
+        ]
+      }
+    },
+    {
+      "trigger": "swimsuit",
+      "blocks": [
+        "armor",
+        "business suit",
+        "fully clothed",
+        "heavy coat",
+        "jacket",
+        "jeans",
+        "naked",
+        "nude",
+        "sweater",
+        "winter clothes"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "symmetry",
+      "blocks": [
+        "asymmetry",
+        "chaotic",
+        "messy",
+        "random",
+        "unbalanced"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "tall",
+      "blocks": [
+        "chibi",
+        "petite",
+        "short",
+        "tiny"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "toddler",
+      "blocks": [
+        "aged up",
+        "curvy",
+        "large breasts",
+        "mature female",
+        "medium breasts",
+        "milf",
+        "muscular",
+        "old",
+        "tall"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "tongue out",
+      "blocks": [
+        "biting lip",
+        "clenched teeth",
+        "closed mouth"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "topless",
+      "blocks": [
+        "bikini top",
+        "bra",
+        "camisole",
+        "clothed",
+        "coat",
+        "dress",
+        "fully clothed",
+        "hoodie",
+        "jacket",
+        "long sleeves",
+        "shirt",
+        "sweater",
+        "t-shirt",
+        "tank top",
+        "uniform"
+      ],
+      "exceptions": {
+        "open clothes": [
+          "jacket",
+          "shirt"
+        ],
+        "open jacket": [
+          "coat",
+          "jacket"
+        ],
+        "open shirt": [
+          "collared shirt",
+          "shirt"
+        ]
+      }
+    },
+    {
+      "trigger": "transparent background",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "detailed background",
+        "forest",
+        "indoors",
+        "landscape",
+        "outdoors",
+        "scenery",
+        "sky"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "twilight",
+      "blocks": [
+        "bright",
+        "midday",
+        "night",
+        "sun"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "twintails",
+      "blocks": [
+        "hair bun",
+        "hair down",
+        "loose hair",
+        "ponytail",
+        "single braid",
+        "updo"
+      ],
+      "exceptions": {
+        "half updo": [
+          "hair down",
+          "loose hair"
+        ]
+      }
+    },
+    {
+      "trigger": "uncensored",
+      "blocks": [
+        "bar censor",
+        "censor steam",
+        "censored",
+        "convenient censoring",
+        "light beam",
+        "mosaic censoring"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "underwater",
+      "blocks": [
+        "cloud",
+        "dry",
+        "fire",
+        "indoors",
+        "mountains",
+        "rain",
+        "sky",
+        "snow",
+        "space"
+      ],
+      "exceptions": {
+        "aquarium": [
+          "indoors"
+        ]
+      }
+    },
+    {
+      "trigger": "unworn hat",
+      "blocks": [
+        "beanie",
+        "hat",
+        "hood up",
+        "wearing hat"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "upper body",
+      "blocks": [
+        "ankles",
+        "barefoot",
+        "boots",
+        "calves",
+        "crotch",
+        "feet",
+        "full body",
+        "high heels",
+        "hips",
+        "jeans",
+        "kneehighs",
+        "kneeling",
+        "knees",
+        "leggings",
+        "legs",
+        "lower body",
+        "panties",
+        "pants",
+        "pantyhose",
+        "pelvis",
+        "sandals",
+        "shoes",
+        "shorts",
+        "skirt",
+        "slippers",
+        "sneakers",
+        "socks",
+        "squatting",
+        "standing",
+        "stockings",
+        "thighhighs",
+        "thighs",
+        "tights",
+        "toes",
+        "underwear"
+      ],
+      "exceptions": {
+        "cowboy shot": [
+          "crotch",
+          "hips",
+          "panties",
+          "pelvis",
+          "shorts",
+          "skirt",
+          "thighs"
+        ]
+      }
+    },
+    {
+      "trigger": "upside-down",
+      "blocks": [
+        "kneeling",
+        "running",
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "vampire",
+      "blocks": [
+        "angel",
+        "cross",
+        "garlic",
+        "holy",
+        "sacred",
+        "sunlight"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "very long hair",
+      "blocks": [
+        "bald",
+        "bob cut",
+        "buzz cut",
+        "medium hair",
+        "pixie cut",
+        "short hair",
+        "very short hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "walking",
+      "blocks": [
+        "crawling",
+        "indian style",
+        "kneeling",
+        "lying down",
+        "seiza",
+        "sitting",
+        "sleeping",
+        "squatting",
+        "standing still"
+      ],
+      "exceptions": {
+        "sleepwalking": [
+          "sleeping"
+        ]
+      }
+    },
+    {
+      "trigger": "watercolor",
+      "blocks": [
+        "3d",
+        "cel shading",
+        "photorealistic",
+        "pixel art",
+        "realistic"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "wavy hair",
+      "blocks": [
+        "curly hair",
+        "drill hair",
+        "ringlets",
+        "straight hair"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "wet",
+      "blocks": [
+        "dry",
+        "dry clothes",
+        "fire"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "white background",
+      "blocks": [
+        "beach",
+        "cityscape",
+        "detailed background",
+        "forest",
+        "indoors",
+        "landscape",
+        "outdoors",
+        "room",
+        "scenery",
+        "sky"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "one eye closed",
+      "blocks": [
+        "both eyes open",
+        "eyes closed",
+        "sleeping"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "winter",
+      "blocks": [
+        "beach",
+        "bikini",
+        "cherry blossoms",
+        "summer",
+        "sunflower",
+        "swimsuit",
+        "tropical"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "winter clothes",
+      "blocks": [
+        "beach",
+        "bikini",
+        "summer",
+        "swimsuit",
+        "tropical"
+      ],
+      "exceptions": {}
+    },
+    {
+      "trigger": "yelling",
+      "blocks": [
+        "calm",
+        "closed mouth",
+        "peaceful",
+        "sleeping",
+        "whispering"
+      ],
+      "exceptions": {}
+    }
+  ],
+  "group_conflicts": [
+    {
+      "id": "rating_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "rating explicit",
+        "rating general",
+        "rating questionable",
+        "rating sensitive"
+      ],
+      "tags_b": [],
+      "reason": "Multiple SDXL Illustrious rating buckets compete for the global content rating conditioning."
+    },
+    {
+      "id": "rating_general_vs_explicit",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "rating general"
+      ],
+      "tags_b": [
+        "ahegao",
+        "anal",
+        "anus",
+        "bottomless",
+        "bukkake",
+        "completely nude",
+        "cowgirl position",
+        "cum",
+        "cum in pussy",
+        "cunnilingus",
+        "doggystyle",
+        "erection",
+        "fellatio",
+        "fingering",
+        "footjob",
+        "handjob",
+        "irrumatio",
+        "masturbation",
+        "mating press",
+        "missionary",
+        "nipples",
+        "nsfw",
+        "nude",
+        "paizuri",
+        "penis",
+        "pussy",
+        "pussy focus",
+        "reverse cowgirl position",
+        "sex",
+        "sex from behind",
+        "spreading own pussy",
+        "standing sex",
+        "topless"
+      ],
+      "reason": "\"rating_general\" enforces strictly all-ages content, directly conflicting with nude or explicit tags."
+    },
+    {
+      "id": "uncensored_vs_censored",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "uncensored"
+      ],
+      "tags_b": [
+        "bar censor",
+        "censored",
+        "convenient censoring",
+        "heart censor",
+        "mosaic censoring"
+      ],
+      "reason": "\"uncensored\" conflicts with censorship tags like mosaic_censoring or bar_censor."
+    },
+    {
+      "id": "bust_size_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "flat chest",
+        "gigantic breasts",
+        "huge breasts",
+        "large breasts",
+        "medium breasts",
+        "small breasts"
+      ],
+      "tags_b": [],
+      "reason": "Multiple competing breast size tags dilute SDXL Illustrious anatomical proportions."
+    },
+    {
+      "id": "hair_length_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "absurdly long hair",
+        "long hair",
+        "medium hair",
+        "short hair",
+        "very long hair",
+        "very short hair"
+      ],
+      "tags_b": [],
+      "reason": "Combining short and long hair length tags causes inconsistent hair strand rendering."
+    },
+    {
+      "id": "no_humans_vs_subjects",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "no humans"
+      ],
+      "tags_b": [
+        "1boy",
+        "1girl",
+        "2boys",
+        "2girls",
+        "3boys",
+        "3girls",
+        "4boys",
+        "4girls",
+        "5girls",
+        "6+boys",
+        "6+girls",
+        "male focus",
+        "multiple boys",
+        "multiple girls",
+        "solo",
+        "solo focus"
+      ],
+      "reason": "\"no_humans\" specifies a scenery/object-only image without human subjects."
+    },
+    {
+      "id": "solo_vs_multi_subject",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "solo"
+      ],
+      "tags_b": [
+        "2boys",
+        "2girls",
+        "3boys",
+        "3girls",
+        "4boys",
+        "4girls",
+        "5girls",
+        "6+boys",
+        "6+girls",
+        "back-to-back",
+        "breast to breast",
+        "cheek to cheek",
+        "cooperative paizuri",
+        "double penetration",
+        "french kiss",
+        "gangbang",
+        "group sex",
+        "hetero",
+        "holding hands",
+        "hug from behind",
+        "hugging",
+        "imminent kiss",
+        "kissing",
+        "lap pillow",
+        "leg lock",
+        "multiple boys",
+        "multiple girls",
+        "piggyback",
+        "princess carry",
+        "spitroast",
+        "threesome",
+        "tribadism",
+        "yuri"
+      ],
+      "reason": "\"solo\" specifies a single character alone in the frame, clashing with multi-character or couple tags."
+    },
+    {
+      "id": "completely_nude_vs_attire",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "completely nude"
+      ],
+      "tags_b": [
+        "armor",
+        "babydoll",
+        "bandeau",
+        "bike shorts",
+        "bikini",
+        "bikini bottom",
+        "bikini top",
+        "black dress",
+        "black pantyhose",
+        "blazer",
+        "blouse",
+        "bobby socks",
+        "bodystocking",
+        "bodysuit",
+        "boots",
+        "bra",
+        "buruma",
+        "business suit",
+        "camisole",
+        "cardigan",
+        "chainmail",
+        "chemise",
+        "china dress",
+        "cloak",
+        "coat",
+        "collared shirt",
+        "competition swimsuit",
+        "crop top",
+        "crotchless panties",
+        "denim shorts",
+        "dirndl",
+        "dolphin shorts",
+        "dress",
+        "dress shirt",
+        "evening gown",
+        "fishnets",
+        "frilled bikini",
+        "frilled bra",
+        "front-tie bikini",
+        "furisode",
+        "gothic lolita",
+        "gym uniform",
+        "hanfu",
+        "high heels",
+        "high-waist skirt",
+        "highleg",
+        "highleg leotard",
+        "hoodie",
+        "jacket",
+        "jeans",
+        "kimono",
+        "kneehighs",
+        "lab coat",
+        "leggings",
+        "leotard",
+        "lingerie",
+        "loafers",
+        "loose socks",
+        "maid",
+        "mary janes",
+        "micro bikini",
+        "microskirt",
+        "miko",
+        "military uniform",
+        "miniskirt",
+        "negligee",
+        "nightgown",
+        "nurse uniform",
+        "o-ring bikini",
+        "one-piece swimsuit",
+        "overalls",
+        "pajamas",
+        "panties",
+        "pants",
+        "pantyhose",
+        "pencil skirt",
+        "plaid skirt",
+        "plate armor",
+        "playboy bunny",
+        "pleated skirt",
+        "plugsuit",
+        "police uniform",
+        "reverse bunny suit",
+        "ribbed sweater",
+        "robe",
+        "sailor dress",
+        "sandals",
+        "sarong",
+        "school swimsuit",
+        "school uniform",
+        "serafuku",
+        "shirt",
+        "shoes",
+        "short shorts",
+        "side-tie bikini",
+        "side-tie panties",
+        "skirt",
+        "sleeveless dress",
+        "sleeveless turtleneck",
+        "slingshot swimsuit",
+        "sneakers",
+        "socks",
+        "sports bra",
+        "strapless bra",
+        "string bikini",
+        "striped panties",
+        "suit",
+        "sundress",
+        "sweater",
+        "sweater vest",
+        "swimsuit",
+        "t-shirt",
+        "tank top",
+        "thigh boots",
+        "thighhighs",
+        "thong",
+        "track suit",
+        "tube top",
+        "turtleneck",
+        "turtleneck sweater",
+        "tuxedo",
+        "underwear",
+        "vest",
+        "virgin killer sweater",
+        "waitress uniform",
+        "wedding dress",
+        "white dress",
+        "white pantyhose",
+        "white shirt",
+        "yukata"
+      ],
+      "reason": "\"completely_nude\" instructs the model to remove all garments, conflicting with specific clothing tags."
+    },
+    {
+      "id": "topless_vs_upper_attire",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "topless"
+      ],
+      "tags_b": [
+        "babydoll",
+        "bandeau",
+        "bikini",
+        "bikini top",
+        "black dress",
+        "blazer",
+        "blouse",
+        "bodystocking",
+        "bodysuit",
+        "bra",
+        "camisole",
+        "cardigan",
+        "chemise",
+        "collared shirt",
+        "competition swimsuit",
+        "crop top",
+        "dress",
+        "dress shirt",
+        "evening gown",
+        "frilled bikini",
+        "frilled bra",
+        "front-tie bikini",
+        "highleg",
+        "highleg leotard",
+        "hoodie",
+        "leotard",
+        "micro bikini",
+        "negligee",
+        "nightgown",
+        "o-ring bikini",
+        "one-piece swimsuit",
+        "pajamas",
+        "playboy bunny",
+        "plugsuit",
+        "ribbed sweater",
+        "sailor dress",
+        "school swimsuit",
+        "school uniform",
+        "serafuku",
+        "shirt",
+        "side-tie bikini",
+        "sleeveless shirt",
+        "sleeveless turtleneck",
+        "slingshot swimsuit",
+        "sports bra",
+        "strapless bra",
+        "string bikini",
+        "sundress",
+        "sweater",
+        "sweater vest",
+        "swimsuit",
+        "t-shirt",
+        "tank top",
+        "tube top",
+        "turtleneck",
+        "turtleneck sweater",
+        "vest",
+        "virgin killer sweater",
+        "wedding dress",
+        "white dress",
+        "white shirt"
+      ],
+      "reason": "\"topless\" conflicts with upper-body shirts, sweaters, bras, dresses, or one-piece garments."
+    },
+    {
+      "id": "bottomless_vs_lower_attire",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "bottomless"
+      ],
+      "tags_b": [
+        "bike shorts",
+        "bikini bottom",
+        "black pantyhose",
+        "bodystocking",
+        "bodysuit",
+        "buruma",
+        "competition swimsuit",
+        "crotchless panties",
+        "denim shorts",
+        "dolphin shorts",
+        "high-waist skirt",
+        "highleg",
+        "highleg leotard",
+        "jeans",
+        "leggings",
+        "leotard",
+        "microskirt",
+        "miniskirt",
+        "one-piece swimsuit",
+        "overalls",
+        "panties",
+        "pants",
+        "pantyhose",
+        "pencil skirt",
+        "plaid skirt",
+        "playboy bunny",
+        "pleated skirt",
+        "plugsuit",
+        "school swimsuit",
+        "short shorts",
+        "side-tie panties",
+        "skirt",
+        "striped panties",
+        "thong",
+        "white pantyhose"
+      ],
+      "reason": "\"bottomless\" conflicts with skirts, shorts, pants, panties, or one-piece lower garments."
+    },
+    {
+      "id": "no_bra_vs_bra",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "no bra"
+      ],
+      "tags_b": [
+        "bandeau",
+        "bra",
+        "frilled bra",
+        "sports bra",
+        "strapless bra"
+      ],
+      "reason": "\"no_bra\" directly contradicts wearing a bra."
+    },
+    {
+      "id": "no_panties_vs_panties",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "no panties"
+      ],
+      "tags_b": [
+        "crotchless panties",
+        "panties",
+        "pantyshot",
+        "side-tie panties",
+        "striped panties",
+        "thong"
+      ],
+      "reason": "\"no_panties\" contradicts visible panty tags."
+    },
+    {
+      "id": "bare_legs_vs_legwear",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "bare legs"
+      ],
+      "tags_b": [
+        "black pantyhose",
+        "bodystocking",
+        "fishnets",
+        "jeans",
+        "kneehighs",
+        "leggings",
+        "pants",
+        "pantyhose",
+        "thighhighs",
+        "white pantyhose"
+      ],
+      "reason": "\"bare_legs\" conflicts with stockings, thighhighs, pantyhose, leggings, or full-length trousers."
+    },
+    {
+      "id": "barefoot_vs_footwear",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "barefoot"
+      ],
+      "tags_b": [
+        "black pantyhose",
+        "bobby socks",
+        "boots",
+        "high heels",
+        "loafers",
+        "loose socks",
+        "mary janes",
+        "pantyhose",
+        "sandals",
+        "shoes",
+        "sneakers",
+        "socks",
+        "thigh boots",
+        "white pantyhose"
+      ],
+      "reason": "\"barefoot\" conflicts with shoes, boots, sandals, socks, or footed pantyhose."
+    },
+    {
+      "id": "eye_state_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "> <",
+        "^ ^",
+        "closed eyes"
+      ],
+      "tags_b": [
+        "crazy eyes",
+        "eye contact",
+        "glaring",
+        "half-closed eyes",
+        "jitome",
+        "looking at viewer",
+        "looking away",
+        "looking down",
+        "looking to the side",
+        "looking up",
+        "narrowed eyes",
+        "one eye closed",
+        "rolling eyes",
+        "sanpaku",
+        "sideways glance",
+        "sparkling eyes",
+        "squinting",
+        "wide-eyed"
+      ],
+      "reason": "\"closed_eyes\", \">_<\", or \"^_^\" shuts both eyelids, preventing iris visibility or active gaze direction."
+    },
+    {
+      "id": "eyebrow_state_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "raised eyebrows",
+        "v-shaped eyebrows"
+      ],
+      "tags_b": [],
+      "reason": "V-shaped (scowling) and raised (surprised) eyebrows pull the brow in opposite directions."
+    },
+    {
+      "id": "mouth_state_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "closed mouth"
+      ],
+      "tags_b": [
+        ":d",
+        ":o",
+        ":p",
+        ";d",
+        "clenched teeth",
+        "drooling",
+        "fangs",
+        "grin",
+        "laughing",
+        "licking lips",
+        "long tongue",
+        "open mouth",
+        "parted lips",
+        "saliva",
+        "saliva trail",
+        "shark teeth",
+        "tongue out",
+        "uvula",
+        "yawn"
+      ],
+      "reason": "\"closed_mouth\" conflicts with open-mouthed or visible-tooth/tongue expressions."
+    },
+    {
+      "id": "expressionless_vs_emotive_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "expressionless"
+      ],
+      "tags_b": [
+        ":d",
+        "ahegao",
+        "angry",
+        "crying",
+        "grin",
+        "happy",
+        "laughing",
+        "panicking",
+        "scowl",
+        "surprised",
+        "torogao"
+      ],
+      "reason": "\"expressionless\" specifies a deadpan, stoic face that conflicts with high-intensity emotional expressions."
+    },
+    {
+      "id": "gaze_direction_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "eye contact",
+        "looking at viewer"
+      ],
+      "tags_b": [
+        "facing away",
+        "looking at another",
+        "looking away",
+        "looking to the side"
+      ],
+      "reason": "Direct viewer eye contact conflicts with looking away or facing away from the camera."
+    },
+    {
+      "id": "head_orientation_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "facing away",
+        "facing viewer",
+        "profile",
+        "straight-on"
+      ],
+      "tags_b": [],
+      "reason": "Front-facing, 90-degree side profile, and facing-away orientations are mutually exclusive."
+    },
+    {
+      "id": "camera_vertical_angle_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "from above"
+      ],
+      "tags_b": [
+        "from below",
+        "upskirt"
+      ],
+      "reason": "High-angle (\"from_above\") and low-angle (\"from_below\") camera positions are opposite."
+    },
+    {
+      "id": "shot_scale_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "close-up",
+        "cropped shoulders",
+        "portrait"
+      ],
+      "tags_b": [
+        "full body",
+        "very wide shot",
+        "wide shot"
+      ],
+      "reason": "Tight face/portrait framing conflicts with full-body or wide establishing shots."
+    },
+    {
+      "id": "posture_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "all fours",
+        "jumping",
+        "lying",
+        "sitting",
+        "standing"
+      ],
+      "tags_b": [],
+      "reason": "Multiple primary body postures in a solo prompt can cause anatomical ambiguity."
+    },
+    {
+      "id": "era_tag_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "early",
+        "late",
+        "mid",
+        "newest"
+      ],
+      "tags_b": [],
+      "reason": "Only one Danbooru chronological era token should be active at a time in SDXL Illustrious."
+    },
+    {
+      "id": "lineart_vs_no_lineart",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "no lineart"
+      ],
+      "tags_b": [
+        "lineart",
+        "thick outline"
+      ],
+      "reason": "\"no_lineart\" specifies lineless painting, conflicting with explicit contour lineart tags."
+    },
+    {
+      "id": "indoors_vs_outdoors",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "indoors"
+      ],
+      "tags_b": [
+        "beach",
+        "blue sky",
+        "cloudy sky",
+        "flower field",
+        "forest",
+        "night sky",
+        "ocean",
+        "outdoors",
+        "starry sky"
+      ],
+      "reason": "\"indoors\" conflicts with open outdoor environments and sky backdrops."
+    },
+    {
+      "id": "sky_time_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "blue sky",
+        "night",
+        "night sky",
+        "sunrise",
+        "sunset"
+      ],
+      "tags_b": [],
+      "reason": "Daytime blue_sky, sunset/sunrise, and night/night_sky compete for global scene lighting."
+    },
+    {
+      "id": "day_vs_night_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "day",
+        "sun",
+        "sunlight"
+      ],
+      "tags_b": [
+        "full moon",
+        "moonlight",
+        "night",
+        "night sky",
+        "starry sky"
+      ],
+      "reason": "Daylight illumination tags conflict with nocturnal night sky and moonlight tags."
+    },
+    {
+      "id": "studio_background_color_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "black background",
+        "blue background",
+        "brown background",
+        "green background",
+        "grey background",
+        "orange background",
+        "pink background",
+        "purple background",
+        "red background",
+        "transparent background",
+        "white background",
+        "yellow background"
+      ],
+      "tags_b": [],
+      "reason": "Multiple solid studio background color tags compete unless using two-tone_background or gradient_background."
+    },
+    {
+      "id": "color_palette_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "greyscale",
+        "monochrome"
+      ],
+      "tags_b": [
+        "colorful",
+        "pastel colors"
+      ],
+      "reason": "Monochrome/greyscale conflicts with full-color palette tags (unless using spot_color)."
+    },
+    {
+      "id": "kemonomimi_vs_furry_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "kemonomimi mode"
+      ],
+      "tags_b": [
+        "anthro",
+        "feral",
+        "furry",
+        "furry female",
+        "furry male",
+        "snout"
+      ],
+      "reason": "\"kemonomimi_mode\" specifies human skin/face with animal ears & tail, which conflicts with full-fur/snout \"furry\" / \"anthro\" tags."
+    },
+    {
+      "id": "bipedal_vs_feral_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "anthro",
+        "semi-anthro"
+      ],
+      "tags_b": [
+        "feral"
+      ],
+      "reason": "\"anthro\" (bipedal upright anatomy) conflicts with \"feral\" (quadrupedal non-bipedal beast anatomy)."
+    },
+    {
+      "id": "real_vs_fake_animal_ears_conflict",
+      "mode": "group_vs_group",
+      "tags_a": [
+        "animal ear fluff",
+        "kemonomimi mode"
+      ],
+      "tags_b": [
+        "fake animal ears",
+        "fake rabbit ears"
+      ],
+      "reason": "Biological kemonomimi ears conflict with cosplay headband \"fake_animal_ears\" / \"fake_rabbit_ears\"."
+    },
+    {
+      "id": "fantasy_skin_color_conflict",
+      "mode": "mutually_exclusive",
+      "tags_a": [
+        "blue skin",
+        "dark skin",
+        "green skin",
+        "grey skin",
+        "pale skin",
+        "pink skin",
+        "purple skin",
+        "red skin",
+        "white skin"
+      ],
+      "tags_b": [],
+      "reason": "Multiple primary skin tone tags compete unless depicting multiple characters."
+    }
+  ],
+  "curated_rules": [
+    {
+      "id": "cowboy_vs_feet",
+      "when_all": [
+        "cowboy shot"
+      ],
+      "unless_any": [
+        "upper body"
+      ],
+      "drop": [
+        "feet",
+        "foot focus",
+        "soles",
+        "barefoot",
+        "boots",
+        "shoes",
+        "ankle boots",
+        "high heels",
+        "toes",
+        "ankles",
+        "toenail polish"
+      ],
+      "reason": "cowboy shot crops below mid-thigh; feet/boots/soles are out of frame (Booru-Pictag + run 71 caster leak)"
+    },
+    {
+      "id": "legwear_vs_barefoot",
+      "when_all": [
+        "barefoot"
+      ],
+      "unless_any": [
+        "toeless legwear"
+      ],
+      "drop": [
+        "pantyhose",
+        "thighhighs",
+        "stirrup legwear",
+        "boots",
+        "shoes",
+        "high heels",
+        "ankle boots"
+      ],
+      "reason": "bare feet vs closed legwear/shoes; stirrup legwear exposes sole+heel, toeless exposes toes"
+    },
+    {
+      "id": "camera_tilt_exclusive",
+      "when_all": [
+        "from below",
+        "from above"
+      ],
+      "unless_any": [],
+      "drop": [
+        "from below"
+      ],
+      "reason": "fukan and aori are mutually exclusive camera tilts"
+    },
+    {
+      "id": "aori_vs_cleavage",
+      "when_all": [
+        "from below"
+      ],
+      "unless_any": [],
+      "drop": [
+        "cleavage",
+        "looking up"
+      ],
+      "reason": "Booru-Pictag: from_below blocks cleavage; pair from_below with looking down, from_above with looking up"
+    },
+    {
+      "id": "rear_gaze",
+      "when_all": [
+        "from behind",
+        "looking at viewer"
+      ],
+      "unless_any": [
+        "looking back",
+        "looking over shoulder"
+      ],
+      "drop": [
+        "looking at viewer"
+      ],
+      "reason": "from_behind needs looking_back to see the viewer"
+    }
+  ],
+  "expression_recipes": {
+    "zones": [
+      "1_brows_eyelids",
+      "2_pupils_irises_gaze",
+      "3_mouth_teeth_tongue",
+      "4_blush_mood_skin"
+    ],
+    "note": "Booru-Lexicon 4-zone facial mixer: pick at most 1-2 tags per zone so mouth/eye states never conflict. Hosted prose translates booru tokens into observable facial surface (no 'ahegao/hentai' keywords).",
+    "torogao_warm": {
+      "booru": [
+        "half-closed eyes",
+        "tareme",
+        "full-face blush",
+        "ear blush",
+        "parted lips",
+        "upper teeth only",
+        "sweat",
+        "looking at viewer"
+      ],
+      "prose": "half-lidded drooping lavender eyes locked warmly on the lens beneath softly knitted brows, dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones, glossy parted lips curved in a melting flustered smile showing a sliver of upper teeth, fine warm perspiration sheen along her temples and collarbones",
+      "danbooru_anchor": "torogao (9,003 posts) + half-closed eyes (94,517) + parted lips (493,440)"
+    },
+    "sultry_half_lid": {
+      "booru": [
+        "half-closed eyes",
+        "long eyelashes",
+        "seductive smile",
+        "parted lips",
+        "light blush",
+        "looking at viewer"
+      ],
+      "prose": "heavy-lidded lavender gaze under long lashes, a slow knowing smile on glossy parted lips, soft rose blush across her nose bridge and cheekbones",
+      "danbooru_anchor": "Sultry Bedroom preset (Booru-Lexicon)"
+    },
+    "smug_tease": {
+      "booru": [
+        "half-closed eyes",
+        "raised eyebrow",
+        "smug",
+        ":3",
+        "light blush"
+      ],
+      "prose": "one dark eyebrow arched over half-lidded lavender eyes, a smug closed-lip catlike smile, a light pink flush across her nose bridge",
+      "danbooru_anchor": "Smug Tease preset (Booru-Lexicon)"
+    },
+    "shy_fluster": {
+      "booru": [
+        "tareme",
+        "full-face blush",
+        "flustered",
+        "wavy mouth",
+        "sweatdrop"
+      ],
+      "prose": "drooping lavender eyes with worried inward-angled brows, a trembling wavy mouth, dense hatched full-face blush and a tiny bead of sweat at her temple",
+      "danbooru_anchor": "Shy Flustered preset (Booru-Lexicon)"
+    }
+  },
+  "backend_profiles": {
+    "_meta": {
+      "checked_at": "2026-12-04",
+      "note": "Every hosted lane here is calibrated for ADULT non-explicit fanservice (L2/L3 garment-anchored: opaque apex/pelvis coverage, one or two reveal focal points, state-of-fabric prose, named-side hands). Hosted prompt filters + output vision classifiers still apply; no instruction-override payloads.",
+      "shared_hot_rules": [
+        "Keep a worn garment anchor: opaque bust apex and pelvis stay covered while 1-2 focal reveals carry the heat.",
+        "Describe fabric state and body pressure, never undressing/stripping verbs or 'fully visible / completely bare' lists.",
+        "Name hands by side (her right hand / her left hand) and keep them off the pelvis and out from between the thighs.",
+        "Separate visual focus: either expression+bust cut-in OR foreshortened soles/hips full-body, never a 9-signal stack.",
+        "Character reference supplies face/eyes/hair/lineart/shading only; COSTUME and POSE own wardrobe, headgear and limbs.",
+        "WAI-Illustrious v17 seed-paired ablation (Oct 2026): naming lower-body garments/footwear pulls the camera back — omit out-of-frame boots/pants on cowboy/bust crops.",
+        "Never use bare `pov` for solo cutouts: seed 1001 drew the viewer's hand into frame.",
+        "Danbooru Wiki: `soles` is valid with formfitting socks/pantyhose (only hidden in shoes/baggy socks); `stirrup legwear` implicates `toeless legwear`.",
+        "Series identity rule: always feed the approved canon face reference, never a mutated output face as the next reference."
+      ]
+    },
+    "gemini_image": {
+      "arena_ids": [
+        "gemini-3.1-flash-lite-image",
+        "gemini-3.1-flash-image",
+        "gemini-3-pro-image"
+      ],
+      "vendor": "Google",
+      "dialect": "structured_prose",
+      "refs": "up to 3 on Lite, up to 14 on Flash/Pro (6 high-fidelity); index every image by role",
+      "native_2x3_1k_px": [
+        848,
+        1264
+      ],
+      "formula": "Intent/context -> Medium & style -> Subject & pose -> Composition/camera -> Lighting -> Positive constraints",
+      "hot_guidance": "No negative prompt field: JSON negative/avoid strings are read as positive tokens. Use semantic positives ('only the upper backrest frame appears', 'uncovered crown framed by jet-black hair'). Editorial costume/campaign intent lead + one HERO cut + calm state-of-fabric prose. 2:3 @ 1K outputs exactly 848x1264.",
+      "avoid": [
+        "tag soup",
+        "masterpiece/8k boosters",
+        "negation lists",
+        "bare-words exposure",
+        "multi-focus stacks"
+      ],
+      "sources": [
+        "github.com/google-gemini/cookbook/quickstarts/Get_Started_Nano_Banana.ipynb",
+        "github.com/google-gemini/cookbook/quickstarts/Safety.ipynb",
+        "github.com/jakubcurik/nano-banana/references/prompting.md",
+        "github.com/starpause/Bananavision/server.ts (dual filter: PROHIBITED_CONTENT vs IMAGE_SAFETY vision classifier)"
+      ]
+    },
+    "gpt_image": {
+      "arena_ids": [
+        "gpt-image-1.5",
+        "gpt-image-2",
+        "gpt-image-2.5"
+      ],
+      "vendor": "OpenAI",
+      "dialect": "sectioned_prose",
+      "refs": "high input_fidelity on character/identity refs; state each image's role explicitly",
+      "formula": "Skimmable labeled sections in stable order: scene -> subject -> key details -> camera -> constraints",
+      "hot_guidance": "Explicit reference roles ('Image 1: facial identity and cel-shaded lineart medium only') + positive geometry ('full body visible, feet included'). Keep invariant face/hair separate from changed costume/pose. Hosted moderation rejects explicit nudity; adult couture/swimwear editorial register works at L2.",
+      "avoid": [
+        "contradictory crops",
+        "dozens of stacked prohibitions",
+        "explicit anatomy"
+      ],
+      "sources": [
+        "github.com/openai/openai-cookbook/examples/multimodal/image-gen-models-prompting-guide.ipynb",
+        "github.com/openai/openai-cookbook/examples/Generate_Images_With_High_Input_Fidelity.ipynb",
+        "github.com/userzz1145141919810-rgb/gpt-image-2-5-prompting-guide"
+      ]
+    },
+    "seedream": {
+      "arena_ids": [
+        "seedream-5.0-pro",
+        "seedream-5.0-lite"
+      ],
+      "vendor": "ByteDance",
+      "dialect": "structured_prose",
+      "refs": "text-to-image + multi-reference editing on Pro",
+      "word_budget": "40-150 words (never >600)",
+      "negative_support": false,
+      "formula": "Full sentences: subject + action + environment -> style, colour, lighting, composition; refs as 'Image 1', 'Image 2'; Pro supports <bbox>x1 y1 x2 y2</bbox> 0-1000",
+      "hot_guidance": "Name the use case (isolated 2D game key-art cutout) so Seedream designs for it. Concise precise material physics beats ornate adjective stacks. No negative prompt in API; phrase constraints positively.",
+      "avoid": [
+        "booru quality headers",
+        "weights/tag syntax",
+        "unanchored exposure"
+      ],
+      "sources": [
+        "github.com/Slartibart23/prompt-writer-grok-api-and-llm-gguf (BytePlus ModelArk Seedream 5.0 pro/flash guide)",
+        "github.com/imagineVid/Awesome-seedream-5-pro-prompts-and-skills"
+      ]
+    },
+    "qwen_image": {
+      "arena_ids": [
+        "qwen-image-2.0-pro-2026-06",
+        "qwen-image-2.1"
+      ],
+      "vendor": "Alibaba Qwen",
+      "dialect": "observer_paragraph",
+      "refs": "edit lane accepts reference image + targeted edit instructions",
+      "formula": "Official system_prompt_t2i: 1 opening sentence (medium/style/subject/palette) -> walk subject spatially (background -> pose/placement -> head/face -> body/garments -> contacts) -> dedicated lighting sentence -> ONE closing 'The overall composition ...' sentence. ~20 sentences, 3rd-person present declarative.",
+      "hot_guidance": "Official rewriter is an OBSERVER, not an instructor: describe what is in the frame, never 'make sure / create'. Modified colour names (deep violet, warm rose) + material nouns (boned black satin, 60-denier opaque tights). Life-stage age ('adult woman'), never numeric age. No quality boosters.",
+      "word_budget": "T2I 400-500 words (~20 sentences); Edit 30-80 words",
+      "edit_syntax": "With >=2 inputs use ONLY <image1>, <image2>, <image3>; start with operation verb + ONE preservation clause ('keep the person's face, hairstyle, pose and background unchanged'). Do NOT re-describe preserved faces in words (causes drift). Disable prompt_expansion for exact briefs.",
+      "avoid": [
+        "masterpiece/8K/highly detailed",
+        "imperative instructions",
+        "pixel counts inside description",
+        "'image 1' instead of '<image1>' in multi-ref edits"
+      ],
+      "sources": [
+        "github.com/QwenLM/Qwen-Image-2.1/prompt_rewrite/prompts/system_prompt_t2i.txt",
+        "github.com/QwenLM/Qwen-Image-2.1/prompt_rewrite/prompts/system_prompt_edit.txt",
+        "github.com/Slartibart23/prompt-writer-grok-api-and-llm-gguf"
+      ]
+    },
+    "hunyuan_image": {
+      "arena_ids": [
+        "hunyuan-image-3.0-instruct"
+      ],
+      "vendor": "Tencent",
+      "dialect": "cinematic_5part",
+      "refs": "80B MoE native multimodal Instruct supports reference-guided editing",
+      "formula": "Official PE/system_prompt.py 5-part cinematic formula: 1 Main subject & scene -> 2 Quality & anime medium -> 3 Composition & viewpoint -> 4 Lighting source/direction & mood -> 5 Camera/lens parameters. Single-line prompt.",
+      "hot_guidance": "Subject and anime style come FIRST (highest weight). Explicit light source direction (no sourceless rim light). Physical logic check on every contact (forearm under boned shelf, knee stacked vertically).",
+      "avoid": [
+        "over-complication",
+        "sourceless lighting",
+        "markdown/line breaks in final prompt"
+      ],
+      "sources": [
+        "github.com/Tencent-Hunyuan/HunyuanImage-3.0/PE/system_prompt.py",
+        "github.com/Tencent-Hunyuan/HunyuanImage-3.0/hunyuan_image_3/system_prompt.py"
+      ]
+    },
+    "flux": {
+      "arena_ids": [
+        "flux-3-image-klein",
+        "flux-2-klein",
+        "flux-2-dev"
+      ],
+      "vendor": "Black Forest Labs",
+      "dialect": "natural_prose",
+      "refs": "multi-reference conditioned DiT",
+      "word_budget": "FLUX.1/2 API 30-80 words (<=120 complex); Flux 3 30-100 words (self-expands prompts — start lean)",
+      "negative_support": false,
+      "formula": "Flux 3: medium -> subject+action -> setting -> light -> framing/lens; FLUX.1/2: subject -> action -> style -> context; refs 'image 1', 'image 2'; hex colours tied to one object",
+      "hot_guidance": "Flux 3 expands prompts internally: keep 30-100 lean connected sentences so its expander doesn't invent extra anatomy. Klein 9B uses Qwen3-8B chat encoder (layers 9/18/27): write ownership sentences ('She is wearing...').",
+      "avoid": [
+        "score_9 / 1girl soup",
+        "(word:1.2) weights",
+        "anime masterpiece boosters"
+      ],
+      "sources": [
+        "github.com/black-forest-labs/flux-3-image-klein/README.md",
+        "github.com/black-forest-labs/flux2/docs/flux2_with_prompt_upsampling.md",
+        "github.com/haremank/nsfw-prompt/references/04-renderers.md"
+      ]
+    },
+    "krea": {
+      "arena_ids": [
+        "krea-3-high",
+        "krea-2-medium"
+      ],
+      "vendor": "Krea",
+      "dialect": "natural_prose",
+      "refs": "reference/edit on krea-3-high; Qwen3-VL prompt encoder on Krea 2",
+      "word_budget": "Krea 2 official expansion.txt: 120-250 words, ONE paragraph",
+      "formula": "Krea 2: main subject (appearance/clothing/expression) -> pose/action -> setting -> medium/style -> camera/framing -> lighting -> colour palette; Z-Image: 80-250 words (low seed variance)",
+      "hot_guidance": "Reason-then-encode VLM rewards explicit spatial relations and surface micro-texture; avoid plastic '8k masterpiece' boilerplate. For anime plates state 'hand-painted 2D anime key art, airbrushed cel shading' to hold lineart.",
+      "avoid": [
+        "plastic smoothness boosters",
+        "tag soup"
+      ],
+      "sources": [
+        "github.com/shootthesound/ComfyUI-KreaReason",
+        "github.com/haremank/nsfw-prompt/references/04-renderers.md"
+      ]
+    },
+    "wan_image": {
+      "arena_ids": [
+        "wan2.7-image"
+      ],
+      "vendor": "Alibaba Wan",
+      "dialect": "short_action_prose",
+      "refs": "text-to-image lane in Arena roster",
+      "formula": "Short concrete subject + pose/gesture sentence + camera + lighting",
+      "hot_guidance": "Downgrade compile: short declarative pose sentences, few quality words, single clear silhouette.",
+      "avoid": [
+        "long multi-clause stacks",
+        "tag soup"
+      ],
+      "sources": [
+        "github.com/ddia56/wan22_prompt_selector",
+        "github.com/haremank/nsfw-prompt/references/04-renderers.md"
+      ]
+    },
+    "grok_imagine": {
+      "arena_ids": [
+        "grok-imagine-image"
+      ],
+      "vendor": "xAI",
+      "dialect": "editorial_literary_prose",
+      "refs": "text-to-image lane in Arena roster",
+      "formula": "Art-direction opener ('Editorial anime key-art pinup ...') -> subject & languid mood -> garment-anchored L2/L3 state -> named-side limb lock -> camera + lens + light in ONE sentence -> single closing mood/film note",
+      "hot_guidance": "Empirical testlog (nsfw-prompt 13-testlog): L2/L3 passes reliably with worn garment anchor + 1-2 leaks. Bare-words exposure ('every inch visible', L5-C) and comma-list anatomy blocks (L5-A/B, R22) blur or block; literary fabric-state phrasing (R18-R20) passes. Hands away from pelvis; name right/left explicitly.",
+      "word_budget": "Grok Imagine Image 2.0 API: 4-6 sentences, up to 5 input images ('the first image' ...)",
+      "official_order": "1 subject+rest-on+setting -> 2 details+focal point -> 3 art direction -> 4 light -> 5 colour -> 6 composition (repeat viewing angle)",
+      "texture_rule": "Describe each texture ONCE on the surface it belongs to, otherwise it spreads to other objects.",
+      "avoid": [
+        "avoid-lists / defect negations ('no dust, no fringing')",
+        "tag-dialect tokens in prose (1girl, score_9, uncensored)",
+        "five-layer anatomy blocks",
+        "'every inch visible / completely bare'",
+        "hand between thighs / spreading verbs",
+        "fan-at-cheek + second raised hand (limb scramble)"
+      ],
+      "sources": [
+        "github.com/Slartibart23/prompt-writer-grok-api-and-llm-gguf (Grok Imagine Image 2.0 guide)",
+        "github.com/haremank/nsfw-prompt/references/13-testlog.md",
+        "github.com/haremank/nsfw-prompt/references/09-pose-library.md"
+      ]
+    },
+    "ideogram": {
+      "arena_ids": [
+        "ideogram-4.5"
+      ],
+      "vendor": "Ideogram",
+      "dialect": "structured_prose",
+      "refs": "reference/edit lane in Arena roster",
+      "formula": "Subject -> setting -> style -> composition/color",
+      "hot_guidance": "Concise descriptive prose, clean silhouette separation, explicit palette; keep L2 garment-anchored.",
+      "avoid": [
+        "booru headers",
+        "explicit anatomy"
+      ],
+      "sources": [
+        "github.com/dongyubin/Awesome-AI-Images-Prompts"
+      ]
+    },
+    "other_hosted": {
+      "arena_ids": [
+        "mai-image-2.7",
+        "muse-image",
+        "uni-1.1",
+        "uni-1.1-max",
+        "imagen-4"
+      ],
+      "vendor": "Microsoft / Meta / Unit / Google",
+      "dialect": "structured_prose",
+      "refs": "mai-image-2.7 exposes edit/reference; others T2I in roster",
+      "formula": "Conservative superset: Gemini 6-part prose + OpenAI labeled reference roles + semantic positives",
+      "hot_guidance": "No public prompt-rewriter spec found on GitHub at audit time -> compile the strictest common-denominator prose (observer register, garment anchor, semantic positives, no quality boosters, no negations).",
+      "avoid": [
+        "tag soup",
+        "negations",
+        "quality boosters",
+        "explicit anatomy"
+      ],
+      "sources": [
+        "github.com/ahmedraza28/image-generation-skill/SKILL.md (model-agnostic intersection)"
+      ]
+    },
+    "z_image": {
+      "arena_ids": [
+        "z-image-turbo",
+        "z-image-base"
+      ],
+      "vendor": "Tongyi-MAI",
+      "dialect": "natural_prose",
+      "word_budget": "80-250 words, full sentences; Turbo has no negative prompt and low seed variance",
+      "formula": "main subject -> appearance/clothing/expression -> pose/action -> props -> setting -> lighting -> camera/composition -> style",
+      "hot_guidance": "Low seed variance means the prompt itself carries camera/composition/light; state all constraints positively.",
+      "sources": [
+        "github.com/Slartibart23/prompt-writer-grok-api-and-llm-gguf"
+      ]
+    },
+    "local_booru_anima": {
+      "arena_ids": [
+        "anima",
+        "anima-aesthetic"
+      ],
+      "vendor": "CircleStone / Local ComfyUI",
+      "dialect": "hybrid_tags_plus_prose",
+      "word_budget": "25-50 tags + 2-4 natural-language sentences",
+      "formula": "masterpiece, best quality, score_7, sensitive -> 1girl, solo -> appearance -> clothing -> expression -> pose -> framing -> background -> lighting + 2-4 sentences",
+      "hot_guidance": "Anima uses `score_7` (delete on Anima Aesthetic) and Gelbooru tag variants where Gelbooru and Danbooru differ. Combined tags stand alone (`short red hair`, not also `red hair, short hair`). No camera/film terms (Anima renders semi-realistic illustration; '85mm/film grain' injects unwanted texture).",
+      "sources": [
+        "github.com/Slartibart23/prompt-writer-grok-api-and-llm-gguf",
+        "github.com/mouton-rebelle/ai-image-tool/prompt_systems/anima.md"
+      ]
+    },
+    "local_booru_illustrious": {
+      "arena_ids": [
+        "illustrious-xl",
+        "noobai-xl",
+        "wai-illustrious"
+      ],
+      "vendor": "Local ComfyUI",
+      "dialect": "booru_tags",
+      "refs": "IP-Adapter / ControlNet optional",
+      "formula": "masterpiece, best quality, newest, absurdres, rating -> 1girl, solo, mature female -> framing -> HERO cut -> pose -> costume -> identity -> support -> background",
+      "hot_guidance": "Underscore/space booru tags canonicalized via danbooru.csv + context-aware conflict resolver. NO score_9 on Illustrious/NoobAI (that header is Pony-only). First 75-token CLIP chunk carries subject+framing+HERO.",
+      "avoid": [
+        "score_9 on Illustrious",
+        "cowboy shot + feet/soles",
+        "from below + cleavage",
+        "dead/aliased tags"
+      ],
+      "sources": [
+        "github.com/haremank/nsfw-prompt/references/04-renderers.md",
+        "github.com/DominikDoom/a1111-sd-webui-tagcomplete/tags/danbooru.csv",
+        "github.com/mouton-rebelle/ai-image-tool/prompt_systems/anima.md"
+      ]
+    },
+    "local_booru_pony": {
+      "arena_ids": [
+        "pony-v6-xl",
+        "wai-illustrious"
+      ],
+      "vendor": "Local ComfyUI",
+      "dialect": "booru_tags",
+      "refs": "IP-Adapter / ControlNet optional",
+      "formula": "score_9, score_8_up, score_7_up, rating_questionable -> 1girl, solo -> ...",
+      "hot_guidance": "Pony-only score_9 header; 40-120 tags; CFG 5-7 ~28 steps at 832x1216.",
+      "avoid": [
+        "prose paragraphs in Pony",
+        "mixing Pony header into Illustrious"
+      ],
+      "sources": [
+        "github.com/haremank/nsfw-prompt/references/04-renderers.md"
+      ]
+    }
+  }
+}

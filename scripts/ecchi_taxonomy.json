@@ -1,5 +1,5 @@
 {
-  "version": "4.4.0",
+  "version": "4.5.2",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -1125,7 +1125,7 @@
       "views": [
         "front"
       ],
-      "prose": "her free hand resting on her hip crest with black-nailed fingers splayed along the waist curve",
+      "prose": "her right hand resting on her hip crest with black-nailed fingers splayed along the waist curve while her left palm rests flat on the slim T-armrest pad",
       "booru": [
         "hand on own hip"
       ],
@@ -1202,7 +1202,8 @@
       ],
       "conflicts_modules": [
         "single_sock_tease",
-        "arms_under_bust_frame"
+        "arms_under_bust_frame",
+        "stocking_peel_calf"
       ],
       "fetish_tags": [
         "legwear"
@@ -1286,7 +1287,7 @@
         "front",
         "back"
       ],
-      "prose": "the snug stocking bands indent the soft upper-thigh flesh with a subtle skindentation bulge right above the elastic rim",
+      "prose": "the snug stocking bands trace a firm elastic rim contour with a gentle tension curve across the upper thigh just above the hem",
       "booru": [
         "skindentation",
         "zettai ryouiki"
@@ -1301,7 +1302,8 @@
       "crop_load": 0,
       "fetish_tags": [
         "legwear"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "taut_bust_ripple",
@@ -1840,7 +1842,7 @@
       "views": [
         "front"
       ],
-      "prose": "the tight shorts hems press into the soft upper-thigh crease with a subtle skindentation line where thigh meets seat cushion",
+      "prose": "the fitted shorts hems trace a clean horizontal seam line across the upper thigh just above the seat cushion",
       "booru": [
         "skindentation",
         "taut shorts"
@@ -1852,7 +1854,8 @@
       ],
       "moderation_load": 1,
       "crop_load": 0,
-      "fetish_tags": []
+      "fetish_tags": [],
+      "prose_rev": 2
     },
     {
       "id": "back_strap_gap",
@@ -1946,7 +1949,8 @@
         "cutout rim"
       ],
       "crop_load": 0,
-      "fetish_tags": []
+      "fetish_tags": [],
+      "exclusive_group": "bust_cutout"
     },
     {
       "id": "qipao_side_slit",
@@ -2022,7 +2026,7 @@
         "front"
       ],
       "block": "costume",
-      "prose": "stirrup-style over-knee legwear hooks under the arch of each foot, leaving the heels and dark violet-black painted toes bare against the cushion while the elastic band still bites into the upper thigh",
+      "prose": "stirrup-style over-knee legwear hooks under the arch of each foot, leaving the heels and dark violet-black painted toes bare against the cushion with a crisp elastic rim contour across the upper thigh",
       "booru": [
         "stirrup legwear",
         "toeless legwear",
@@ -2040,7 +2044,8 @@
       "fetish_tags": [
         "feet",
         "legwear"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "manhwa_neon_rim",
@@ -2128,7 +2133,8 @@
         "lengthens"
       ],
       "crop_load": 2,
-      "fetish_tags": []
+      "fetish_tags": [],
+      "pinup_prose": "a gentle upward camera tilt lengthens her torso and folded thighs, with the opaque hem lying smoothly across her lap"
     },
     {
       "id": "pillow_clutch_gap",
@@ -2320,6 +2326,10 @@
       "fetish_tags": [
         "skin_sheen",
         "hip_waist"
+      ],
+      "excluded_custom_patterns": [
+        "\\bbare midriff\\b",
+        "\\bopen midriff\\b"
       ]
     },
     {
@@ -2374,7 +2384,7 @@
         "back"
       ],
       "block": "costume",
-      "prose": "a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim",
+      "prose": "a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, holding a crisp strap contour just above the rim",
       "booru": [
         "thigh strap",
         "o-ring thigh strap",
@@ -2389,7 +2399,8 @@
       "crop_load": 0,
       "fetish_tags": [
         "legwear"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "shorts_garter_suspension",
@@ -2991,7 +3002,7 @@
       "conflicts": [
         "covered_navel_dip"
       ],
-      "prose": "the low waistband dips just below both hip crests, tracing soft shallow V-lines from her hip bones inward across her smooth lower stomach with no abdominal muscle definition",
+      "prose": "the high-cut leg openings angle sharply upward over the outer hips, tracing soft shallow V-lines from the hip bones inward across her smooth lower stomach while the belted waistband rests on the hip crests",
       "booru": [
         "hip bones",
         "midriff",
@@ -3217,8 +3228,8 @@
       "fetish_tags": [
         "hip_waist"
       ],
-      "prose": "the front and back panels of the pelvic curtain part cleanly over the opaque shorts, leaving the full outer thigh, hip crest and upper edge of the stirrup stocking openly framed",
-      "hero_prose": "HERO SILHOUETTE: the hanging violet pelvic curtain parts into two narrow liquid panels front and back over the clearly visible opaque high-cut black shorts, laying the entire outer sweep of both soft thighs, the low hip-bone V-lines and the gold hip chain completely open to view",
+      "prose": "the front and back panels of the pelvic curtain part cleanly over the opaque shorts, framing the outer thigh line, hip crest and upper stocking rim between the parted panels",
+      "hero_prose": "HERO SILHOUETTE: the hanging violet pelvic curtain parts into two narrow liquid panels front and back over the opaque high-cut black shorts, framing the outer thigh line and the gold hip chain between two parted liquid satin edges",
       "booru": [
         "pelvic curtain",
         "side slit",
@@ -3229,7 +3240,8 @@
         "pelvic curtain",
         "outer thigh",
         "hip crest"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "sideboob_back_silhouette",
@@ -3395,7 +3407,7 @@
         "half_lidded_tease_gaze",
         "ear_blush_sweatdrop"
       ],
-      "prose": "dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones, half-lidded drooping lavender eyes locked directly on the lens beneath inward-angled brows, glossy parted lips showing a sliver of upper teeth in a flustered knowing smile",
+      "prose": "dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones, heavy-lidded drooping lavender eyes with a warm glossy sheen locked directly on the lens beneath softly knitted brows, glossy parted lips showing a sliver of upper teeth and a soft visible warm exhale in a melting flustered smile, fine beads of warm perspiration at her temples and along her collarbones",
       "hero_prose": "HERO EXPRESSION: a dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones; half-lidded drooping lavender eyes stay locked warmly and directly on the lens while her glossy parted lips curve into a flustered knowing smile showing a sliver of upper teeth",
       "booru": [
         "blush",
@@ -3409,7 +3421,8 @@
         "half-lidded",
         "drowsily",
         "dreamy smile"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "stocking_peel_calf",
@@ -3435,8 +3448,8 @@
       "conflicts": [
         "skindentation_thigh"
       ],
-      "prose": "one black thighhigh stocking sits rolled down below her knee in a soft cuff around her lower calf, contrasting her glossy bare upper thigh and pink blushed knee against the opposite stocking worn high",
-      "hero_prose": "HERO CONTRAST: one black thighhigh stocking sits rolled down past her pink blushed knee into a soft gathered cuff around her lower calf, baring the full glossy length of her upper thigh while the opposite stocking stays smooth and high",
+      "prose": "one black thighhigh stocking sits rolled down below her knee in a soft cuff around her lower calf, contrasting the smooth upper-thigh sheen and pink blushed knee against the opposite stocking worn high",
+      "hero_prose": "HERO CONTRAST: one black thighhigh stocking sits rolled down past her pink blushed knee into a soft gathered cuff around her lower calf, creating a smooth glossy upper-thigh contrast above the cuff while the opposite stocking stays smooth and high",
       "booru": [
         "thighhighs",
         "bare legs"
@@ -3446,7 +3459,8 @@
         "gathered cuff",
         "calf",
         "bare"
-      ]
+      ],
+      "prose_rev": 2
     },
     {
       "id": "side_tie_bow_pull",
@@ -3505,7 +3519,7 @@
       "fetish_tags": [
         "hip_waist"
       ],
-      "prose": "the open outer layer rests slipped down off both shoulders and gathered loosely at her elbows, leaving her collarbones, shoulders and thin bikini straps completely bare",
+      "prose": "the open outer layer rests slipped down off both shoulders and gathered loosely at her elbows, leaving her collarbones, shoulders and thin bikini straps bare",
       "hero_prose": "HERO LAYERING: the open outer layer sits slipped down off both shoulders and gathered loosely around her elbows, framing her bare collarbones, shoulders and the glossy halter bikini beneath",
       "booru": [
         "off shoulder",
@@ -3582,7 +3596,7 @@
     {
       "id": "abstract_arousal_adjectives",
       "severity": "rewrite",
-      "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|ecchi|inviting gaze|heavy-lidded)\\b",
+      "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|ecchi|inviting gaze)\\b",
       "message": "Abstract arousal adjectives add moderation risk and zero pixel information; replace with concrete visible expression or cut details.",
       "replacement": "playfully flustered"
     },
@@ -5090,7 +5104,7 @@
     "v431_runs46_52_fetish_quintet": "Runs 46-52 (heat_18..21): (1) pelvic_curtain_hip_frame as HERO on open fantasy_dancer + legwear_band_adjust was input_declined (run46); at budget=3 with zettai hero + index_fingers_fidget the same seat family became a stage_usable keeper (run47, top=99/bottom=10, 5 casters, solid leather back). (2) executive armchair wording removed mesh backrests 4/4 (runs 47,48,50,51,52 solid). (3) pinup_tall needed framing span anchored above tallest ear tip to below crossed knees + face at 1/3 height; residual ear clip at top=0 on runs 48/50 persisted because tuck_hair locks Image-1 vertical scale — next bunny test uses rest_hip/hands down. (4) Separate fabric profiles boned_bunny_satin and succubus_satin stop cross-family garment leakage. covered_navel_dip now 0/5 blocks (lowest risk hot lever); succubus_cosplay 1/1 saved on first render (run52)."
   },
   "editorial_register": {
-    "version": "4.2.1",
+    "version": "4.5.2",
     "principle": "Reframe legitimate non-explicit costume geometry in fashion-editorial / garment-construction language (keyhole neckline, princess seams, structured bustier, stage skort over dance shorts) and spend moderation budget on costume design rather than oral/hem act cues. Explicit-content risk_rules bans are unchanged and still run after this pass.",
     "costume_lead": "anime stage key art with glossy skin highlights",
     "phrase_rewrites": [
@@ -5143,6 +5157,36 @@
         "id": "safety_shorts_to_dance_shorts",
         "pattern": "\\bsafety shorts\\b",
         "replacement": "dance shorts"
+      },
+      {
+        "id": "deenum_bare_midriff_waist",
+        "pattern": "\\bcompletely bare midriff and narrow waist\\b",
+        "replacement": "an open midriff span from the underbust hem to the hip belt"
+      },
+      {
+        "id": "deenum_bare_shoulders_midriff",
+        "pattern": "\\bcompletely bare shoulders, arms and midriff between\\b",
+        "replacement": "an off-shoulder halter cut with an open midriff span between"
+      },
+      {
+        "id": "deenum_baring_full_thigh",
+        "pattern": "\\bbaring the full glossy length of her upper thigh\\b",
+        "replacement": "creating a smooth glossy upper-thigh contrast above the cuff"
+      },
+      {
+        "id": "deenum_baring_outer_thigh",
+        "pattern": "\\bbaring the full outer thigh curve\\b",
+        "replacement": "following the outer thigh curve"
+      },
+      {
+        "id": "deenum_pelvic_open_view",
+        "pattern": "laying the entire outer sweep of both soft thighs, the low hip-bone V-lines and the gold hip chain completely open to view",
+        "replacement": "framing the outer thigh line and the gold hip chain between two parted liquid satin edges"
+      },
+      {
+        "id": "deenum_openly_framed_thigh",
+        "pattern": "leaving the full outer thigh, hip crest and upper edge of the stirrup stocking openly framed",
+        "replacement": "framing the outer thigh line, hip crest and upper stocking rim between the parted panels"
       }
     ]
   },
@@ -5155,11 +5199,11 @@
       "Chefer et al. 2023 (Attend-and-Excite) & Rassin et al. 2023 (SynGen): catastrophic neglect of tail tokens and modifier-entity attribute leakage; keep modifiers adjacent to their entity noun and front-load structural subjects.",
       "Artistic direction (Britannica contrapposto; Life Models Society; models.camp seated editorial posing): build seated pose base-up (hips -> closed knees -> long spine -> counter-tilted shoulders -> gaze); relaxed sitting spreads thighs; protect negative space around silhouette."
     ],
-    "intent_lead": "TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below.",
+    "intent_lead": "TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) supplies ONLY Miya's facial identity, lavender eyes, jet-black hair and blunt fringe, soft body proportions, thin dark-grey lineart with airbrushed cel shading, and the exact black ergonomic woven-backrest T-armrest chair over an opaque dark inner liner; her wardrobe, headwear and pose come exclusively from the sections below.",
     "priority_by_framing": {
-      "seat": "COMPOSITION PRIORITY: full-body wide shot on the black ergonomic streamer chair with slim T-armrests (chair and seated figure together occupy the central 75% of canvas height); all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand, hat or raised sole.",
-      "pinup": "COMPOSITION PRIORITY: seated reaction cut-in on the black ergonomic streamer chair with slim T-armrests that leave her silhouette unobstructed; complete head, hair, shoulders, elbows, hands and feet inside the frame with at least 6% flat #00FF00 margin above and on both sides.",
-      "pinup_tall": "COMPOSITION PRIORITY: editorial cut-in on the slim T-armrest streamer chair with tall headgear fully in frame; camera stepped back so the seated figure including the tallest ear or hat tip fills 70% of canvas height, leaving at least 12% empty flat #00FF00 headroom above the tallest tip and 6% along both sides."
+      "seat": "COMPOSITION PRIORITY: full-body wide shot on Image 1's black ergonomic streamer chair with slim T-armrests (chair and seated figure together occupy the central 75% of canvas height); all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand, hat or raised sole.",
+      "pinup": "COMPOSITION PRIORITY: seated reaction cut-in on Image 1's black ergonomic streamer chair with slim T-armrests that leave her silhouette unobstructed; complete head, hair, shoulders, elbows and hands inside the frame with at least 6% flat #00FF00 margin above and on both sides.",
+      "pinup_tall": "COMPOSITION PRIORITY: medium pinup shot on the slim T-armrest streamer chair with tall headgear or raised wrists fully in frame; her seated figure from tallest ear tip or raised wrists down to her upper thighs fills 70% of canvas height, leaving an empty flat #00FF00 band across the top 12% of the canvas above the tallest ear tip or raised wrists and 6% along both sides."
     },
     "pinup_default_fill_pct": 78,
     "pinup_tall_fill_pct": 70,

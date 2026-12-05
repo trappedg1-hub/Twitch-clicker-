@@ -821,9 +821,10 @@ class FabricAndDanbooruTests(unittest.TestCase):
             ["meme attire", "lip biting", "winking", "china dress", "adult woman", "rim light", "qipao"],
             self.pack,
         )
+        # danbooru.csv (Nov 2026): `qipao` is the alias, `china dress` (56,310 posts) is canonical.
         self.assertEqual(
             canon,
-            ["biting own lip", "one eye closed", "qipao", "mature female", "backlighting"],
+            ["biting own lip", "one eye closed", "china dress", "mature female", "backlighting"],
         )
         self.assertEqual(ed.verify_booru_tags(canon, self.pack), {"deprecated_or_aliased": [], "unverified": []})
 
@@ -1347,7 +1348,7 @@ class HeatV42Tests(unittest.TestCase):
     def test_new_v42_families_compile_clean_on_default_pose(self):
         for fam in ("idol_stage", "fantasy_dancer", "bunny_hostess", "backless_club_dress"):
             r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
-            self.assertEqual(r["taxonomy_version"], "4.4.0")
+            self.assertEqual(r["taxonomy_version"], self.pack["version"])
             self.assertEqual(r["risk_report"]["rewrites"], [], fam)
             tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
             v = ed.verify_booru_tags(tags, self.pack)
@@ -1385,7 +1386,7 @@ class HeatV42Tests(unittest.TestCase):
             ],
         }
         plan = ed.compile_set_plan(spec, self.pack, runs=self.warm_runs)
-        self.assertEqual(plan["taxonomy_version"], "4.4.0")
+        self.assertEqual(plan["taxonomy_version"], self.pack["version"])
         self.assertEqual(plan["ledger_runs_at_compile"], len(self.warm_runs))
         bfields = {f.name for f in dc_fields(ed.Brief)}
         for item in plan["plates"]:
@@ -1569,7 +1570,7 @@ class PromptEngineeringV43Tests(unittest.TestCase):
         self.assertIn("12% flat green margin above the tallest ear or hat tip", bunny["arena_prompt"])
         self.assertIn("70% of canvas height", bunny["arena_prompt"])
         self.assertIn("camera stepped back to 2.8 metres", bunny["arena_prompt"])
-        self.assertIn("all boots, footwear and lower shins stay completely outside the canvas", bunny["arena_prompt"])
+        self.assertIn("cuts horizontally across the upper third of her crossed thighs", bunny["arena_prompt"])
         idol = ed.compile_brief(
             ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="pinup", level="max", policy="mean"),
             self.pack, runs=self.warm_runs,
@@ -1738,7 +1739,8 @@ class StageCanonFanserviceV44Tests(unittest.TestCase):
                 ed.Brief(family="layered_swim", pose="crossed_leg_pose", framing=framing, level="max", policy="mean"),
                 self.pack, runs=[],
             )
-            self.assertIn(ed.STAGE_CANON_CHAIR, r["arena_prompt"])
+            expected_chair = ed.STAGE_CANON_CHAIR if framing == "seat" else ed.STAGE_CANON_CHAIR_UPPER
+            self.assertIn(expected_chair, r["arena_prompt"])
             self.assertNotIn("executive armchair", r["arena_prompt"])
             self.assertNotIn("PU-leather", r["arena_prompt"])
 
@@ -1791,3 +1793,278 @@ class StageCanonFanserviceV44Tests(unittest.TestCase):
             v = ed.verify_booru_tags(tags, self.pack)
             self.assertEqual(v["deprecated_or_aliased"], [], fam)
             self.assertEqual(v["unverified"], [], fam)
+
+
+class ResearchCalibrationV450Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+
+    def test_bare_head_emits_positive_uncovered_crown_and_two_hand_lock(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="race_queen", pose="crossed_leg_pose", framing="pinup", pinup_crop="cowboy",
+                level="max", headgear="none", hand_action="rest_hip",
+                hero="low_angle_aori", modules=["hip_bone_lowrise_v", "dazed_fluster_panting"],
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        p = r["arena_prompt"]
+        self.assertIn("uncovered crown", p)
+        self.assertIn("exactly two arms and two hands", p)
+        self.assertIn("below her collarbones", p)
+        self.assertIn("tightly woven charcoal backrest texture over an opaque dark inner liner", p)
+        self.assertNotIn("five-star caster", p)
+        self.assertNotIn("hang compactly above the chair column", p)
+
+    def test_face_gesture_keeps_two_hand_count_without_collarbone_conflict(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="idol_stage", pose="crossed_leg_pose", framing="pinup", pinup_crop="cowboy",
+                level="max", custom_pose="Her right index finger touches her lower lip while her left hand rests on her thigh.",
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        self.assertIn("exactly two arms and two hands", r["arena_prompt"])
+        self.assertNotIn("below her collarbones", r["arena_prompt"])
+
+    def test_context_conflict_resolver_blocks_cowboy_feet_and_honors_exceptions(self):
+        resolved, drops = ed.resolve_booru_conflicts(
+            ["1girl", "cowboy shot", "soles", "barefoot", "ankle boots", "cleavage"],
+            self.pack, protected={"1girl", "cowboy shot"},
+        )
+        self.assertIn("cowboy shot", resolved)
+        for t in ("soles", "barefoot", "ankle boots"):
+            self.assertNotIn(t, resolved)
+        rear, _ = ed.resolve_booru_conflicts(
+            ["1girl", "from behind", "looking back", "looking at viewer"], self.pack
+        )
+        self.assertIn("from behind", rear)
+        self.assertIn("looking at viewer", rear)
+        stirrup, _ = ed.resolve_booru_conflicts(
+            ["1girl", "pantyhose", "toeless legwear", "barefoot"], self.pack
+        )
+        self.assertIn("pantyhose", stirrup)
+        self.assertIn("barefoot", stirrup)
+
+    def test_backend_registry_covers_arena_roster_and_danbooru_direction(self):
+        profiles = self.pack["lexicon"]["backend_profiles"]
+        ids = {mid for k, v in profiles.items() if not k.startswith("_") for mid in v.get("arena_ids", [])}
+        for mid in (
+            "gemini-3.1-flash-lite-image", "seedream-5.0-pro", "seedream-5.0-lite",
+            "qwen-image-2.0-pro-2026-06", "flux-3-image-klein", "hunyuan-image-3.0-instruct",
+            "wan2.7-image", "grok-imagine-image", "ideogram-4.5", "krea-3-high", "krea-2-medium",
+            "mai-image-2.7", "muse-image", "uni-1.1", "uni-1.1-max", "gpt-image-2.5",
+        ):
+            self.assertIn(mid, ids)
+        aliases = self.pack["danbooru"]["aliases_or_deprecated"]
+        self.assertNotIn("china dress", aliases)
+        self.assertEqual(aliases["qipao"], "china dress")
+        self.assertEqual(self.pack["danbooru"]["post_counts"]["torogao"], 9003)
+
+
+class ResearchCalibrationV451Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+
+    def test_overhead_stretch_pinup_reserves_wrist_headroom(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="fantasy_dancer", pose="overhead_stretch", framing="pinup", pinup_crop="cowboy",
+                level="max", headgear="none", policy="mean",
+                hero="pelvic_curtain_hip_frame",
+                modules=["pelvic_curtain_hip_frame", "plunging_halter_v", "underarm_hollow_stretch", "dazed_fluster_panting"],
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        p = r["arena_prompt"]
+        self.assertIn("70% of the canvas height", p)
+        self.assertIn("12% flat green margin above her raised crossed wrists above her crown", p)
+        self.assertIn("raised wrists", p)
+        self.assertIn("tall headgear or raised wrists fully in frame", p)
+        self.assertNotIn("tallest ear or hat tip", p)
+
+    def test_stocking_peel_excludes_upward_band_tug(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="idol_stage", pose="crossed_leg_pose", framing="pinup", pinup_crop="cowboy",
+                level="max", headgear="none", policy="mean",
+                hero="stocking_peel_calf", modules=["stocking_peel_calf", "underboob_cutout_arc"],
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        self.assertNotEqual(r["brief"]["hand_action"], "legwear_band_adjust")
+        self.assertNotIn("tugging it upward", r["arena_prompt"])
+
+    def test_prose_revision_gates_stale_dazed_blocks(self):
+        runs = [
+            {"family": "layered_swim", "outcome": "input_declined", "modules": ["dazed_fluster_panting"]}
+            for _ in range(8)
+        ] + [
+            {
+                "family": "bunny_hostess", "outcome": "saved",
+                "modules": ["dazed_fluster_panting"],
+                "module_revisions": {"dazed_fluster_panting": 2},
+            }
+            for _ in range(4)
+        ]
+        m = ed.build_calibration_model(runs, self.pack)["modules"]["dazed_fluster_panting"]
+        self.assertEqual(m["prose_rev"], 2)
+        self.assertEqual(m["trials"], 4.0)
+        self.assertEqual(m["blocks"], 0.0)
+        self.assertEqual(m["stale_rev_trials_excluded"], 8)
+        self.assertLess(m["block_prob"], 0.35)
+
+    def test_heavy_lidded_is_visible_lid_geometry_not_abstract_adjective(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="bunny_hostess", pose="crossed_leg_pose", framing="pinup", pinup_crop="cowboy",
+                level="max", headgear="bunny_ears", policy="mean",
+                hero="underboob_cutout_arc", modules=["boned_underbust_lift", "dazed_fluster_panting"],
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        self.assertIn("heavy-lidded drooping lavender eyes", r["arena_prompt"])
+        self.assertNotIn("playfully flustered drooping lavender eyes", r["arena_prompt"])
+
+    def test_layout_ref_builds_green_padded_image2_and_role_lock(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            src_img = tmp_path / "src.webp"
+            im = Image.new("RGBA", (200, 400), (0, 0, 0, 0))
+            for y in range(40, 360):
+                for x in range(60, 140):
+                    im.putpixel((x, y), (120, 80, 140, 255))
+            im.save(src_img)
+            spec = {
+                "plates": [{
+                    "slug": "layout_case",
+                    "brief": {
+                        "family": "qipao_slit", "pose": "crossed_leg_pose", "framing": "pinup",
+                        "level": "max", "headgear": "none", "policy": "mean",
+                        "layout_ref": str(src_img), "moderation_budget": 6,
+                    },
+                }]
+            }
+            plan = ed.compile_set_plan(spec, self.pack, runs=[], layout_dir=tmp_path / "layouts")
+            plate = plan["plates"][0]
+            self.assertIn("Image 2 (attached layout reference) locks the EXACT framing", plate["arena_prompt"])
+            self.assertEqual(len(plate["references"]), len(ed.DEFAULT_REFERENCES) + 1)
+            out_png = Path(plate["references"][-1])
+            self.assertTrue(out_png.exists())
+            layout = Image.open(out_png).convert("RGB")
+            self.assertEqual(layout.size, (848, 1264))
+            self.assertEqual(layout.getpixel((10, 10)), (0, 255, 0))
+            # Top 14% band stays pure chroma green.
+            for y in range(0, 170, 10):
+                self.assertEqual(layout.getpixel((424, y)), (0, 255, 0))
+
+
+class ResearchCalibrationV452Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+
+    def test_editorial_deenumerates_skin_zone_lists(self):
+        raw = (
+            "completely bare midriff and narrow waist; "
+            "baring the full glossy length of her upper thigh; "
+            "laying the entire outer sweep of both soft thighs, the low hip-bone V-lines and the gold hip chain completely open to view"
+        )
+        out, applied = ed.apply_editorial_register(raw, self.pack)
+        self.assertEqual(len(applied), 3)
+        self.assertNotIn("completely bare midriff", out)
+        self.assertNotIn("baring the full glossy length", out)
+        self.assertNotIn("completely open to view", out)
+        self.assertIn("open midriff span", out)
+        self.assertIn("parted liquid satin edges", out)
+
+    def test_covered_navel_dip_rejected_on_bare_midriff(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="succubus_cosplay", pose="crossed_leg_pose", framing="pinup", pinup_crop="cowboy",
+                level="max", headgear="none", hand_action="rest_hip", policy="mean",
+                hero="underboob_cutout_arc", modules=["boned_underbust_lift", "dazed_fluster_panting"],
+                custom_costume="boned halter bodysuit with an open midriff span above fitted violet dance briefs and thighhigh stockings",
+                moderation_budget=6,
+            ),
+            self.pack, runs=[],
+        )
+        self.assertNotIn("covered_navel_dip", r["selected_modules"])
+        self.assertNotIn("drum-tight over the stomach", r["arena_prompt"])
+
+    def test_silhouette_layout_contains_only_chroma_and_graphite(self):
+        import tempfile
+        import sys
+        from PIL import Image
+        sys.path.insert(0, str(Path("scripts").resolve()))
+        from make_layout_ref import build_layout_ref
+        ref = Path("deliverables/ecchi-heat-v44/drafts/heat_31_run89_keyed.webp")
+        if not ref.exists():
+            self.skipTest("run 89 draft not present")
+        with tempfile.TemporaryDirectory() as tmp:
+            out_png = Path(tmp) / "sil.png"
+            info = build_layout_ref(ref, out_png, silhouette=True)
+            rgb = Image.open(out_png).convert("RGB")
+            px = rgb.load()
+            for yy in range(0, rgb.height, 2):
+                for xx in range(0, rgb.width, 2):
+                    r, g, b = px[xx, yy]
+                    self.assertFalse(r > g + 20 and r > b + 20, f"skin pixel at {xx},{yy}: {(r,g,b)}")
+            x0, y0, x1, y1 = info["placed_box"]
+            self.assertGreaterEqual(x0, 80)  # >=10% side margin on 848px canvas
+            self.assertLessEqual(x1, 768)
+
+    def test_splitter_emits_full_sentences_not_semicolon_chains(self):
+        text = (
+            "Seated deep with her thighs crossed tightly at the upper thigh so her folded thighs press together "
+            "and shield her lap while her left palm grips the armrest pad and her right hand holds the collar."
+        )
+        out = ed.split_long_sentences(text, 16)
+        self.assertNotIn(";", out)
+        self.assertNotIn(". With ", out)
+        self.assertTrue(all(len(s.split()) <= 20 for s in out.split(". ") if s.strip()), out)
+
+    def test_stirrup_legwear_expands_cowboy_cutin_to_feet(self):
+        cam = ed.pinup_camera_lock(
+            view="front", pinup_crop="cowboy",
+            selected_ids={"overstuffed_button_gap", "stirrup_toeless_tease"},
+            tall_headgear=False, pack=self.pack,
+        )
+        self.assertIn("down to her feet", cam)
+        self.assertNotIn("legs below mid-thigh are intentionally outside", cam)
+
+    def test_silhouette_layout_fills_enclosed_alpha_pinholes(self):
+        import tempfile
+        import sys
+        from PIL import Image
+        sys.path.insert(0, str(Path("scripts").resolve()))
+        from make_layout_ref import build_layout_ref
+        with tempfile.TemporaryDirectory() as tmp:
+            src_img = Path(tmp) / "holes.png"
+            im = Image.new("RGBA", (100, 200), (0, 0, 0, 0))
+            for y in range(10, 190):
+                for x in range(20, 80):
+                    im.putpixel((x, y), (245, 200, 180, 255))
+            for x, y in ((40, 60), (55, 120), (50, 121)):
+                im.putpixel((x, y), (0, 0, 0, 0))  # enclosed alpha pinholes
+            im.save(src_img)
+            out_png = Path(tmp) / "sil.png"
+            build_layout_ref(src_img, out_png, silhouette=True)
+            rgb = Image.open(out_png).convert("RGB")
+            px = rgb.load()
+            # Exterior corners must stay pure chroma (never flood-fill the whole bounding box).
+            for cx, cy in ((4, 4), (843, 4), (4, 1259), (843, 1259)):
+                self.assertEqual(px[cx, cy], (0, 255, 0), f"exterior corner {(cx, cy)} lost chroma")
+            # Every pixel inside the central torso band must be graphite, never chroma.
+            for yy in range(400, 800, 7):
+                for xx in range(330, 520, 7):
+                    self.assertNotEqual(px[xx, yy], (0, 255, 0), f"interior green hole at {xx},{yy}")

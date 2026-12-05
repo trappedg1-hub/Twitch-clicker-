@@ -1,0 +1,149 @@
+{
+  "heat_26_race_queen_unzipped_aori": {
+    "file": ".qa-out/keyed_run76_77/heat_26.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      9,
+      77,
+      846,
+      1264
+    ],
+    "top_margin_px": 77,
+    "bottom_margin_px": 0,
+    "bottom_edge_clipped": true,
+    "side_edge_clipped": false,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": true,
+    "stage_usable": false,
+    "usable": true,
+    "notes": [
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  },
+  "heat_27_bunny_underbust_squeeze": {
+    "file": ".qa-out/keyed_run79/heat_27.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      20,
+      22,
+      846,
+      1264
+    ],
+    "top_margin_px": 22,
+    "bottom_margin_px": 0,
+    "bottom_edge_clipped": true,
+    "side_edge_clipped": false,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": true,
+    "stage_usable": false,
+    "usable": true,
+    "notes": [
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  },
+  "heat_29_qipao_unfastened_sole": {
+    "file": ".qa-out/keyed_run80/heat_29.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      20,
+      75,
+      846,
+      1264
+    ],
+    "top_margin_px": 75,
+    "bottom_margin_px": 0,
+    "bottom_edge_clipped": true,
+    "side_edge_clipped": false,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": true,
+    "stage_usable": false,
+    "usable": true,
+    "notes": [
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  },
+  "heat_23_rear_kneel_bow_pull": {
+    "file": ".qa-out/keyed_run84/heat_23.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      12,
+      92,
+      848,
+      1264
+    ],
+    "top_margin_px": 92,
+    "bottom_margin_px": 0,
+    "bottom_edge_clipped": true,
+    "side_edge_clipped": true,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": false,
+    "stage_usable": false,
+    "usable": false,
+    "notes": [
+      "Subject touches left/right edge: armrest, knee or elbow may be cropped.",
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  },
+  "heat_31_racer_zip_stretch_seat": {
+    "file": ".qa-out/keyed_run89/heat_31.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      20,
+      0,
+      846,
+      1264
+    ],
+    "top_margin_px": 0,
+    "bottom_margin_px": 0,
+    "bottom_edge_clipped": true,
+    "side_edge_clipped": false,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": false,
+    "stage_usable": false,
+    "usable": false,
+    "notes": [
+      "Pinup headroom below 4 px: ears/hair risk touching the top border.",
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  }
+}
