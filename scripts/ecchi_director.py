@@ -75,7 +75,7 @@ RUNS_PATH = Path(__file__).with_name("ecchi_runs.jsonl")
 CANON_LOCK_PATH = ROOT / "docs" / "canon-lock.md"
 PROMPT_LAB_PATH = ROOT / "experiments" / "prompt-lab" / "build_workflow.py"
 
-VERSION = "4.3.1"
+VERSION = "4.4.0"
 LEVEL_ORDER = ["mild", "standard", "spicy", "max"]
 TARGET_MODULE_COUNT = {"mild": 3, "standard": 5, "spicy": 7, "max": 10}
 # v4.2 hero-focus compiler: 1 hero cut/silhouette + at most 3 supporting erotic modules
@@ -428,6 +428,9 @@ def available_hand_actions(
     view: str,
     selected: list[dict[str, Any]] | None = None,
 ) -> list[str]:
+    if brief.custom_pose.strip() and not brief.hand_action:
+        # An authored custom_pose choreographs the arms explicitly: never auto-stack a hand action.
+        return []
     pose = pack["seat_poses"][brief.pose]
     # Forced modules in `brief.modules` are already seeded into `selected`;
     # count each module id once so hand occupancy is never double-charged.
@@ -435,7 +438,7 @@ def available_hand_actions(
     occupied = sum(
         int(m.get("occupies_hands", 0)) for m in pack["modules"] if m["id"] in counted_ids
     )
-    pose_cost = int(pose.get("hand_cost", 0))
+    pose_cost = 0 if brief.custom_pose.strip() else int(pose.get("hand_cost", 0))
     hg = brief.headgear or default_headgear(brief.family)
     slots = effective_slots(brief, pack)
     out = []
@@ -1270,7 +1273,7 @@ def plan_selection(
     by_id = {m["id"]: m for m in pack["modules"]}
     selected: list[dict[str, Any]] = []
     all_forced = set(brief.modules) | ({brief.hero} if brief.hero else set())
-    pose_hand_cost = int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
+    pose_hand_cost = 0 if brief.custom_pose.strip() else int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
     req_hand = pack["hand_actions"].get(brief.hand_action or "", {})
     if req_hand.get("replaces_pose_hands"):
         if pose_hand_cost > 1:
@@ -1416,10 +1419,12 @@ def plan_selection(
         current_load = moderation_load_of(brief.family, view, selected, hand_action, pack, pose_id=brief.pose)
         selected_ids = {m["id"] for m in selected}
         occupied_hands = sum(int(m.get("occupies_hands", 0)) for m in selected)
-        eff_pose_hands = (
-            0 if pack["hand_actions"].get(hand_action or "", {}).get("replaces_pose_hands")
-            else int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
-        )
+        if brief.custom_pose.strip() and not hand_action:
+            eff_pose_hands = 2
+        elif pack["hand_actions"].get(hand_action or "", {}).get("replaces_pose_hands"):
+            eff_pose_hands = 0
+        else:
+            eff_pose_hands = int(pack["seat_poses"][brief.pose].get("hand_cost", 0))
         free_hands = 2 - eff_pose_hands - occupied_hands
         if hand_action:
             free_hands -= int(pack["hand_actions"][hand_action].get("cost", 1))
@@ -1960,6 +1965,21 @@ VOID_LEAD = (
     "isolated cutout asset on a completely empty flat #00FF00 green-screen studio void "
     "(NO room, NO esports arena, NO monitors, NO crowd, NO walls, NO text)"
 )
+# v4.4.0 stage-canon chair (user redirect after run 59): restore the exact Day-1 / Image-1
+# ergonomic streamer chair silhouette (slim T-armrests, lumbar pad, woven backrest look)
+# instead of the bulky v4.3.1 executive leather armchair that hid hips and thighs.
+# An opaque dark inner liner behind the woven texture prevents green bleed during keying.
+STAGE_CANON_CHAIR = (
+    "Image 1's exact black ergonomic streamer chair (slim height-adjustable T-shaped armrests "
+    "on thin vertical stems, rounded-rectangle backrest frame with a central lumbar support pad "
+    "and tightly woven charcoal backrest texture over an opaque dark inner liner, padded black "
+    "fabric seat cushion, central gas-lift column and five-star caster base)"
+)
+STAGE_CANON_CHAIR_SHORT = (
+    "the same black ergonomic streamer chair (slim T-shaped armrests on thin vertical stems, "
+    "rounded backrest frame with central lumbar pad and tightly woven charcoal backrest texture "
+    "over an opaque dark inner liner, padded black fabric seat)"
+)
 
 
 def pinup_camera_lock(
@@ -1971,33 +1991,42 @@ def pinup_camera_lock(
 ) -> str:
     """v4.2 closer dare/reaction cut-in framing: no 5-caster rule, no anti-zoom on chest/face."""
     ids = selected_ids or set()
+    sole_cutin = view != "back" and pinup_crop == "cowboy" and not tall_headgear and bool(
+        ids & {"sole_foreshortening", "spread_toes_splay"}
+    )
     if view == "back" or pinup_crop == "rear":
         shot = (
             "rear three-quarter medium-full shot framed from the top of her head down to just below "
-            "the seat cushion and upper thighs on a fully upholstered padded black PU-leather executive armchair "
-            "(only the padded backrest and seat cushion appear; no chair base or wheels required), "
+            f"her folded bare feet behind the seat cushion on {STAGE_CANON_CHAIR} "
+            "(upper backrest frame, slim T-armrests and seat cushion visible; no chair base or wheels required), "
             "camera at 1.6 metres at shoulder height showing her entire bare back from nape to sacral "
-            "dimples, the curve of her hip on the cushion and her face turned back over her shoulder"
+            "dimples, the curve of her hips on the cushion and her face turned back over her shoulder"
         )
     elif pinup_crop == "bust":
         shot = (
-            "front-facing waist-up medium shot on a fully upholstered padded black PU-leather executive armchair "
-            "(padded backrest behind her shoulders only), camera at 1.3 metres at chest height"
+            f"front-facing waist-up medium shot on {STAGE_CANON_CHAIR} "
+            "(rounded backrest frame behind her shoulders only), camera at 1.3 metres at chest height"
         )
     elif tall_headgear:
         shot = (
             "front-facing medium-full COWBOY SHOT framed cleanly from a wide empty flat green band well above "
-            "the tallest rabbit-ear or hat tip down to just below her crossed knees on a fully upholstered "
-            "padded black PU-leather executive armchair (only the padded backrest and front seat cushion appear), "
-            "camera stepped back to 2.2 metres"
+            f"the tallest rabbit-ear or hat tip down to just below her crossed knees on {STAGE_CANON_CHAIR} "
+            "(only the upper backrest frame, slim T-armrests and front seat cushion appear), "
+            "camera stepped back to 2.8 metres"
+        )
+    elif sole_cutin:
+        shot = (
+            "front-facing seated cut-in framed from clear green headroom above her head down to her feet on "
+            f"{STAGE_CANON_CHAIR} (upper backrest frame, slim T-armrests and seat cushion visible; "
+            "chair column and base outside frame), camera at 1.5 metres"
         )
     else:
         shot = (
             "front-facing medium-full COWBOY SHOT framed cleanly from the top of her head down to "
-            "mid-thigh on a fully upholstered padded black PU-leather executive armchair (only the padded backrest "
+            f"mid-thigh on {STAGE_CANON_CHAIR} (only the upper backrest frame, slim T-armrests "
             "and front seat cushion appear; no chair base or wheels required), camera at 1.6 metres"
         )
-    if view != "back" and pinup_crop != "rear":
+    if view != "back" and pinup_crop != "rear" and not sole_cutin:
         if "high_angle_fukan" in ids:
             shot += (
                 " positioned slightly above eye level tilted 12 degrees downward so she looks up "
@@ -2010,10 +2039,12 @@ def pinup_camera_lock(
             )
         else:
             shot += " at chest-to-eye level"
+    if sole_cutin:
+        shot += " at seat-cushion height with a mild wide-angle 35mm lens"
     read_focus = (
         "her face over her shoulder, the full back line and the open-back silhouette"
         if (view == "back" or pinup_crop == "rear")
-        else "her face, expression, collarbones and costume cutouts"
+        else "her face, expression, collarbones and costume details"
     )
     pe = (pack or {}).get("prompt_engineering", {})
     fill_pct = int(pe.get(
@@ -2025,20 +2056,44 @@ def pinup_camera_lock(
         12 if tall_headgear else 6,
     ))
     tallest = "the tallest ear or hat tip" if tall_headgear else "the highest point of her head or hair"
-    leg_tail = (
-        "shins below the crossed knees are intentionally outside this reaction cut-in; her face sits large "
-        "and unobstructed about one-third down from the top edge so the tall ears above her crown sit "
-        "entirely inside clear flat green space, vertical 2:3 composition."
-        if tall_headgear
-        else "legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large "
-        "and unobstructed in the upper quarter, vertical 2:3 composition."
-    )
+    if view == "back" or pinup_crop == "rear":
+        leg_tail = (
+            "her folded legs, hips on the cushion and bare feet behind her stay completely inside "
+            "the lower frame with clear green space around her heels and toes; her face turned back over "
+            "her shoulder sits unobstructed in the upper third, vertical 2:3 composition."
+        )
+    elif tall_headgear:
+        leg_tail = (
+            "the lower frame border cuts cleanly just below her crossed knees so all boots, footwear and "
+            "lower shins stay completely outside the canvas; her face sits large and unobstructed about "
+            "one-third down from the top edge so the tall ears or hat above her crown sit entirely inside "
+            "clear flat green space, vertical 2:3 composition."
+        )
+    elif sole_cutin:
+        leg_tail = (
+            "her complete feet and ankles also stay inside the lower frame with a narrow flat green rim "
+            "around every contour; her face sits unobstructed in the upper third in direct eye contact "
+            "with the lens, vertical 2:3 composition."
+        )
+    else:
+        leg_tail = (
+            "legs below mid-thigh are intentionally outside this reaction cut-in; her face sits large "
+            "and unobstructed in the upper quarter, vertical 2:3 composition."
+        )
+    if view == "back" or pinup_crop == "rear":
+        no_crop = "head, ears, hair, elbows, hands or feet"
+    elif tall_headgear:
+        no_crop = "head, hat tip, ears, hair, elbows or hands"
+    elif sole_cutin:
+        no_crop = "head, ears, hair, elbows, hands or feet"
+    else:
+        no_crop = "head, ears, hair, elbows or hands"
     return (
         f"CAMERA LOCK: {VOID_LEAD}; {shot}: "
         f"her seated figure fills about {fill_pct}% of the canvas height so {read_focus} read crisply; "
         "her complete head, hair, any headband ears, shoulders, "
         f"elbows and hands stay fully inside the frame with at least {top_pct}% flat green margin above "
-        f"{tallest} and at least 6% along both sides (never crop her head, ears, hair, elbows or hands); "
+        f"{tallest} and at least 6% along both sides (never crop her {no_crop}); "
         f"{leg_tail}"
     )
 
@@ -2060,9 +2115,7 @@ def seat_camera_lock(view: str, selected_ids: set[str] | None = None) -> str:
     else:
         angle = "front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away"
     return (
-        f"CAMERA LOCK: {VOID_LEAD}; {angle} on a fully upholstered black PU-leather "
-        "executive armchair with a tall thick padded leather backrest cushion, padded armrests and "
-        "solid seat cushion (continuous opaque padded leather panels across every surface): "
+        f"CAMERA LOCK: {VOID_LEAD}; {angle} on {STAGE_CANON_CHAIR}: "
         "the camera is stepped far back so the seated figure and the entire chair together "
         "occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips "
         "end completely inside the frame above the chair column, never extending past the seat front into the bottom border; "
@@ -2106,6 +2159,8 @@ def compile_brief(
         and brief.framing == "seat"
         and view == "front"
         and brief.pose != "crossed_leg_pose"
+        and brief.hero not in {"sole_foreshortening"}
+        and "sole" not in brief.custom_pose.lower()
         and pe.get("closed_knee_skeleton")
     ):
         raw_pose = f"{pe['closed_knee_skeleton']}. " + split_long_sentences(
@@ -2164,6 +2219,7 @@ def compile_brief(
     if not selected_ids & {
         "wince_daring_gap", "single_wink_tease", "pout_fluster", "lower_lip_nip",
         "wavy_mouth_fluster", "sideways_nagashime_glance", "half_lidded_tease_gaze", "tongue_tip_lip_tease",
+        "dazed_fluster_panting",
     }:
         pose_sentences.append("warm shy smile with a sliver of upper teeth and flushed cheeks")
 
@@ -2176,16 +2232,16 @@ def compile_brief(
         if brief.framing == "pinup":
             bg_text = (
                 "flat uniform vibrant green chroma key (#00FF00) filling all background space around "
-                "her silhouette and between her arms, hair and torso; fully upholstered padded black PU-leather "
-                "upper backrest cushion and seat cushion only, continuous opaque padded leather panels across every surface; "
+                f"her silhouette and between her arms, hair and torso; {STAGE_CANON_CHAIR_SHORT}, "
+                "its opaque dark inner liner behind the woven backrest texture blocking all green bleed; "
                 "crisp silhouette edges; at least five percent flat green margin above her head/ears "
                 "and along both sides so no hair, ears, shoulders or elbows touch the image border"
             )
         else:
             bg_text = (
                 "flat uniform vibrant green chroma key (#00FF00) filling all background space including "
-                "between the chair spokes and beneath all five wheels; fully upholstered black PU-leather executive armchair "
-                "with a tall thick padded leather backrest cushion and seat, continuous opaque padded leather panels across every surface; crisp silhouette edges"
+                f"between the chair spokes and beneath all five wheels; {STAGE_CANON_CHAIR_SHORT}, "
+                "its opaque dark inner liner behind the woven backrest texture blocking all green bleed; crisp silhouette edges"
             )
         if stage_mods:
             bg_text += "; " + "; ".join(s.rstrip(".") for s in stage_mods)
@@ -2222,10 +2278,16 @@ def compile_brief(
             task_lead = pe["intent_lead"]
             if brief.framing == "seat":
                 task_lead += (
-                    " Image 1 supplies identity and rendering style ONLY: replace its close portrait crop, "
-                    "chair design and leg pose with a distant full-body shot of the entire padded leather "
-                    "armchair down to the floor beneath all five caster wheels, with her bare head and full "
-                    "hair silhouette visible."
+                    " Image 1 also supplies the EXACT chair design: keep its black ergonomic streamer chair "
+                    "with slim T-armrests and lumbar-pad backrest, changing only the crop, costume and leg pose "
+                    "into a distant full-body shot down to the floor beneath all five caster wheels, with her "
+                    "bare head and full hair silhouette visible."
+                )
+            else:
+                task_lead += (
+                    " Image 1 also supplies the chair design (slim T-armrests and lumbar-pad backrest); "
+                    "build a brand-new scene from the COSTUME and POSE sections below rather than repeating "
+                    "the reference shot."
                 )
             lead_blocks.append(task_lead)
         prio_key = "pinup_tall" if (brief.framing == "pinup" and tall_headgear) else brief.framing

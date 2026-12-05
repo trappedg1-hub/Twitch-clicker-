@@ -1,0 +1,252 @@
+{
+  "note": "heat-v4.3.1-decet: 10 bolder non-explicit fetish/ecchi plates (3 seat + 7 pinup), load<=4, zero Image-1 hand/headset anchors, isolated run-40 retests & first-time cut/angle levers; ledger cutoff 52",
+  "plates": [
+    {
+      "slug": "heat_22_idol_stage_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "idol_stage",
+        "pose": "crossed_leg_pose",
+        "framing": "seat",
+        "headgear": "none",
+        "hand_action": "legwear_band_adjust",
+        "hero": "boned_underbust_lift",
+        "modules": [
+          "underboob_cutout_arc",
+          "zettai_ratio_lock",
+          "skindentation_thigh"
+        ],
+        "fetish": [
+          "legwear"
+        ],
+        "moderation_budget": 4,
+        "seed": 41
+      }
+    },
+    {
+      "slug": "heat_23_athletic_stretch_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "athletic_stretch",
+        "pose": "crossed_leg_pose",
+        "framing": "seat",
+        "headgear": "none",
+        "hand_action": "rest_hip",
+        "hero": "underboob_cutout_arc",
+        "modules": [
+          "seated_hip_shift_scurve",
+          "taut_bust_ripple",
+          "thigh_strap_ring"
+        ],
+        "fetish": [
+          "hip_waist",
+          "feet"
+        ],
+        "moderation_budget": 4,
+        "seed": 42
+      }
+    },
+    {
+      "slug": "heat_24_backless_club_dress_lookback_perch",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "backless_club_dress",
+        "pose": "lookback_perch",
+        "framing": "seat",
+        "headgear": "none",
+        "hand_action": null,
+        "hero": "sideboob_back_silhouette",
+        "modules": [
+          "dimples_of_venus_lowback",
+          "nape_ear_exposure",
+          "sideways_nagashime_glance"
+        ],
+        "fetish": [
+          "nape_back",
+          "mouth_gaze"
+        ],
+        "moderation_budget": 4,
+        "seed": 43
+      }
+    },
+    {
+      "slug": "heat_25_cosplay_bodice_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "cosplay_bodice",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "witch_hat",
+        "hand_action": "rest_hip",
+        "hero": "center_opening_window",
+        "modules": [
+          "zettai_ratio_lock",
+          "thigh_strap_ring"
+        ],
+        "fetish": [
+          "legwear",
+          "hip_waist"
+        ],
+        "moderation_budget": 2,
+        "seed": 44
+      }
+    },
+    {
+      "slug": "heat_26_race_queen_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "race_queen",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": "rest_hip",
+        "hero": "center_opening_window",
+        "modules": [
+          "low_angle_aori",
+          "zettai_ratio_lock",
+          "manhwa_neon_rim"
+        ],
+        "fetish": [
+          "legwear",
+          "skin_sheen"
+        ],
+        "moderation_budget": 4,
+        "seed": 45
+      }
+    },
+    {
+      "slug": "heat_27_bunny_hostess_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "bunny_hostess",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": "rest_hip",
+        "hero": "seated_hip_shift_scurve",
+        "modules": [
+          "underboob_cutout_arc",
+          "half_lidded_tease_gaze",
+          "manhwa_neon_rim"
+        ],
+        "fetish": [
+          "mouth_gaze",
+          "skin_sheen"
+        ],
+        "moderation_budget": 4,
+        "seed": 46
+      }
+    },
+    {
+      "slug": "heat_28_fantasy_dancer_overhead_stretch",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "fantasy_dancer",
+        "pose": "overhead_stretch",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": null,
+        "hero": "ribcage_window_cutout",
+        "modules": [
+          "underarm_hollow_stretch",
+          "half_lidded_tease_gaze",
+          "manhwa_neon_rim"
+        ],
+        "fetish": [
+          "underarm",
+          "hip_waist",
+          "skin_sheen"
+        ],
+        "moderation_budget": 3,
+        "seed": 47
+      }
+    },
+    {
+      "slug": "heat_29_qipao_slit_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "qipao_slit",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": "index_fingers_fidget",
+        "hero": "qipao_side_slit",
+        "modules": [
+          "plunging_halter_v",
+          "covered_navel_dip",
+          "plantar_arch_point"
+        ],
+        "fetish": [
+          "feet",
+          "hip_waist"
+        ],
+        "moderation_budget": 4,
+        "seed": 48
+      }
+    },
+    {
+      "slug": "heat_30_keyhole_knit_crossed_leg_pose",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "keyhole_knit",
+        "pose": "crossed_leg_pose",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": "tug_hem_down",
+        "hero": "open_chest_window",
+        "modules": [
+          "high_angle_fukan",
+          "wince_daring_gap",
+          "toe_scrunch_fluster"
+        ],
+        "fetish": [
+          "mouth_gaze",
+          "feet"
+        ],
+        "moderation_budget": 4,
+        "seed": 49
+      }
+    },
+    {
+      "slug": "heat_31_racer_onepiece_overhead_stretch",
+      "brief": {
+        "level": "max",
+        "policy": "mean",
+        "family": "racer_onepiece",
+        "pose": "overhead_stretch",
+        "framing": "pinup",
+        "pinup_crop": "cowboy",
+        "headgear": "none",
+        "hand_action": null,
+        "hero": "front_zip_swim_pull",
+        "modules": [
+          "covered_navel_dip",
+          "underarm_hollow_stretch",
+          "half_lidded_tease_gaze",
+          "manhwa_neon_rim"
+        ],
+        "fetish": [
+          "underarm",
+          "skin_sheen"
+        ],
+        "moderation_budget": 4,
+        "seed": 50
+      }
+    }
+  ]
+}

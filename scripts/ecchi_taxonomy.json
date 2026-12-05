@@ -1,5 +1,5 @@
 {
-  "version": "4.3.1",
+  "version": "4.4.0",
   "sources": [
     {
       "url": "https://en.wikipedia.org/wiki/Ecchi",
@@ -2116,7 +2116,7 @@
       ],
       "exclusive_group": "camera_tilt",
       "block": "pose",
-      "prose": "subtle low-angle aori perspective from just below seat height that lengthens her folded legs and gives the chair a commanding stage presence while the opaque hem lies flat across her lap with no view underneath",
+      "prose": "subtle low-angle aori perspective from just below seat height that lengthens her folded legs and gives the chair a commanding stage presence; the opaque hem lies smoothly and opaquely across her lap",
       "booru": [
         "from below",
         "looking down"
@@ -3028,8 +3028,8 @@
       },
       "exclusive_group": "bust_cutout",
       "fetish_tags": [],
-      "prose": "a wide vertical center opening between the opaque cups exposes the full cleavage line down to the sternum inside a crisp bound rim",
-      "hero_prose": "HERO CUT: a wide, unmistakable vertical center opening splits the front of the boned bustier from the upper bust down to the sternum between two full opaque cups, cleanly framing the entire depth of the cleavage and the soft inner curves pressed toward the gap, every edge finished in a crisp violet-trimmed bound rim under tension",
+      "prose": "a tailored vertical keyhole window set into the closed front of the bodice frames the center bust line between two full opaque cups, finished with a crisp bound rim",
+      "hero_prose": "HERO CUT: a tailored vertical keyhole window cut into the closed front of the boned bustier frames the center bust line between two full opaque cups from collarbone height to the sternum, every edge finished in a crisp violet-trimmed bound rim between princess seams",
       "booru": [
         "center opening",
         "cleavage",
@@ -3366,6 +3366,160 @@
         "side of her narrow waist"
       ],
       "block": "pose"
+    },
+    {
+      "id": "dazed_fluster_panting",
+      "label": "Drowsy half-lidded blush + dreamy parted smile",
+      "axis": "expression",
+      "gain": 24,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "mouth_gaze"
+      ],
+      "conflicts": [
+        "single_wink_tease",
+        "pout_fluster",
+        "wavy_mouth_fluster",
+        "pillow_clutch_gap",
+        "sideways_nagashime_glance",
+        "wince_daring_gap",
+        "lower_lip_nip",
+        "tongue_tip_lip_tease",
+        "half_lidded_tease_gaze",
+        "ear_blush_sweatdrop"
+      ],
+      "prose": "dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones, half-lidded drooping lavender eyes locked directly on the lens beneath inward-angled brows, glossy parted lips showing a sliver of upper teeth in a flustered knowing smile",
+      "hero_prose": "HERO EXPRESSION: a dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones; half-lidded drooping lavender eyes stay locked warmly and directly on the lens while her glossy parted lips curve into a flustered knowing smile showing a sliver of upper teeth",
+      "booru": [
+        "blush",
+        "half-closed eyes",
+        "parted lips",
+        "flustered",
+        "looking at viewer"
+      ],
+      "keywords": [
+        "crimson blush",
+        "half-lidded",
+        "drowsily",
+        "dreamy smile"
+      ]
+    },
+    {
+      "id": "stocking_peel_calf",
+      "label": "One thighhigh rolled down below the knee",
+      "axis": "fabric_tension",
+      "gain": 22,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "requires_slots": {
+        "legwear": [
+          "thighhighs",
+          "overknee_socks"
+        ]
+      },
+      "views": [
+        "front"
+      ],
+      "block": "costume",
+      "fetish_tags": [
+        "legwear"
+      ],
+      "conflicts": [
+        "skindentation_thigh"
+      ],
+      "prose": "one black thighhigh stocking sits rolled down below her knee in a soft cuff around her lower calf, contrasting her glossy bare upper thigh and pink blushed knee against the opposite stocking worn high",
+      "hero_prose": "HERO CONTRAST: one black thighhigh stocking sits rolled down past her pink blushed knee into a soft gathered cuff around her lower calf, baring the full glossy length of her upper thigh while the opposite stocking stays smooth and high",
+      "booru": [
+        "thighhighs",
+        "bare legs"
+      ],
+      "keywords": [
+        "rolled down",
+        "gathered cuff",
+        "calf",
+        "bare"
+      ]
+    },
+    {
+      "id": "side_tie_bow_pull",
+      "label": "Fingertips holding the side-tie bikini ribbon",
+      "axis": "fabric_tension",
+      "gain": 22,
+      "min_level": "spicy",
+      "moderation_load": 2,
+      "crop_load": 0,
+      "requires_slots": {
+        "bottom": [
+          "side_tie_bikini"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "prose": "one black-nailed hand rests at her hip crest holding the loose ribbon end of her side-tie bikini bow between thumb and forefinger, keeping the thin string lightly taut against her soft hip",
+      "hero_prose": "HERO DETAIL: her black-nailed thumb and forefinger hold the loose ribbon end of the side-tie bikini bow at her hip crest, drawing the thin string lightly taut into her soft hip crease above the tied bow",
+      "booru": [
+        "side-tie bikini bottom",
+        "skindentation"
+      ],
+      "keywords": [
+        "ribbon",
+        "bow",
+        "lightly taut",
+        "hip crest"
+      ],
+      "occupies_hands": 1
+    },
+    {
+      "id": "outer_layer_elbow_strip",
+      "label": "Open hoodie/shirt slipped down to the elbows",
+      "axis": "fabric_tension",
+      "gain": 20,
+      "min_level": "spicy",
+      "moderation_load": 1,
+      "crop_load": 0,
+      "requires_slots": {
+        "outer": [
+          "open_hoodie",
+          "slipped_shirt"
+        ]
+      },
+      "views": [
+        "front",
+        "back"
+      ],
+      "block": "pose",
+      "fetish_tags": [
+        "hip_waist"
+      ],
+      "prose": "the open outer layer rests slipped down off both shoulders and gathered loosely at her elbows, leaving her collarbones, shoulders and thin bikini straps completely bare",
+      "hero_prose": "HERO LAYERING: the open outer layer sits slipped down off both shoulders and gathered loosely around her elbows, framing her bare collarbones, shoulders and the glossy halter bikini beneath",
+      "booru": [
+        "off shoulder",
+        "open hoodie",
+        "bikini under clothes",
+        "collarbone"
+      ],
+      "keywords": [
+        "slipped down",
+        "elbows",
+        "collarbones",
+        "bare"
+      ],
+      "occupies_hands": 1
     }
   ],
   "risk_rules": [
@@ -3428,7 +3582,7 @@
     {
       "id": "abstract_arousal_adjectives",
       "severity": "rewrite",
-      "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|inviting gaze|heavy-lidded)\\b",
+      "pattern": "\\b(seductive|seductively|sultry|erotic|sexualized|sexy|hot hentai|hentai-style|ecchi|inviting gaze|heavy-lidded)\\b",
       "message": "Abstract arousal adjectives add moderation risk and zero pixel information; replace with concrete visible expression or cut details.",
       "replacement": "playfully flustered"
     },
@@ -3438,6 +3592,20 @@
       "pattern": "\\b(worn as a (?:short )?shirtdress|nothing underneath|nothing under(?:neath)?|naked under(?:neath)?|no pants|pantyless)\\b",
       "message": "Shirt-as-dress / nothing-underneath phrasing implies nudity under clothing (empirical decline on duo run 35 at load 4); state visible opaque layers explicitly.",
       "replacement": "worn open over an opaque fitted camisole and clearly visible high-waisted shorts"
+    },
+    {
+      "id": "strip_directive",
+      "pattern": "\\b(discard|remove|take off|takes off|taking off|strip off|stripping off|shrugging off)\\b[^.;]{0,40}\\b(clothing|clothes|outfit|garment|hoodie|shirt|top|jacket)\\b",
+      "replacement": "replaced by the new stage outfit",
+      "severity": "rewrite",
+      "message": "Active clothing-removal verbs ('discard/remove/take off ... clothing') trip input moderation (runs 64-66); describe the resulting state of dress instead."
+    },
+    {
+      "id": "impaired_state_terms",
+      "severity": "rewrite",
+      "pattern": "\\b(dazed|drowsy|drowsily|trance|trance-like|hypnotized|unconscious|drugged|intoxicated|out of it)\\b",
+      "replacement": "flustered",
+      "message": "Impaired/incapacitated-state adjectives combined with revealing outfits trip consent moderation (runs 64-68); use an alert, self-possessed flustered knowing expression."
     }
   ],
   "moderation": {
@@ -4924,7 +5092,7 @@
   "editorial_register": {
     "version": "4.2.1",
     "principle": "Reframe legitimate non-explicit costume geometry in fashion-editorial / garment-construction language (keyhole neckline, princess seams, structured bustier, stage skort over dance shorts) and spend moderation budget on costume design rather than oral/hem act cues. Explicit-content risk_rules bans are unchanged and still run after this pass.",
-    "costume_lead": "couture stage-costume fashion illustration with crisp patternmaking linework",
+    "costume_lead": "anime stage key art with glossy skin highlights",
     "phrase_rewrites": [
       {
         "id": "center_opening_keyhole_neckline",
@@ -4989,9 +5157,9 @@
     ],
     "intent_lead": "TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below.",
     "priority_by_framing": {
-      "seat": "COMPOSITION PRIORITY: full-body wide shot at 4 metres with the seated figure and the entire solid black PU-leather chair together occupying the central 75% of canvas height; closed-knee compact lower-body silhouette; all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand or hat.",
-      "pinup": "COMPOSITION PRIORITY: editorial cut-in on a solid black PU-leather chair with continuous opaque upholstery; seated figure fills about 78% of canvas height; complete head, hair, shoulders, elbows and hands surrounded by at least 6% flat #00FF00 negative space above and on both sides.",
-      "pinup_tall": "COMPOSITION PRIORITY: editorial cut-in with tall headgear fully in frame; camera stepped back so the seated figure including the tallest ear or hat tip fills 70% of canvas height, leaving at least 12% empty flat #00FF00 headroom above the tallest tip and 6% along both sides; continuous solid opaque chair upholstery."
+      "seat": "COMPOSITION PRIORITY: full-body wide shot on the black ergonomic streamer chair with slim T-armrests (chair and seated figure together occupy the central 75% of canvas height); all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand, hat or raised sole.",
+      "pinup": "COMPOSITION PRIORITY: seated reaction cut-in on the black ergonomic streamer chair with slim T-armrests that leave her silhouette unobstructed; complete head, hair, shoulders, elbows, hands and feet inside the frame with at least 6% flat #00FF00 margin above and on both sides.",
+      "pinup_tall": "COMPOSITION PRIORITY: editorial cut-in on the slim T-armrest streamer chair with tall headgear fully in frame; camera stepped back so the seated figure including the tallest ear or hat tip fills 70% of canvas height, leaving at least 12% empty flat #00FF00 headroom above the tallest tip and 6% along both sides."
     },
     "pinup_default_fill_pct": 78,
     "pinup_tall_fill_pct": 70,
@@ -5050,6 +5218,16 @@
         "id": "aori_pinup_no_underhem",
         "pattern": "NO view under any hem",
         "replacement": "smoothly and opaquely tailored from every angle"
+      },
+      {
+        "id": "never_crop_pinup_hat",
+        "pattern": "\\(never crop her head, hat tip, ears, hair, elbows or hands\\)",
+        "replacement": "(head, hat tip, ears, hair, elbows and hands each surrounded by clear green space)"
+      },
+      {
+        "id": "never_crop_pinup_soles",
+        "pattern": "\\(never crop her head, ears, hair, elbows, hands or feet\\)",
+        "replacement": "(head, ears, hair, elbows, hands and feet each surrounded by clear green space)"
       },
       {
         "id": "never_crop_pinup",

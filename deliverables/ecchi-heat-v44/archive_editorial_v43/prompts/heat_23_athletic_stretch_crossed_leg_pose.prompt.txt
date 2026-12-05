@@ -1,0 +1,40 @@
+TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below. Image 1 supplies identity and rendering style ONLY: replace its close portrait crop, chair design and leg pose with a distant full-body shot of the entire padded leather armchair down to the floor beneath all five caster wheels, with her bare head and full hair silhouette visible.
+
+COMPOSITION PRIORITY: full-body wide shot at 4 metres with the seated figure and the entire solid black PU-leather chair together occupying the central 75% of canvas height; closed-knee compact lower-body silhouette; all five caster wheels surrounded by a wide empty band of flat #00FF00 floor; generous flat green headroom above the highest hand or hat.
+
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (unadorned and text-free); front-facing eye-level WIDE PULLED-BACK full-body stage shot from 4 metres away on a fully upholstered black PU-leather executive armchair with a tall thick padded leather backrest cushion, padded armrests and solid seat cushion (continuous opaque padded leather panels across every surface): the camera is stepped far back so the seated figure and the entire chair together occupy ONLY the central 75% of the canvas height; her shins, ankles, toes and any boot tips end completely inside the frame above the chair column inside the central frame; the complete five-spoke star base and all five caster wheels sit well above the bottom edge over a wide empty band of flat green floor; generous empty green headroom above the highest point (hands or hat); wide pulled-back framing holds face, torso and thighs at one consistent full-body scale; every limb, both feet and the entire chair base remain completely inside the frame, vertical 2:3 composition.
+
+COSTUME: couture stage-costume fashion illustration with crisp patternmaking linework: loose pastel-pink off-shoulder cropped t-shirt slipped low off one shoulder with the hem riding up over her stomach, tight high-cut black cotton shorts with tension creases at the hip crease, thin black ribbon choker, barefoot; HERO CUT: a pronounced horizontal crescent window cut directly beneath the full opaque bust cups follows the rounded lower-bust contour along the wide boned underbust corset band, with a crisp shadow line under the cutout rim while the structured cups completely cover the upper bust and apex; fine diagonal tension ripples pull across the taut fabric between the breasts and toward the side seam; a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim.
+
+FABRIC PHYSICS: Cotton jersey physics: soft jersey bunches into loose diagonal drape folds off the slipped shoulder, while matte stretch-cotton shorts pinch into fine creases at the seated hip hinge; soft jersey creases gather naturally at the waist bend draping with relaxed natural ease.
+
+POSE: seated deep in the chair with her legs crossed tightly at the upper thigh, the upper knee stacked vertically directly above the lower knee and pointing toward the viewer (both knees stay pressed together along the central axis), folding the full thigh silhouette into one clean diagonal while both shins angle inward so her crossed foot and lower foot hang compactly above the chair column, fully inside the central frame, both bare feet with dark violet-black toenails hang neatly together in mid-air above the chair column, well clear of the seat cushion, her free hand resting on her hip crest with black-nailed fingers splayed along the waist curve, her weight settles onto one hip so her pelvis tilts in a clean diagonal, the opposite shoulder dropping lower while a single soft crease gathers at the side of her narrow waist and her ribcage lifts to open the front line of the costume, head tilted a few degrees against her shoulder, warm shy smile with a sliver of upper teeth and flushed cheeks.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space including between the chair spokes and beneath all five wheels; fully upholstered black PU-leather executive armchair with a tall thick padded leather backrest cushion and seat, continuous opaque padded leather panels across every surface; crisp silhouette edges; wide vertical framing keeps at least six percent flat green margin above the highest point (hands or hat) and below all five chair casters keeping every wheel surrounded by flat green floor; her face sits unobstructed in the upper third with hands and hair kept clear of the eye-and-cheek rectangle for clean emotion patches.

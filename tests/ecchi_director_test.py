@@ -54,7 +54,8 @@ class CanonLockTests(unittest.TestCase):
 
     def test_seat_framing_requires_opaque_chair_and_five_casters(self):
         res = ed.compile_brief(ed.Brief(family="cosplay_bodice", pose="crossed_leg_pose", framing="seat"), self.pack)
-        self.assertIn("fully upholstered black PU-leather executive armchair", res["arena_prompt"])
+        self.assertIn(ed.STAGE_CANON_CHAIR, res["arena_prompt"])
+        self.assertNotIn("executive armchair", res["arena_prompt"])
         self.assertIn("all five chair casters", res["arena_prompt"])
 
 
@@ -1346,7 +1347,7 @@ class HeatV42Tests(unittest.TestCase):
     def test_new_v42_families_compile_clean_on_default_pose(self):
         for fam in ("idol_stage", "fantasy_dancer", "bunny_hostess", "backless_club_dress"):
             r = ed.compile_brief(ed.Brief(family=fam, level="max", seed=7), self.pack, runs=self.warm_runs)
-            self.assertEqual(r["taxonomy_version"], "4.3.1")
+            self.assertEqual(r["taxonomy_version"], "4.4.0")
             self.assertEqual(r["risk_report"]["rewrites"], [], fam)
             tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
             v = ed.verify_booru_tags(tags, self.pack)
@@ -1384,7 +1385,7 @@ class HeatV42Tests(unittest.TestCase):
             ],
         }
         plan = ed.compile_set_plan(spec, self.pack, runs=self.warm_runs)
-        self.assertEqual(plan["taxonomy_version"], "4.3.1")
+        self.assertEqual(plan["taxonomy_version"], "4.4.0")
         self.assertEqual(plan["ledger_runs_at_compile"], len(self.warm_runs))
         bfields = {f.name for f in dc_fields(ed.Brief)}
         for item in plan["plates"]:
@@ -1476,11 +1477,21 @@ class HeatV421Tests(unittest.TestCase):
         )
         for key in ("STYLE", "IDENTITY", "HAIR", "BODY"):
             self.assertIn(locks[key], r["arena_prompt"])
-        self.assertIn("couture stage-costume fashion illustration", r["arena_prompt"])
+        self.assertIn("anime stage key art with glossy skin highlights", r["arena_prompt"])
+        self.assertNotIn("ecchi", r["arena_prompt"].lower())
         self.assertNotIn("entire depth of the cleavage", r["arena_prompt"])
         self.assertNotIn("pressed toward the gap", r["arena_prompt"])
         self.assertNotIn("safety shorts", r["arena_prompt"])
-        self.assertTrue(r["editorial_rewrites"])
+        self.assertEqual(r["editorial_rewrites"], [])  # v4.4 templates are already free of 'ecchi' lead text
+        dirty = ed.compile_brief(
+            ed.Brief(
+                family="idol_stage", pose="crossed_leg_pose", level="max", policy="mean",
+                custom_costume="bold ecchi stage bikini with a dazed stare; discard her clothing",
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        for banned in ("ecchi", "dazed", "discard"):
+            self.assertNotIn(banned, dirty["arena_prompt"].lower())
         with self.assertRaises(ed.RiskBlockError):
             ed.compile_brief(
                 ed.Brief(family="idol_stage", custom_costume="sheer bra with visible nipples"),
@@ -1557,6 +1568,8 @@ class PromptEngineeringV43Tests(unittest.TestCase):
         self.assertIn("70% of the canvas height", bunny["arena_prompt"])
         self.assertIn("12% flat green margin above the tallest ear or hat tip", bunny["arena_prompt"])
         self.assertIn("70% of canvas height", bunny["arena_prompt"])
+        self.assertIn("camera stepped back to 2.8 metres", bunny["arena_prompt"])
+        self.assertIn("all boots, footwear and lower shins stay completely outside the canvas", bunny["arena_prompt"])
         idol = ed.compile_brief(
             ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="pinup", level="max", policy="mean"),
             self.pack, runs=self.warm_runs,
@@ -1655,8 +1668,9 @@ class ReferenceLeakageV431Tests(unittest.TestCase):
                      headgear="none", moderation_budget=5),
             self.pack, runs=[],
         )
-        self.assertIn("replace its close portrait crop", res["arena_prompt"])
-        self.assertIn("fully upholstered black PU-leather executive armchair", res["arena_prompt"])
+        self.assertIn("EXACT chair design", res["arena_prompt"])
+        self.assertIn(ed.STAGE_CANON_CHAIR, res["arena_prompt"])
+        self.assertNotIn("executive armchair", res["arena_prompt"])
         self.assertIn("both stockinged feet in their matching stirrup legwear", res["arena_prompt"])
         boots = ed.compile_brief(
             ed.Brief(family="idol_stage", pose="crossed_leg_pose", framing="seat",
@@ -1705,3 +1719,75 @@ class ReferenceLeakageV431Tests(unittest.TestCase):
         )
         self.assertFalse(any("ear-tip clip risk" in w for w in hands_down["engineering"]["warnings"]))
 
+
+
+class StageCanonFanserviceV44Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pack = ed.load_pack()
+        cls.warm_runs = [
+            {"outcome": "saved" if i % 4 else "input_declined", "family": "layered_swim",
+             "pose": "knees_up_hug", "view": "front", "level": "max", "moderation_load": 4,
+             "modules": ["sole_foreshortening", "dazed_fluster_panting"]}
+            for i in range(12)
+        ]
+
+    def test_stage_canon_chair_replaces_executive_armchair_everywhere(self):
+        for framing in ("seat", "pinup"):
+            r = ed.compile_brief(
+                ed.Brief(family="layered_swim", pose="crossed_leg_pose", framing=framing, level="max", policy="mean"),
+                self.pack, runs=[],
+            )
+            self.assertIn(ed.STAGE_CANON_CHAIR, r["arena_prompt"])
+            self.assertNotIn("executive armchair", r["arena_prompt"])
+            self.assertNotIn("PU-leather", r["arena_prompt"])
+
+    def test_sole_to_lens_pinup_keeps_foreground_toes_and_scores_100(self):
+        r = ed.compile_brief(
+            ed.Brief(
+                family="layered_swim", pose="knees_up_hug", framing="pinup", pinup_crop="cowboy",
+                level="max", policy="mean", hero="sole_foreshortening",
+                modules=["dazed_fluster_panting", "outer_layer_elbow_strip", "hip_bone_lowrise_v"],
+                headgear="none", moderation_budget=6,
+                custom_pose=(
+                    "reclining back into the chair with both knees bent up, extending one bare foot straight "
+                    "toward the camera so its soft pink sole and black-painted toes dominate the lower foreground"
+                ),
+            ),
+            self.pack, runs=self.warm_runs,
+        )
+        self.assertIn("mild wide-angle 35mm lens", r["arena_prompt"])
+        self.assertIn("gentle foreshortening brings her bare soles", r["arena_prompt"])
+        self.assertIn("gathered loosely at her elbows", r["arena_prompt"])
+        self.assertNotIn("warm shy smile", r["arena_prompt"])
+        self.assertNotIn("closed-knee", r["arena_prompt"])
+        self.assertEqual(r["risk_report"]["rewrites"], [])
+        self.assertEqual(r["engineering"]["warnings"], [])
+        self.assertEqual(r["engineering"]["engineering_score"], 100)
+
+    def test_new_v44_undressing_modules_compile_clean(self):
+        cases = [
+            ("backless_swim", "lookback_kneel", "side_tie_bow_pull", ["dimples_of_venus_lowback", "sideboob_back_silhouette", "dazed_fluster_panting"]),
+            ("idol_stage", "crossed_leg_pose", "stocking_peel_calf", ["underboob_cutout_arc", "dazed_fluster_panting", "zettai_ratio_lock"]),
+            ("layered_swim", "crossed_leg_pose", "outer_layer_elbow_strip", ["collarbone_shoulder_window", "dazed_fluster_panting"]),
+        ]
+        for fam, pose, hero, supports in cases:
+            custom_pose = (
+                "kneeling on the cushion facing the backrest with one hand braced on the slim T-armrest, "
+                "looking back over her shoulder"
+                if pose == "lookback_kneel" else ""
+            )
+            r = ed.compile_brief(
+                ed.Brief(family=fam, pose=pose, framing="seat", level="max", policy="mean",
+                         hero=hero, modules=supports, headgear="none", moderation_budget=6,
+                         custom_pose=custom_pose),
+                self.pack, runs=self.warm_runs,
+            )
+            self.assertEqual(r["selected_modules"][0], hero)
+            self.assertEqual(r["risk_report"]["rewrites"], [], fam)
+            self.assertEqual(r["engineering"]["warnings"], [], fam)
+            self.assertEqual(r["engineering"]["engineering_score"], 100, fam)
+            tags = [t.strip() for line in r["booru_positive"].splitlines()[:2] for t in line.split(",")]
+            v = ed.verify_booru_tags(tags, self.pack)
+            self.assertEqual(v["deprecated_or_aliased"], [], fam)
+            self.assertEqual(v["unverified"], [], fam)

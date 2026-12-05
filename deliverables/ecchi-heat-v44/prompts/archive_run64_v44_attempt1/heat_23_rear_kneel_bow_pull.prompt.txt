@@ -1,0 +1,40 @@
+TASK: Create one vertical 2:3 isolated character cutout illustration for an interactive stage game. Image 1 (attached reference) defines ONLY Miya's facial identity, hair, body proportions, lineart and cel-shading style; compose the new costume, seated pose and camera framing specified below. Image 1 also supplies ONLY the chair design (slim T-armrests and lumbar-pad backrest): discard Image 1's clothing and leg pose completely, and dress and position her strictly according to the COSTUME and POSE sections below.
+
+COMPOSITION PRIORITY: seated reaction cut-in on the black ergonomic streamer chair with slim T-armrests that leave her silhouette unobstructed; complete head, hair, shoulders, elbows, hands and feet inside the frame with at least 6% flat #00FF00 margin above and on both sides.
+
+STYLE LOCK — match the supplied reference plate exactly:
+clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
+smooth gradients inside every form, no heavy black outlines, no flat vector fills,
+hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
+lips, collarbones, shoulders and the front of the thighs.
+
+IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
+soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
+large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
+that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
+soft puffy under-eye pad; pale lavender-violet irises (never teal or cyan-blue) with a dark rim, a light crescent along the
+bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
+with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
+small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
+a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+
+HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
+no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
+with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
+a few loose wisps at the silhouette edge.
+
+BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
+shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
+calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
+toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
+never near-white.
+
+CAMERA LOCK: isolated cutout asset on a completely empty flat #00FF00 green-screen studio void (unadorned and text-free); rear three-quarter medium-full shot framed from the top of her head down to just below her folded bare feet behind the seat cushion on Image 1's exact black ergonomic streamer chair (slim height-adjustable T-shaped armrests on thin vertical stems, rounded-rectangle backrest frame with a central lumbar support pad and tightly woven charcoal backrest texture over an opaque dark inner liner, padded black fabric seat cushion, central gas-lift column and five-star caster base) (upper backrest frame, slim T-armrests and seat cushion visible; upper backrest and seat cushion only), camera at 1.6 metres at shoulder height showing her entire bare back from nape to sacral dimples, the curve of her hips on the cushion and her face turned back over her shoulder: her seated figure fills about 78% of the canvas height so her face over her shoulder, the full back line and the open-back silhouette read crisply; her complete head, hair, any headband ears, shoulders, elbows and hands stay fully inside the frame with at least 6% flat green margin above the highest point of her head or hair and at least 6% along both sides (head, ears, hair, elbows, hands and feet each surrounded by clear green space); her folded legs, hips on the cushion and lifted bare feet behind her stay completely inside the lower frame with clear green space around her heels and toes; her face turned back over her shoulder sits unobstructed in the upper third, vertical 2:3 composition.
+
+COSTUME: anime stage key art with glossy skin highlights: glossy hot-pink halter string bikini tied with thin strings at neck and mid-back with opaque triangle cups whose outer side contour shows past her bare ribcage from behind, matching high-cut side-tie bikini bottoms, oversized white cotton button-up shirt worn completely open and slipped down her back to bunch at her elbows, barefoot; two faint symmetrical dimples of Venus shadow the bare lower back just above the waistband where her spine line widens into the curve of her hips; a slim black elastic thigh strap with a small silver o-ring circles one upper thigh, pressing a fine indentation line into the soft flesh just above the rim.
+
+FABRIC PHYSICS: Swim lycra versus cover-up physics: thin glossy swim lycra catches crisp narrow highlights along the strap edges and cup seams, while the cotton cover-up stays matte and folds softly at the elbows and shoulders; kneeling pulls the halter ties taut across the bare back while the slipped shirt bunches into heavy matte folds around the waist.
+
+POSE: Kneeling backward on the black fabric seat cushion facing the backrest with her hips settled back toward her heels. One hand grips the slim T-armrest while her other black-nailed hand holds the loose ribbon end of her side-tie bikini bow between thumb and forefinger. She twists her bare waist to look back over her shoulder into the lens with both bare feet lifted behind her, pink soles and curled black-painted toes angled up toward the viewer. HERO EXPRESSION: a dense hatched crimson blush spilling from her ear rims across her nose bridge down to her collarbones; half-lidded drooping lavender eyes stay locked drowsily and directly on the lens while her glossy parted lips curve into a dazed dreamy smile showing a sliver of upper teeth. her dangling bare foot points downward in a long gentle plantar-flexed arch, drawing one smooth instep curve from the ankle bone to the ball of the foot.
+
+BACKGROUND: flat uniform vibrant green chroma key (#00FF00) filling all background space around her silhouette and between her arms, hair and torso; the same black ergonomic streamer chair (slim T-shaped armrests on thin vertical stems, rounded backrest frame with central lumbar pad and tightly woven charcoal backrest texture over an opaque dark inner liner, padded black fabric seat), its opaque dark inner liner behind the woven backrest texture blocking all green bleed; crisp silhouette edges; at least five percent flat green margin above her head/ears and along both sides so hair, ears, shoulders and elbows each sit inside clear green space.
