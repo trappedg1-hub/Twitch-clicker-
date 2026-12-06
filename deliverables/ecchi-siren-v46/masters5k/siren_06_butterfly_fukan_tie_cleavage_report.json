@@ -11,24 +11,24 @@
       1024,
       1526
     ],
-    "detail": 518.9
+    "detail": 609.15
   },
   "master": {
-    "file": ".qa-out/masters5k_wave3/siren_06_butterfly_fukan_tie_cleavage_5k.webp",
+    "file": "deliverables/ecchi-siren-v46/masters5k/siren_06_butterfly_fukan_tie_cleavage_5k.webp",
     "size": [
       3392,
       5056
     ]
   },
   "game": {
-    "file": ".qa-out/masters5k_wave3/siren_06_butterfly_fukan_tie_cleavage_1024x1526.webp",
+    "file": "deliverables/ecchi-siren-v46/game/siren_06_butterfly_fukan_tie_cleavage_1024x1526.webp",
     "size": [
       1024,
       1526
     ],
-    "detail": 907.2
+    "detail": 1174.3
   },
-  "detail_keep": 1.748,
+  "detail_keep": 1.928,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

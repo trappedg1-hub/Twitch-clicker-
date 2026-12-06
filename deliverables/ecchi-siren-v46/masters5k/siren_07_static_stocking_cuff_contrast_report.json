@@ -11,24 +11,24 @@
       1024,
       1526
     ],
-    "detail": 698.45
+    "detail": 589.94
   },
   "master": {
-    "file": ".qa-out/masters5k_wave3/siren_07_static_stocking_cuff_contrast_5k.webp",
+    "file": "deliverables/ecchi-siren-v46/masters5k/siren_07_static_stocking_cuff_contrast_5k.webp",
     "size": [
       3392,
       5056
     ]
   },
   "game": {
-    "file": ".qa-out/masters5k_wave3/siren_07_static_stocking_cuff_contrast_1024x1526.webp",
+    "file": "deliverables/ecchi-siren-v46/game/siren_07_static_stocking_cuff_contrast_1024x1526.webp",
     "size": [
       1024,
       1526
     ],
-    "detail": 1148.91
+    "detail": 968.08
   },
-  "detail_keep": 1.645,
+  "detail_keep": 1.641,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

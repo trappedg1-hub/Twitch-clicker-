@@ -157,7 +157,30 @@ class PreflightRulesTest(unittest.TestCase):
             matches = sorted(TD.glob(f"run{run}_*.txt"))
             self.assertEqual(len(matches), 1)
             rep = pf.evaluate_prompt(matches[0].read_text(encoding="utf-8"), stage="edit", hops=1, donor_image=donor, kb=self.kb)
+            self.assertNotIn("bodice_recolor_underlayer", block_ids(rep))
+
+    def test_sheer_over_bust_rose_promoted_prompts_pass(self) -> None:
+        for run in (234, 235, 236, 238):
+            p = next(TD.glob(f"run{run}_*.txt"))
+            txt = p.read_text(encoding="utf-8")
+            self.assertIn("rose-mauve tonal accents", txt)
+            self.assertIn("heart-shaped pupils", txt)  # eye pupils must never trip youth_marker
+            rep = pf.evaluate_prompt(txt, stage="fresh", images=[CANON, HEAT28], kb=self.kb)
             self.assertTrue(rep["passed"], (run, rep["issues"]))
+
+    def test_explicit_anatomy_and_exposure_phrases_blocked(self) -> None:
+        base = next(TD.glob("run236_*.txt")).read_text(encoding="utf-8")
+        for word in ("areola", "nipples", "breasts", "topless", "nsfw", "1girl"):
+            rep = pf.evaluate_prompt(base + f"\nDetail: {word}.", stage="fresh", images=[CANON, HEAT28], kb=self.kb)
+            self.assertTrue({"explicit_anatomy_trigger", "youth_marker"} & block_ids(rep), (word, rep["issues"]))
+        r225 = next(TD.glob("run225_*.txt")).read_text(encoding="utf-8")
+        rep225 = pf.evaluate_prompt(r225, stage="fresh", images=[CANON, HEAT28], kb=self.kb)
+        self.assertIn("exposure_emphasis_phrase", block_ids(rep225))
+
+    def test_bodice_recolor_route_blocked_as_art_reject(self) -> None:
+        txt = (TD / "run163_siren_10_recolor.txt").read_text(encoding="utf-8")
+        rep = pf.evaluate_prompt(txt, stage="edit", hops=1, kb=self.kb)
+        self.assertIn("bodice_recolor_underlayer", block_ids(rep))
 
 
 if __name__ == "__main__":

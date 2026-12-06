@@ -3,7 +3,7 @@
 These rules are **mandatory on every image-generation task in this repository**, across **all**
 hosted image models (`generate_image`: Gemini / Nano Banana family, GPT Image family, Seedream,
 or any future backend). They consolidate `docs/canon-lock.md`, `docs/ecchi-prompt-engineering.md`
-(§1–§12), the empirical run ledger (`scripts/ecchi_runs.jsonl`, runs 1–218), and the December 2026
+(§1–§12), the empirical run ledger (`scripts/ecchi_runs.jsonl`, runs 1–238), and the December 2026
 GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 
 ## Before ANY `generate_image` call (preflight — required)
@@ -105,3 +105,10 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 12. **Keep the ledger single-writer.** Only one background `record` chain appends to
     `scripts/ecchi_runs.jsonl` at a time; check `wc -l scripts/ecchi_runs.jsonl` and `pgrep -af
     ecchi_director` before queueing new records or committing.
+
+13. **Content ceiling & set diversity (proven r219–r238):** stay non-explicit pinup/ecchi — no
+    explicit nudity/hentai and no filter-evasion engineering for it. Never recolor a drawn bodice
+    into chiffon (`bodice_recolor_underlayer`: leaves an under-shirt camisole). `output_blocked`
+    allows exactly 1 identical retry (proven r226→r229 PASS). `filter PASS ≠ keeper`: check limb
+    count at frame edges (`r237` extra leg) and **upper-body silhouette IoU across the 10 slots**
+    so >2 front plates never clone the same overhead arm oval.

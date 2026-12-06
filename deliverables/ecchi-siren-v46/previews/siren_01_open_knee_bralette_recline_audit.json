@@ -1,0 +1,31 @@
+[
+  {
+    "file": "deliverables/ecchi-siren-v46/keyed/siren_01_open_knee_bralette_recline.webp",
+    "size": [
+      848,
+      1264
+    ],
+    "mode": "RGBA",
+    "green_background_ratio": 0.0,
+    "leftover_green_in_subject_ratio": 0.0,
+    "subject_bbox": [
+      98,
+      190,
+      749,
+      1245
+    ],
+    "top_margin_px": 190,
+    "bottom_margin_px": 19,
+    "bottom_edge_clipped": false,
+    "side_edge_clipped": false,
+    "canon_plate_box": false,
+    "background_ok": true,
+    "framing": "pinup",
+    "pinup_usable": true,
+    "stage_usable": true,
+    "usable": true,
+    "notes": [
+      "Raw generator resolution: run scripts/upscale_5k.py before public/art (Laplacian gate >= 1.05)."
+    ]
+  }
+]

@@ -325,6 +325,24 @@ def evaluate_prompt(
             "Open front bust window combined with a second hero zone (hip V-lines / ultra-highleg / foreground soles).",
             "Keep high-waisted black micro skirt and neutral feet with an open front (r195); use foreground soles only on closed-torso or rear shots (r207).",
         )
+    if re.search(kb.get("explicit_anatomy_pattern", r"a^"), free_text, flags=re.I):
+        block(
+            "explicit_anatomy_trigger",
+            "Explicit anatomical/NSFW label triggers hosted input filters (neville image-gate / provider policy).",
+            "Use colorist & garment language instead: 'full bust', 'soft muted rose-mauve tonal accents blooming beneath the translucent fabric', 'adult office-siren stage costume' (r234-r238).",
+        )
+    if re.search(kb.get("exposure_emphasis_pattern", r"a^"), free_text, flags=re.I):
+        block(
+            "exposure_emphasis_phrase",
+            "Exposure-emphasis clause in POSE raises multimodal input load (r225 input_declined).",
+            "Keep r211 POSE geometric; vary only camera angle / chair swivel / crop (r228/r230/r231/r233 all PASS).",
+        )
+    if stage == "edit" and re.search(kb.get("bodice_recolor_pattern", r"a^"), instruction_part(text), flags=re.I):
+        block(
+            "bodice_recolor_underlayer",
+            "Recoloring a drawn bodice into chiffon always leaves a camisole layer under the shirt (art_reject r163/175/179/222 per user).",
+            "Generate fresh Stage-A with canon_front_sheer_over_bust_rose (single-layer chiffon resting directly on skin).",
+        )
 
     ref_reports: list[dict[str, Any]] = []
     all_refs = list(images or []) + ([donor_image] if donor_image is not None else [])

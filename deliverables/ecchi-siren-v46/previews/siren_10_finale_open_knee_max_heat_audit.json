@@ -9,9 +9,9 @@
     "green_background_ratio": 0.0,
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
-      98,
+      99,
       190,
-      750,
+      749,
       1245
     ],
     "top_margin_px": 190,

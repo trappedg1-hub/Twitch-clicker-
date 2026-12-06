@@ -1,6 +1,6 @@
 [
   {
-    "file": ".qa-out/k_127/keyed.webp",
+    "file": "deliverables/ecchi-siren-v46/keyed/siren_06_butterfly_fukan_tie_cleavage.webp",
     "size": [
       848,
       1264
@@ -9,13 +9,13 @@
     "green_background_ratio": 0.0,
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
-      68,
-      290,
-      780,
-      1144
+      98,
+      190,
+      749,
+      1245
     ],
-    "top_margin_px": 290,
-    "bottom_margin_px": 120,
+    "top_margin_px": 190,
+    "bottom_margin_px": 19,
     "bottom_edge_clipped": false,
     "side_edge_clipped": false,
     "canon_plate_box": false,

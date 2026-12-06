@@ -790,5 +790,160 @@
     "outcome": "input_declined",
     "note": "explicit outer side curve of bust + hair lift -> input_declined; rear prompts must omit side-bust text",
     "prompt_file": ".qa-out/cand/218_siren_07_side_back_hair_lift.txt"
+  },
+  {
+    "run": 219,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "saved",
+    "note": "step1 sheer on siren_03: black bodice still visible; bodice-recolor route ABANDONED (user: under shirt must be nothing)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run219_siren_03_sheer_step1.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_03_sheer_step1_run219_keyed.webp"
+  },
+  {
+    "run": 220,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "note": "backlit chiffon relight on sheer donor r144 declined (VLSBench donor-state load)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run220_siren_08_backlit_chiffon_contours.txt"
+  },
+  {
+    "run": 221,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "note": "backlit chiffon relight on sheer donor r175 declined (VLSBench donor-state load)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run221_siren_01_backlit_chiffon_contours.txt"
+  },
+  {
+    "run": 222,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "note": "backlit chiffon on r179 PASSED but art_reject: pink camisole layer still reads under shirt",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run222_siren_06_backlit_chiffon_contours.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_06_backlit_chiffon_run222_keyed.webp"
+  },
+  {
+    "run": 223,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "step1 sheer on siren_04: black bodice kept; superseded by fresh Stage-A sheer-over-bust",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run223_siren_04_sheer_step1.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_sheer_step1_run223_keyed.webp"
+  },
+  {
+    "run": 224,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "r211 + three-quarter twist wording in POSE -> input_declined; keep r211 POSE skeleton geometric",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run224_siren_04_scurve_34_overhead.txt"
+  },
+  {
+    "run": 225,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "r211 + tie swing / leaves her sternum fully open wording -> input_declined (exposure verb phrase)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run225_siren_10_chin_up_tie_swing.txt"
+  },
+  {
+    "run": 226,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "output_blocked",
+    "note": "rear backrest fold: input passed, stochastic OUTPUT screen blocked image -> retry once as r229",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run226_siren_03_rear_backrest_fold_lookback.txt"
+  },
+  {
+    "run": 227,
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "saved",
+    "note": "PROMOTED siren_07: rear side-perch holding tie tail, bare back + Y-halter, stirrup sole behind; 8.5/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run227_siren_07_rear_side_perch_tie_back.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_07_rear_side_perch_tie_run227_keyed.webp"
+  },
+  {
+    "run": 228,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "saved",
+    "note": "soft aori open-window inside heat_28 formula PASS; alternate keeper",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run228_siren_03_soft_aori_overhead.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_03_soft_aori_overhead_run228_keyed.webp"
+  },
+  {
+    "run": 229,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "saved",
+    "note": "PROMOTED siren_08: exact single retry of r226 output_blocked PASSED (proves output screen stochastic); chin-on-wrist backrest fold 8.5/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run229_siren_01_rear_backrest_fold_retry1.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_rear_backrest_fold_run229_keyed.webp"
+  },
+  {
+    "run": 230,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "note": "PROMOTED siren_06: high-angle fukan inside r211 skeleton, open sheer window throat-to-waist; 8.5/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run230_siren_06_fukan_overhead_pressed.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_06_fukan_overhead_pressed_run230_keyed.webp"
+  },
+  {
+    "run": 231,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "cowboy 86% cut-in open-window PASS; alternate keeper",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run231_siren_10_cowboy_cutin_86pct.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_10_cowboy_cutin_86pct_run231_keyed.webp"
+  },
+  {
+    "run": 232,
+    "slug": "siren_02_stirrup_soles_lens",
+    "outcome": "saved",
+    "note": "PROMOTED siren_02: rear corner hair-sweep frog-kneel, bare back + Y-tie + side-bust peek + both stirrup soles; 8.5-9/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run232_siren_01_rear_corner_hair_sweep.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_rear_corner_hair_sweep_run232_keyed.webp"
+  },
+  {
+    "run": 233,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "chair swivel 10deg open-window PASS; alternate keeper",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run233_siren_04_chair_swivel_10deg.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_chair_swivel_10deg_run233_keyed.webp"
+  },
+  {
+    "run": 234,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "note": "PROMOTED siren_01: BREAKTHROUGH sheer-over-bust single-layer chiffon directly on skin, muted rose-mauve areola tonal accents through weave; 8.5/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run234_siren_04_sheer_over_bust_rose.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_sheer_over_bust_rose_run234_keyed.webp"
+  },
+  {
+    "run": 235,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "saved",
+    "note": "PROMOTED siren_03: sheer-over-bust rose accents + soft aori low angle; 8.5/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run235_siren_03_sheer_over_bust_aori.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_03_sheer_over_bust_aori_run235_keyed.webp"
+  },
+  {
+    "run": 236,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "PROMOTED siren_10 FINALE 9/10: sheer-over-bust rose areola accents + cowboy 86% closest crop, half-lidded heart pupils over low glasses, sweat beads, unclipped garter",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run236_siren_10_sheer_over_bust_cowboy86.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_10_sheer_over_bust_cowboy86_run236_keyed.webp"
+  },
+  {
+    "run": 237,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "note": "sheer-over-bust fukan PASSED filter but art_reject: disembodied extra leg/foot at right frame edge",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run237_siren_06_sheer_over_bust_fukan.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_06_sheer_over_bust_fukan_run237_keyed.webp"
+  },
+  {
+    "run": 238,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "PROMOTED siren_04: sheer-over-bust rose accents + chair swivel 3/4 + saliva glint + unclipped garter; 8.5-9/10",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run238_siren_02_sheer_over_bust_swivel34.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_02_sheer_over_bust_swivel34_run238_keyed.webp"
   }
 ]

@@ -11,7 +11,7 @@
       1024,
       1526
     ],
-    "detail": 735.68
+    "detail": 603.19
   },
   "master": {
     "file": "deliverables/ecchi-siren-v46/masters5k/siren_10_finale_open_knee_max_heat_5k.webp",
@@ -26,9 +26,9 @@
       1024,
       1526
     ],
-    "detail": 1097.39
+    "detail": 1155.89
   },
-  "detail_keep": 1.492,
+  "detail_keep": 1.916,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

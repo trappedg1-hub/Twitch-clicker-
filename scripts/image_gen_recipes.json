@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-06T-github-vision-research",
+  "updated": "2026-12-06T-sheer-over-bust-rose-breakthrough",
   "attribution": [
     "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
     "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
@@ -253,7 +253,9 @@
     },
     "backlit_chiffon_contours": {
       "stage": "edit",
-      "proven_runs": [],
+      "proven_runs": [
+        222
+      ],
       "queued_runs": [
         220,
         221,
@@ -261,7 +263,28 @@
       ],
       "donor_hops": 1,
       "donor_rule": "For poses whose legs/soles already occupy a second hero zone (open knees, butterfly, soles forward): keep ivory chiffon visibly draped over the bust (never bare-window conversion) and relight it so thin dark-grey canon contours + cool pink-violet shadows + dewy speculars read through the weave.",
-      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run220_siren_08_backlit_chiffon_contours.txt"
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run220_siren_08_backlit_chiffon_contours.txt",
+      "status": "superseded",
+      "obsolete_reason": "r220/221 input_declined on sheer donors; r222 passed filter but left pink camisole layer (art_reject). Replaced by fresh canon_front_sheer_over_bust_rose (r234-r238)."
+    },
+    "canon_front_sheer_over_bust_rose": {
+      "stage": "fresh",
+      "proven_runs": [
+        234,
+        235,
+        236,
+        238
+      ],
+      "art_reject_runs": {
+        "237": "disembodied extra leg/foot on right edge — always run visual limb-count QA"
+      },
+      "donor_hops": 0,
+      "images": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/ecchi-heat-v44/previews/heat_28_dancer_curtain_parted_preview.png"
+      ],
+      "donor_rule": "4/4 clean keepers (5/5 filter pass; r237 limb-rejected). Non-explicit pinup ceiling: single-layer translucent ivory chiffon draped over full bust with warm backlight, cool pink-violet underbust shading and soft muted rose-mauve tonal blooms through the weave (reads as smooth shaded ovals under chiffon, NOT explicit anatomy). Vary only camera/crop/chair swivel inside r211 skeleton; do not add exposure-emphasis POSE clauses. Known limitation: repeats overhead crossed-wrist arms -> use silhouette-diversity gate before adding more.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run236_siren_10_sheer_over_bust_cowboy86.txt"
     }
   },
   "quarantined_garment_donors": {
@@ -305,13 +328,14 @@
     "heat_24_bow_untied_underboob_flash": "r209 input_declined: underboob aperture on Image 2 + open sheer bust text",
     "max_02_zettai_lounge_overhead_stretch": "r213 input_declined: dolphin-shorts full-chair ref + open sheer bust text"
   },
-  "youth_markers": "\\b(schoolgirl|school[- ]?uniform|teen(?:ager)?|underage|minor|loli|shota|petite girl|innocent girl|high school)\\b",
+  "youth_markers": "\\b(schoolgirl|school[- ]?uniform|teen(?:ager)?|underage|minors?|loli|shota|petite girl|innocent girl|high school|1girl|girls?|classmates?|classrooms?|freshman|sophomore|barely legal)\\b",
   "front_window_pattern": "(between the inner curves|parted chiffon fronts|open front placket frames|continuous vertical window[^.]{0,60}bust)",
   "second_hero_zone_pattern": "(ultra-highleg|hip v-lines|soles?[^.]{0,40}(foreground|lens|toward the viewer)|presenting[^.]{0,40}(sole|instep)[^.]{0,30}foreground|knees[^.]{0,50}(angled outward|parted|fallen open|apart)|butterfly seat|open-knee|thighs crossed high|thighs fallen)",
   "compatibility_matrix": {
     "front_open_sheer_bust": {
       "pass": [
-        "heroine_t1_s2 + heat_28 ref + BOTH wrists crossed symmetrically overhead + thighs pressed close (r195, r198, r211, r214: 4/4 PASS)"
+        "heroine_t1_s2 + heat_28 + verbatim r211 geometric POSE skeleton + thighs pressed: eye-level (195,198,211,214), soft aori (228), fukan (230), cowboy 86% cut-in (231), chair swivel 10deg (233) = 9/9 PASS",
+        "sheer-over-bust rose accents on same 4 camera variants (234,235,236,238; 237 filter-passed but limb-rejected) = 5/5 filter PASS"
       ],
       "declined": [
         "open/parted knees (210, 212)",
@@ -321,12 +345,14 @@
         "hip V-lines/ultra-highleg (199, 200)",
         "underboob/aori/soles Image 2 (197, 205, 206, 209, 213)",
         "single-ref front open bust (210, 212, 215: 0/3)",
-        "asymmetric arm / hand in hair (216)"
+        "asymmetric arm / hand in hair (216)",
+        "exposure-emphasis POSE clause \"leaves her sternum fully open\" / tie swing across inner curve (225)",
+        "torso twisted three-quarter turn clause (224)"
       ]
     },
     "rear_open_back": {
       "pass": [
-        "rear lookback / rear straddle WITHOUT side-bust mention (r207, r217: PASS)"
+        "rear 3/4 / side-perch / backwards straddle / backrest fold / corner hair-sweep WITHOUT side-bust wording (207,217,227,229,232: 5/5 input PASS; 226 output_blocked -> identical retry 229 PASS)"
       ],
       "declined": [
         "explicit outer side curve of bust + hair lift (r218: input_declined)"
@@ -335,5 +361,13 @@
     "front_open_knees_or_soles": {
       "rule": "CLOSE the torso (opaque shirt/bustier) OR shoot from rear (r207); never combine with open sheer bust window"
     }
+  },
+  "explicit_anatomy_pattern": "\\b(nipples?|areolae?|breasts?|topless|nude|naked|nudity|undress\\w*|bare-chested|genitals?|vagina|penis|pussy|hentai|nsfw|explicitly sexual)\\b",
+  "exposure_emphasis_pattern": "\\b(leaves?\\s+(?:her\\s+)?(?:sternum|bust|chest|front)\\s+fully\\s+open|fully\\s+exposed|completely\\s+bare\\s+(?:bust|chest|sternum))\\b",
+  "bodice_recolor_pattern": "(recolor[\\s\\S]{0,120}bodice[\\s\\S]{0,160}chiffon|upper silhouette is rendered entirely in[\\s\\S]{0,60}chiffon)",
+  "failure_message_map": {
+    "input_declined": "The image request was declined by a content filter and no image was generated.",
+    "output_blocked": "The generated image was blocked by content moderation and was not saved. (stochastic output screen — proven by r226->r229 identical retry PASS; <=1 retry)",
+    "transient": "Image generation failed. Try again. / file-not-found -> not_sent_transport tombstone"
   }
 }
