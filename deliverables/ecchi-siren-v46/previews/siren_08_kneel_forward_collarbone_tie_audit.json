@@ -1,6 +1,6 @@
 [
   {
-    "file": ".qa-out/k_153/keyed.webp",
+    "file": ".qa-out/k_167/keyed.webp",
     "size": [
       848,
       1264
@@ -9,7 +9,7 @@
     "green_background_ratio": 0.0,
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
-      92,
+      93,
       234,
       755,
       1201

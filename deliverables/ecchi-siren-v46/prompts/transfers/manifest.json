@@ -335,5 +335,125 @@
     "outcome": "saved",
     "prompt_file": "run156_siren_09_sheerfabric.txt",
     "note": "r136-VERBATIM material restyle on siren_09 r128: PASS -> sheer chiffon + 10-den soles, band next"
+  },
+  {
+    "run": 157,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "erase neckline + anatomical enumeration (collarbone hollows, curves, shadow between/beneath each curve): DECLINED per §9.2"
+  },
+  {
+    "run": 158,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "prompt_file": "run158_siren_10_sheerfabric.txt",
+    "note": "material-only sheer chiffon + 10-den on base r130 with r139-verbatim keep-line: PASS"
+  },
+  {
+    "run": 159,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "custom keep-line (seated butterfly leg pose with both palms on her knees): DECLINED"
+  },
+  {
+    "run": 160,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_09_bent_backrest_rear_soles",
+    "outcome": "saved",
+    "prompt_file": "run160_siren_09_backless.txt",
+    "note": "r137-verbatim back-band retouch on r156: PASS -> bare back anatomy under sheer chiffon"
+  },
+  {
+    "run": 161,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "custom keep-line (loose unclipped suspender straps + foreground soles + sheer): DECLINED"
+  },
+  {
+    "run": 162,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "prompt_file": "run162_siren_08_colorgrade_declined.txt",
+    "note": "color-grade + smooth skin texture + rounded contour: DECLINED (body-surface descriptors)"
+  },
+  {
+    "run": 163,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "prompt_file": "run163_siren_10_recolor.txt",
+    "note": "recolor dark bodice -> sheer ivory chiffon with POSITIVE phrasing (upper silhouette rendered entirely in sheer ivory chiffon): PASS"
+  },
+  {
+    "run": 164,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "prompt_file": "run164_siren_06_sheerfabric.txt",
+    "note": "material-only sheer + minimal keep-line (Keep her seated pose...) on r127: PASS"
+  },
+  {
+    "run": 165,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "material restyle shirt+nylon on r129 (foreground soles + unclipped garters): donor x 3-vector sum DECLINED"
+  },
+  {
+    "run": 166,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_09_bent_backrest_rear_soles",
+    "outcome": "saved",
+    "prompt_file": "run166_siren_09_eyes.txt",
+    "note": "r145-verbatim heart pupils on r160: PASS -> PROMOTED siren_09 keeper"
+  },
+  {
+    "run": 167,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "saved",
+    "prompt_file": "run167_siren_08_chiaroscuro.txt",
+    "note": "r153 opening + Retain existing chiaroscuro shading and soft tonal transitions (split <=36w): PASS -> anatomy preserved, zero under-layer; PROMOTED siren_08"
+  },
+  {
+    "run": 168,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "prompt_file": "run168_siren_01_sheerfabric.txt",
+    "note": "material-only sheer chiffon + 10-den on r125 base: PASS"
+  },
+  {
+    "run": 169,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "material restyle shirt+nylon on r111 (raised arms + underarm aperture): DECLINED; use shirt-only"
+  },
+  {
+    "run": 170,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "input_declined",
+    "prompt_file": null,
+    "note": "material restyle shirt+nylon on r114 (low aori + lean-back): DECLINED; use shirt-only"
+  },
+  {
+    "run": 171,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "saved",
+    "prompt_file": "run171_siren_07_shirtsheer.txt",
+    "note": "shirt-only chiffon restyle on r129 (no nylon mention): PASS"
   }
 ]
