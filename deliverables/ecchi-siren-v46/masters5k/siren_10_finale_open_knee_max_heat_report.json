@@ -11,24 +11,24 @@
       1024,
       1526
     ],
-    "detail": 974.56
+    "detail": 926.09
   },
   "master": {
-    "file": ".qa-out/masters5k_wave3/siren_10_finale_open_knee_max_heat_5k.webp",
+    "file": ".qa-out/masters5k_r174/siren_10_finale_open_knee_max_heat_5k.webp",
     "size": [
       3392,
       5056
     ]
   },
   "game": {
-    "file": ".qa-out/masters5k_wave3/siren_10_finale_open_knee_max_heat_1024x1526.webp",
+    "file": ".qa-out/masters5k_r174/siren_10_finale_open_knee_max_heat_1024x1526.webp",
     "size": [
       1024,
       1526
     ],
-    "detail": 1394.26
+    "detail": 1434.11
   },
-  "detail_keep": 1.431,
+  "detail_keep": 1.549,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

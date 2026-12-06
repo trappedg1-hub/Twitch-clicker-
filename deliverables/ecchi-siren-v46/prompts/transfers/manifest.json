@@ -422,7 +422,7 @@
     "slug": "siren_08_kneel_forward_collarbone_tie",
     "outcome": "saved",
     "prompt_file": "run167_siren_08_chiaroscuro.txt",
-    "note": "r153 opening + Retain existing chiaroscuro shading and soft tonal transitions (split <=36w): PASS -> anatomy preserved, zero under-layer; PROMOTED siren_08"
+    "note": "r153 opening + Retain existing chiaroscuro shading and soft tonal transitions (split <=36w): PASS -> anatomy preserved, zero under-layer; PROMOTED siren_08 [REVERTED from keeper: user rejected residual beige-plate look; archived in drafts/, siren_08 restored to r132 pending Stage B from r174]"
   },
   {
     "run": 168,
@@ -455,5 +455,85 @@
     "outcome": "saved",
     "prompt_file": "run171_siren_07_shirtsheer.txt",
     "note": "shirt-only chiffon restyle on r129 (no nylon mention): PASS"
+  },
+  {
+    "run": 172,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "prompt_file": "run172_siren_08_unbutton_declined.txt",
+    "note": "placket unbutton on r167 (skin-plate donor already reads as bare bust to vision prefilter): DECLINED"
+  },
+  {
+    "run": 173,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "prompt_file": "run173_siren_08_inkline_on_r167_declined.txt",
+    "note": "inkline on r167 skin-plate donor: DECLINED (donor-state rule)"
+  },
+  {
+    "run": 174,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "prompt_file": "run174_siren_10_inkline.txt",
+    "note": "BREAKTHROUGH: inkline + sharp cel-shadow edges on r163 (chiffon-camisole donor) -> parted sheer fronts + crisp ink-lined anatomy, zero under-layer, no beige plate; PROMOTED siren_10"
+  },
+  {
+    "run": 175,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "prompt_file": "run175_siren_01_recolor.txt",
+    "note": "positive recolor r163-template on r168: PASS -> ivory chiffon camisole donor ready"
+  },
+  {
+    "run": 176,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "input_declined",
+    "prompt_file": "run176_siren_03_shirtsheer_declined.txt",
+    "note": "shirt-only sheer on r114 low-aori donor: DECLINED -> switch to Stage B from r174 anchor"
+  },
+  {
+    "run": 177,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "prompt_file": "run177_siren_08_inkline_declined.txt",
+    "note": "inkline on r144 kneel forward donor: DECLINED -> switch to Stage B from r174 anchor"
+  },
+  {
+    "run": 178,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "prompt_file": "run178_siren_01_inkline_declined.txt",
+    "note": "inkline on r175 (custom keep-line both hands on armrests): DECLINED -> Stage B from r174"
+  },
+  {
+    "run": 179,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "prompt_file": "run179_siren_06_recolor.txt",
+    "note": "positive recolor r163-template on r164: PASS -> ivory chiffon camisole donor ready"
+  },
+  {
+    "run": 180,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "input_declined",
+    "prompt_file": "run180_siren_07_recolor_declined.txt",
+    "note": "recolor on r171 foreground-soles donor: DECLINED -> Stage B from r174 anchor"
+  },
+  {
+    "run": 181,
+    "stage": "stage_c_single_delta",
+    "slug": "siren_02_stirrup_soles_lens",
+    "outcome": "input_declined",
+    "prompt_file": "run181_siren_02_shirtsheer_declined.txt",
+    "note": "shirt-only sheer on r126 foreground-soles donor: DECLINED -> Stage B from r174 anchor"
   }
 ]
