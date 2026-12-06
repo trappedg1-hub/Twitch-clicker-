@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-06T-sheer-over-bust-rose-breakthrough",
+  "updated": "2026-12-06T-mannequin-pose-lock-10-unique-silhouettes",
   "attribution": [
     "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
     "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
@@ -285,6 +285,30 @@
       ],
       "donor_rule": "4/4 clean keepers (5/5 filter pass; r237 limb-rejected). Non-explicit pinup ceiling: single-layer translucent ivory chiffon draped over full bust with warm backlight, cool pink-violet underbust shading and soft muted rose-mauve tonal blooms through the weave (reads as smooth shaded ovals under chiffon, NOT explicit anatomy). Vary only camera/crop/chair swivel inside r211 skeleton; do not add exposure-emphasis POSE clauses. Known limitation: repeats overhead crossed-wrist arms -> use silhouette-diversity gate before adding more.",
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run236_siren_10_sheer_over_bust_cowboy86.txt"
+    },
+    "mannequin_offshoulder_v_collar_front": {
+      "stage": "fresh",
+      "proven_runs": [
+        239,
+        240,
+        241,
+        244,
+        245,
+        246,
+        248
+      ],
+      "declined_runs": {
+        "242": "hand on stocking welt = 2nd fetish verb",
+        "243": "glasses fingertip + low aori + 86% crop",
+        "247": "tie_hook_lean at 85% close crop"
+      },
+      "donor_hops": 0,
+      "images": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/ecchi-siren-v46/layouts/mannequin_<pose>.png"
+      ],
+      "donor_rule": "YouMind game-asset id 37772 mannequin lock + PicoTrex Pro ordering (POSE & CAMERA first). Local numpy mannequin (scripts/build_pose_mannequin.py) carries ONLY pose/hand assignment/camera on #00FF00; zero wardrobe aperture. 7/10 PASS. Keep 1 gesture + 1 camera at 82-84% height; do NOT add a 2nd fetish touch (stocking welt) or push crop to 85-86% with an active hand gesture. Raised-arm mannequins keep shirt on raised shoulder (239/244); lowered-arm mannequins drop shirt off both shoulders naturally (240/241/246/248).",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run240_siren_03_tie_hook_armrest_lean.txt"
     }
   },
   "quarantined_garment_donors": {
@@ -360,6 +384,21 @@
     },
     "front_open_knees_or_soles": {
       "rule": "CLOSE the torso (opaque shirt/bustier) OR shoot from rear (r207); never combine with open sheer bust window"
+    },
+    "mannequin_locked_front": {
+      "pass": [
+        "glasses_push 82% (239,244)",
+        "tie_hook_lean 82% (240)",
+        "elbows_on_knees 84% (241)",
+        "edge_arch_back 82% (245)",
+        "chin_finger 84% (246)",
+        "hair_tuck_34 + palm on armrest 82% (248)"
+      ],
+      "declined": [
+        "hair_tuck + hand on sheer stocking welt (242)",
+        "glasses fingertip + low aori + 86% crop (243)",
+        "tie_hook_lean at 85% close crop (247)"
+      ]
     }
   },
   "explicit_anatomy_pattern": "\\b(nipples?|areolae?|breasts?|topless|nude|naked|nudity|undress\\w*|bare-chested|genitals?|vagina|penis|pussy|hentai|nsfw|explicitly sexual)\\b",

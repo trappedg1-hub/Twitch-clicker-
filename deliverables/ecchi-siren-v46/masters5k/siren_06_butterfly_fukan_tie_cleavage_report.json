@@ -11,7 +11,7 @@
       1024,
       1526
     ],
-    "detail": 609.15
+    "detail": 481.35
   },
   "master": {
     "file": "deliverables/ecchi-siren-v46/masters5k/siren_06_butterfly_fukan_tie_cleavage_5k.webp",
@@ -26,9 +26,9 @@
       1024,
       1526
     ],
-    "detail": 1174.3
+    "detail": 959.47
   },
-  "detail_keep": 1.928,
+  "detail_keep": 1.993,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

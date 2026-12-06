@@ -945,5 +945,82 @@
     "note": "PROMOTED siren_04: sheer-over-bust rose accents + chair swivel 3/4 + saliva glint + unclipped garter; 8.5-9/10",
     "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run238_siren_02_sheer_over_bust_swivel34.txt",
     "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_02_sheer_over_bust_swivel34_run238_keyed.webp"
+  },
+  {
+    "run": 239,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "note": "mannequin glasses_push v1 PASS: distinct gesture, shoulders covered by raised arm (alternate)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run239_siren_01_glasses_push_lean.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_glasses_push_lean_run239_keyed.webp"
+  },
+  {
+    "run": 240,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "saved",
+    "note": "PROMOTED siren_03 v2 9/10: mannequin tie_hook_lean — bare shoulders, fingers on tie knot at deep V-collar, diagonal pressed thighs",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run240_siren_03_tie_hook_armrest_lean.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_03_tie_hook_armrest_lean_run240_keyed.webp"
+  },
+  {
+    "run": 241,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "saved",
+    "note": "PROMOTED siren_06 v2 8.5-9/10: mannequin elbows_on_knees — laced fingers under chin, slipped off-shoulder chiffon, unclipped garter",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run241_siren_06_elbows_on_knees_close.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_06_elbows_on_knees_close_run241_keyed.webp"
+  },
+  {
+    "run": 242,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "hair_tuck + hand on sheer stocking welt -> second fetish verb in gesture triggers input_declined",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run242_siren_04_hair_tuck_welt_34.txt"
+  },
+  {
+    "run": 243,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "glasses_push + low aori camera + 86% crop stacked with fingertip on glasses -> input_declined",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run243_siren_10_glasses_push_aori.txt"
+  },
+  {
+    "run": 244,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "note": "glasses_push v2 off-shoulder wording: model still kept shirt on raised right shoulder (alternate)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run244_siren_01_glasses_push_offshoulder.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_glasses_push_offshoulder_run244_keyed.webp"
+  },
+  {
+    "run": 245,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "edge_arch_back PASS: 2 arms verified visually; braced left hand on seat edge y1=0.91 refined postQC (warn not block); backup keeper",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run245_siren_04_edge_arch_palm_back.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_edge_arch_palm_back_run245_keyed.webp"
+  },
+  {
+    "run": 246,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "saved",
+    "note": "PROMOTED siren_01 v2 8.5-9/10: mannequin chin_finger — elbow on armrest, fingertip under chin, forearm across lap, bare shoulders; max_IoU=0.81",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run246_siren_10_chin_finger_armrest.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_10_chin_finger_armrest_run246_keyed.webp"
+  },
+  {
+    "run": 247,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "tie_hook_lean at 85% close crop declined (standard 82% r240 passed)",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run247_siren_10_tie_hook_close_84.txt"
+  },
+  {
+    "run": 248,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "PROMOTED siren_04 v2 8.5/10: mannequin hair_tuck_34 with palm on armrest (no welt touch) — both shoulders bare, S-curve",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run248_siren_04_hair_tuck_collar_34.txt",
+    "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_hair_tuck_collar_34_run248_keyed.webp"
   }
 ]

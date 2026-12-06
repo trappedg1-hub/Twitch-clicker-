@@ -11,7 +11,7 @@
       1024,
       1526
     ],
-    "detail": 694.32
+    "detail": 553.25
   },
   "master": {
     "file": "deliverables/ecchi-siren-v46/masters5k/siren_04_overhead_wrist_cross_underarm_5k.webp",
@@ -26,9 +26,9 @@
       1024,
       1526
     ],
-    "detail": 1364.43
+    "detail": 995.57
   },
-  "detail_keep": 1.965,
+  "detail_keep": 1.799,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

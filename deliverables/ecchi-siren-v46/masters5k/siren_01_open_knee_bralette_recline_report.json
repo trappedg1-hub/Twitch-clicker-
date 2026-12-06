@@ -11,7 +11,7 @@
       1024,
       1526
     ],
-    "detail": 636.63
+    "detail": 704.39
   },
   "master": {
     "file": "deliverables/ecchi-siren-v46/masters5k/siren_01_open_knee_bralette_recline_5k.webp",
@@ -26,9 +26,9 @@
       1024,
       1526
     ],
-    "detail": 1205.48
+    "detail": 1137.19
   },
-  "detail_keep": 1.894,
+  "detail_keep": 1.614,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

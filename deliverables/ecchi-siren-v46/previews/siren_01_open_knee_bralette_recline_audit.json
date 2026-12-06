@@ -9,13 +9,13 @@
     "green_background_ratio": 0.0,
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
-      98,
-      190,
-      749,
-      1245
+      68,
+      267,
+      780,
+      1168
     ],
-    "top_margin_px": 190,
-    "bottom_margin_px": 19,
+    "top_margin_px": 267,
+    "bottom_margin_px": 96,
     "bottom_edge_clipped": false,
     "side_edge_clipped": false,
     "canon_plate_box": false,

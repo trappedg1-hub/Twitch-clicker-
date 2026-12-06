@@ -10,12 +10,12 @@
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
       68,
-      199,
+      259,
       780,
-      1236
+      1175
     ],
-    "top_margin_px": 199,
-    "bottom_margin_px": 28,
+    "top_margin_px": 259,
+    "bottom_margin_px": 89,
     "bottom_edge_clipped": false,
     "side_edge_clipped": false,
     "canon_plate_box": false,

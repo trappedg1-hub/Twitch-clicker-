@@ -112,3 +112,14 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     allows exactly 1 identical retry (proven r226→r229 PASS). `filter PASS ≠ keeper`: check limb
     count at frame edges (`r237` extra leg) and **upper-body silhouette IoU across the 10 slots**
     so >2 front plates never clone the same overhead arm oval.
+14. **Break pose clones with local mannequins & pixel post-QC (proven r239–r248):** never reuse a
+    high-aperture pinup as Image 2 just to change arms. Render a neutral artist mannequin locally
+    (`python3 scripts/build_pose_mannequin.py <pose>` → `layouts/mannequin_<pose>.png`, 0 model calls)
+    and put **POSE & CAMERA PRIORITY first** in the prompt (PicoTrex Pro order). One gesture + one
+    camera at 82–84% height only; adding a 2nd fetish touch (`hand on stocking welt`, `r242`) or
+    stacking an active hand gesture with 85–86% crop / low aori (`r243/247`) declines. Lowered-arm
+    mannequins drop chiffon off both shoulders naturally; raised-arm ones keep the raised sleeve up.
+    Every candidate must pass BOTH `ecchi_director.py audit --framing pinup` AND
+    `python3 scripts/siren_post_qc.py plate <keyed.webp> --view <front|rear>`, and before finishing
+    a set run `siren_post_qc.py set deliverables/ecchi-siren-v46/keyed --max-cluster 2`
+    (`distinct_silhouettes == 10`, zero clone clusters).
