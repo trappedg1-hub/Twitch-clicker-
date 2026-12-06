@@ -783,7 +783,12 @@ def load_curve_prob(load_curve: dict[str, Any], load: float) -> float:
     return 1.0 / (1.0 + math.exp(-z))
 
 
-def calibration_stats(runs: list[dict[str, Any]], pack: dict[str, Any] | None = None) -> dict[str, Any]:
+def calibration_stats(
+    runs: list[dict[str, Any]],
+    pack: dict[str, Any] | None = None,
+    *,
+    include_loo: bool = True,
+) -> dict[str, Any]:
     pack = pack or load_pack()
     model = build_calibration_model(runs, pack)
 
@@ -822,7 +827,7 @@ def calibration_stats(runs: list[dict[str, Any]], pack: dict[str, Any] | None = 
         })
     return {
         "forecast_scoring": scoring_rules,
-        "loo_cv": loo_cv_metrics(runs, pack),
+        "loo_cv": loo_cv_metrics(runs, pack) if include_loo else {"skipped": True, "n": len(runs)},
         "total_runs": total,
         "overall_pass_rate": round(saved / max(1, total), 3),
         "mean_index_saved": round(sum(saved_idx) / len(saved_idx), 1) if saved_idx else None,
@@ -4094,7 +4099,9 @@ def main(argv: list[str] | None = None) -> int:
                 rec["ecchi_index"] = weighted_index(axes, pack)
             rec["director_version"] = VERSION
             append_run(rec, args.ledger)
-            stats = calibration_stats(load_runs(args.ledger), pack)
+            # LOO refits the hierarchical model N times; `record` only prints totals/pass rate,
+            # so skip O(N) cross-validation here unless explicitly requested via --with-loo.
+            stats = calibration_stats(load_runs(args.ledger), pack, include_loo=getattr(args, "with_loo", False))
             print(f"recorded {args.outcome} ({rec['family']}/{rec['pose']}); runs={stats['total_runs']} pass_rate={stats['overall_pass_rate']}")
             return 0
 

@@ -11,24 +11,24 @@
       1024,
       1526
     ],
-    "detail": 926.09
+    "detail": 735.68
   },
   "master": {
-    "file": ".qa-out/masters5k_r174/siren_10_finale_open_knee_max_heat_5k.webp",
+    "file": "deliverables/ecchi-siren-v46/masters5k/siren_10_finale_open_knee_max_heat_5k.webp",
     "size": [
       3392,
       5056
     ]
   },
   "game": {
-    "file": ".qa-out/masters5k_r174/siren_10_finale_open_knee_max_heat_1024x1526.webp",
+    "file": "deliverables/ecchi-siren-v46/game/siren_10_finale_open_knee_max_heat_1024x1526.webp",
     "size": [
       1024,
       1526
     ],
-    "detail": 1434.11
+    "detail": 1097.39
   },
-  "detail_keep": 1.549,
+  "detail_keep": 1.492,
   "min_detail_keep": 1.05,
   "backend": "onnx",
   "alpha_blur": 1.2,

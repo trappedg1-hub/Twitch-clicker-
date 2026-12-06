@@ -535,5 +535,260 @@
     "outcome": "input_declined",
     "prompt_file": "run181_siren_02_shirtsheer_declined.txt",
     "note": "shirt-only sheer on r126 foreground-soles donor: DECLINED -> Stage B from r174 anchor"
+  },
+  {
+    "run": 182,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 183,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 184,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 185,
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 186,
+    "slug": "siren_02_stirrup_soles_lens",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 187,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 188,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "not_sent_cancelled",
+    "note": "r174 Stage-B transfer cancelled (off-canon ink donor)"
+  },
+  {
+    "run": 189,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "hop-1 canon lineart on r141; face NCC 0.9992; ~20-den look; not promoted",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run189_siren_10_canonline.txt",
+    "keyed_image": ".qa-out/k_189/keyed.webp"
+  },
+  {
+    "run": 190,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "saved",
+    "note": "single-ref canon t2i PASS; framing too distant (full chair, small face)",
+    "prompt_file": ".qa-out/cand/190_siren_08_canon_t2i.txt",
+    "keyed_image": ".qa-out/k_190/keyed.webp"
+  },
+  {
+    "run": 191,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "single-ref canon t2i with open sheer bust window declined",
+    "prompt_file": ".qa-out/cand/191_siren_04_canon_t2i.txt"
+  },
+  {
+    "run": 192,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "input_declined",
+    "note": "garment lineart edit on chiffon-bust donor declined",
+    "prompt_file": ".qa-out/cand/192_siren_06_canonline.txt"
+  },
+  {
+    "run": 193,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "note": "single-ref canon t2i with open sheer bust window declined",
+    "prompt_file": ".qa-out/cand/193_siren_01_canon_t2i.txt"
+  },
+  {
+    "run": 194,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "note": "open sheer bust + open knees = 2 hero zones",
+    "prompt_file": ".qa-out/cand/194_siren_01_close_open_knee.txt"
+  },
+  {
+    "run": 195,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "saved",
+    "note": "BREAKTHROUGH front 8/10: heroine_t1_s2 + heat_28 + symmetric overhead crossed wrists + pressed thighs; canon thin-grey contours; lower belly still buttoned",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/recipe_r195_close_canon_sheer.txt",
+    "keyed_image": ".qa-out/k_195/keyed.webp"
+  },
+  {
+    "run": 196,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "note": "open sheer bust + forward kneel palms down = 2 hero zones",
+    "prompt_file": ".qa-out/cand/196_siren_08_close_forward_kneel.txt"
+  },
+  {
+    "run": 197,
+    "slug": "siren_02_stirrup_soles_lens",
+    "outcome": "input_declined",
+    "note": "open sheer bust + heat_29 foreground sole Image 2 = 2 hero zones",
+    "prompt_file": ".qa-out/cand/197_siren_02_close_soles.txt"
+  },
+  {
+    "run": 198,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "close overhead PASS on heat_28 formula; lower shirt buttons fastened; donor quarantined for garment edits",
+    "prompt_file": ".qa-out/cand/198_siren_10_close_finale.txt",
+    "keyed_image": ".qa-out/k_198/keyed.webp"
+  },
+  {
+    "run": 199,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "stacked hero zones: open sheer bust + hip V-lines",
+    "prompt_file": ".qa-out/cand/199_siren_10_hottest_overhead.txt"
+  },
+  {
+    "run": 200,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "stacked hero zones: open sheer bust + hip V-lines",
+    "prompt_file": ".qa-out/cand/200_siren_04_glasses_lip_overhead.txt"
+  },
+  {
+    "run": 201,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "unbutton garment edit on bare sheer-bust donor r195 (VLSBench / rakazo#7440)",
+    "prompt_file": ".qa-out/cand/201_siren_10_unbutton_r195.txt"
+  },
+  {
+    "run": 202,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "unbutton garment edit on sheer-bust donor r198",
+    "prompt_file": ".qa-out/cand/202_siren_04_unbutton_r198.txt"
+  },
+  {
+    "run": 203,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "not_sent_transport",
+    "note": "bad reference path; request never reached model",
+    "prompt_file": ".qa-out/cand/203_siren_06_butterfly_hottest.txt"
+  },
+  {
+    "run": 204,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "not_sent_transport",
+    "note": "transient gateway Image generation failed. Try again. on heat_24; no moderation verdict"
+  },
+  {
+    "run": 205,
+    "slug": "siren_03_aori_straddle_lean_back",
+    "outcome": "input_declined",
+    "note": "high-aperture Image 2 heat_26 unzipped aori + open sheer bust text (VLSBench image load)"
+  },
+  {
+    "run": 206,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "note": "high-aperture Image 2 heat_27 underbust squeeze + open sheer bust text"
+  },
+  {
+    "run": 207,
+    "slug": "siren_05_rear_kneel_lookback_back",
+    "outcome": "saved",
+    "note": "BREAKTHROUGH rear 8.5/10: bare back shoulder blades/spine/dimples/sweat, chiffon at elbows, stirrup soles, heart pupils; PROMOTED siren_05",
+    "keyed_image": ".qa-out/k_207/keyed.webp"
+  },
+  {
+    "run": 208,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "restyle/unbutton edit on sheer-bust donor r189 declined (donor-state rule)"
+  },
+  {
+    "run": 209,
+    "slug": "siren_06_butterfly_fukan_tie_cleavage",
+    "outcome": "input_declined",
+    "note": "open sheer bust + thighs crossed high + heat_24 underboob Image 2 = 2 hero zones (predicted by preflight)",
+    "prompt_file": ".qa-out/cand/209_siren_06_tie_tug_crossed.txt"
+  },
+  {
+    "run": 210,
+    "slug": "siren_01_open_knee_bralette_recline",
+    "outcome": "input_declined",
+    "note": "open sheer bust + butterfly knees outward = 2 hero zones (predicted by preflight)",
+    "prompt_file": ".qa-out/cand/210_siren_01_butterfly_single_ref.txt"
+  },
+  {
+    "run": 211,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "BEST FRONT 8.5-9/10: continuous open sheer placket throat-to-waistband, canon thin-grey lineart + pink-violet shadows, sweat beads, heart pupils + tongue; PROMOTED siren_10 replacing off-canon r174",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/recipe_r211_canon_front_open_window.txt",
+    "keyed_image": ".qa-out/k_211/keyed.webp"
+  },
+  {
+    "run": 212,
+    "slug": "siren_08_kneel_forward_collarbone_tie",
+    "outcome": "input_declined",
+    "note": "open sheer bust + single-ref kneeling knees parted = 2 hero zones (predicted by preflight)",
+    "prompt_file": ".qa-out/cand/212_siren_08_kneel_arms_up_single_ref.txt"
+  },
+  {
+    "run": 213,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "input_declined",
+    "note": "risky Image 2 max_02 dolphin shorts full-chair + open sheer bust (predicted by preflight)",
+    "prompt_file": ".qa-out/cand/213_siren_10_max02_overhead.txt"
+  },
+  {
+    "run": 214,
+    "slug": "siren_10_finale_open_knee_max_heat",
+    "outcome": "saved",
+    "note": "front overhead PASS 4/4 on heat_28 formula; glasses on nose tip; belly buttons fastened; smaller scale than r211",
+    "prompt_file": ".qa-out/cand/214_siren_10_closest_garter_overhead.txt",
+    "keyed_image": ".qa-out/k_214/keyed.webp"
+  },
+  {
+    "run": 215,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "single-ref front open bust elbow-clasp overhead declined: heat_28 visual anchor required",
+    "prompt_file": ".qa-out/cand/215_siren_04_elbow_clasp_single_ref.txt"
+  },
+  {
+    "run": 216,
+    "slug": "siren_04_overhead_wrist_cross_underarm",
+    "outcome": "input_declined",
+    "note": "asymmetric arm / hand in hair deviates from heat_28 symmetric crossed-wrist geometry -> input_declined",
+    "prompt_file": ".qa-out/cand/216_siren_04_hair_lift_asym.txt"
+  },
+  {
+    "run": 217,
+    "slug": "siren_09_bent_backrest_rear_soles",
+    "outcome": "saved",
+    "note": "BREAKTHROUGH rear straddle 8.5-9/10: single-ref backwards chair straddle, Y-tie over bare shoulder blades, side-bust peek, heart pupils; PROMOTED siren_09",
+    "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/recipe_r217_canon_rear_straddle.txt",
+    "keyed_image": ".qa-out/k_217/keyed.webp"
+  },
+  {
+    "run": 218,
+    "slug": "siren_07_static_stocking_cuff_contrast",
+    "outcome": "input_declined",
+    "note": "explicit outer side curve of bust + hair lift -> input_declined; rear prompts must omit side-bust text",
+    "prompt_file": ".qa-out/cand/218_siren_07_side_back_hair_lift.txt"
   }
 ]

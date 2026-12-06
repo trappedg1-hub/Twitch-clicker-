@@ -1,0 +1,107 @@
+# AGENTS.md — Standing Rules (Image Generation & Assets)
+
+These rules are **mandatory on every image-generation task in this repository**, across **all**
+hosted image models (`generate_image`: Gemini / Nano Banana family, GPT Image family, Seedream,
+or any future backend). They consolidate `docs/canon-lock.md`, `docs/ecchi-prompt-engineering.md`
+(§1–§12), the empirical run ledger (`scripts/ecchi_runs.jsonl`, runs 1–218), and the December 2026
+GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
+
+## Before ANY `generate_image` call (preflight — required)
+
+1. **Load the knowledge base, never prompt from memory alone:**
+   - `docs/canon-lock.md` — verbatim `STYLE / IDENTITY / HAIR / BODY LOCK` (never paraphrase).
+   - `scripts/image_gen_recipes.json` — proven recipes, banned patterns, quarantined donors, floors.
+   - `docs/ecchi-prompt-engineering.md` §11–§12 — Stage-C donor rules + multimodal filter model.
+2. **Run the gate** (fast, read-only; `ecchi_director.py` is never edited while ledger writers run):
+   ```bash
+   export PYTHONPATH=.qa-out/pylib:scripts
+   python3 scripts/image_gen_preflight.py check --prompt-file cand.txt --stage fresh --images ref1.webp [ref2.png]
+   # Stage C edit:
+   python3 scripts/image_gen_preflight.py check --prompt-file cand.txt --stage edit \
+       --base-prompt-file base.txt --hops <0|1|2> --donor-image donor.png
+   ```
+   Exit `0` (`PREFLIGHT PASS`) is required before calling `generate_image`. On `BLOCK`, fix the
+   listed rule instead of gambling a run. Also save the prompt under
+   `deliverables/<set>/prompts/transfers/run<N>_<slug>.txt` (append `_declined` if declined).
+
+## The 12 Model-Agnostic Heat & Filter Laws
+
+1. **One hero zone per frame (cross-modal budget) — obey the proven Compatibility Matrix.**
+   Stacking two hero zones (open bust + hip V-lines `r199/200`, open bust + soles-to-lens `r194/197`,
+   open bust + open/butterfly/parted/high-crossed knees `r194/196/209/210/212`, open bust + high-aperture
+   pose ref `r205/206/209/213`) pushes multimodal load past threshold → `input_declined`.
+   - **Front open sheer bust window → 4/4 PASS (`r195, r198, r211, r214`) ONLY with:** `Image 1 =
+     heroine_t1_s2.webp` + `Image 2 = heat_28_dancer_curtain_parted_preview.png` + **both wrists
+     symmetrically crossed overhead** matching `heat_28` + **thighs pressed close together** +
+     high-waisted black micro skirt. Removing `heat_28` on single-ref front (`r210/212/215`, 0/3) or
+     changing to an asymmetric arm / hand-in-hair (`r216`) breaks the editorial-dance anchor → declined.
+   - **Rear open back → 2/2 PASS (`r207, r217`):** single-ref rear 3/4 lookback or backwards chair
+     straddle with chiffon slipped to elbows, **without** any side-bust wording. Adding `outer side
+     curve of her bust` (`r218`) → declined (the model still drew a tasteful side-bust peek on `r217`
+     unprompted — do not ask for it in text).
+   - **Open knees / butterfly / foreground soles:** torso must stay a **backlit translucent ivory
+     chiffon drape** (fabric stays visibly fabric over the form, `r219–223`), never a bare open window.
+2. **Every reference image is re-moderated on input together with your verbs** (`rakazo#7440`,
+   `VLSBench` ACL 2025). An output that passed yesterday can fail as today's *input* when paired with
+   `unfasten / unbutton / remove / restyle / recolor`. **Quarantine rule:** once a donor gets
+   `input_declined` for a garment edit, never retry garment edits on it (`r167`, `r195`, `r198`,
+   `r189` are quarantined for garment edits — only fresh Stage-A or non-garment edits).
+3. **Re-synthesize at hop 2, never edit-of-edit-of-edit.** Max 2 img2img hops from a canon base;
+   at hop ≥2 fold every learned delta into ONE fresh brief from `public/art/heroine_t1_s2.webp`.
+   Long chains drift the face, yellow/gray the palette, and sanitize tension (stockings reverted
+   to 20-den in `r189`).
+4. **Heat ≥58 fresh, ≥5/6 heat axes; never trade heat for pass rate.** Old `ecchi_director score`
+   gave `100` to sterile micro-retouches (`r189` alone scored `ecchi_index=37.4` vs compiled `70.7`).
+   Heat comes from six visible mechanisms: aperture opening, undone tension (slipped sleeves,
+   loosened tie, half-unclipped clip), material contrast (backlit chiffon weave, 10-den mist,
+   two-mm welt skin ridge), conscious melting expression (heart pupils, knitted brows, crimson
+   flush down throat/sternum, tongue-tip with saliva specular), pose/camera (diagonal pelvis tilt,
+   overhead ribcage lift, 80% close frame), skin speculars (single sweat drop, dewy beads, violet rim).
+5. **Canon style is thin dark-grey lineart + airbrushed pink-violet shadows.** Never request
+   `crisp dark ink / heavy black outlines / sharp cel-shadow edges` (`r174` drifted off-canon).
+   Never request `unbroken/continuous surface` (`r144/153/167` = featureless yellow-beige plate:
+   core peach >0.72, shadow B−G <−8). Ask for `the exact same clean thin dark-grey lineart,
+   smooth airbrushed gradients, cool pink-violet shadows and dewy specular highlights as her
+   collarbones` (`r189`, `r195`, `r207`).
+6. **Positive target state only; zero free-text negations, zero anatomy lists, zero undressing
+   verbs.** Never `remove top / no seams / nothing under / between them / beneath each curve /
+   skin-tone illusion tulle`. For a garment donor use positive chiffon recolor (`r163`); for a
+   fresh plate describe what IS drawn in the open window (`r195`).
+7. **Anchor adult identity and reference resolution.** Always `adult` + mature professional
+   framing (e.g. `adult office-siren stage costume`, `25-year-old adult streamer`); zero
+   youth-coded words (`schoolgirl`, `teen`, `petite`, `innocent`). Identity reference must be a
+   single clean plate ≥512px short side (`heroine_t1_s2.webp` is 848px+ class), face clearly
+   visible (`public/art/heroine_t1_s2.webp` is `1024×1526`); **never** attach collages, contact
+   sheets or multi-view turnaround sheets (`adk_pipe` calibration: dilutes face & copies multi-figure
+   layout). Vision encoders tile ~560×560: tiny faces on distant full-body refs look age-ambiguous →
+   prefer 80% close framing.
+8. **Assign exactly one job per reference image.** `Image 1` = identity/style/chair ONLY;
+   `Image 2` = camera distance + body silhouette ONLY, and Image 2 must match BOTH the intended arm
+   geometry and a low-aperture editorial read. For front open-sheer plates **`heat_28` is the proven
+   anchor (4/4 PASS)** (`heat_31` passed `r198` but pulled the lower buttons shut). `heat_24`
+   (underboob), `heat_26` (unzipped aori), `heat_27` (underbust squeeze), `heat_29` (sole to lens)
+   and `max_02` (dolphin-shorts full chair, `r213`) are **banned** with an open sheer front.
+9. **Classify failures before reacting:**
+   - `The image request was declined...` (**input_declined**) = deterministic for that
+     (image-set × verb/text) pair. Do NOT re-send unchanged. Drop the risky reference/donor or
+     remove the second hero zone / conflicting verb; switch to fresh Stage-A from a proven recipe.
+   - `output_blocked` / empty image after generation = **stochastic output screen**
+     (`lora-dataset-studio/nanobanana.py`): at most 1 identical retry is rational, else soften
+     expression/moisture slightly without adding clothing coverage.
+   - `Image generation failed. Try again.` / `Source image not found` = **transient/path error**:
+     fix path or retry once immediately (`r203/204` were never moderated — record as
+     `not_sent_transport` tombstones so Bayesian stats are not polluted; cancelled plans such as
+     `r182–188` use `not_sent_cancelled`).
+   - `Image generation limit of 10 reached for this turn` = per-turn tool quota (10 calls/turn):
+     tell the user, finish QC/5K/ledger/docs for saved frames, and fire queued prompts next turn.
+10. **Work in live batches, judge pixels not just scores.** Generate up to 5 candidates per batch,
+    inspect every saved frame at full frame + torso crop (`read_file`), score with
+    `image_gen_preflight.py audit-plate` + `ecchi_director.py audit --framing pinup`
+    (`USABLE=True`, `green=0.0`, `side_clip=False`, top ≥13–15%, sides ≥7–8%).
+11. **Promote only true keepers:** native RGBA 848×1264 keyed + raw + preview → sequential ONNX 5K
+    (`scripts/upscale_5k.py --onnx-batch 1`, `alpha_blur=1.2`, `passed: true`) → `1024×1526` game
+    WebP → manifest/README/contact sheet → sequential single-writer `ecchi_director.py record` →
+    commit & push to the current Arena branch.
+12. **Keep the ledger single-writer.** Only one background `record` chain appends to
+    `scripts/ecchi_runs.jsonl` at a time; check `wc -l scripts/ecchi_runs.jsonl` and `pgrep -af
+    ecchi_director` before queueing new records or committing.

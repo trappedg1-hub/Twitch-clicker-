@@ -1,6 +1,6 @@
 [
   {
-    "file": ".qa-out/k_145/keyed.webp",
+    "file": "deliverables/ecchi-siren-v46/keyed/siren_05_rear_kneel_lookback_back.webp",
     "size": [
       848,
       1264
@@ -10,12 +10,12 @@
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
       68,
-      267,
+      262,
       780,
-      1168
+      1173
     ],
-    "top_margin_px": 267,
-    "bottom_margin_px": 96,
+    "top_margin_px": 262,
+    "bottom_margin_px": 91,
     "bottom_edge_clipped": false,
     "side_edge_clipped": false,
     "canon_plate_box": false,

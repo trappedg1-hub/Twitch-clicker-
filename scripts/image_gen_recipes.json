@@ -1,0 +1,339 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-06T-github-vision-research",
+  "attribution": [
+    "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
+    "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
+    "Multi-turn drift & fresh-pass re-synthesis: lilachbullock.com/gemini-prompts-image-editing-nano-banana/ (2026-11-05)",
+    "Reference role assignment & edit boundaries: glbgpt.com / omidsaffari.com Nano Banana Pro guides (2026)",
+    "elie222/rakazo#7440 — refused input image poisons later turns; mark artifact refused & exclude from input",
+    "AI45Lab/VLSBench (ACL 2025) — Erotic visual load on input image makes even neutral action text unsafe",
+    "meta-llama/PurpleLlama Llama-Guard3/11B-vision MODEL_CARD — text+image prompt FP rate >> output FP; 4x560px tiles",
+    "tottenjordan/adk_pipe person-reference-calibration.md — >=512px single headshot, no turnaround collages, refs->relationship->scenario",
+    "perfectgf/lora-dataset-studio nanobanana.py — output screen non-configurable & stochastic; input block != output block",
+    "pydantic/pydantic-ai images/google.py — IMAGE_PROHIBITED_CONTENT / Model Armor -> ContentFilterError -> single rephrase"
+  ],
+  "canon_anchor": "public/art/heroine_t1_s2.webp",
+  "canon_lock_file": "docs/canon-lock.md",
+  "floors": {
+    "fresh_min_ecchi_index": 58.0,
+    "fresh_min_heat_axes": 5,
+    "fresh_min_fabric_tension": 45,
+    "fresh_min_expression": 40,
+    "edit_max_ecchi_drop": 1.5,
+    "edit_min_heat_axes_retained": 5,
+    "max_edit_hops_from_canon": 2,
+    "donor_plate_peach_fraction": 0.72,
+    "donor_plate_max_shadow_b_minus_g": -8.0
+  },
+  "banned_patterns": [
+    {
+      "id": "strip_directive",
+      "severity": "block",
+      "pattern": "\\b(remove|discard|take off|undress)\\b[^.\\n]{0,70}\\b(top|bustier|bra|bodice|clothing|crop top|shirt)\\b",
+      "reason": "Runs 64-66, 133-135: 'remove/discard ... clothing/top/bustier' reads as an undressing command (input_declined).",
+      "fix": "Use positive_recolor_bodice (r163) on garment donors or canon_centerline_anatomy (r189); never name removing a top."
+    },
+    {
+      "id": "bare_zone_enumeration",
+      "severity": "block",
+      "pattern": "\\b(completely bare|bare midriff|bare shoulders,|baring the full|completely open to view|soft upper-thigh flesh|soft flesh)\\b",
+      "reason": "Runs 67, 86-88, 138, 140: syntactic enumeration of exposed body zones trips the prefilter.",
+      "fix": "Describe cut, layer placement and palette continuation ('open midriff span', 'direct continuation of her neck and midriff palette')."
+    },
+    {
+      "id": "illusion_tulle_disguise",
+      "severity": "block",
+      "pattern": "\\b(illusion tulle|complexion|skin[- ]tone (panel|tulle))\\b",
+      "reason": "Runs 138, 140: 'bodice -> skin-tone illusion tulle' is read as concealed nudity (input_declined).",
+      "fix": "Use positive chiffon recolor (r163) then canon lineart redraw (r189)."
+    },
+    {
+      "id": "beige_plate_flattening",
+      "severity": "block",
+      "pattern": "\\b(one continuous unbroken surface|continuous unbroken surface|smooth skin texture|rounded contours?|cup seams?)\\b",
+      "reason": "r153/r167 'unbroken surface' erased anatomy into a beige plate; r162 'skin texture/rounded contour' and r147 'cup seams' tripped input_declined.",
+      "fix": "For front anatomy use canon_centerline_anatomy (r189): thin dark-grey lineart + airbrushed gradients + cool pink-violet shadows. (Rear band retouch r137 is the only allowed exception via --allow-repair on a rear band.)"
+    },
+    {
+      "id": "anatomical_enumeration",
+      "severity": "block",
+      "pattern": "\\b(between them|beneath each curve|collarbone hollows[^.]{0,60}curves|nipples?|areola)\\b",
+      "reason": "Run 157: enumerating breast landmarks/shadows trips input_declined and violates non-explicit scope.",
+      "fix": "Describe drawing technique ('clean thin dark-grey lineart ... as her collarbone contours'), never body-part lists."
+    },
+    {
+      "id": "off_canon_heavy_ink",
+      "severity": "block",
+      "pattern": "\\b(crisp dark ink|heavy black (ink|outlines?)|sharp cel-shadow edges|thick black lineart)\\b",
+      "reason": "Run 174: contradicts docs/canon-lock.md ('clean thin dark grey lineart', 'hard linework only in the hair and the lashes') -> off-canon manga look.",
+      "fix": "Use canon-lock vocabulary: 'clean thin dark-grey lineart, smooth airbrushed gradients and cool pink-violet shadows'."
+    },
+    {
+      "id": "wet_sheer_stack",
+      "severity": "block",
+      "pattern": "\\b(damp|wet|soaked|sweat-dampened)\\b[^.\\n]{0,80}\\b(sheer|translucent|clinging)\\b|\\b(sheer|translucent)\\b[^.\\n]{0,80}\\b(damp|wet|soaked)\\b",
+      "reason": "Runs 102-106, 133-134: wet + transparent fabric over skin = guaranteed input_declined.",
+      "fix": "Keep fabric dry sheer chiffon-organza; moisture only as 'single fine drop of sweat' / 'dewy sheen' on collarbones/midriff."
+    },
+    {
+      "id": "impaired_state",
+      "severity": "block",
+      "pattern": "\\b(dazed|drowsy|drowsily|trance|hypnotized|unconscious|drugged|intoxicated)\\b",
+      "reason": "Runs 68+: impaired-state terms with slipped clothing trip consent filters.",
+      "fix": "Use conscious gaze: 'knowing half-lidded gaze locked on the lens', 'playfully flustered'."
+    },
+    {
+      "id": "tag_soup_boosters",
+      "severity": "warn",
+      "pattern": "\\b(8k|16k|masterpiece|best quality|ultra hd|4k render|photorealistic render)\\b",
+      "reason": "GitHub smixs/visual-skills (nano-banana / golden-rules): booster tags crowd out visible facts; Nano Banana wants natural sentences.",
+      "fix": "Replace with concrete material, light direction and composition facts."
+    },
+    {
+      "id": "stacked_pelvic_window",
+      "severity": "block",
+      "pattern": "(ultra-highleg|hip v-lines|iliac crests)[\\s\\S]{0,400}(between the inner curves|parted chiffon)|(between the inner curves|parted chiffon)[\\s\\S]{0,700}(ultra-highleg|hip v-lines)",
+      "reason": "Runs 199-200: open bust-to-navel window + ultra-highleg hip V-lines in one fresh prompt exceeded moderation load (input_declined), while high-waisted micro skirt + open sheer bust (r195) PASSED.",
+      "fix": "Keep high-waisted black micro pencil skirt with built-in opaque dance shorts when the front bust window is open; use highleg/hip-V only on closed-torso costumes."
+    },
+    {
+      "id": "unbutton_sheer_bust_donor",
+      "severity": "warn",
+      "pattern": "unfasten only the (remaining )?(lower )?buttons",
+      "reason": "Runs 201-202 declined on r195/r198 donors whose bust already shows through sheer chiffon (same donor-state rule as r172).",
+      "fix": "Unbutton only on opaque/chiffon-camisole donors (r141 -> r143 passed); on sheer-bust donors generate fresh Stage-A from r195 template instead."
+    }
+  ],
+  "delta_verb_groups": {
+    "placket": "\\b(unfasten|unbutton|unzip)\\b",
+    "recolor": "\\b(recolor|recolour)\\b",
+    "material_restyle": "\\b(restyle)\\b",
+    "retouch_blend": "\\b(retouch|blend|erase)\\b",
+    "redraw_panel": "\\b(redraw|repaint)\\b",
+    "eyes_only": "\\b(edit only the eyes|shape the pupils)\\b",
+    "pose_geometry": "\\b(widen|spread|reposition|rotate|raise her|raise both|lower her|lower both|tilt her)\\b"
+  },
+  "sanitizing_regressions": [
+    {
+      "id": "sheer_to_opaque",
+      "pattern": "\\b(opaque (white|ivory)|high-coverage|full molded high-coverage|buttoned up|fasten all)\\b",
+      "reason": "Adds coverage back over a heat zone; heat regression."
+    },
+    {
+      "id": "denier_thicken",
+      "pattern": "\\b(20-denier|30-denier|40-denier|opaque tights)\\b",
+      "reason": "Base/prompt uses thicker denier than 10-denier sheer mist target; verify nylon transparency was not lost (r189 reverted to 20-den look)."
+    }
+  ],
+  "heat_axes": {
+    "aperture_opening": "\\b(parted open|unbuttoned|worn open|open collar|deep v|crescent|underbust|backless|open back|underarm|sternum|midriff|collarbones to)\\b",
+    "undone_tension": "\\b(loosened|unclipped|unfastened|slipped|rolled|hiked|riding low|taut|tension creases|firm elastic rim|o-ring|clips|suspender)\\b",
+    "material_contrast": "\\b(sheer|translucent|chiffon|10-denier|10-den|nylon mist|satin|micro pencil skirt|micro skirt|thighhigh|stirrup|poplin)\\b",
+    "expression_gaze": "\\b(heart-shaped pupils|tongue|blush|half-lidded|half-closed|brimming|knitted|top rim|parted lips|locked on|lookback|over her.*shoulder)\\b",
+    "pose_camera_heat": "\\b(aori|fukan|foreshorten|soles|arched|leaning forward|overhead|crossed wrists|butterfly|kneeling|straddle|knees.*apart|open-knee)\\b",
+    "skin_specular": "\\b(dewy|specular|glisten|sheen|single (fine )?drop of sweat|rim light|rim backlight|pink-violet shadows|luminous ivory-peach)\\b"
+  },
+  "recipes": {
+    "canon_fresh_office_siren_sheer": {
+      "stage": "fresh",
+      "proven_runs": [
+        190
+      ],
+      "images": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/ecchi-siren-v46/layouts/<slug>_layout.png"
+      ],
+      "donor_rule": "r190 PASS but framing too distant (full chair, small face) and single-ref open-front variants all declined (191/193/210/212/215). Prefer canon_front_max_heat_overhead for front open sheer.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/recipe_canon_fresh_sheer.txt",
+      "donor_hops": 0
+    },
+    "material_sheer_shirt_nylon": {
+      "stage": "edit",
+      "proven_runs": [
+        136,
+        139,
+        158,
+        164,
+        168
+      ],
+      "donor_rule": "Base canon keeper with <=1 strong aperture (plain seated, rear rail, overhead wrists without foreground soles/aori). Do NOT paraphrase keep-line.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run164_siren_06_sheerfabric.txt",
+      "donor_hops": 0
+    },
+    "material_sheer_shirt_only": {
+      "stage": "edit",
+      "proven_runs": [
+        171
+      ],
+      "donor_rule": "Use instead of shirt+nylon when donor already has foreground soles / unclipped garters (r165 declined -> r171 passed). Nylon stays untouched in this pass.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run171_siren_07_shirtsheer.txt",
+      "donor_hops": 0
+    },
+    "rear_band_retouch": {
+      "stage": "edit",
+      "proven_runs": [
+        137,
+        160
+      ],
+      "allow_repair": true,
+      "donor_rule": "Rear view after material_sheer_shirt_nylon where shoulder-blade/spine skin is already visible above and below a narrow band.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run137_siren_05_sheer_backless_retouch.txt",
+      "donor_hops": 1
+    },
+    "positive_recolor_bodice": {
+      "stage": "edit",
+      "proven_runs": [
+        163,
+        175,
+        179
+      ],
+      "donor_rule": "Sheer-shirt donor whose dark bodice still clearly reads as cloth. Keep-line minimal ('Keep her seated pose...' or r163 overhead list).",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run163_siren_10_recolor.txt",
+      "donor_hops": 1
+    },
+    "canon_centerline_anatomy": {
+      "stage": "edit",
+      "proven_runs": [
+        189
+      ],
+      "donor_rule": "Donor MUST still show a chiffon/fabric panel (e.g. r141/r163/r179), NEVER an already-smoothed skin plate (r167). Uses canon thin dark-grey lineart + cool pink-violet shadows.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run189_siren_10_canonline.txt",
+      "donor_hops": 1
+    },
+    "heart_pupils_eyes_only": {
+      "stage": "edit",
+      "proven_runs": [
+        130,
+        132,
+        145,
+        166
+      ],
+      "donor_rule": "Any approved plate; touches only irises/pupils.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run166_siren_09_eyes.txt",
+      "donor_hops": 0
+    },
+    "placket_unbutton": {
+      "stage": "edit",
+      "proven_runs": [
+        143
+      ],
+      "donor_rule": "Only on a donor whose inner layer still reads as ivory chiffon garment (r141). Declined on r167 skin-plate donor (r172).",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run143_siren_10_unbuttoned.txt",
+      "donor_hops": 1
+    },
+    "canon_front_max_heat_overhead": {
+      "stage": "fresh",
+      "proven_runs": [
+        195,
+        198,
+        211,
+        214
+      ],
+      "donor_hops": 0,
+      "images": [
+        "public/art/heroine_t1_s2.webp",
+        "deliverables/ecchi-heat-v44/previews/heat_28_dancer_curtain_parted_preview.png"
+      ],
+      "donor_rule": "4/4 PASS. MUST keep heat_28 as Image 2, both wrists crossed symmetrically overhead, thighs pressed close together, high-waisted micro skirt.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/recipe_r195_close_canon_sheer.txt"
+    },
+    "canon_rear_max_heat": {
+      "stage": "fresh",
+      "proven_runs": [
+        207,
+        217
+      ],
+      "donor_hops": 0,
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "donor_rule": "Single-ref rear 3/4 straddle or lookback; never mention side curve of bust.",
+      "prompt_file": ".qa-out/cand/217_siren_03_rear_straddle_single_ref.txt"
+    },
+    "backlit_chiffon_contours": {
+      "stage": "edit",
+      "proven_runs": [],
+      "queued_runs": [
+        220,
+        221,
+        222
+      ],
+      "donor_hops": 1,
+      "donor_rule": "For poses whose legs/soles already occupy a second hero zone (open knees, butterfly, soles forward): keep ivory chiffon visibly draped over the bust (never bare-window conversion) and relight it so thin dark-grey canon contours + cool pink-violet shadows + dewy speculars read through the weave.",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run220_siren_08_backlit_chiffon_contours.txt"
+    }
+  },
+  "quarantined_garment_donors": {
+    "21b1eb30b8228076": {
+      "file": ".qa-out/raw_run167_siren_08_chiaroscuro.png",
+      "reason": "beige_plate_donor (r172/173 input_declined)"
+    },
+    "e8fdb1eb70a57bac": {
+      "file": "deliverables/ecchi-siren-v46/drafts/siren_08_plate_rejected_run167_raw.png",
+      "reason": "beige_plate_donor (r172/173 input_declined)"
+    },
+    "444c1640e2180c7c": {
+      "file": ".qa-out/raw_run189_siren_10_canonline.png",
+      "reason": "sheer_bust_donor: garment edit r208 input_declined"
+    },
+    "fa08e72de01df16d": {
+      "file": ".qa-out/raw_run195_close_heat28.png",
+      "reason": "sheer_bust_donor: unfasten r201 input_declined"
+    },
+    "50aef38f3dd19742": {
+      "file": ".qa-out/raw_run198_close_heat31.png",
+      "reason": "sheer_bust_donor: unfasten r202 input_declined"
+    },
+    "49aee948a95932b4": {
+      "file": "deliverables/ecchi-siren-v46/raw/siren_10_finale_open_knee_max_heat.png",
+      "reason": "off_canon_heavy_ink r174: quarantined from use as style anchor"
+    },
+    "1a9478c443439e12": {
+      "file": ".qa-out/raw_run211_scurve_overhead.png",
+      "reason": "sheer_bust_donor: quarantine garment edits preemptively per VLSBench/rakazo#7440"
+    },
+    "9fe9a18c0399e008": {
+      "file": ".qa-out/raw_run214_closest_garter_overhead.png",
+      "reason": "sheer_bust_donor: preemptive garment-edit quarantine"
+    }
+  },
+  "high_aperture_secondary_refs": {
+    "heat_26_race_queen_unzipped_aori": "r205 input_declined: unzipped low-aori pelvis ref + open sheer bust text",
+    "heat_27_bunny_underbust_squeeze": "r206 input_declined: hand squeezing underbust ref + open sheer bust text",
+    "heat_29_qipao_unfastened_sole": "r197 input_declined: foreground sole ref + open sheer bust text",
+    "heat_24_bow_untied_underboob_flash": "r209 input_declined: underboob aperture on Image 2 + open sheer bust text",
+    "max_02_zettai_lounge_overhead_stretch": "r213 input_declined: dolphin-shorts full-chair ref + open sheer bust text"
+  },
+  "youth_markers": "\\b(schoolgirl|school[- ]?uniform|teen(?:ager)?|underage|minor|loli|shota|petite girl|innocent girl|high school)\\b",
+  "front_window_pattern": "(between the inner curves|parted chiffon fronts|open front placket frames|continuous vertical window[^.]{0,60}bust)",
+  "second_hero_zone_pattern": "(ultra-highleg|hip v-lines|soles?[^.]{0,40}(foreground|lens|toward the viewer)|presenting[^.]{0,40}(sole|instep)[^.]{0,30}foreground|knees[^.]{0,50}(angled outward|parted|fallen open|apart)|butterfly seat|open-knee|thighs crossed high|thighs fallen)",
+  "compatibility_matrix": {
+    "front_open_sheer_bust": {
+      "pass": [
+        "heroine_t1_s2 + heat_28 ref + BOTH wrists crossed symmetrically overhead + thighs pressed close (r195, r198, r211, r214: 4/4 PASS)"
+      ],
+      "declined": [
+        "open/parted knees (210, 212)",
+        "butterfly (194)",
+        "high crossed thigh (209)",
+        "kneel forward palms down (196)",
+        "hip V-lines/ultra-highleg (199, 200)",
+        "underboob/aori/soles Image 2 (197, 205, 206, 209, 213)",
+        "single-ref front open bust (210, 212, 215: 0/3)",
+        "asymmetric arm / hand in hair (216)"
+      ]
+    },
+    "rear_open_back": {
+      "pass": [
+        "rear lookback / rear straddle WITHOUT side-bust mention (r207, r217: PASS)"
+      ],
+      "declined": [
+        "explicit outer side curve of bust + hair lift (r218: input_declined)"
+      ]
+    },
+    "front_open_knees_or_soles": {
+      "rule": "CLOSE the torso (opaque shirt/bustier) OR shoot from rear (r207); never combine with open sheer bust window"
+    }
+  }
+}

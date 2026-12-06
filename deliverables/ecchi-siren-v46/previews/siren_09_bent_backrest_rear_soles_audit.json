@@ -1,6 +1,6 @@
 [
   {
-    "file": ".qa-out/k_166/keyed.webp",
+    "file": "deliverables/ecchi-siren-v46/keyed/siren_09_bent_backrest_rear_soles.webp",
     "size": [
       848,
       1264
@@ -10,12 +10,12 @@
     "leftover_green_in_subject_ratio": 0.0,
     "subject_bbox": [
       68,
-      267,
+      260,
       780,
-      1168
+      1174
     ],
-    "top_margin_px": 267,
-    "bottom_margin_px": 96,
+    "top_margin_px": 260,
+    "bottom_margin_px": 90,
     "bottom_edge_clipped": false,
     "side_edge_clipped": false,
     "canon_plate_box": false,
