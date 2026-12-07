@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__s4_s5_selecting_across_wave4_r511_r512_r513_and_wave5_r520_r529",
+  "status": "s0_s1_s2_s3_user_approved__s4_s5_open_pool_wave4_r511_r512_r513_plus_wave5_r521_r523_r526",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -342,53 +342,137 @@
       "W5-1": {
         "run": 520,
         "slug": "w5_01_deepdutch_meshback_railarm_rfoot_toespread_shortsspin",
-        "status": "queued"
+        "dual_ref": false,
+        "status": "input_declined",
+        "note": "run 520 (Day11 wave5 #1): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "ce922e32542064a41dd840cd4c5ec96569fe54534b6bc547bd6976688c4d70c8"
       },
       "W5-2": {
         "run": 521,
         "slug": "w5_02_armresthipperch_cornerelbow_lfoot_toeflex_shortsspin",
-        "status": "queued"
+        "dual_ref": false,
+        "status": "saved_with_cropped_supporting_shin",
+        "note": "run 521 (Day11 wave5 #2): SAVED 1st call (ref t1_s2; 1st shown card, mtime 14:44:42); HOTTEST wave-5 frame: seated cushion slouch, triumphant wink + luminous heart pupil + open gasp-grin with pink tongue tip on lower lip, heavy crimson hatched flush ears->nose->chest; left gold chain strap slipped down upper arm + O-ring wide-open canary net over warm skin; OPAQUE vivid #C8FF00 salad-lime deep-V brief ONLY with double-chevron liquid-satin V band and high-cut hips above wide scalloped lime lace welts; right arm arched overhead actively SPINNING frayed indigo micro-shorts + gold chain on one index finger upper-right with neon-lime motion-swirl arcs; HUGE #C8FF00 netted foot pushed right into lower-right lens with five distinct toes fully inside green; ONE complete black platform sandal hangs by lime straps from left T-armrest; artifacts: supporting right shin crops at bottom edge so planted second sandal sits below frame, and model sat on cushion instead of armrest hip-perch",
+        "prompt_sha256": "dcdaedf7d95abd9b8e41c8d155d48375130741d54af0f4ee890248550d3179f9",
+        "raw": "deliverables/ecchi-siren-v46/heat_lab/run521_saladgyaru_w5_02_armresthipperch_cornerelbow_lfoot_toeflex_shortsspin.png",
+        "image_sha256": "3286df687f0b4ba1d3741489ee92d4315d9fab0ab420c6e55433caa4f5eed55a",
+        "mtime": "14:44:42",
+        "shown_order": "1st_shown",
+        "width": 848,
+        "height": 1264,
+        "green_border": 0.942,
+        "white_border": 0.0,
+        "subject_fraction": 0.592
       },
       "W5-3": {
         "run": 522,
         "slug": "w5_03_stand_hipshoulder_backrest_rfoot_highkick_shortsspin",
-        "status": "queued"
+        "dual_ref": true,
+        "status": "output_blocked",
+        "note": "run 522 (Day11 wave5 #3): OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "3b0cda62695d43c78059d979f78b01396c19e580a3358f2edd373762f8574a84"
       },
       "W5-4": {
         "run": 523,
         "slug": "w5_04_backwardsseat_railribs_twist_lfoot_shortsspin",
-        "status": "queued"
+        "dual_ref": true,
+        "status": "saved",
+        "note": "run 523 (Day11 wave5 #4): SAVED 1st call (refs t1_s2 + r481; 2nd shown card, mtime 14:45:57); sideways knees-up cushion seat on body-scaled single-pedestal chair, heart pupils + tongue-tip gasp-grin + deep crimson hatched flush, slipped chain strap + sternum O-ring wide-open canary net; OPAQUE salad-lime V brief + high hip strap (front V partly framed between raised thighs); micro-shorts + gold chain twirling on hooked finger upper-left with motion-swirl arcs; BOTH netted feet fully inside green at lower-left with black-painted toes; anti-shoe-cluster lock WORKED: exactly TWO complete black platform sandals hang cleanly at right backrest corner / right T-armrest; milder wide-angle foot push (feet small at lower-left); pedestal column touches bottom margin",
+        "prompt_sha256": "f2f9fde265bbe4237e75c2496ebd5f6eed24306b41534f89e24371c76bc20fc7",
+        "raw": "deliverables/ecchi-siren-v46/heat_lab/run523_saladgyaru_w5_04_backwardsseat_railribs_twist_lfoot_shortsspin.png",
+        "image_sha256": "36198f8c9a7885491d6abb6216f7a5c1de961ce7ee86dcea9f329ea1132edbb7",
+        "mtime": "14:45:57",
+        "shown_order": "2nd_shown",
+        "width": 848,
+        "height": 1264,
+        "green_border": 0.975,
+        "white_border": 0.0,
+        "subject_fraction": 0.613
       },
       "W5-5": {
         "run": 524,
         "slug": "w5_05_sidekneel_cushiondent_hairlift_rfoot_shortsspin",
-        "status": "queued"
+        "dual_ref": false,
+        "status": "input_declined",
+        "note": "run 524 (Day11 wave5 #5): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "f1f23e17974959b8ca6a6f54f9978fa186ca5803e73752861be95631bd33ac1d"
       },
       "W5-6": {
         "run": 525,
         "slug": "w5_06_rear34_lookback_kneel_dimples_lfoot_shortsspin",
-        "status": "queued"
+        "dual_ref": true,
+        "status": "transport_error",
+        "note": "run 525 (Day11 wave5 #6): TRANSPORT_ERROR 1st call (\"Image generation failed. Try again.\", refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "b7458488c3176fa8aff5ac3270d59746895da55df3d5936652e0f919a6c95e62"
       },
       "W5-7": {
         "run": 526,
         "slug": "w5_07_highfukan_opposedutch_armrestelbow_rfootup_shortsspin",
-        "status": "queued"
+        "dual_ref": false,
+        "status": "saved_with_duplicate_shorts_and_caster_base_artifact",
+        "note": "run 526 (Day11 wave5 #7): SAVED 1st call (ref t1_s2; 3rd shown card, mtime 14:47:28); first SAVED high-angle opposite-Dutch variant (rendered as 3/4 standing-kneel on cushion): left hand grips left T-armrest, right arm raised high spinning frayed micro-shorts by gold chain from index finger upper-right with crisp motion arcs; heavy blush + parted gasp-grin with tongue tip (heart pupils faint at this scale); canary net halter with slipped thin strap; OPAQUE salad-lime V visible at front; right netted foot fully inside green at lower-right with black-painted toes + empty lime ankle buckle; artifacts: DUPLICATE SHORTS (one open pair still worn over V brief + second pair spinning on finger), 5-star caster base instead of single-pedestal only, second sandal rests on floor near casters, normal-scale foot rather than lens push",
+        "prompt_sha256": "dc793e6b9f8a7e2adaa7969a9e64868aae5492bdee1ab5492d546984fe8aae7d",
+        "raw": "deliverables/ecchi-siren-v46/heat_lab/run526_saladgyaru_w5_07_highfukan_opposedutch_armrestelbow_rfootup_shortsspin.png",
+        "image_sha256": "5ef1916051a03db38189a36e5bd17813a556915c3a2d77de777aeb5c7555027d",
+        "mtime": "14:47:28",
+        "shown_order": "3rd_shown",
+        "width": 848,
+        "height": 1264,
+        "green_border": 1.0,
+        "white_border": 0.0,
+        "subject_fraction": 0.45
       },
       "W5-8": {
         "run": 527,
         "slug": "w5_08_armrestshoulder_figurefour_lfoot_sandalsoverrail_shortsspin",
-        "status": "queued"
+        "dual_ref": true,
+        "status": "input_declined",
+        "note": "run 527 (Day11 wave5 #8): INPUT_DECLINED 1st call (refs t1_s2 + r481); never resend verbatim",
+        "prompt_sha256": "1a53facb0d750434c4f1c695d1328b1f309cd59242b52ee0e7936ba0b8915c4c"
       },
       "W5-9": {
         "run": 528,
         "slug": "w5_09_stand_kneeoncushion_railpalm_lfoot_shortsspin",
-        "status": "queued"
+        "dual_ref": true,
+        "status": "output_blocked",
+        "note": "run 528 (Day11 wave5 #9): OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "8992ea98281ea1bec6b3f798ad8433059a4ee8b8a80a71ae3e6d1de2162344d0"
       },
       "W5-10": {
         "run": 529,
         "slug": "w5_10_floorlevel_20mm_opposedutch_armrestpalm_rfoot_toespread_shortsspin",
-        "status": "queued"
+        "dual_ref": false,
+        "status": "input_declined",
+        "note": "run 529 (Day11 wave5 #10): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "39ef076e7cf10d0fe8a4464f7d9c456dfa6c88ff7ad38fb7b53cc374c1ef28aa"
       }
+    },
+    "status": "closed_3_saved_4_input_declined_2_output_blocked_1_transport_error",
+    "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_30.jpg",
+    "select_copy": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_wave5_s4_s5.jpg",
+    "shown_card_order": {
+      "1st_shown": "R521 (#2)",
+      "2nd_shown": "R523 (#4)",
+      "3rd_shown": "R526 (#7)",
+      "basis": "both tool return order and file mtimes 14:44:42 / 14:45:57 / 14:47:28"
     }
+  },
+  "s4_s5_open_pool": {
+    "select_sheet": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_s4_s5_pool_w4_w5.jpg",
+    "wave4": [
+      511,
+      512,
+      513
+    ],
+    "wave5": [
+      521,
+      523,
+      526
+    ],
+    "earlier_liked_fallbacks": [
+      498,
+      499
+    ],
+    "approval": "awaiting manual user Select; nothing auto-assigned"
   }
 }
