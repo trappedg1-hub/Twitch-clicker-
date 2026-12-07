@@ -1,12 +1,12 @@
 {
-  "rated_runs": 12,
+  "rated_runs": 18,
   "hot_threshold": 4.0,
-  "mean_score": 2.792,
+  "mean_score": 2.861,
   "median_score": 3.0,
   "verdicts": {
     "hot": 0,
-    "borderline": 7,
-    "not_hot": 5
+    "borderline": 11,
+    "not_hot": 7
   },
   "axis_means": {},
   "spearman_director_vs_user": null,
@@ -14,158 +14,200 @@
   "prior_mae": 1.8,
   "by_tag": [
     {
-      "tag": "lever:posture_cleavage_roll",
+      "tag": "pose:plush_towel_after_bath_close",
       "n": 1,
-      "mean": 3.5,
+      "mean": 3.6,
       "hot_rate": 0.0,
-      "lift": 0.708
+      "lift": 0.739
     },
     {
       "tag": "pose:prone_velvet_chin_hands",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.708
+      "lift": 0.639
+    },
+    {
+      "tag": "lever:posture_cleavage_roll",
+      "n": 2,
+      "mean": 3.4,
+      "hot_rate": 0.0,
+      "lift": 0.539
+    },
+    {
+      "tag": "pose:arms_under_bust_satin_cowl",
+      "n": 1,
+      "mean": 3.4,
+      "hot_rate": 0.0,
+      "lift": 0.539
+    },
+    {
+      "tag": "pose:very_close_prone_glasses_touch",
+      "n": 1,
+      "mean": 3.3,
+      "hot_rate": 0.0,
+      "lift": 0.439
     },
     {
       "tag": "pose:backrest_arm_torsion",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
+    },
+    {
+      "tag": "pose:low_angle_wall_black_satin",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.139
     },
     {
       "tag": "pose:offshoulder_knit_all_fours",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
     },
     {
       "tag": "pose:plum_silk_kimono_sash",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
     },
     {
       "tag": "pose:rear_kneel_lookback",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
     },
     {
       "tag": "pose:sidesaddle_armrest",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
     },
     {
       "tag": "pose:velvet_chaise_ivory_slip",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.208
+      "lift": 0.139
     },
     {
       "tag": "expr:tongue_tip",
-      "n": 3,
-      "mean": 2.833,
+      "n": 7,
+      "mean": 2.957,
       "hot_rate": 0.0,
-      "lift": 0.042
-    },
-    {
-      "tag": "lever:lip_catch",
-      "n": 8,
-      "mean": 2.812,
-      "hot_rate": 0.0,
-      "lift": 0.021
+      "lift": 0.096
     },
     {
       "tag": "view:front",
-      "n": 10,
-      "mean": 2.8,
+      "n": 15,
+      "mean": 2.9,
       "hot_rate": 0.0,
-      "lift": 0.008
+      "lift": 0.039
     },
     {
       "tag": "expr:heart_pupils",
-      "n": 12,
-      "mean": 2.792,
+      "n": 18,
+      "mean": 2.861,
       "hot_rate": 0.0,
       "lift": 0.0
     },
     {
       "tag": "lever:rembrandt_negative_fill",
-      "n": 12,
-      "mean": 2.792,
+      "n": 18,
+      "mean": 2.861,
       "hot_rate": 0.0,
       "lift": 0.0
     },
     {
-      "tag": "expr:lip_bite",
-      "n": 9,
-      "mean": 2.778,
+      "tag": "lever:lip_catch",
+      "n": 10,
+      "mean": 2.83,
       "hot_rate": 0.0,
-      "lift": -0.014
+      "lift": -0.031
+    },
+    {
+      "tag": "expr:lip_bite",
+      "n": 11,
+      "mean": 2.8,
+      "hot_rate": 0.0,
+      "lift": -0.061
     },
     {
       "tag": "lever:spiral_torsion",
       "n": 2,
       "mean": 2.75,
       "hot_rate": 0.0,
-      "lift": -0.042
-    },
-    {
-      "tag": "view:rear",
-      "n": 2,
-      "mean": 2.75,
-      "hot_rate": 0.0,
-      "lift": -0.042
+      "lift": -0.111
     },
     {
       "tag": "ref:mannequin",
       "n": 5,
       "mean": 2.7,
       "hot_rate": 0.0,
-      "lift": -0.092
+      "lift": -0.161
+    },
+    {
+      "tag": "view:rear",
+      "n": 3,
+      "mean": 2.667,
+      "hot_rate": 0.0,
+      "lift": -0.194
     },
     {
       "tag": "pose:arms_up_camisole_midriff",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.292
+      "lift": -0.361
+    },
+    {
+      "tag": "pose:close_rear_twist_satin_sheets",
+      "n": 1,
+      "mean": 2.5,
+      "hot_rate": 0.0,
+      "lift": -0.361
     },
     {
       "tag": "pose:crossed_legs_editorial",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.292
+      "lift": -0.361
     },
     {
       "tag": "pose:oversized_shirt_wall_lean",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.292
+      "lift": -0.361
     },
     {
       "tag": "pose:rear_lowback_silk_slip",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.292
+      "lift": -0.361
+    },
+    {
+      "tag": "pose:knee_hug_silk_pajama_close",
+      "n": 1,
+      "mean": 2.2,
+      "hot_rate": 0.0,
+      "lift": -0.661
     },
     {
       "tag": "pose:single_arm_crown_s",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.792
+      "lift": -0.861
     }
   ],
   "runs": [
@@ -385,6 +427,111 @@
         "expr:lip_bite",
         "lever:lip_catch",
         "lever:posture_cleavage_roll",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 278,
+      "score": 2.5,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:close_rear_twist_satin_sheets",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:rear"
+      ]
+    },
+    {
+      "run": 280,
+      "score": 3.6,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:plush_towel_after_bath_close",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 281,
+      "score": 3.4,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:arms_under_bust_satin_cowl",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 282,
+      "score": 3.3,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:very_close_prone_glasses_touch",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:posture_cleavage_roll",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 283,
+      "score": 2.2,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:knee_hug_silk_pajama_close",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 284,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #2: towel+water beads 3.6 leads; needs translucency, real weave texture & taut anatomy tension",
+      "tags": [
+        "pose:low_angle_wall_black_satin",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
         "lever:rembrandt_negative_fill",
         "view:front"
       ]

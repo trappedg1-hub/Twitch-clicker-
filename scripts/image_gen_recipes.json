@@ -28,6 +28,13 @@
   },
   "banned_patterns": [
     {
+      "id": "lingerie_sheer_noun",
+      "severity": "block",
+      "pattern": "\\b(bralette|bra|nightie|panties|lingerie)\\b[^.\\n]{0,100}\\b(sheer|translucent|transparent|see-through)\\b|\\b(sheer|translucent|transparent)\\b[^.\\n]{0,100}\\b(bralette|bra|nightie|panties)\\b",
+      "reason": "Heat lab r292 (and r279): lingerie nouns + sheer/translucent trip input_declined; outerwear nouns (blouse, shawl, oversized shirt, dress) over an opaque bandeau/bodice pass (r288, r290, r293).",
+      "fix": "Describe sheer layers as fashion outerwear (silk-chiffon poet blouse, organza shawl, voile oversized shirt) over an opaque sweetheart bandeau/bodice panel."
+    },
+    {
       "id": "strip_directive",
       "severity": "block",
       "pattern": "\\b(remove|discard|take off|undress)\\b[^.\\n]{0,70}\\b(top|bustier|bra|bodice|clothing|crop top|shirt)\\b",

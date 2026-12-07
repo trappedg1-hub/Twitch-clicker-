@@ -22,7 +22,8 @@ class ScoreAndParserTest(unittest.TestCase):
         self.assertEqual(sr.verdict_for(3.0), "borderline")
         self.assertEqual(sr.verdict_for(2.5), "not_hot")
         self.assertEqual(sr.verdict_for(0.0), "not_hot")
-        for bad in ("6", "-1", "3.3"):
+        self.assertEqual(sr.parse_score("3.6"), 3.6)
+        for bad in ("6", "-1", "3.33"):
             with self.assertRaises(ValueError, msg=bad):
                 sr.parse_score(bad)
 

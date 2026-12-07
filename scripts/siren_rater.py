@@ -69,8 +69,8 @@ def parse_score(raw: str | float | int) -> float:
     val = float(s)
     if not (0.0 <= val <= 5.0):
         raise ValueError(f"score {raw!r} out of range 0..5")
-    if abs(val * 2 - round(val * 2)) > 1e-6:
-        raise ValueError(f"score {raw!r} must use 0.5 steps (e.g. 3.5, 4.0)")
+    if abs(val * 10 - round(val * 10)) > 1e-6:
+        raise ValueError(f"score {raw!r} must use 0.1 steps (e.g. 3.5, 3.6, 4.0)")
     return round(val, 1)
 
 
@@ -547,7 +547,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     rb = sub.add_parser("rate-batch", help="Record a compact reply like '249=4 250=1 251=5(н=4,с=4,в=5,ф=5)'")
-    rb.add_argument("ratings", help="Compact ratings string (0..5 in 0.5 steps; x/decl skips a run)")
+    rb.add_argument("ratings", help="Compact ratings string (0..5 in 0.1 steps; x/decl skips a run)")
     rb.add_argument("--judge", default="user", choices=["user", "assistant_prior"])
     rb.add_argument("--note", default="")
     rb.add_argument("--hot-threshold", type=float, default=4.0)
