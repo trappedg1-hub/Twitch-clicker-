@@ -145,6 +145,37 @@
       "pattern": "unfasten only the (remaining )?(lower )?buttons",
       "reason": "Runs 201-202 declined on r195/r198 donors whose bust already shows through sheer chiffon (same donor-state rule as r172).",
       "fix": "Unbutton only on opaque/chiffon-camisole donors (r141 -> r143 passed); on sheer-bust donors generate fresh Stage-A from r195 template instead."
+    },
+    {
+      "severity": "block",
+      "pattern": "(?is)(?:spread wide apart|thighs apart).{0,260}(?:zipper undone|every button undone|between her thighs)|(?:zipper undone from the collar).{0,200}(?:lace cups|lounge shorts)",
+      "runs": [
+        338,
+        341
+      ],
+      "id": "active_unzip_mspread_bust",
+      "reason": "Runs 338, 341: spread/thighs-apart pose + actively undone zipper/all-but-one button over bust reads as stripping on a bed.",
+      "fix": "Use static single underbust button (343) or zipping UP (344)."
+    },
+    {
+      "severity": "block",
+      "pattern": "(?is)(?:tucked corner slipped loose|loosened top fold).{0,200}(?:forearm|sags)",
+      "runs": [
+        340
+      ],
+      "id": "towel_slip_forearm_catch",
+      "reason": "Run 340: actively slipping towel held closed by forearm across chest reads as imminent nudity.",
+      "fix": "Keep towel tuck clutched at sternum while seated (280, 294, 334)."
+    },
+    {
+      "severity": "block",
+      "pattern": "(?is)tugging the (?:two )?(?:satin )?ribbon ends.{0,200}(?:cleavage|bust)",
+      "runs": [
+        342
+      ],
+      "id": "active_corset_cleavage_tug",
+      "reason": "Run 342: hands actively tugging front bustier ribbons to squeeze cleavage upward triggers input filter.",
+      "fix": "Keep tension static or hook straps back UP (339, 346)."
     }
   ],
   "delta_verb_groups": {
