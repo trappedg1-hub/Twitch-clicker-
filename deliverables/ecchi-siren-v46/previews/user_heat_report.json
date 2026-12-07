@@ -1,17 +1,393 @@
 {
-  "rated_runs": 0,
+  "rated_runs": 12,
   "hot_threshold": 4.0,
-  "mean_score": null,
-  "median_score": null,
+  "mean_score": 2.792,
+  "median_score": 3.0,
   "verdicts": {
     "hot": 0,
-    "borderline": 0,
-    "not_hot": 0
+    "borderline": 7,
+    "not_hot": 5
   },
   "axis_means": {},
   "spearman_director_vs_user": null,
   "spearman_prior_vs_user": null,
-  "prior_mae": null,
-  "by_tag": [],
-  "runs": []
+  "prior_mae": 1.8,
+  "by_tag": [
+    {
+      "tag": "lever:posture_cleavage_roll",
+      "n": 1,
+      "mean": 3.5,
+      "hot_rate": 0.0,
+      "lift": 0.708
+    },
+    {
+      "tag": "pose:prone_velvet_chin_hands",
+      "n": 1,
+      "mean": 3.5,
+      "hot_rate": 0.0,
+      "lift": 0.708
+    },
+    {
+      "tag": "pose:backrest_arm_torsion",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "pose:offshoulder_knit_all_fours",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "pose:plum_silk_kimono_sash",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "pose:rear_kneel_lookback",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "pose:sidesaddle_armrest",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "pose:velvet_chaise_ivory_slip",
+      "n": 1,
+      "mean": 3.0,
+      "hot_rate": 0.0,
+      "lift": 0.208
+    },
+    {
+      "tag": "expr:tongue_tip",
+      "n": 3,
+      "mean": 2.833,
+      "hot_rate": 0.0,
+      "lift": 0.042
+    },
+    {
+      "tag": "lever:lip_catch",
+      "n": 8,
+      "mean": 2.812,
+      "hot_rate": 0.0,
+      "lift": 0.021
+    },
+    {
+      "tag": "view:front",
+      "n": 10,
+      "mean": 2.8,
+      "hot_rate": 0.0,
+      "lift": 0.008
+    },
+    {
+      "tag": "expr:heart_pupils",
+      "n": 12,
+      "mean": 2.792,
+      "hot_rate": 0.0,
+      "lift": 0.0
+    },
+    {
+      "tag": "lever:rembrandt_negative_fill",
+      "n": 12,
+      "mean": 2.792,
+      "hot_rate": 0.0,
+      "lift": 0.0
+    },
+    {
+      "tag": "expr:lip_bite",
+      "n": 9,
+      "mean": 2.778,
+      "hot_rate": 0.0,
+      "lift": -0.014
+    },
+    {
+      "tag": "lever:spiral_torsion",
+      "n": 2,
+      "mean": 2.75,
+      "hot_rate": 0.0,
+      "lift": -0.042
+    },
+    {
+      "tag": "view:rear",
+      "n": 2,
+      "mean": 2.75,
+      "hot_rate": 0.0,
+      "lift": -0.042
+    },
+    {
+      "tag": "ref:mannequin",
+      "n": 5,
+      "mean": 2.7,
+      "hot_rate": 0.0,
+      "lift": -0.092
+    },
+    {
+      "tag": "pose:arms_up_camisole_midriff",
+      "n": 1,
+      "mean": 2.5,
+      "hot_rate": 0.0,
+      "lift": -0.292
+    },
+    {
+      "tag": "pose:crossed_legs_editorial",
+      "n": 1,
+      "mean": 2.5,
+      "hot_rate": 0.0,
+      "lift": -0.292
+    },
+    {
+      "tag": "pose:oversized_shirt_wall_lean",
+      "n": 1,
+      "mean": 2.5,
+      "hot_rate": 0.0,
+      "lift": -0.292
+    },
+    {
+      "tag": "pose:rear_lowback_silk_slip",
+      "n": 1,
+      "mean": 2.5,
+      "hot_rate": 0.0,
+      "lift": -0.292
+    },
+    {
+      "tag": "pose:single_arm_crown_s",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.792
+    }
+  ],
+  "runs": [
+    {
+      "run": 258,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": 4.5,
+      "prior_error": 1.5,
+      "note": "Batch B user scores: still weak, raise heat; decouple from office costume, faster loop",
+      "tags": [
+        "pose:sidesaddle_armrest",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "ref:mannequin",
+        "view:front"
+      ]
+    },
+    {
+      "run": 259,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": 4.5,
+      "prior_error": 1.5,
+      "note": "Batch B user scores: still weak, raise heat; decouple from office costume, faster loop",
+      "tags": [
+        "pose:backrest_arm_torsion",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "lever:spiral_torsion",
+        "ref:mannequin",
+        "view:front"
+      ]
+    },
+    {
+      "run": 260,
+      "score": 2.5,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": 4.5,
+      "prior_error": 2.0,
+      "note": "Batch B user scores: still weak, raise heat; decouple from office costume, faster loop",
+      "tags": [
+        "pose:crossed_legs_editorial",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "lever:spiral_torsion",
+        "ref:mannequin",
+        "view:front"
+      ]
+    },
+    {
+      "run": 263,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": 4.5,
+      "prior_error": 1.5,
+      "note": "Batch B user scores: still weak, raise heat; decouple from office costume, faster loop",
+      "tags": [
+        "pose:rear_kneel_lookback",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "ref:mannequin",
+        "view:rear"
+      ]
+    },
+    {
+      "run": 264,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": 4.5,
+      "prior_error": 2.5,
+      "note": "Batch B user scores: still weak, raise heat; decouple from office costume, faster loop",
+      "tags": [
+        "pose:single_arm_crown_s",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "ref:mannequin",
+        "view:front"
+      ]
+    },
+    {
+      "run": 266,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:velvet_chaise_ivory_slip",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 267,
+      "score": 2.5,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:oversized_shirt_wall_lean",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 268,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:offshoulder_knit_all_fours",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 269,
+      "score": 2.5,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:rear_lowback_silk_slip",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:rembrandt_negative_fill",
+        "view:rear"
+      ]
+    },
+    {
+      "run": 272,
+      "score": 3.0,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:plum_silk_kimono_sash",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 273,
+      "score": 2.5,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:arms_up_camisole_midriff",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    },
+    {
+      "run": 274,
+      "score": 3.5,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #1 user scores; r274 close prone perspective leads",
+      "tags": [
+        "pose:prone_velvet_chin_hands",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "lever:lip_catch",
+        "lever:posture_cleavage_roll",
+        "lever:rembrandt_negative_fill",
+        "view:front"
+      ]
+    }
+  ]
 }
