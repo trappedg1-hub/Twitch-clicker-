@@ -34,19 +34,60 @@
     "489": "Single-ref high-fukan armrest lean + lip finger with two extra face inset panels (saved; not selected)"
   },
   "wave2_select_for_s3_s4_s5": {
-    "brief": "SALAD GYARU — SOFT OUTFIT TEASING UPDATE: 10 polished alternatives (#1-#10 = runs 490-499) to Select s3, s4, s5; playful outfit adjustment / slightly loosened straps, slipped chain shoulder strap, shifted open net above thin underbust arc, eased V-waistband/hip chain, open ankle buckle / dangling platform; tasteful & non-explicit (intimate areas covered); user specifically wants SOLES/FEET TOWARD VIEWER (#1-#5) OR STANDING POSES (#6-#10).",
+    "brief": "SALAD GYARU — SOFT OUTFIT TEASING UPDATE: 10 polished alternatives (#1-#10 = runs 490-499) to Select s3, s4, s5; playful outfit adjustment / slightly loosened straps, slipped chain shoulder strap, shifted open net above thin underbust arc, eased V-waistband/hip chain, open ankle buckle / dangling platform; tasteful & non-explicit (intimate areas covered); user specifically wants SOLES/FEET TOWARD VIEWER (#1-#5) OR STANDING POSES (#6-#10). User addendum: platforms are optional — she may playfully hold her platforms in her hands ('Можно и без платформ, платформы она может игриво держать в руках'), so #1-#5 and #7-#9 show freed neon-lime diamond-netted soles/arches/black-painted toes with sandals carried by straps while #6 & #10 keep platforms on.",
     "candidates": {
-      "#1": {"run": 490, "group": "soles_to_viewer", "status": "queued"},
-      "#2": {"run": 491, "group": "soles_to_viewer", "status": "queued"},
-      "#3": {"run": 492, "group": "soles_to_viewer", "status": "queued"},
-      "#4": {"run": 493, "group": "rear_soles_arch_to_viewer", "status": "queued"},
-      "#5": {"run": 494, "group": "soles_to_viewer", "status": "queued"},
-      "#6": {"run": 495, "group": "standing", "status": "queued"},
-      "#7": {"run": 496, "group": "standing_rear34", "status": "queued"},
-      "#8": {"run": 497, "group": "standing_highfukan", "status": "queued"},
-      "#9": {"run": 498, "group": "standing_side_legup", "status": "queued"},
-      "#10": {"run": 499, "group": "standing_lowaori", "status": "queued"}
-    }
+      "#1": {
+        "run": 490,
+        "group": "soles_to_viewer",
+        "status": "queued"
+      },
+      "#2": {
+        "run": 491,
+        "group": "soles_to_viewer",
+        "status": "queued"
+      },
+      "#3": {
+        "run": 492,
+        "group": "soles_to_viewer",
+        "status": "queued"
+      },
+      "#4": {
+        "run": 493,
+        "group": "rear_soles_arch_to_viewer",
+        "status": "queued"
+      },
+      "#5": {
+        "run": 494,
+        "group": "soles_to_viewer",
+        "status": "queued"
+      },
+      "#6": {
+        "run": 495,
+        "group": "standing",
+        "status": "queued"
+      },
+      "#7": {
+        "run": 496,
+        "group": "standing_rear34",
+        "status": "queued"
+      },
+      "#8": {
+        "run": 497,
+        "group": "standing_highfukan",
+        "status": "queued"
+      },
+      "#9": {
+        "run": 498,
+        "group": "standing_side_legup",
+        "status": "queued"
+      },
+      "#10": {
+        "run": 499,
+        "group": "standing_lowaori",
+        "status": "queued"
+      }
+    },
+    "note": "Shoes-in-hand / netted-sole variants: #1 both netted soles + both platforms in right hand; #2 one netted sole + one platform on + freed sandal in hand; #3 figure-four netted sole + sandal in hand; #4 rear-3/4 netted sole + sandal on backrest hand; #5 mirrored long netted sole + sandal in hand; #6 standing cushion-step in platforms; #7 standing rear-3/4 netted tiptoe + both platforms in hand; #8 standing high-fukan lean-back + sandal in hand; #9 standing side leg-up netted arch + both platforms in hand; #10 standing low-aori S-stance heel-pop in platforms."
   },
   "note_on_ordering": "Mobile chat renders parallel generate_image cards in completion order, not run-number order; user screenshots IMG_4274/IMG_4275 are authoritative for s1=R488 and s2=R484."
 }
