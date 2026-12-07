@@ -474,5 +474,134 @@
       499
     ],
     "approval": "awaiting manual user Select; nothing auto-assigned"
+  },
+  "wave6_finger_dangle_hotter": {
+    "runs": "530-539",
+    "status": "queued_preflight_10_of_10_pass",
+    "target": "Hotter s4 / s5 candidates; shorts are SIMPLY HELD DANGLING AT REST on ONE hooked index finger (NO spin / NO twirl / NO motion arcs). s0=R481, s1=R488, s2=R484, s3=R503 locked; s4/s5 manual user Select only.",
+    "user_feedback": "User: 'Еще давай 10 генераций горячее, не крутит а просто держит на пальце'",
+    "locks": [
+      "ZERO spin/twirl/whirl/swirl/motion-arc tokens (regex word-boundary guard in builder): ONE single pair of frayed indigo micro-shorts simply HANGS AT REST from ONE hooked index finger through one belt loop, heavy vertical denim folds, frayed hems down, gold hip chain sagging in a relaxed U-curve",
+      "Hotter non-explicit levers: 13-16 degree Dutch tilts, close 24mm + 22mm (533) + 20mm low-aori (539) push; extended #C8FF00 netted foot pushed right into the foreground plane with spread/flexed/curled black-painted toes; BOTH extended foot AND second foot/sandal >=6% inside #00FF00",
+      "ONLY OPAQUE #C8FF00 high-cut V stage-bikini bottom on hips: double-chevron liquid-satin V band on 530/531/533/534/537/539, wide deep-V band on 532/535/536/538; firmer iliac elastic bite, fanning corner tension creases, binding puckers, smooth full-coverage opaque panel",
+      "Deep chain-strap slip below deltoid + slight body-turn mm net shift above ONE eased underbust arc (smooth non-explicit bust apex coverage); firmer scalloped lace welt bite with top diamond row opening wider under lace",
+      "Anti-crop & anti-caster geometry: supporting leg stays OFF the floor in 9/10 poses (sandals hung as ONE pair from backrest top corner on 530/532/537, OR one sandal buckled on bent/tucked/cushion-hooked/armrest-resting foot + second sandal hung solo on far T-armrest tip / backrest corner); single central pedestal over #00FF00; standing 538 framed with 8% bottom green",
+      "Anti-duplicate-shorts phrasing: ONE single pair on finger + hips carry ONLY opaque V bottom",
+      "Huge concentric heart pupils / wink variants, knitted inner brows, brimming waterline + tear-duct beads, curled tongue tip on lower lip, crimson hatched flush, collarbone/navel/underarm dewy beads; no outerwear; no glasses; exactly 2 arms / 2 hands / 2 legs"
+    ],
+    "preflight": {
+      "530": {
+        "slug": "w6_01_lowdutch_cushionslouch_railelbow_rfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "531": {
+        "slug": "w6_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "532": {
+        "slug": "w6_03_opposedutch_backwardsseat_railribs_rfootpush_fingerdangle",
+        "dual_ref": true,
+        "double_chevron": false,
+        "passed": true
+      },
+      "533": {
+        "slug": "w6_04_lowaori_cornerperch_palmdent_rfoot_toespread_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "534": {
+        "slug": "w6_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "535": {
+        "slug": "w6_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
+        "dual_ref": true,
+        "double_chevron": false,
+        "passed": true
+      },
+      "536": {
+        "slug": "w6_07_rear34_lookback_cushionarch_dimples_rsolepush_fingerdangle",
+        "dual_ref": true,
+        "double_chevron": false,
+        "passed": true
+      },
+      "537": {
+        "slug": "w6_08_lowdutch_armrestshoulder_diagonalrecline_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "538": {
+        "slug": "w6_09_lowaori_stand_hipshoulder_backrest_rfootpush_fingerdangle",
+        "dual_ref": true,
+        "double_chevron": false,
+        "passed": true
+      },
+      "539": {
+        "slug": "w6_10_close20mm_lowdutch_cushionlip_armrestpalm_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W6-1": {
+        "run": 530,
+        "slug": "w6_01_lowdutch_cushionslouch_railelbow_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-2": {
+        "run": 531,
+        "slug": "w6_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-3": {
+        "run": 532,
+        "slug": "w6_03_opposedutch_backwardsseat_railribs_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-4": {
+        "run": 533,
+        "slug": "w6_04_lowaori_cornerperch_palmdent_rfoot_toespread_fingerdangle",
+        "status": "queued"
+      },
+      "W6-5": {
+        "run": 534,
+        "slug": "w6_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
+        "status": "queued"
+      },
+      "W6-6": {
+        "run": 535,
+        "slug": "w6_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-7": {
+        "run": 536,
+        "slug": "w6_07_rear34_lookback_cushionarch_dimples_rsolepush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-8": {
+        "run": 537,
+        "slug": "w6_08_lowdutch_armrestshoulder_diagonalrecline_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-9": {
+        "run": 538,
+        "slug": "w6_09_lowaori_stand_hipshoulder_backrest_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W6-10": {
+        "run": 539,
+        "slug": "w6_10_close20mm_lowdutch_cushionlip_armrestpalm_lfootpush_fingerdangle",
+        "status": "queued"
+      }
+    }
   }
 }
