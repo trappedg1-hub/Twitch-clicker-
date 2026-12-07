@@ -153,3 +153,8 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 - Preserve the exact requested neckline, cut, silhouette, sheer zones and exposed-skin areas; make only the smallest necessary adjustment if a hosted filter rejects an element, keeping the rest of the artistic concept intact.
 - Bold adult ecchi art direction by default (character stays adult 25 with locked Miya face/proportions); do not sanitize into commercial catalog posing (no default `knees pressed together` eye-level void portraits).
 - Combine kinetic clothing tension (static strained button/zip, hooking straps UP, pulling back-zip UP, gripping rails) with real single-layer sheer micro-weave (12° raking light + contre-jour ivory-peach glow, NO rose-mauve/pink blooms) and expressive angles (aori, fukan, rear chaise with soles).
+
+### Rule 15c — STREAMER CHAIR & OVERDRIVE FACE (user reversal, HL12->HL13)
+- User reversed chair decoupling: Miya is a streamer — actively play with her signature black woven-mesh T-armrest streamer chair on flat #00FF00 for game assets (reverse straddle, rear kneel on seat, leg hooked over T-armrest, bent over backrest gripping armrests).
+- HL12 full cinematic scenes with natural (non-heart-pupil) acting scored 2.5 (-1.0 vs 3.5 cutouts): KEEP the overdrive melting face (pink heart-shaped pupils, low glasses on nose tip looking over rim, knitted brows, brimming waterline, crimson ear-to-chest flush, tongue-tip/lipbite, fogged lower lenses) and tight cutout focus for game assets.
+- Still NO rose-mauve/pink blooms through bust, NO unrequested bras/dance-shorts/modesty liners.
