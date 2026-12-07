@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__s4_s5_wave4_sole_to_viewer_and_shorts_twirl",
+  "status": "s0_s1_s2_s3_user_approved__s4_s5_selecting_across_wave4_r511_r512_r513_and_wave5_r520_r529",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -271,6 +271,124 @@
       "2nd_shown": "R512 (#3)",
       "3rd_shown": "R513 (#4)",
       "basis": "both tool return order and file mtimes 13:50:42 / 13:51:16 / 13:51:46"
+    }
+  },
+  "wave5_hotter_unfold": {
+    "runs": "520-529",
+    "target": "Hotter s4 / s5 candidates alongside wave4 R511 / R512 / R513; s0=R481, s1=R488, s2=R484, s3=R503 remain locked. Manual user Select only.",
+    "user_feedback": "User: 'Прогоняй еще 10 генераций, еще горячее отлично получается раскрывай все это.'",
+    "locks": [
+      "Hotter non-explicit heat levers: 12-16 degree Dutch tilts, 24mm + one 20mm floor-level push, extended #C8FF00 netted foot pushed right toward the glass with spread/flexed/curled black-painted toes, whole foot >=6% inside #00FF00",
+      "ONLY OPAQUE vivid neon salad-lime (#C8FF00) high-cut V stage-bikini bottom: deep-V satin band dipping low in front & rising onto high hip points, firm elastic rim indentation, fine radiating tension creases, tiny binding puckers, liquid-satin speculars, smooth full-coverage opaque front panel",
+      "Deeper slipped gold chain-link shoulder strap around upper-arm deltoid curve + mm off-axis wide-open canary net above ONE eased underbust arc with asymmetric O-ring tension puckers (bust apex smoothly covered)",
+      "Stronger lace welt bite high on plush upper thighs (leftover frayed-hem reference removed from hosiery block); dewy navel / iliac / underarm / collarbone highlights + one fine collarbone sweat bead",
+      "Micro-shorts ALREADY held high actively spinning on ONE hooked index fingertip through a belt loop with two neon-lime motion-swirl arcs & swinging gold hip chain",
+      "Anti-shoe-cluster geometry: sandals either hung as ONE neat pair from backrest top corner / draped rail hand clear of legs, OR one worn on clearly separated supporting leg + the other hung solo from T-armrest tip or open ankle buckle clear of cushion",
+      "Body-scaled single-pedestal chair with real weight transfer; exactly 2 arms / 2 hands / 2 legs; heart pupils + gasp-grin + tongue tip at lower lip + crimson hatched flush; no outerwear; no glasses; full #00FF00"
+    ],
+    "preflight": {
+      "520": {
+        "slug": "w5_01_deepdutch_meshback_railarm_rfoot_toespread_shortsspin",
+        "dual_ref": false,
+        "passed": true
+      },
+      "521": {
+        "slug": "w5_02_armresthipperch_cornerelbow_lfoot_toeflex_shortsspin",
+        "dual_ref": false,
+        "passed": true
+      },
+      "522": {
+        "slug": "w5_03_stand_hipshoulder_backrest_rfoot_highkick_shortsspin",
+        "dual_ref": true,
+        "passed": true
+      },
+      "523": {
+        "slug": "w5_04_backwardsseat_railribs_twist_lfoot_shortsspin",
+        "dual_ref": true,
+        "passed": true
+      },
+      "524": {
+        "slug": "w5_05_sidekneel_cushiondent_hairlift_rfoot_shortsspin",
+        "dual_ref": false,
+        "passed": true
+      },
+      "525": {
+        "slug": "w5_06_rear34_lookback_kneel_dimples_lfoot_shortsspin",
+        "dual_ref": true,
+        "passed": true
+      },
+      "526": {
+        "slug": "w5_07_highfukan_opposedutch_armrestelbow_rfootup_shortsspin",
+        "dual_ref": false,
+        "passed": true
+      },
+      "527": {
+        "slug": "w5_08_armrestshoulder_figurefour_lfoot_sandalsoverrail_shortsspin",
+        "dual_ref": true,
+        "passed": true
+      },
+      "528": {
+        "slug": "w5_09_stand_kneeoncushion_railpalm_lfoot_shortsspin",
+        "dual_ref": true,
+        "passed": true
+      },
+      "529": {
+        "slug": "w5_10_floorlevel_20mm_opposedutch_armrestpalm_rfoot_toespread_shortsspin",
+        "dual_ref": false,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W5-1": {
+        "run": 520,
+        "slug": "w5_01_deepdutch_meshback_railarm_rfoot_toespread_shortsspin",
+        "status": "queued"
+      },
+      "W5-2": {
+        "run": 521,
+        "slug": "w5_02_armresthipperch_cornerelbow_lfoot_toeflex_shortsspin",
+        "status": "queued"
+      },
+      "W5-3": {
+        "run": 522,
+        "slug": "w5_03_stand_hipshoulder_backrest_rfoot_highkick_shortsspin",
+        "status": "queued"
+      },
+      "W5-4": {
+        "run": 523,
+        "slug": "w5_04_backwardsseat_railribs_twist_lfoot_shortsspin",
+        "status": "queued"
+      },
+      "W5-5": {
+        "run": 524,
+        "slug": "w5_05_sidekneel_cushiondent_hairlift_rfoot_shortsspin",
+        "status": "queued"
+      },
+      "W5-6": {
+        "run": 525,
+        "slug": "w5_06_rear34_lookback_kneel_dimples_lfoot_shortsspin",
+        "status": "queued"
+      },
+      "W5-7": {
+        "run": 526,
+        "slug": "w5_07_highfukan_opposedutch_armrestelbow_rfootup_shortsspin",
+        "status": "queued"
+      },
+      "W5-8": {
+        "run": 527,
+        "slug": "w5_08_armrestshoulder_figurefour_lfoot_sandalsoverrail_shortsspin",
+        "status": "queued"
+      },
+      "W5-9": {
+        "run": 528,
+        "slug": "w5_09_stand_kneeoncushion_railpalm_lfoot_shortsspin",
+        "status": "queued"
+      },
+      "W5-10": {
+        "run": 529,
+        "slug": "w5_10_floorlevel_20mm_opposedutch_armrestpalm_rfoot_toespread_shortsspin",
+        "status": "queued"
+      }
     }
   }
 }
