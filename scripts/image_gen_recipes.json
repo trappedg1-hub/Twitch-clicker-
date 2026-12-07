@@ -28,6 +28,13 @@
   },
   "banned_patterns": [
     {
+      "id": "sheer_over_briefs_no_skirt",
+      "severity": "block",
+      "pattern": "\\b(translucent|sheer)\\b[^\\n]*\\b(high-cut[^;.\\n]*briefs)\\b(?!.*\\b(skirt|dance shorts)\\b)",
+      "reason": "Heat lab r310-r314 (5/5 input_declined): swapping r240/r236 micro pencil skirt + built-in dance shorts for bare high-cut briefs under a sheer-over-bust top trips input_declined; verbatim r240/r316/r317/r318/r319 all passed input (4/4 saved).",
+      "fix": "Keep a tight micro pencil skirt with built-in opaque dance shorts over briefs whenever using the r240/r236 sheer-over-bust phrasing."
+    },
+    {
       "id": "sheer_lower_body_skin",
       "severity": "block",
       "pattern": "\\b(sheer|translucent|transparent)\\b[^.\\n]{0,160}\\b(thighs|hips|midriff|button tension gaps)\\b[^.\\n]{0,160}\\bskin tone\\b|\\bskin tone\\b[^.\\n]{0,160}\\b(sheer|translucent|transparent)\\b[^.\\n]{0,160}\\b(thighs|hips|midriff)\\b",
