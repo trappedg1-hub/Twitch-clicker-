@@ -1,18 +1,25 @@
 {
-  "rated_runs": 89,
+  "rated_runs": 91,
   "hot_threshold": 4.0,
   "mean_score": 2.985,
   "median_score": 3.0,
   "verdicts": {
     "hot": 0,
-    "borderline": 52,
-    "not_hot": 37
+    "borderline": 53,
+    "not_hot": 38
   },
   "axis_means": {},
   "spearman_director_vs_user": null,
   "spearman_prior_vs_user": null,
   "prior_mae": 1.8,
   "by_tag": [
+    {
+      "tag": "pose:sidesaddle_latex_cuban_seam_redsole_dangle",
+      "n": 1,
+      "mean": 3.9,
+      "hot_rate": 0.0,
+      "lift": 0.915
+    },
     {
       "tag": "pose:chair_armrest_leg_uniform_black_chiffon_offshoulder",
       "n": 1,
@@ -312,49 +319,49 @@
       "n": 7,
       "mean": 3.143,
       "hot_rate": 0.0,
-      "lift": 0.157
+      "lift": 0.158
     },
     {
       "tag": "lever:rembrandt_negative_fill",
       "n": 73,
       "mean": 3.071,
       "hot_rate": 0.0,
-      "lift": 0.086
-    },
-    {
-      "tag": "lever:lip_catch",
-      "n": 28,
-      "mean": 3.057,
-      "hot_rate": 0.0,
-      "lift": 0.072
+      "lift": 0.087
     },
     {
       "tag": "view:rear",
       "n": 18,
       "mean": 3.056,
       "hot_rate": 0.0,
-      "lift": 0.07
+      "lift": 0.071
+    },
+    {
+      "tag": "lever:lip_catch",
+      "n": 30,
+      "mean": 3.05,
+      "hot_rate": 0.0,
+      "lift": 0.065
     },
     {
       "tag": "expr:tongue_tip",
-      "n": 71,
-      "mean": 3.048,
+      "n": 73,
+      "mean": 3.045,
       "hot_rate": 0.0,
-      "lift": 0.062
+      "lift": 0.061
     },
     {
       "tag": "expr:lip_bite",
-      "n": 29,
-      "mean": 3.038,
+      "n": 31,
+      "mean": 3.032,
       "hot_rate": 0.0,
-      "lift": 0.053
+      "lift": 0.048
     },
     {
       "tag": "expr:heart_pupils",
-      "n": 85,
-      "mean": 3.008,
+      "n": 87,
+      "mean": 3.007,
       "hot_rate": 0.0,
-      "lift": 0.023
+      "lift": 0.022
     },
     {
       "tag": "pose:backrest_arm_torsion",
@@ -435,10 +442,17 @@
     },
     {
       "tag": "view:front",
-      "n": 71,
-      "mean": 2.968,
+      "n": 73,
+      "mean": 2.967,
       "hot_rate": 0.0,
-      "lift": -0.018
+      "lift": -0.017
+    },
+    {
+      "tag": "ref:mannequin",
+      "n": 10,
+      "mean": 2.54,
+      "hot_rate": 0.0,
+      "lift": -0.445
     },
     {
       "tag": "pose:arms_under_bust_sheer_blouse_hot",
@@ -623,13 +637,6 @@
       "lift": -0.485
     },
     {
-      "tag": "ref:mannequin",
-      "n": 8,
-      "mean": 2.438,
-      "hot_rate": 0.0,
-      "lift": -0.548
-    },
-    {
       "tag": "pose:knee_hug_silk_pajama_close",
       "n": 1,
       "mean": 2.2,
@@ -680,6 +687,13 @@
     },
     {
       "tag": "pose:control_r240_verbatim_retry",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.985
+    },
+    {
+      "tag": "pose:crown_s_eyelash_lace_organza_lacetop_mules_heelpop",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
@@ -2254,6 +2268,44 @@
         "pose:chair_armrest_perch_fukan_burgundy_chiffon_halter_wrap",
         "expr:heart_pupils",
         "expr:tongue_tip",
+        "view:front"
+      ]
+    },
+    {
+      "run": 396,
+      "score": 3.9,
+      "verdict": "borderline",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "HL18 preview: r396 latex 3.9 NEW ALL-TIME MAX (0.1 from hot) despite 3-hand QC defect; r398 loose organza blouse + shapeless maxi skirt 2.0 -> Rule 15j silhouette-following tension fit",
+      "tags": [
+        "pose:sidesaddle_latex_cuban_seam_redsole_dangle",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "expr:tongue_tip",
+        "lever:lip_catch",
+        "ref:mannequin",
+        "view:front"
+      ]
+    },
+    {
+      "run": 398,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "HL18 preview: r396 latex 3.9 NEW ALL-TIME MAX (0.1 from hot) despite 3-hand QC defect; r398 loose organza blouse + shapeless maxi skirt 2.0 -> Rule 15j silhouette-following tension fit",
+      "tags": [
+        "pose:crown_s_eyelash_lace_organza_lacetop_mules_heelpop",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "expr:tongue_tip",
+        "lever:lip_catch",
+        "ref:mannequin",
         "view:front"
       ]
     }
