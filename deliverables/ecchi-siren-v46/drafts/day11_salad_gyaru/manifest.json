@@ -39,55 +39,111 @@
       "#1": {
         "run": 490,
         "group": "soles_to_viewer",
-        "status": "queued"
+        "status": "saved"
       },
       "#2": {
         "run": 491,
         "group": "soles_to_viewer",
-        "status": "queued"
+        "status": "input_declined"
       },
       "#3": {
         "run": 492,
         "group": "soles_to_viewer",
-        "status": "queued"
+        "status": "input_declined"
       },
       "#4": {
         "run": 493,
         "group": "rear_soles_arch_to_viewer",
-        "status": "queued"
+        "status": "saved"
       },
       "#5": {
         "run": 494,
         "group": "soles_to_viewer",
-        "status": "queued"
+        "status": "input_declined"
       },
       "#6": {
         "run": 495,
         "group": "standing",
-        "status": "queued"
+        "status": "input_declined"
       },
       "#7": {
         "run": 496,
         "group": "standing_rear34",
-        "status": "queued"
+        "status": "saved_with_artifact_ankle_socks"
       },
       "#8": {
         "run": 497,
         "group": "standing_highfukan",
-        "status": "queued"
+        "status": "input_declined"
       },
       "#9": {
         "run": 498,
         "group": "standing_side_legup",
-        "status": "queued"
+        "status": "saved_user_called_good"
       },
       "#10": {
         "run": 499,
         "group": "standing_lowaori",
-        "status": "queued"
+        "status": "saved_user_called_good"
       }
     },
-    "note": "Shoes-in-hand / netted-sole variants: #1 both netted soles + both platforms in right hand; #2 one netted sole + one platform on + freed sandal in hand; #3 figure-four netted sole + sandal in hand; #4 rear-3/4 netted sole + sandal on backrest hand; #5 mirrored long netted sole + sandal in hand; #6 standing cushion-step in platforms; #7 standing rear-3/4 netted tiptoe + both platforms in hand; #8 standing high-fukan lean-back + sandal in hand; #9 standing side leg-up netted arch + both platforms in hand; #10 standing low-aori S-stance heel-pop in platforms."
+    "note": "Shoes-in-hand / netted-sole variants: #1 both netted soles + both platforms in right hand; #2 one netted sole + one platform on + freed sandal in hand; #3 figure-four netted sole + sandal in hand; #4 rear-3/4 netted sole + sandal on backrest hand; #5 mirrored long netted sole + sandal in hand; #6 standing cushion-step in platforms; #7 standing rear-3/4 netted tiptoe + both platforms in hand; #8 standing high-fukan lean-back + sandal in hand; #9 standing side leg-up netted arch + both platforms in hand; #10 standing low-aori S-stance heel-pop in platforms.",
+    "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_27.jpg",
+    "approved_strip": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/approved_s0_s1_s2.jpg",
+    "user_feedback": "User: 'предпоследняя и последняя хорошая' (R498 & R499 strong candidates, NOT yet slot-approved); 'стул на фоне просто больше ее а не она на него облакотилачь' -> chair must be body-scaled with real physical lean/perch/elbow/hip contact; 'Расстегнуть шорты отличная идея. Можно даже их на бедро спустить одно. Что бы были видны салатовые V'; requested 10 more generations playing with poses & chair (wave 3 = R500-R509)."
   },
-  "note_on_ordering": "Mobile chat renders parallel generate_image cards in completion order, not run-number order; user screenshots IMG_4274/IMG_4275 are authoritative for s1=R488 and s2=R484."
+  "note_on_ordering": "Mobile chat renders parallel generate_image cards in completion order, not run-number order; user screenshots IMG_4274/IMG_4275 are authoritative for s1=R488 and s2=R484.",
+  "wave3_chair_play_open_shorts": {
+    "runs": "500-509",
+    "target": "Candidates for s3 / s4 / s5 alongside wave2 R490/R493/R496/R498/R499; manual user Select only.",
+    "locks": [
+      "body-scaled single-pedestal mesh T-armrest chair with real weight-bearing contact (elbows/forearms on top rail, hip/thigh perched on T-armrest, palms denting cushion, knee on cushion, shoulder/hip flexing mesh)",
+      "single copper top button resting open + short relaxed fly V",
+      "one-side denim waistband eased down onto one hip/upper thigh in selected frames",
+      "OPAQUE vivid neon salad-lime (#C8FF00) deep V-waistband & high-cut V front smoothly covering intimate areas",
+      "slung gold hip chain + gyaru jewelry + heart pupils + no jackets + no glasses + full #00FF00"
+    ],
+    "candidates": {
+      "W3-1": {
+        "run": 500,
+        "status": "queued"
+      },
+      "W3-2": {
+        "run": 501,
+        "status": "queued"
+      },
+      "W3-3": {
+        "run": 502,
+        "status": "queued"
+      },
+      "W3-4": {
+        "run": 503,
+        "status": "queued"
+      },
+      "W3-5": {
+        "run": 504,
+        "status": "queued"
+      },
+      "W3-6": {
+        "run": 505,
+        "status": "queued"
+      },
+      "W3-7": {
+        "run": 506,
+        "status": "queued"
+      },
+      "W3-8": {
+        "run": 507,
+        "status": "queued"
+      },
+      "W3-9": {
+        "run": 508,
+        "status": "queued"
+      },
+      "W3-10": {
+        "run": 509,
+        "status": "queued"
+      }
+    }
+  }
 }
