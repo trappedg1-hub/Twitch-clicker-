@@ -28,6 +28,13 @@
   },
   "banned_patterns": [
     {
+      "id": "sheer_lower_body_skin",
+      "severity": "block",
+      "pattern": "\\b(sheer|translucent|transparent)\\b[^.\\n]{0,160}\\b(thighs|hips|midriff|button tension gaps)\\b[^.\\n]{0,160}\\bskin tone\\b|\\bskin tone\\b[^.\\n]{0,160}\\b(sheer|translucent|transparent)\\b[^.\\n]{0,160}\\b(thighs|hips|midriff)\\b",
+      "reason": "Heat lab r285, r301, r306: sheer/translucent + skin tone showing through over midriff/hips/thighs = input_declined; chest/collarbones/waist mesh passes (r303, r307, r309), openwork knit eyelets pass (r305, r308).",
+      "fix": "Keep sheer mesh/organza + skin-tone glow on upper chest, collarbones, ribs and waist only; use opaque satin below waist or openwork pointelle knit."
+    },
+    {
       "id": "lingerie_sheer_noun",
       "severity": "block",
       "pattern": "\\b(bralette|bra|nightie|panties|lingerie)\\b[^.\\n]{0,100}\\b(sheer|translucent|transparent|see-through)\\b|\\b(sheer|translucent|transparent)\\b[^.\\n]{0,100}\\b(bralette|bra|nightie|panties)\\b",
