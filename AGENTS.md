@@ -176,3 +176,8 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 ### Rule 15g — REFERENCE-LOCKED GARMENT PATTERN (user standing rule)
 - Outfits are single-piece fashion garments (blouses, shirt-dresses, surplice wraps), never bra/bustier/corset/bikini/lingerie templates.
 - Lock construction affirmatively (`full raglan/bishop/kimono sleeves sewn into one continuous neckline/bodice`, `princess side seams + single center-back invisible zipper`, `folded collar + narrow single-ply placket + curved shirttail hem`) so the renderer cannot silently substitute spaghetti straps, separate cups, underwire or padding. Avoid `no/not/without` negation priming.
+
+### Rule 15h — MATURE VISUAL STORYTELLING & COUTURE AESTHETIC (user standing rule)
+- Expand beyond conventional ecchi: daring adult couture (liquid cowl drapes, narrow satin tuxedo lapels, asymmetric one-shoulder twists, bias-cut silk-chiffon/organza), intimate late-night chiaroscuro mood (2700K tungsten key + deep negative fill + crimson/violet rim on skin & weave), and slow-burn visual storytelling through gesture & eye contact (beckoning hand toward lens, languid temple-rest pose, breath-fogged glasses, fingertip on lower lip).
+- Do NOT flatten a mature concept into generic symmetrical blouse pinups. Keep Miya's exact adult 25 identity, anatomy, proportions, art style, chair on #00FF00, overdrive heart-pupil gaze, and non-explicit adult fashion-illustration boundary.
+- HL16 lesson (`3.5`): avoid `peasant blouse`, `gathered elastic neckline`, and baggy raglan milkmaid cuts — the model renders them opaque/baggy. Draped cowl / tuxedo lapel / asymmetric twist cuts carry sheer tension cleanly.
