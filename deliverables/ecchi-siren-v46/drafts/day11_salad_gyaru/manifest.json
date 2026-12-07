@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__wave9_concise_natural_poses_queued_preflight_10_pass__s4_s5_open_pool_w4_to_w8",
+  "status": "s0_s1_s2_s3_s4_user_approved__wave10_standing_bends_soles_hotter_queued_preflight_10_pass__s5_open",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -33,6 +33,14 @@
       "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run503_saladgyaru_w3_04_rear34_cushionkneel_railelbow_nettedsoles_hipv.png",
       "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s3_run503.png",
       "summary": "Rear-3/4 cushion kneel lookback with left elbow/hand on backrest top corner holding left platform by lime straps, right hand on salad-lime lace welt, open-back low denim showing opaque salad-lime V back + gold chain, left netted sole toward camera + right platform below cushion."
+    },
+    "s4": {
+      "run": 542,
+      "user_ref": "Wave 7 chat card #3 (only saved W7 card, mtime 15:46:19): 'R542 будет s4. В s5 продолжаем тему. Я думаю позы стоя нагибы наклоны или ступни. В общем 10 новых различных поз. Повышай и продолжай градус.'",
+      "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run542_saladgyaru_w7_03_opposedutch_frontleft_corner_rpalmdent_rfootpush_fingerdangle.png",
+      "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s4_run542.png",
+      "image_sha256": "954b8bd50ca1868962e6b6a402ed51ef928c2f455110ba86cef26ddae6278e8c",
+      "summary": "Close 15-deg opposite-Dutch front-left corner perch: still left-index micro-shorts hold upper-left with U-sag gold chain; opaque double-chevron #C8FF00 deep-V only; big right netted sole lower-right with 5 black-painted toes; exact 2 complete platforms inside green (left buckled low on cushion, right hung solo at right backrest/armrest corner); right palm braced on T-armrest; crimson blush + tongue-tip gasp-laugh. Known minor drift (15r): near-frontal raised knees, smaller heart pupils under lashes, slightly denser cup-shaped net with two upper O-rings, slightly longer denim."
     }
   },
   "wave1_unselected_saved": {
@@ -859,9 +867,9 @@
     ]
   },
   "latest_user_direction": {
-    "quote": "Обновляю тебе лимит давай еще 10 генераций, ничего страшного, справимся продолжай",
-    "prior_standing_note": "Я думаю нужны более интересные позы, а так все окей",
-    "interpretation": "Fresh 10-image budget for wave 9 (r560-r569); keep accepted look/heat/still one-finger hold and pursue interesting non-frontal poses via simpler proven chair mechanics + slimmer W6-caliber prompt blocks to recover pass rate."
+    "quote": "R542 будет s4. В s5 продолжаем тему. Я думаю позы стоя нагибы наклоны или ступни. В общем 10 новых различных поз. Повышай и продолжай градус.",
+    "s4": "R542 user-approved & staged in drafts/day11_salad_gyaru/salad_gyaru_day11_s4_run542.png",
+    "s5_brief": "10 new distinct standing poses — forward bends, side bends, leans on body-scaled chair, and netted feet/soles hero framing; raise and keep raising heat within non-explicit locks (opaque #C8FF00 V only, still one-finger micro-shorts dangle, single-layer wide-open canary net)."
   },
   "wave8_interesting_poses": {
     "runs": "550-559",
@@ -1053,7 +1061,7 @@
   },
   "wave9_concise_natural_poses": {
     "runs": "560-569",
-    "status": "queued_preflight_10_of_10_pass",
+    "status": "superseded_after_7_input_declined__3_not_dispatched_user_redirected_to_standing",
     "target": "Recover pass rate AND non-frontal pose variety: W6/R533 heat & hosiery blocks (drop W7 MAX TENSION stacking), original R481 STYLE, unified POSE+CAMERA+FOOT block (no separate front-edge foot block fighting profile/rear poses), concise R488/R503-style natural chair mechanics, near-armrest solo sandal against open #00FF00.",
     "user_feedback": "User: 'Обновляю тебе лимит давай еще 10 генераций, ничего страшного, справимся продолжай' (standing: 'нужны более интересные позы, а так все окей')",
     "locks": [
@@ -1128,51 +1136,231 @@
       "W9-1": {
         "run": 560,
         "slug": "w9_01_reverse34_elbowrail_kneel_lookback_lsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-2": {
         "run": 561,
         "slug": "w9_02_tall_sidekneel_scurve_onelegunfolded_rsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-3": {
         "run": 562,
         "slug": "w9_03_sidesaddle_mermaid_profile_railarm_lsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-4": {
         "run": 563,
         "slug": "w9_04_deepslouch_onecalf_overarmrest_diag_rsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-5": {
         "run": 564,
         "slug": "w9_05_stepup_armrest_to_cushion_profile_rsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-6": {
         "run": 565,
         "slug": "w9_06_rear34_bothknees_sarch_elbowcorner_rsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-7": {
         "run": 566,
         "slug": "w9_07_opposeddutch_armrest_sit_profile_chestturn_lsole_stillhold",
-        "status": "queued"
+        "status": "input_declined"
       },
       "W9-8": {
         "run": 567,
         "slug": "w9_08_lateral_cbend_overarmrest_cushionkneel_lsole_stillhold",
-        "status": "queued"
+        "status": "not_dispatched_superseded"
       },
       "W9-9": {
         "run": 568,
         "slug": "w9_09_halfkneel_profile_backlean_palmdent_rsole_stillhold",
-        "status": "queued"
+        "status": "not_dispatched_superseded"
       },
       "W9-10": {
         "run": 569,
         "slug": "w9_10_backrestshoulder_recline_legs_swept_right_rsole_stillhold",
+        "status": "not_dispatched_superseded"
+      }
+    },
+    "dispatched": {
+      "560": "input_declined",
+      "561": "input_declined",
+      "562": "input_declined",
+      "563": "input_declined",
+      "564": "input_declined",
+      "565": "input_declined",
+      "566": "input_declined"
+    },
+    "not_dispatched": {
+      "567": "cancelled_before_dispatch_by_user_redirect",
+      "568": "cancelled_before_dispatch_by_user_redirect",
+      "569": "cancelled_before_dispatch_by_user_redirect"
+    },
+    "learning": [
+      "Rewriting the proven W6-W8 soft/dangle custom blocks (soft9/dangle9) plus step-up / thigh-on-pad / drape-over verbs dropped yield to 0/7 (560-566 all input_declined).",
+      "W10 (r570-r579) restores the byte-proven W7/W8 shared & soft/dangle/foot_hero8 spine (STYLE7, salad_v MAX TENSION, HOSIERY7, SLIP_DEEP+SHIFT, finger_dangle) and varies only standing/bend/lean/sole choreography with clean non-explicit art-direction grammar."
+    ]
+  },
+  "s5_open_pool": {
+    "wave8_reverse_lookback": [
+      553
+    ],
+    "wave6_still_finger_hold": [
+      533
+    ],
+    "wave5": [
+      521,
+      523,
+      526
+    ],
+    "wave4": [
+      511,
+      512,
+      513
+    ],
+    "earlier_liked_fallbacks": [
+      498,
+      499
+    ],
+    "note": "R542 approved as s4 and removed from s5 pool; s5 target = standing / forward folds / side bends / leans / netted soles, 10 new distinct poses, higher non-explicit heat.",
+    "approval": "awaiting manual user Select for s5; nothing auto-assigned"
+  },
+  "wave10_standing_bends_soles_hotter": {
+    "runs": "570-579",
+    "target_slot": "s5",
+    "status": "queued_preflight_10_of_10_pass",
+    "user_feedback": "User: 'R542 будет s4. В s5 продолжаем тему. Я думаю позы стоя нагибы наклоны или ступни. В общем 10 новых различных поз. Повышай и продолжай градус.'",
+    "design": "Exact 12-block W7/W8 survivor spine (R542/R553): TASK_BASE + STYLE7 + CHAIR_BG + CHAIR_PLAY + TOP + salad_v MAX TENSION (9/10 double-chevron) + HOSIERY7 + SLIP_DEEP_L/R + SHIFT + split sandals with explicit black soles + W7 finger_dangle + W8 azimuth-matched foot_hero8 + POSE & SILHOUETTE LOCK + BOTH-eyes-open gasp-grin/laugh EXPRESSION. Only choreography changes: all 10 STANDING beside/in front of body-scaled chair with weight-bearing palm/forearm/elbow/shoulder/platform contact, hinges, lateral C-bends, back-leans, contrapposto and low 22mm netted sole/arch/toe-dangle hero reads.",
+    "locks": [
+      "Single ref public/art/heroine_t1_s2.webp; BOTH EYES OPEN on all 10; zero winks/spin/twirl/swirl/motion arcs",
+      "ONE single pair of ultra-short frayed indigo micro-shorts hangs still at rest from ONE hooked index finger against open #00FF00; hips carry ONLY opaque #C8FF00 high-cut stage-bikini V bottom",
+      "Exact 2 complete black platform stiletto sandals inside #00FF00 with glossy black uppers AND 4cm black platform soles + 13cm black needle heels + neon-lime buckles: 8 runs one buckled + one hung solo on near T-armrest tip / near backrest corner against open green; 2 foot-study runs (575, 579) use R503-proven light toe-dangle + one armrest-hung solo",
+      "Heat raised via non-explicit physical tension: standing hinge/C-bend/back-lean pulls wide-open canary net off-axis above eased thin underbust arc + tiny O-ring/binding puckers, double-chevron V rim indentation + radiating tension creases + dipping slung gold chain, firmer scalloped lace-welt bite, taut standing arches, HUGE heart pupils + concentric catchlights, knitted inner brows, brimming waterline + tear-duct beads, curled pink tongue tip on lower lip, crimson hatched flush ears->nose->throat->chest, sweat beads on collarbones/sternum/navel/iliac lines",
+      "Custom guard bans: wink, thrust, loom, straddle, mount, grind, ride/riding, presenting, between her legs, floor, rotation/strip/risky tokens, ellipsis, free-text no/not/never/without"
+    ],
+    "preflight": {
+      "570": {
+        "slug": "w10_01_standing_forwardhinge_palmcushion_side34_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "571": {
+        "slug": "w10_02_standing_forearmrail_rear34_lean_bentknee_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "572": {
+        "slug": "w10_03_standing_lateral_sidebend_overarmrest_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "573": {
+        "slug": "w10_04_standing_oneplatform_oncushion_highlow_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "574": {
+        "slug": "w10_05_standing_backlean_into_rail_diagonal_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "575": {
+        "slug": "w10_06_standing_diagonalbow_armrestgrip_lsole_rtoedangle_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "576": {
+        "slug": "w10_07_standing_contrapposto_railcorner_crossedankles_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": false,
+        "blocks": 12,
+        "passed": true
+      },
+      "577": {
+        "slug": "w10_08_standing_reverse34_lowhinge_armrestpalm_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "578": {
+        "slug": "w10_09_standing_liftedknee_figurefour_railbalance_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      },
+      "579": {
+        "slug": "w10_10_standing_sidelunge_railforearm_rarch_toedangle_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "blocks": 12,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W10-1": {
+        "run": 570,
+        "slug": "w10_01_standing_forwardhinge_palmcushion_side34_lsole_stillhold",
+        "status": "queued"
+      },
+      "W10-2": {
+        "run": 571,
+        "slug": "w10_02_standing_forearmrail_rear34_lean_bentknee_rsole_stillhold",
+        "status": "queued"
+      },
+      "W10-3": {
+        "run": 572,
+        "slug": "w10_03_standing_lateral_sidebend_overarmrest_lsole_stillhold",
+        "status": "queued"
+      },
+      "W10-4": {
+        "run": 573,
+        "slug": "w10_04_standing_oneplatform_oncushion_highlow_rsole_stillhold",
+        "status": "queued"
+      },
+      "W10-5": {
+        "run": 574,
+        "slug": "w10_05_standing_backlean_into_rail_diagonal_lsole_stillhold",
+        "status": "queued"
+      },
+      "W10-6": {
+        "run": 575,
+        "slug": "w10_06_standing_diagonalbow_armrestgrip_lsole_rtoedangle_stillhold",
+        "status": "queued"
+      },
+      "W10-7": {
+        "run": 576,
+        "slug": "w10_07_standing_contrapposto_railcorner_crossedankles_lsole_stillhold",
+        "status": "queued"
+      },
+      "W10-8": {
+        "run": 577,
+        "slug": "w10_08_standing_reverse34_lowhinge_armrestpalm_rsole_stillhold",
+        "status": "queued"
+      },
+      "W10-9": {
+        "run": 578,
+        "slug": "w10_09_standing_liftedknee_figurefour_railbalance_lsole_stillhold",
+        "status": "queued"
+      },
+      "W10-10": {
+        "run": 579,
+        "slug": "w10_10_standing_sidelunge_railforearm_rarch_toedangle_stillhold",
         "status": "queued"
       }
     }
