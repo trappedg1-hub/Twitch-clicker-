@@ -1,0 +1,39 @@
+{
+  "image": "deliverables/ecchi-siren-v46/drafts/siren_07_static_stocking_cuff_contrast_run402_keyed.webp",
+  "size": [
+    848,
+    1264
+  ],
+  "view": "front",
+  "passed": true,
+  "orphan_islands": [],
+  "lower_skin_symmetry": 0.1361,
+  "issues": [
+    {
+      "rule_id": "front_lower_asymmetry",
+      "severity": "warn",
+      "message": "Lower-body skin left/right self-IoU 0.136 < 0.45 — inspect for stray limb.",
+      "fix": "Visually inspect bottom quarter at 100%."
+    }
+  ],
+  "diversity": {
+    "candidate": "deliverables/ecchi-siren-v46/drafts/siren_07_static_stocking_cuff_contrast_run402_keyed.webp",
+    "max_iou": 0.8634,
+    "nearest": "siren_05_rear_kneel_lookback_back",
+    "existing_clones_at_or_above_threshold": [],
+    "passed": true,
+    "reason": null,
+    "similarities": {
+      "siren_01_open_knee_bralette_recline": 0.8137,
+      "siren_02_stirrup_soles_lens": 0.8589,
+      "siren_03_aori_straddle_lean_back": 0.8325,
+      "siren_04_overhead_wrist_cross_underarm": 0.8208,
+      "siren_05_rear_kneel_lookback_back": 0.8634,
+      "siren_06_butterfly_fukan_tie_cleavage": 0.8202,
+      "siren_07_static_stocking_cuff_contrast": 0.8444,
+      "siren_08_kneel_forward_collarbone_tie": 0.8512,
+      "siren_09_bent_backrest_rear_soles": 0.7973,
+      "siren_10_finale_open_knee_max_heat": 0.7458
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "set_version": "staged_during_learning",
+  "previous_version_backup": "git commit c27133e (+ local .qa-out/archive_v3)",
+  "slots": {
+    "siren_01_open_knee_bralette_recline": {
+      "run": 253,
+      "status": "v3 retained"
+    },
+    "siren_02_stirrup_soles_lens": {
+      "run": 232,
+      "status": "v3 retained"
+    },
+    "siren_03_aori_straddle_lean_back": {
+      "run": 240,
+      "status": "v3 retained"
+    },
+    "siren_04_overhead_wrist_cross_underarm": {
+      "run": 249,
+      "status": "v3 retained"
+    },
+    "siren_05_rear_kneel_lookback_back": {
+      "run": 207,
+      "status": "v3 retained"
+    },
+    "siren_06_butterfly_fukan_tie_cleavage": {
+      "run": 251,
+      "status": "v3 retained"
+    },
+    "siren_07_static_stocking_cuff_contrast": {
+      "run": 402,
+      "previous_run": 227,
+      "user_score": 4.0,
+      "status": "v4 promoted",
+      "note": "User-named standout: second-skin oxblood PVC plunge halter + diamond-net hosiery + unbuckled platform stiletto on knee_up_perch; full-length fitted cutout (left extended shin exits bottom frame naturally)"
+    },
+    "siren_08_kneel_forward_collarbone_tie": {
+      "run": 405,
+      "previous_run": 229,
+      "user_score": 4.0,
+      "status": "v4 promoted",
+      "note": "Second-skin black latex slash-neck mini + metal garter clasps + red-sole stilettos; wireframe-chair mannequin, 2 clean hands, full-length heels in frame"
+    },
+    "siren_09_bent_backrest_rear_soles": {
+      "run": 403,
+      "previous_run": 217,
+      "user_score": 4.0,
+      "status": "v4 promoted",
+      "note": "Fitted ruched smoky chiffon halter + contour underbust seam + PVC micro skirt + O-ring garters + lace-up stiletto booties on tripod_lean_back"
+    },
+    "siren_10_finale_open_knee_max_heat": {
+      "run": 236,
+      "status": "v3 retained"
+    }
+  },
+  "live_set": "v3 (unchanged per user: 5K & promotion paused while calibrating)",
+  "rule": "user >=4 marks promotion-eligible hot candidate staged in drafts/; run 5K ONNX & overwrite live slots ONLY on explicit user command"
+}

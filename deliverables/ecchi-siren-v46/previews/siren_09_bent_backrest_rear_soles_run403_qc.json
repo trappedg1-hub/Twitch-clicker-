@@ -1,0 +1,32 @@
+{
+  "image": "deliverables/ecchi-siren-v46/drafts/siren_09_bent_backrest_rear_soles_run403_keyed.webp",
+  "size": [
+    848,
+    1264
+  ],
+  "view": "front",
+  "passed": true,
+  "orphan_islands": [],
+  "lower_skin_symmetry": 0.6872,
+  "issues": [],
+  "diversity": {
+    "candidate": "deliverables/ecchi-siren-v46/drafts/siren_09_bent_backrest_rear_soles_run403_keyed.webp",
+    "max_iou": 0.8045,
+    "nearest": "siren_04_overhead_wrist_cross_underarm",
+    "existing_clones_at_or_above_threshold": [],
+    "passed": true,
+    "reason": null,
+    "similarities": {
+      "siren_01_open_knee_bralette_recline": 0.7553,
+      "siren_02_stirrup_soles_lens": 0.8025,
+      "siren_03_aori_straddle_lean_back": 0.7494,
+      "siren_04_overhead_wrist_cross_underarm": 0.8045,
+      "siren_05_rear_kneel_lookback_back": 0.7964,
+      "siren_06_butterfly_fukan_tie_cleavage": 0.7834,
+      "siren_07_static_stocking_cuff_contrast": 0.7693,
+      "siren_08_kneel_forward_collarbone_tie": 0.7983,
+      "siren_09_bent_backrest_rear_soles": 0.7539,
+      "siren_10_finale_open_knee_max_heat": 0.72
+    }
+  }
+}
