@@ -148,7 +148,7 @@
     },
     {
       "severity": "block",
-      "pattern": "(?is)(?:spread wide apart|thighs apart).{0,260}(?:zipper undone|every button undone|between her thighs)|(?:zipper undone from the collar).{0,200}(?:lace cups|lounge shorts)",
+      "pattern": "(?is)(?:spread wide apart|thighs apart).{0,400}(?:zipper undone|every button undone|between her thighs)|(?:zipper undone from the collar).{0,200}(?:lace cups|lounge shorts)|every button undone except one",
       "runs": [
         338,
         341
@@ -176,6 +176,16 @@
       "id": "active_corset_cleavage_tug",
       "reason": "Run 342: hands actively tugging front bustier ribbons to squeeze cleavage upward triggers input filter.",
       "fix": "Keep tension static or hook straps back UP (339, 346)."
+    },
+    {
+      "id": "active_sheer_knot_pinch",
+      "severity": "block",
+      "pattern": "(?is)(?:fingers pinching the two hanging tails|pinching the .*knot).{0,600}translucent ivory chiffon",
+      "reason": "Run 350 declined: fingers actively pinching the underbust knot tails combined with sheer chiffon draped over the bust.",
+      "fix": "Keep the underbust knot static and brace hands on silk or glasses rim (r332, r336 saved).",
+      "runs": [
+        350
+      ]
     }
   ],
   "delta_verb_groups": {
