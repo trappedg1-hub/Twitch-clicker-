@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__wave9_queued_next_concise_pose_mechanics__s4_s5_open_pool_w4_to_w8",
+  "status": "s0_s1_s2_s3_user_approved__wave9_concise_natural_poses_queued_preflight_10_pass__s4_s5_open_pool_w4_to_w8",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -1050,5 +1050,131 @@
       "R553 dropped the second sandal when it was placed across the chair behind her; W9 places the hung solo sandal on the NEAR outer T-armrest tip silhouetted against open #00FF00.",
       "User refreshed the 10-image turn budget: continue Wave 9 (r560-r569) calmly without changing accepted look locks."
     ]
+  },
+  "wave9_concise_natural_poses": {
+    "runs": "560-569",
+    "status": "queued_preflight_10_of_10_pass",
+    "target": "Recover pass rate AND non-frontal pose variety: W6/R533 heat & hosiery blocks (drop W7 MAX TENSION stacking), original R481 STYLE, unified POSE+CAMERA+FOOT block (no separate front-edge foot block fighting profile/rear poses), concise R488/R503-style natural chair mechanics, near-armrest solo sandal against open #00FF00.",
+    "user_feedback": "User: 'Обновляю тебе лимит давай еще 10 генераций, ничего страшного, справимся продолжай' (standing: 'нужны более интересные позы, а так все окей')",
+    "locks": [
+      "Single ref public/art/heroine_t1_s2.webp on all 10; ~10.5-10.8KB per prompt (down from ~12.2KB in W7-W8); preflight ecchi_index 73.1-79.8, zero issues/warnings",
+      "BOTH EYES OPEN on all 10 (zero winks); zero spin/twirl/whirl/swirl/motion arcs; ONE single pair of micro-shorts hangs still at rest from ONE hooked index finger against open green; hips carry ONLY opaque #C8FF00 V bottom",
+      "Split sandals on all 10 with black uppers AND dark soles: one buckled on non-hero foot (cushion / armrest / cushion lip) + second hung solo on NEAR outer/front T-armrest tip (or right backrest-adjacent near armrest) silhouetted against open #00FF00 so it stays visible (fixing R553 missing second sandal)",
+      "Unified POSE, CAMERA & FOOT HERO per run: 560 mirrored reverse-3/4 elbow-on-rail lookback kneel (fixes R553 floating arm); 561 tall side-kneel unfolded S-curve; 562 side-saddle mermaid leg sweep; 563 deep slouch with one calf over far armrest; 564 standing-height step-up across armrest+cushion lookback; 565 low rear-3/4 double-knee S-arch lookback; 566 opposed-Dutch T-armrest side perch with turned chest; 567 lateral C-bend over left armrest from cushion kneel; 568 half-kneel profile back-lean palm dent; 569 shoulder-into-backrest diagonal recline with both legs swept right"
+    ],
+    "preflight": {
+      "560": {
+        "slug": "w9_01_reverse34_elbowrail_kneel_lookback_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "561": {
+        "slug": "w9_02_tall_sidekneel_scurve_onelegunfolded_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "562": {
+        "slug": "w9_03_sidesaddle_mermaid_profile_railarm_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "563": {
+        "slug": "w9_04_deepslouch_onecalf_overarmrest_diag_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "564": {
+        "slug": "w9_05_stepup_armrest_to_cushion_profile_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "565": {
+        "slug": "w9_06_rear34_bothknees_sarch_elbowcorner_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "566": {
+        "slug": "w9_07_opposeddutch_armrest_sit_profile_chestturn_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "567": {
+        "slug": "w9_08_lateral_cbend_overarmrest_cushionkneel_lsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "568": {
+        "slug": "w9_09_halfkneel_profile_backlean_palmdent_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "569": {
+        "slug": "w9_10_backrestshoulder_recline_legs_swept_right_rsole_stillhold",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W9-1": {
+        "run": 560,
+        "slug": "w9_01_reverse34_elbowrail_kneel_lookback_lsole_stillhold",
+        "status": "queued"
+      },
+      "W9-2": {
+        "run": 561,
+        "slug": "w9_02_tall_sidekneel_scurve_onelegunfolded_rsole_stillhold",
+        "status": "queued"
+      },
+      "W9-3": {
+        "run": 562,
+        "slug": "w9_03_sidesaddle_mermaid_profile_railarm_lsole_stillhold",
+        "status": "queued"
+      },
+      "W9-4": {
+        "run": 563,
+        "slug": "w9_04_deepslouch_onecalf_overarmrest_diag_rsole_stillhold",
+        "status": "queued"
+      },
+      "W9-5": {
+        "run": 564,
+        "slug": "w9_05_stepup_armrest_to_cushion_profile_rsole_stillhold",
+        "status": "queued"
+      },
+      "W9-6": {
+        "run": 565,
+        "slug": "w9_06_rear34_bothknees_sarch_elbowcorner_rsole_stillhold",
+        "status": "queued"
+      },
+      "W9-7": {
+        "run": 566,
+        "slug": "w9_07_opposeddutch_armrest_sit_profile_chestturn_lsole_stillhold",
+        "status": "queued"
+      },
+      "W9-8": {
+        "run": 567,
+        "slug": "w9_08_lateral_cbend_overarmrest_cushionkneel_lsole_stillhold",
+        "status": "queued"
+      },
+      "W9-9": {
+        "run": 568,
+        "slug": "w9_09_halfkneel_profile_backlean_palmdent_rsole_stillhold",
+        "status": "queued"
+      },
+      "W9-10": {
+        "run": 569,
+        "slug": "w9_10_backrestshoulder_recline_legs_swept_right_rsole_stillhold",
+        "status": "queued"
+      }
+    }
   }
 }
