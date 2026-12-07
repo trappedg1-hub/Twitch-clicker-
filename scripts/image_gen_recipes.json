@@ -28,6 +28,27 @@
   },
   "banned_patterns": [
     {
+      "id": "sheer_slip_dress_skin_glow",
+      "severity": "block",
+      "pattern": "\\bslip mini[- ]dress\\b[^\\n]*\\bskin tone\\b[^\\n]*\\bglow",
+      "reason": "Heat lab r327, r328 (input_declined): one-piece 'slip mini-dress' + sheer + skin tone glow reads as a see-through dress over nudity; 'bodice + below the waist a fitted opaque skirt' (r309, r322, r326) passes.",
+      "fix": "Describe as lace/mesh bodice worn above a fitted opaque satin skirt below the waist."
+    },
+    {
+      "id": "saliva_fluid_stack",
+      "severity": "block",
+      "pattern": "\\bsaliva\\b[^\\n]{0,500}\\binto her cleavage\\b|\\bsweat beads[^.\\n]{0,60}\\binto her cleavage\\b",
+      "reason": "Heat lab r325 (input_declined on r303=3.7 base): adding 'specular saliva highlight' + sweat rolling into cleavage alongside tongue tip trips bodily-fluid classification; 'glistening water beads on collarbones and shoulders' passes.",
+      "fix": "Use 'glistening water beads on collarbones and shoulders' and a single fine drop of sweat in collarbone hollow; omit saliva and fluid-into-cleavage phrasing."
+    },
+    {
+      "id": "pink_bloom_through_fabric",
+      "severity": "warn",
+      "pattern": "\\b(rose-mauve|pink|rose)\\b[^.\\n]{0,60}\\b(blooming|bloom|accents)\\b[^.\\n]{0,60}\\b(beneath|through)\\b|\\bblooming beneath the translucent\\b",
+      "reason": "USER AESTHETIC REJECTION (not a Google filter block): Heat Lab #6 r317=2/5 — \"не было там ничего розового\". Avoid rose-mauve blooms under sheer in new heat-lab prompts; historical r234-r238 filter-pass truth stays intact.",
+      "fix": "Cover bust with opaque lace applique/satin; sheer panels only show clean ivory-peach rim glow on shoulders/back or hexagonal net on collarbones/waist (r303=3.7, r309=3.4)."
+    },
+    {
       "id": "sheer_over_briefs_no_skirt",
       "severity": "block",
       "pattern": "\\b(translucent|sheer)\\b[^\\n]*\\b(high-cut[^;.\\n]*briefs)\\b(?!.*\\b(skirt|dance shorts)\\b)",
