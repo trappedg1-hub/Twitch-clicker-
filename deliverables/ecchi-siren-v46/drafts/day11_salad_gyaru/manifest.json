@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__s4_s5_open_pool_wave4_r511_r512_r513_plus_wave5_r521_r523_r526",
+  "status": "s0_s1_s2_s3_user_approved__s4_s5_open_pool_including_wave6_r533_still_finger_hold",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -458,16 +458,19 @@
     }
   },
   "s4_s5_open_pool": {
-    "select_sheet": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_s4_s5_pool_w4_w5.jpg",
-    "wave4": [
-      511,
-      512,
-      513
+    "select_sheet": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_s4_s5_pool_w4_w5_w6.jpg",
+    "wave6_still_finger_hold": [
+      533
     ],
     "wave5": [
       521,
       523,
       526
+    ],
+    "wave4": [
+      511,
+      512,
+      513
     ],
     "earlier_liked_fallbacks": [
       498,
@@ -477,7 +480,7 @@
   },
   "wave6_finger_dangle_hotter": {
     "runs": "530-539",
-    "status": "queued_preflight_10_of_10_pass",
+    "status": "closed_1_saved_5_input_declined_3_output_blocked_1_transport_error",
     "target": "Hotter s4 / s5 candidates; shorts are SIMPLY HELD DANGLING AT REST on ONE hooked index finger (NO spin / NO twirl / NO motion arcs). s0=R481, s1=R488, s2=R484, s3=R503 locked; s4/s5 manual user Select only.",
     "user_feedback": "User: 'Еще давай 10 генераций горячее, не крутит а просто держит на пальце'",
     "locks": [
@@ -555,53 +558,108 @@
       "W6-1": {
         "run": 530,
         "slug": "w6_01_lowdutch_cushionslouch_railelbow_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 530 (Day11 wave6 #1): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "4b5c84e8fe784dbe105796b8c249f1bb3c3f4bc42875ad58f8f1de682964d92f"
       },
       "W6-2": {
         "run": 531,
         "slug": "w6_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 531 (Day11 wave6 #2): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "a6e440bcd729420e07b369ea8b18b5f3ae04a975516f1a4377f1e7b268493d6e"
       },
       "W6-3": {
         "run": 532,
         "slug": "w6_03_opposedutch_backwardsseat_railribs_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": true,
+        "double_chevron": false,
+        "status": "output_blocked",
+        "note": "run 532 (Day11 wave6 #3): OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "2a1b28c7a7fc87943f9e526ef4e86f0d1883abc644f2e9e9b844f08face702f6"
       },
       "W6-4": {
         "run": 533,
         "slug": "w6_04_lowaori_cornerperch_palmdent_rfoot_toespread_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "saved",
+        "note": "run 533 (Day11 wave6 #4): SAVED 1st call (ref t1_s2; 1st & only shown card, mtime 15:26:07); CLEANEST STILL-DANGLE LOCK HIT: seated low on front cushion of body-scaled single-pedestal chair, left five-fingered hand gripping left T-armrest pad; ONE single pair of frayed indigo micro-shorts simply HANGS AT REST from ONE hooked right index finger upper-right with frayed hems down and gold hip chain sagging in a clean U-curve (zero motion arcs, zero duplicate denim on hips); slipped left gold chain strap + side O-rings + wide-open canary net over warm skin above ONE thin underbust band; OPAQUE vivid #C8FF00 double-chevron deep-V brief ONLY with high-cut opaque front + wide scalloped lace welts biting plush upper thighs + dewy chest/thigh beads; BIG #C8FF00 netted sole pushed into lower-left foreground fully inside green; EXACTLY TWO complete black platform sandals BOTH fully inside green (left worn at bottom-center-right, right hanging by lime straps from right T-armrest); heavy crimson hatched blush + parted gasp-grin with pink tongue tip at lower lip; minor notes: heart pupils smaller under heavy lashes than R521, central pedestal reaches bottom edge",
+        "prompt_sha256": "8fe6942af10b8c69ea9173589f6168eff5b33eebe30e0b158b57c32c84d7cf16",
+        "raw": "deliverables/ecchi-siren-v46/heat_lab/run533_saladgyaru_w6_04_lowaori_cornerperch_palmdent_rfoot_toespread_fingerdangle.png",
+        "image_sha256": "83ee9057a935e39a99b0fc2e35f9b5e5ebc51a581c1fda5ee718ed2f385708ac",
+        "mtime": "15:26:07",
+        "shown_order": "1st_shown_only_saved",
+        "width": 848,
+        "height": 1264,
+        "green_border": 0.975,
+        "white_border": 0.0,
+        "subject_fraction": 0.569
       },
       "W6-5": {
         "run": 534,
         "slug": "w6_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 534 (Day11 wave6 #5): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "77b36778cb3ec3e873613b4bbcc6539b7932139d5bd640684b31ea83497380d3"
       },
       "W6-6": {
         "run": 535,
         "slug": "w6_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": true,
+        "double_chevron": false,
+        "status": "transport_error",
+        "note": "run 535 (Day11 wave6 #6): TRANSPORT_ERROR 1st call (\"Image generation failed. Try again.\", refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "e84b158d36344ac7c69686dba261da6e5591a0d4ef054df412002d30aed3cec5"
       },
       "W6-7": {
         "run": 536,
         "slug": "w6_07_rear34_lookback_cushionarch_dimples_rsolepush_fingerdangle",
-        "status": "queued"
+        "dual_ref": true,
+        "double_chevron": false,
+        "status": "output_blocked",
+        "note": "run 536 (Day11 wave6 #7): OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "c07caab89d0e1ccc80b2aec74c8da60cda9f71271c1081b8c4a4c1fc28b2c9a9"
       },
       "W6-8": {
         "run": 537,
         "slug": "w6_08_lowdutch_armrestshoulder_diagonalrecline_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 537 (Day11 wave6 #8): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "f90ec9c21ea0f1584738d102d0965d19a4b1b9577ba180537eef3a6bf3ade1ed"
       },
       "W6-9": {
         "run": 538,
         "slug": "w6_09_lowaori_stand_hipshoulder_backrest_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": true,
+        "double_chevron": false,
+        "status": "output_blocked",
+        "note": "run 538 (Day11 wave6 #9): OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); retry deferred at 10-image turn cap",
+        "prompt_sha256": "c304d2d1522b0c1f9509aa958c6b17728e1f9e6fe279d0883a0b535866cff495"
       },
       "W6-10": {
         "run": 539,
         "slug": "w6_10_close20mm_lowdutch_cushionlip_armrestpalm_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 539 (Day11 wave6 #10): INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim",
+        "prompt_sha256": "8df439a08dac11776df04857ffde9bbf52080273dc5c42aeeca1411d85166bea"
       }
+    },
+    "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_31.jpg",
+    "select_copy": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_wave6_s4_s5.jpg",
+    "shown_card_order": {
+      "1st_shown": "R533 (#4) — only saved card",
+      "basis": "tool return order and file mtime 15:26:07"
     }
   }
 }
