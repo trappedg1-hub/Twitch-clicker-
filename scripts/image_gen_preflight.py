@@ -379,8 +379,10 @@ def evaluate_prompt(
             warn("reference_unreadable", f"Could not read dimensions of {rp}: {exc}", "Verify image file integrity.")
         ref_reports.append(entry)
 
+    ed_levers = {k: bool(re.search(pat, free_text, flags=re.I)) for k, pat in kb.get("editorial_heat_levers", {}).items()}
     blocked = [i for i in issues if i["severity"] == "block"]
     return {
+        "editorial_levers": [k for k, v in ed_levers.items() if v],
         "passed": not blocked,
         "stage": stage,
         "hops_from_canon": hops,

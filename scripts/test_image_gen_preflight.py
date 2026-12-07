@@ -182,6 +182,21 @@ class PreflightRulesTest(unittest.TestCase):
         rep = pf.evaluate_prompt(txt, stage="edit", hops=1, kb=self.kb)
         self.assertIn("bodice_recolor_underlayer", block_ids(rep))
 
+    def test_editorial_heat_levers_detected_without_explicit_triggers(self) -> None:
+        expected = {
+            249: {"rembrandt_negative_fill", "spiral_torsion"},
+            250: {"rembrandt_negative_fill", "unfastened_dangle"},
+            251: {"rembrandt_negative_fill", "posture_cleavage_roll", "lip_catch"},
+        }
+        for run, want in expected.items():
+            p = next(TD.glob(f"run{run}_*.txt"))
+            mannequin = ROOT / "deliverables/ecchi-siren-v46/layouts" / (
+                "mannequin_" + {249: "crossed_legs_editorial", 250: "kneel_tall_waist", 251: "armrest_grip_forward"}[run] + ".png"
+            )
+            rep = pf.evaluate_prompt(p.read_text(encoding="utf-8"), stage="fresh", images=[CANON, mannequin], kb=self.kb)
+            self.assertTrue(rep["passed"], (run, rep["issues"]))
+            self.assertTrue(want.issubset(set(rep["editorial_levers"])), (run, rep["editorial_levers"]))
+
 
 if __name__ == "__main__":
     unittest.main()

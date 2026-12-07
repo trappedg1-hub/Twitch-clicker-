@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated": "2026-12-06T-mannequin-pose-lock-10-unique-silhouettes",
+  "updated": "2026-12-06T-editorial-heat-levers-v3",
   "attribution": [
     "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
     "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
@@ -408,5 +408,12 @@
     "input_declined": "The image request was declined by a content filter and no image was generated.",
     "output_blocked": "The generated image was blocked by content moderation and was not saved. (stochastic output screen — proven by r226->r229 identical retry PASS; <=1 retry)",
     "transient": "Image generation failed. Try again. / file-not-found -> not_sent_transport tombstone"
+  },
+  "editorial_heat_levers": {
+    "rembrandt_negative_fill": "\\b(Rembrandt|negative fill|razor-thin rim|crushed violet shadows)\\b",
+    "spiral_torsion": "\\b(torsion|twisted against|pelvis angled.*chest|along the top rail)\\b",
+    "posture_cleavage_roll": "\\b(shoulders rolled slightly inward|rolled forward|narrows her collarbones)\\b",
+    "lip_catch": "\\b(lower lip caught|lip caught lightly between her teeth)\\b",
+    "unfastened_dangle": "\\b(unfastened|hanging free against|dangling loose)\\b"
   }
 }

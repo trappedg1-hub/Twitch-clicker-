@@ -98,10 +98,14 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     inspect every saved frame at full frame + torso crop (`read_file`), score with
     `image_gen_preflight.py audit-plate` + `ecchi_director.py audit --framing pinup`
     (`USABLE=True`, `green=0.0`, `side_clip=False`, top ≥13–15%, sides ≥7–8%).
-11. **Promote only true keepers:** native RGBA 848×1264 keyed + raw + preview → sequential ONNX 5K
-    (`scripts/upscale_5k.py --onnx-batch 1`, `alpha_blur=1.2`, `passed: true`) → `1024×1526` game
-    WebP → manifest/README/contact sheet → sequential single-writer `ecchi_director.py record` →
-    commit & push to the current Arena branch.
+11. **Promote only true keepers:** copy native RGBA 848×1264 draft → `keyed/<slug>.webp` and `cmp`
+    **before** upscaling (an OOM-killed batch must never upscale stale keyed files) → sequential ONNX 5K
+    (`scripts/upscale_5k.py --onnx-batch 1` strictly — batch 4 OOMs on 4 GB sandboxes; ~120 s/plate,
+    timeout >= 200 s; `alpha_blur=1.2`, `passed: true`) → `game/<slug>_1024x1526.webp` → verify
+    `game == _resample_rgb_with_alpha(master_5k)` (MAD < 2.5) AND inspect the rebuilt contact sheet
+    (note: `read_file` caches a path within a turn — read a fresh filename after overwriting) →
+    manifest/README → sequential single-writer `ecchi_director.py record --framing pinup` (persists
+    `slug`/`prompt_file`/`keyed_image` even without `--plan`) → commit & push to the current Arena branch.
 12. **Keep the ledger single-writer.** Only one background `record` chain appends to
     `scripts/ecchi_runs.jsonl` at a time; check `wc -l scripts/ecchi_runs.jsonl` and `pgrep -af
     ecchi_director` before queueing new records or committing.
@@ -122,4 +126,9 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     Every candidate must pass BOTH `ecchi_director.py audit --framing pinup` AND
     `python3 scripts/siren_post_qc.py plate <keyed.webp> --view <front|rear>`, and before finishing
     a set run `siren_post_qc.py set deliverables/ecchi-siren-v46/keyed --max-cluster 2`
-    (`distinct_silhouettes == 10`, zero clone clusters).
+    (`distinct_silhouettes == 10`, zero clone clusters). Raise heat with **editorial levers**
+    (`editorial_heat_levers` in `scripts/image_gen_recipes.json`, proven r249–r257: Rembrandt key +
+    violet negative fill, crossed legs / spiral torsion, inward shoulder roll, lip catch, unfastened
+    suspender dangle) — at most ONE new accent on top of an active pose (`r252` stacked 3 → declined;
+    solo in `r250/251` passed). Pixel PASS still requires a costume-lock eye check: thigh-occluding
+    poses can drop skirt/stockings/tie into a slip dress (`r257` → `art_reject costume_drift`).

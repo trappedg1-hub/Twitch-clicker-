@@ -1,51 +1,71 @@
-# Office Siren Wave — `ecchi-siren-v46` v2 (director v4.6.2, прогоны 1–248)
+# Office Siren Wave — `ecchi-siren-v46` v3 (director v4.6.2, прогоны 1–257)
 
-10 вертикальных 2:3 вырезных pinup-плашек Мии в костюме **Office Siren**: полупрозрачный кремовый шифон, ослабленный чёрный галстук, низкие прямоугольные очки, микро-карандаш юбка, подтяжки с металлическими клипсами, 10-den нейлоновая дымка со стременем — в канонной рисовке (тонкий тёмно-серый лайн, мягкий аэрограф, холодные розово-фиолетовые тени, влажные блики).
+10 вертикальных 2:3 вырезных pinup-плашек Мии в костюме **Office Siren**: однослойный полупрозрачный кремовый шифон (без нижнего слоя), ослабленный чёрный галстук, низкие прямоугольные очки, микро-карандаш юбка, подтяжки с металлическими клипсами, 10-den нейлоновая дымка со стременем — в канонной рисовке (тонкий тёмно-серый лайн, мягкий аэрограф, холодные розово-фиолетовые тени, влажные блики).
 
-> Постоянные правила: корневой **`AGENTS.md`** (#1–#14), текстовый гейт `scripts/image_gen_preflight.py`, пиксельный пост-QC `scripts/siren_post_qc.py`, локальные манекены `scripts/build_pose_mannequin.py`, база рецептов `scripts/image_gen_recipes.json`, ресёрч и живые матрицы — `docs/ecchi-prompt-engineering.md` **§12.1–§12.7**.
+> Постоянные правила: корневой **`AGENTS.md`** (#1–#14), текстовый гейт `scripts/image_gen_preflight.py` (включая счётчик `editorial_levers`), пиксельный пост-QC `scripts/siren_post_qc.py`, локальные манекены `scripts/build_pose_mannequin.py` (14 поз), база рецептов `scripts/image_gen_recipes.json`, ресёрч и живые матрицы — `docs/ecchi-prompt-engineering.md` **§12.1–§12.8**.
 
-## Статус: 10 / 10 слотов готовы, 10 / 10 уникальных силуэтов, 5K ONNX `passed: true`
+## Статус v3: 10 / 10 слотов готовы, 10 / 10 уникальных силуэтов, 5K ONNX `passed: true`
 
-Граница контента: **не-явный этти / пин-ап** (открытые плечи и спина, прозрачный шифон, глубокий V-ворот, натяжка ткани, расстёгнутые подвязки, мимика и блики). Явная наготу (соски/ареолы) и хентай не генерируются: цветовые акценты `rose-mauve` дают мягкое затенение под шифоном, визуально близкое к бесшовному бандо, а не отдельную анатомию.
+Граница контента: **не-явный этти / пин-ап** (открытые плечи и спина, полупрозрачный шифон на коже, глубокий V-ворот, натяжка ткани, расстёгнутые подвязки, прикушенная губа / кончик языка, взгляд поверх оправы, свет Рембрандта с фиолетовым негатив-филлом). Явная нагота (соски/ареолы) и хентай не генерируются: тональные акценты под шифоном дают мягкую розово-фиолетовую объёмную тень, а не отдельную анатомию.
 
-| Плашка (слаг фиксирован для рига) | Прогон | Ракурс / жест | `detail_keep` 5K |
+| Плашка (слаг фиксирован для рига) | Прогон | Ракурс / жест / свет | `detail_keep` 5K |
 |---|---:|---|---:|
-| `siren_01_open_knee_bralette_recline` | 246 | фронт, локоть на подлокотнике, палец под подбородком, голые плечи | 1.614 |
+| `siren_01_open_knee_bralette_recline` | **253** | **v3:** фронт, асимметричная S-дуга, левая рука через макушку, правая на талии, приоткрытый рот с кончиком языка | 1.496 |
 | `siren_02_stirrup_soles_lens` | 232 | спина 3/4, сбор волос на разведённых коленях + обе стременные подошвы | 1.835 |
 | `siren_03_aori_straddle_lean_back` | 240 | фронт, наклон на правый подлокотник, пальцы на узле галстука у глубокого V-ворота | 1.810 |
-| `siren_04_overhead_wrist_cross_underarm` | 248 | фронт 3/4, прядь за ухо, шифон спущен с обоих плеч, S-линия | 1.799 |
+| `siren_04_overhead_wrist_cross_underarm` | **249** | **v3:** фронт, нога на ногу (левое колено к камере), диагональная натяжка юбки, свет Рембрандта + фиолетовый контровик | 1.674 |
 | `siren_05_rear_kneel_lookback_back` | 207 | спина, колени на сиденье, лопатки/ямочки/пот + подошвы | 2.860 |
-| `siren_06_butterfly_fukan_tie_cleavage` | 241 | фронт, локти на коленях, переплетённые пальцы под подбородком, открытые плечи | 1.993 |
+| `siren_06_butterfly_fukan_tie_cleavage` | **251** | **v3:** фронт, хват за передние края подлокотников, плечи сведены внутрь (глубокая тень в V-вороте), прикушенная губа (~9.3/10) | 1.802 |
 | `siren_07_static_stocking_cuff_contrast` | 227 | боковой профиль на краю сиденья, хвост галстука за спиной | 1.641 |
 | `siren_08_kneel_forward_collarbone_tie` | 229 | спина 3/4, подбородок у запястья на спинке стула | 1.896 |
 | `siren_09_bent_backrest_rear_soles` | 217 | верхом лицом к спинке, Y-галстук между голыми лопатками | 1.511 |
-| `siren_10_finale_open_knee_max_heat` | 236 | фронт-финал, единственный overhead-силуэт сета, крупный срез 86% до валиков чулок | 1.916 |
+| `siren_10_finale_open_knee_max_heat` | 236 | фронт-финал, единственный двурукий overhead-силуэт сета, крупный срез 86% | 1.916 |
 
 - Все 10 плашек: `pinup_usable=true`, `leftover_green=0.0`, `side_clip=False`, `alpha_blur=1.2`, мастер `3392×5056` (`masters5k/*_5k.webp`), игровой спрайт `1024×1526` (`game/*_1024x1526.webp`).
-- Разнообразие поз: **`clone_clusters=[]`, `distinct_silhouettes=10/10`, `passed=true`** (`previews/set_diversity_report.json`, порог IoU `0.92`). Пять фронтальных + пять задних/боковых силуэтов; в финале `siren_10` оставлен ровно один overhead-силуэт.
-- Контакт-лист: `previews/contact_sheet.jpg` (v2); сравнение семи манекен-жестов: `previews/mannequin_gestures_7up.jpg`.
+- Консистентность проверена попиксельно: `game/*_1024x1526.webp == _resample_rgb_with_alpha(masters5k/*_5k.webp)` (MAD `0.350–0.471` — только квантование WebP q94), а `keyed/<slug>.webp` побайтно совпадает с продвинутым `drafts/*_run<N>_keyed.webp`.
+- Разнообразие поз: **`clone_clusters=[]`, `distinct_silhouettes=10/10`, `passed=true`** (`previews/set_diversity_report.json`, порог IoU `0.92`). Максимальный попарный IoU верхних 68% снизился до **`0.896`** (в v2 был `0.906+`).
+- Контакт-лист: `previews/contact_sheet.jpg` (v3); крупные 5K-кропы новых слотов: `previews/v3_promoted_5k_crops.jpg`; листы батчей `249–253` и `254–257`: `previews/batch_249_253_editorial_sheet.jpg`, `previews/batch_254_257_editorial_sheet.jpg`.
 
-## Ключевые выводы живых прогонов `189–248`
+## Что нового в v3 (прогоны `249–257`, 7/9 сохранены, 3 промоушена)
 
-1. **Матрица одной hero-зоны (`189–218`):** открытое окно рубашки спереди проходит (`195, 198, 211, 214`) только с `heroine_t1_s2` + `heat_28` + симметричные скрещённые запястья + плотно сжатые бёдра + высокая микро-юбка. Добавление разведённых коленей/подошв, одиночного рефа без `heat_28`, рискованного Image 2 (`heat_24/26/27/29`, `max_02`) или глагола `unbutton` на доноре с видимой грудью даёт `input_declined`. Спина 3/4 проходит (`207, 217`) без упоминания боковой груди в тексте (`218` отклонён).
-2. **Перекраска лифа в шифон — тупик (`219–238`):** `r163/175/179/219/222/223` сохраняют слой топика под рубашкой (`art_reject`, гейт `bodice_recolor_underlayer`). Релайт на уже прозрачных донорах (`220/221`) даёт `input_declined`. В `r234–238` однослойный шифон поверх груди прошёл фильтр 5/5, но `r237` получил оторванную третью ногу (отбракован пиксельным пост-QC), а 5 фронтальных кадров клонировали руки `heat_28` (IoU `0.94–0.99`). `output_blocked` (`226`) подтверждённо стохастичен: дословный единственный ретрай `229` прошёл.
-3. **Манекен-замок позы (`239–248`, 7/10 PASS):** локальный нейтральный манекен на `#00FF00` (YouMind `game-asset` id `37772`) + `POSE & CAMERA PRIORITY` первым блоком (PicoTrex Pro) сломали клон `heat_28` без роста экспозиции Image 2. Правила: один жест + одна камера на 82–84% высоты; второй фетиш-глагол в руке (`242`: касание валика чулка), стопка «палец на очках + aori + 86%» (`243`) и кроп 85% на наклоне с галстуком (`247`, тогда как 82% `240` прошёл) дают `input_declined`. Опущенные руки манекена сами роняют шифон с обоих плеч (`240/241/246/248`); поднятая рука удерживает рукав (`239/244`).
+Из открытого GitHub API (`YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill`, `references/social-media-post.json` + `game-asset.json`, фильтрация от явного/несовершеннолетнего контента) перенесены **пять не-явных editorial-рычагов жара**, вшитых в `scripts/image_gen_recipes.json → editorial_heat_levers`:
+1. **`rembrandt_negative_fill`** — тёплый верхне-левый ключ Рембрандта + негатив-филл в глубокие холодные розово-фиолетовые тени под грудью/по талии + тонкий пурпурный контровик по прядям и краю бедра.
+2. **`spiral_torsion`** — таз повёрнут против грудной клетки (скрещённые ноги / рука вдоль верхней спинки).
+3. **`posture_cleavage_roll`** — плечи поданы чуть вперёд и внутрь при опоре на подлокотники: осанка сама углубляет центральную тень ворота без анатомических триггеров.
+4. **`lip_catch`** — нижняя губа слегка прикушена (`r251` — самый горячий фронт волны).
+5. **`unfastened_dangle`** — полностью расстёгнутая клипса с свободным концом ремешка на голом валике бедра (`r250`).
+
+**Границы стопки акцентов (измерено):** по отдельности `unfastened_dangle` (`250`) и `lip_catch` (`251`) проходят фильтр, но **тройная стопка** `spiral_torsion + unfastened_dangle + lip_catch` (`252`) даёт `input_declined`; упрощённый `backrest_arm_torsion` без них (`254`) сразу проходит. Полулёжа поперёк подлокотника с пальцами у передней подтяжки + `lip_catch` (`256`) → `input_declined` (рука на бельевой детали бедра в диагональной позе, как `242`).
+**Визуальный брак при `filter PASS`:** `r257` (`knee_up_perch`) прошёл все пиксельные гейты, но поднятое бедро скрыло юбку и чулки — модель заменила костюм серой сорочкой с голыми ногами и потеряла галстук → `art_reject (costume_drift)`. `r250` (рукава на плечах) и `r254` (закрытый шифон) оставлены в резерве `drafts/` вместе с горячим `r255` (`tripod_lean_back`, 8.8/10).
+
+## Ключевые выводы живых прогонов `189–257`
+
+1. **Матрица одной hero-зоны (`189–218`):** открытый ворот рубашки спереди проходит (`195, 198, 211, 214`) только при одной hero-зоне, сжатых бёдрах и канонных рефах; спина 3/4 проходит (`207, 217`) без упоминания боковой груди в тексте.
+2. **Перекраска лифа в шифон — закрытый тупик (`219–238`):** `r163/175/179/219/222/223` сохраняют слой топика под рубашкой (`art_reject`, гейт `bodice_recolor_underlayer`). `output_blocked` (`226`) стохастичен: единственный дословный ретрай (`229`) прошёл.
+3. **Манекен-замок позы (`239–248`, 7/10 PASS):** нейтральный манекен на `#00FF00` + `POSE & CAMERA PRIORITY` первым блоком сломали клон рук `heat_28`. Один жест + одна камера на 82–84% высоты.
+4. **Editorial-рычаги (`249–257`, 7/9 сохранены):** жар поднимается через **осанку, мимику и контраст света**, а не через добавление оголённых зон; не стопить более одного нового акцента поверх активной позы.
 
 ## Воспроизводимость пайплайна
 
-0. **Текстовый префлайт перед `generate_image`:**
-   `export PYTHONPATH=.qa-out/pylib:scripts && python3 scripts/image_gen_preflight.py check --prompt-file <cand.txt> --stage <fresh|edit> [--images ref1 ref2 | --donor-image donor.png --hops N]`
-   Для нового жеста сначала локально отрендерить реф: `python3 scripts/build_pose_mannequin.py <pose> --out-dir deliverables/ecchi-siren-v46/layouts`
+0. **Манекен + текстовый префлайт перед `generate_image`:**
+   `export PYTHONPATH=.qa-out/pylib:scripts`
+   `python3 scripts/build_pose_mannequin.py <pose> --out-dir deliverables/ecchi-siren-v46/layouts`
+   `python3 scripts/image_gen_preflight.py check --prompt-file <cand.txt> --stage fresh --images public/art/heroine_t1_s2.webp deliverables/ecchi-siren-v46/layouts/mannequin_<pose>.png`
 1. `python3 scripts/reframe_green.py <raw.png> <out.png> --target-top-pct 15.0 --allow-bottom-trim --trim-hardware`
 2. `python3 scripts/key_plate.py <out.png> <tmp_keyed.webp> --native`
-3. `python3 scripts/fit_cutout.py <tmp_keyed.webp> keyed/<slug>.webp --top-pct 15.0 --side-pct 8.0 --bottom-pct 1.5`
-4. Аудит кадра + пиксельный пост-QC:
-   `python3 scripts/ecchi_director.py audit keyed/<slug>.webp --framing pinup --json-out previews/<slug>_audit.json`
-   `python3 scripts/siren_post_qc.py plate keyed/<slug>.webp --view <front|rear> --against-set keyed/siren_*.webp`
-5. 5K-мастер и игровой спрайт (только настоящий Real-ESRGAN, никакого Lanczos):
+3. `python3 scripts/fit_cutout.py <tmp_keyed.webp> drafts/<candidate>_keyed.webp --top-pct 15.0 --side-pct 8.0 --bottom-pct 1.5`
+4. Аудит кадра + пиксельный пост-QC + визуальный контроль костюма (галстук, очки, чёрная юбка, 4 подтяжки, чулки):
+   `python3 scripts/ecchi_director.py audit drafts/<candidate>_keyed.webp --framing pinup --json-out <audit.json>`
+   `python3 scripts/siren_post_qc.py plate drafts/<candidate>_keyed.webp --view <front|rear> --against-set keyed/siren_*.webp`
+5. **Сначала копия в `keyed/` + `cmp`, затем 5K** (при OOM прерывание не должно оставить старый keyed с новым отчётом):
+   `cp drafts/<candidate>_keyed.webp keyed/<slug>.webp && cmp drafts/<candidate>_keyed.webp keyed/<slug>.webp`
    `python3 scripts/upscale_5k.py keyed/<slug>.webp --backend onnx --onnx-model .qa-out/models/RealESRGAN_ANIME_6B_512x512.onnx --onnx-batch 1 --alpha-blur 1.2 --master masters5k/<slug>_5k.webp --game game/<slug>_1024x1526.webp --report masters5k/<slug>_report.json`
-6. Гейт всего сета: `python3 scripts/siren_post_qc.py set deliverables/ecchi-siren-v46/keyed --max-cluster 2`
-7. Журнал строго одним писателем: `ecchi_director.py record` (~2.5 с на прогон, LOO-CV пропускается при записи; полный LOO — через `ecchi_director.py stats`). Томбстоуны `not_sent_cancelled` / `not_sent_transport` не загрязняют калибровку (`248` строк в `scripts/ecchi_runs.jsonl`).
+   На песочнице с 4 ГБ RAM держать строго `--onnx-batch 1` (`--onnx-batch 4` убивается OOM); один файл ≈ 115–125 с — запускать по одному с таймаутом ≥ 200 с.
+6. Гейт всего сета + проверка `game == downsample(5K)` и визуальный осмотр пересобранного `previews/contact_sheet.jpg`:
+   `python3 scripts/siren_post_qc.py set deliverables/ecchi-siren-v46/keyed --max-cluster 2 --json-out deliverables/ecchi-siren-v46/previews/set_diversity_report.json`
+7. Журнал строго одним писателем (без `--plan` сохраняет `slug`, `prompt_file`, `keyed_image` и считает pinup-аудит):
+   `python3 scripts/ecchi_director.py record --slug <slug> --outcome <saved|input_declined|output_blocked> --family office_siren --pose <pose> --framing pinup --prompt-file <txt> [--keyed-image <webp>] --note "run N: ..."`
+   Всего **`257` строк** в `scripts/ecchi_runs.jsonl` (включая 9 томбстоунов `not_sent_*`, не влияющих на калибровку).
 8. Тесты:
-   `python3 -m unittest scripts.test_image_gen_preflight scripts.test_siren_post_qc` (25 тестов)
+   `python3 -m unittest scripts.test_image_gen_preflight scripts.test_siren_post_qc scripts.test_director_record` (28 тестов)
    `python3 -m unittest discover -s tests -p "*_test.py"` (168 тестов)

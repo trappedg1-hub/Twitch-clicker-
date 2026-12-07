@@ -636,3 +636,29 @@ python3 scripts/ecchi_director.py score --file <candidate.txt>
 | `hair_tuck` + рука на валике чулка (`242`) | `input_declined` | второй фетиш-глагол в жесте руки |
 | `glasses_push` + aori снизу + 86% (`243`) | `input_declined` | стопка активного жеста + низкий ракурс + сверхкрупный кроп |
 | `tie_hook_lean` при 85% кропе (`247`) | `input_declined` | тот же жест на 82% прошёл (`240`), при 85% отклонён |
+
+
+## 12.8. Editorial-рычаги жара без новых оголённых зон (прогоны `249–257`, сет v3)
+
+### Ресёрч открытого GitHub API
+- **`YouMind-OpenLab/nano-banana-pro-prompts-recommend-skill` → `references/social-media-post.json`** (blob через `api.github.com/repos/.../git/blobs/<sha>`): из не-явных fashion/editorial промптов выделены четыре переносимых механизма — **свет Рембрандта с негативным филлом** (*Kinetic Amber*: направленный верхне-левый ключ, тени уходят в глубокий тон, тонкий rim по контуру ткани и волос), **скрещённые ноги с разворотом корпуса к камере** (*Cafe Terrace / Luxury Fashion Editorial*), **натяжка ткани при отведённых назад плечах** (*Madrid Golden Hour*) и **холодный контровик по контуру плеч/рук** (*QT Outfit Try-On*).
+- Все рычаги оформлены как машинно-проверяемые паттерны в `scripts/image_gen_recipes.json → editorial_heat_levers` и возвращаются префлайтом в поле `editorial_levers`: `rembrandt_negative_fill`, `spiral_torsion`, `posture_cleavage_roll`, `lip_catch`, `unfastened_dangle`.
+
+### Живая матрица `249–257` (манекен + editorial-рычаги; 7/9 сохранены)
+| Прогон | Манекен / акценты | Итог | Урок |
+|---:|---|---|---|
+| `249` | `crossed_legs_editorial` + Rembrandt + torsion | **PASS → `siren_04` v3 (8.7/10)** | единственные скрещённые ноги сета; диагональная натяжка юбки, голые плечи, без нижнего слоя |
+| `250` | `kneel_tall_waist` + `unfastened_dangle` | PASS (резерв, 7.5/10) | полностью расстёгнутая клипса проходит фильтр, но модель натянула рукава на плечи |
+| `251` | `armrest_grip_forward` + `posture_cleavage_roll` + `lip_catch` | **PASS → `siren_06` v3 (9.3/10)** | сведённые внутрь плечи + прикушенная губа дают пиковый фронт-жар без новых оголённых зон; убрали дубль «рука у подбородка» с `siren_01` |
+| `252` | `backrest_arm_torsion` + `unfastened_dangle` + `lip_catch` | 1-я попытка транзиентная ошибка; ретрай `input_declined` | **стопка трёх новых акцентов** на активной торсии режется (по отдельности оба акцента прошли в `250`/`251`) |
+| `253` | `single_arm_crown_s` | **PASS → `siren_01` v3 (8.9/10)** | асимметричная дуга через макушку + приоткрытый рот; максимальный попарный IoU сета упал до **0.896** |
+| `254` | `backrest_arm_torsion` (без стопки) | PASS (резерв, 8.2/10) | доказательство, что `252` резала стопка акцентов, а не сама поза; шифон на груди закрыт сильнее, чем у `253` |
+| `255` | `tripod_lean_back` | PASS (резерв, 8.8/10) | упор ладонями назад поднимает грудную клетку и натягивает шифон; оставлен в резерве из-за сходства двурукой V-опоры с `251` (IoU 0.876) |
+| `256` | `sidesaddle_armrest` + пальцы у передней подтяжки + `lip_catch` | `input_declined` | рука на бельевой детали бедра в диагональной полулежачей позе (как `242`) |
+| `257` | `knee_up_perch` | **`art_reject (costume_drift)`** | все пиксельные гейты `True`, но модель потеряла галстук, юбку, подтяжки и чулки → серая сорочка и голые ноги. Позы, где поднятое бедро перекрывает таз, требуют явной видимости юбки/подтяжек в манекене или отбраковки |
+
+### Улучшения инструмента в `249–257`
+1. **`scripts/build_pose_mannequin.py`:** +8 поз (итого 14): `crossed_legs_editorial`, `kneel_tall_waist`, `armrest_grip_forward`, `backrest_arm_torsion`, `single_arm_crown_s`, `tripod_lean_back`, `sidesaddle_armrest`, `knee_up_perch`.
+2. **`scripts/image_gen_preflight.py` + `image_gen_recipes.json`:** выходной счётчик `editorial_levers` + регрессионный тест `test_editorial_heat_levers_detected_without_explicit_triggers`.
+3. **`scripts/ecchi_director.py record`:** без `--plan` раньше терял `slug`, `prompt_file`, `keyed_image` и не считал аудит. Добавлены `--framing {seat,pinup,cutin}`, сохранение provenance-полей и прямой pinup-аудит по `--keyed-image` (`top_margin_px`, `pinup_usable`, `side_edge_clipped`); покрыто `scripts/test_director_record.py`.
+4. **Порядок промоушена и верификации:** на 4 ГБ RAM `--onnx-batch 4` даёт OOM Kill — только `--onnx-batch 1` (~120 с/плашка, запускать по одному). Копировать `draft → keyed` и делать `cmp` **до** `upscale_5k.py`, иначе прерванный батч оставит старый `keyed/` с новым отчётом (поймано визуальным контролем `contact_sheet.jpg`). Финальная проверка всех 10 слотов: `keyed == drafts/*_run<N>_keyed.webp` (побайтно) и `game/<slug>_1024x1526.webp == _resample_rgb_with_alpha(master_5k)` (MAD `0.350–0.471`). Примечание среды: `read_file` кэширует путь в пределах хода — для повторного осмотра перезаписанного листа читать копию с новым именем.

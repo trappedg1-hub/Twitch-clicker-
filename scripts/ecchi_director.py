@@ -3801,6 +3801,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--crop-clipped", choices=["true", "false"], help="Manual crop label when Pillow is unavailable")
     r.add_argument("--rendered-modules", default="", help="Comma-separated module ids actually visible in rendered pixels")
     r.add_argument("--note", default="")
+    r.add_argument("--framing", choices=["seat", "pinup", "cutin"], default=None, help="Audit framing when recording without --plan (pinup audits --keyed-image directly)")
     r.add_argument("--ledger", type=Path, default=RUNS_PATH)
 
     st = sub.add_parser("stats", help="Show empirical pass/block rates from the calibration ledger")
@@ -4055,8 +4056,22 @@ def main(argv: list[str] | None = None) -> int:
                     rec["body_heat_index"] = match["body_heat_index"]
                 if b.get("family") in pack["families"]:
                     rec["costume_rev"] = int(pack["families"][b["family"]].get("costume_rev", 1))
-            elif args.prompt_file:
-                rec["prompt_sha256"] = hashlib.sha256(args.prompt_file.read_bytes()).hexdigest()
+            else:
+                if args.slug:
+                    rec["slug"] = args.slug
+                if args.framing:
+                    rec["framing"] = args.framing
+                if args.prompt_file:
+                    rec["prompt_file"] = str(args.prompt_file)
+                    rec["prompt_sha256"] = hashlib.sha256(args.prompt_file.read_bytes()).hexdigest()
+                if getattr(args, "keyed_image", None):
+                    rec["keyed_image"] = str(args.keyed_image)
+                    if not args.image and rec.get("framing") == "pinup":
+                        pinup_audit = audit_plate(args.keyed_image, pack=pack, framing="pinup")
+                        rec["top_margin_px"] = pinup_audit["top_margin_px"]
+                        rec["pinup_usable"] = bool(pinup_audit["pinup_usable"])
+                        rec["side_edge_clipped"] = bool(pinup_audit["side_edge_clipped"])
+                        rec["background_ok"] = bool(pinup_audit["background_ok"])
             if args.rendered_modules.strip():
                 rendered = [m.strip() for m in args.rendered_modules.split(",") if m.strip()]
                 rec["rendered_modules"] = rendered
