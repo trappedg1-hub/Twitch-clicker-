@@ -346,3 +346,19 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     - `R542`: ONE pair of frayed indigo shorts hangs still from ONE hooked left index finger upper-left (hems down, U‑sag gold chain, zero arcs/dupes); OPAQUE `#C8FF00` double‑chevron deep‑V only; BIG right netted sole lower‑right with 5 spread/curled black toes; exact 2 complete platforms inside green (left worn bottom‑left, right hung by lime strap at right backrest/armrest corner); left palm on left T‑armrest; crimson hatched blush + tongue‑tip gasp‑grin + dewy beads. Drift: near‑frontal symmetric raised knees (weaker diagonal than `R533`), small heart pupils under lashes, slightly denser/cup‑shaped net top with two upper O‑rings, slightly longer denim.
     - **Filter & pose learning into Wave 8:** (a) winks went `0/4` across W6–W7 while both survivors `R533` & `R542` have BOTH EYES OPEN; (b) pair‑hung sandals went `0/3` (`543/546/548`), while split geometry (one worn/tucked low + one hung solo) yielded both survivors; (c) *"pelvis angled front + V front prominent + one knee up beside extended leg"* collapses back into frontal M‑knees — Wave 8 must lock explicit non‑frontal hip/shoulder azimuths & distinct chair relationships instead of repeating front‑V demands.
     - **User steering after W7:** *"Я думаю нужны более интересные позы, а так все окей, еще 10 генераций"* → look/heat/dangle setup accepted; next wave (`R550–R559`) keeps look locks and spends variation on bolder non‑frontal asymmetric poses.
+
+### Rule 19 — SALAD GYARU WAVE 8 (`550–559`): BREAK FRONTAL M‑KNEES, INTERESTING POSES FIRST
+- **User direction:** *"Я думаю нужны более интересные позы, а так все окей, еще 10 генераций"* — look / palette / heat / still one‑finger dangle are accepted; keep `s0=R481, s1=R488, s2=R484, s3=R503` locked, `s4/s5` OPEN for manual Select (pool W4–W8 + liked `R498/R499`). Live game / `public/art` / `keyed/ game/ masters5k/` / `src/` / 5K untouched; no PR.
+- **Root cause seen in `select_s4_s5_pool_w4_w5_w6_w7.jpg`:** `R542, R533, R521, R511, R513, R512, R523` all collapse toward front‑facing seated M‑knees because prompts repeatedly paired *front pelvis + V‑front prominence + extended hero leg + raised second knee*. W8 removes front‑V‑first demands on profile/lookback/recline runs and leads each `POSE & SILHOUETTE LOCK` with explicit hip azimuth, shoulder counter‑rotation, weight‑bearing chair part and two leg vectors at different heights.
+- **10 distinct geometries (single ref `t1_s2`; preflight 10/10 PASS, `ecchi_index 73.1–78.4`, zero issues/warnings):**
+  1. `550` high backrest‑rail side perch + spiral torso (`22mm` right sole);
+  2. `551` cross‑chair low‑left→high‑right diagonal recline, hip on right T‑armrest + scissor legs (`22mm`);
+  3. `552` side‑profile cushion‑kneel leaning onto backrest rail + over‑shoulder lookback (`24mm`);
+  4. `553` reverse‑3/4 forearm‑rail kneel + bent‑knee lifted netted sole (`22mm`);
+  5. `554` side‑seated figure‑four crossed‑ankle sole + rail twist (`22mm`);
+  6. `555` steep high‑fukan overhead S‑kneel looking up past fringe (`24mm`);
+  7. `556` lengthwise back‑arch drape along backrest rail, head low left + high right leg (`22mm`);
+  8. `557` lateral cushion‑lunge with profile hips + spiraled ribcage (`22mm`);
+  9. `558` right knee hooked over backrest top corner + over‑shoulder lookback (`22mm`);
+  10. `559` split‑level opposite‑vector armrest perch (`22mm`).
+- **Filter calibration carried into W8:** ALL 10 both eyes open (regex guard bans `wink`); ALL 10 split sandal geometry — one complete platform buckled on non‑hero foot (armrest / cushion / rail‑hook) + second hung solo on far T‑armrest tip or backrest corner (guard bans pair‑hung phrasing); zero floor support; custom blocks checked for rotation tokens, `evolving`, run IDs, strip verbs, `saliva/drowsy/dazed/hentai/breathless/dominant/underarm/floor-level/thrust/loom/exaggerated` and free‑text negations.

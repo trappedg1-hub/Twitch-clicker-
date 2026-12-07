@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__look_ok__wave8_interesting_poses_queued_next__s4_s5_open_pool_w4_to_w7",
+  "status": "s0_s1_s2_s3_user_approved__wave8_interesting_poses_queued_preflight_10_pass__s4_s5_open_pool_w4_to_w7",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -858,5 +858,132 @@
   "latest_user_direction": {
     "quote": "Я думаю нужны более интересные позы, а так все окей, еще 10 генераций",
     "interpretation": "Look / palette / heat / still one-finger dangle accepted as OK; wave 8 (r550-r559) must prioritize much more interesting non-frontal asymmetric poses & camera geometry while keeping all look locks."
+  },
+  "wave8_interesting_poses": {
+    "runs": "550-559",
+    "status": "queued_preflight_10_of_10_pass",
+    "target": "Break the frontal M-knees attractor visible across W4-W7 pool: 10 distinct non-frontal / multi-level chair geometries while keeping accepted look, heat, still one-finger shorts hold, opaque #C8FF00 V only, netted-foot-into-lens and exact 2 complete sandals inside #00FF00.",
+    "user_feedback": "User: 'Я думаю нужны более интересные позы, а так все окей, еще 10 генераций'",
+    "locks": [
+      "Single ref public/art/heroine_t1_s2.webp on all 10; approved R481 look blocks (STYLE7 / TOP / HOSIERY7 / OPAQUE V / still one-finger dangle) preserved",
+      "BOTH EYES OPEN on all 10 (W6-W7 winks went 0/4; both survivors R533 & R542 were both-eyes-open)",
+      "Split sandal geometry on all 10: one complete platform buckled on non-hero foot resting on T-armrest / cushion / rail-hook + second complete platform hung solo on far T-armrest tip or backrest corner; zero pair-hung runs (W7 pair-hung went 0/3); zero floor-planted support legs",
+      "Explicit hip azimuth + shoulder counter-rotation + two leg vectors at different heights; front-V-first phrasing removed from profile / lookback / recline runs",
+      "Pose variety map: 550 high backrest-rail side perch spiral; 551 cross-chair diagonal recline hip-on-armrest scissor; 552 side-profile cushion-kneel rail lean lookback; 553 reverse-3/4 forearm-rail kneel with bent-knee lifted sole; 554 side-seated figure-4 crossed-ankle sole twist; 555 steep high-fukan overhead S-kneel looking up; 556 lengthwise back-arch drape along backrest rail; 557 lateral cushion-lunge profile spiral; 558 backrest-corner leg-hook lookback; 559 split-level opposite-vector armrest perch"
+    ],
+    "preflight": {
+      "550": {
+        "slug": "w8_01_backrestrail_perch_profile_spiral_rfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "551": {
+        "slug": "w8_02_crosschair_diagonal_recline_hiponarmrest_scissor_rfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "552": {
+        "slug": "w8_03_sideprofile_cushionkneel_raillean_lookback_rfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "553": {
+        "slug": "w8_04_reverse34_forearmrail_cushionkneel_bentknee_lsole_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "554": {
+        "slug": "w8_05_figure4_cross_armrestseat_railtwist_lsole_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "555": {
+        "slug": "w8_06_highfukan_overhead_skneel_armrestprop_lookup_lfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "556": {
+        "slug": "w8_07_backarch_along_rail_headlowleft_rfoot_high_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "557": {
+        "slug": "w8_08_profile_lunge_cushionknee_spiraltorso_lfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "558": {
+        "slug": "w8_09_legover_backrestcorner_railhook_lookback_lfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "559": {
+        "slug": "w8_10_splitlevel_opposite_vectors_armrestperch_lfoot_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W8-1": {
+        "run": 550,
+        "slug": "w8_01_backrestrail_perch_profile_spiral_rfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-2": {
+        "run": 551,
+        "slug": "w8_02_crosschair_diagonal_recline_hiponarmrest_scissor_rfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-3": {
+        "run": 552,
+        "slug": "w8_03_sideprofile_cushionkneel_raillean_lookback_rfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-4": {
+        "run": 553,
+        "slug": "w8_04_reverse34_forearmrail_cushionkneel_bentknee_lsole_fingerdangle",
+        "status": "queued"
+      },
+      "W8-5": {
+        "run": 554,
+        "slug": "w8_05_figure4_cross_armrestseat_railtwist_lsole_fingerdangle",
+        "status": "queued"
+      },
+      "W8-6": {
+        "run": 555,
+        "slug": "w8_06_highfukan_overhead_skneel_armrestprop_lookup_lfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-7": {
+        "run": 556,
+        "slug": "w8_07_backarch_along_rail_headlowleft_rfoot_high_fingerdangle",
+        "status": "queued"
+      },
+      "W8-8": {
+        "run": 557,
+        "slug": "w8_08_profile_lunge_cushionknee_spiraltorso_lfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-9": {
+        "run": 558,
+        "slug": "w8_09_legover_backrestcorner_railhook_lookback_lfoot_fingerdangle",
+        "status": "queued"
+      },
+      "W8-10": {
+        "run": 559,
+        "slug": "w8_10_splitlevel_opposite_vectors_armrestperch_lfoot_fingerdangle",
+        "status": "queued"
+      }
+    }
   }
 }
