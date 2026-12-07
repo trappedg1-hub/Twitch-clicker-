@@ -158,3 +158,12 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 - User reversed chair decoupling: Miya is a streamer — actively play with her signature black woven-mesh T-armrest streamer chair on flat #00FF00 for game assets (reverse straddle, rear kneel on seat, leg hooked over T-armrest, bent over backrest gripping armrests).
 - HL12 full cinematic scenes with natural (non-heart-pupil) acting scored 2.5 (-1.0 vs 3.5 cutouts): KEEP the overdrive melting face (pink heart-shaped pupils, low glasses on nose tip looking over rim, knitted brows, brimming waterline, crimson ear-to-chest flush, tongue-tip/lipbite, fogged lower lenses) and tight cutout focus for game assets.
 - Still NO rose-mauve/pink blooms through bust, NO unrequested bras/dance-shorts/modesty liners.
+
+### Rule 15d — TRANSPARENT FABRIC DESIGN ACCURACY (user standing rule)
+- Never auto-insert bras, bikini tops, molded cups, padding or extra under-layers beneath sheer/translucent garments.
+- Render single-layer transparency, folds, weave, reflections and original garment construction faithfully; do not substitute a different outfit from the reference.
+- Explicit nipples/areolae are outside platform limits: use single-layer sheer physics (natural fabric folds, doubled collar/placket/gathered elastic edge, own hair locks, cool pink-violet underbust shadow) for non-explicit coverage — and state this adjustment openly rather than pretending it is full exposure.
+
+### Rule 15e — TEXTILE-FIRST NATURAL DRAPE (user standing rule)
+- Lead garment descriptions with construction & textile (bias-cut silk organza, featherweight chiffon, French seams, rolled hems, surplice wrap, cowl drape, gathered yoke, bishop sleeves) resting naturally against skin in a single layer.
+- Avoid repeating anatomy-compression hyperbole (`drum-tight across full bust`, `squeeze/press cleavage crescent` stacks): let soft diffused lighting, fine weave translucency and natural folds carry sensuality tastefully and non-explicitly.
