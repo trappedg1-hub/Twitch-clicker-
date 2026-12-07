@@ -216,6 +216,16 @@
       "runs": [
         358
       ]
+    },
+    {
+      "id": "sheer_shirtdress_over_lap",
+      "severity": "block",
+      "pattern": "(?is)shirt-dress.{0,200}translucent|translucent.{0,200}shirt-dress.{0,300}shirttail hem resting across her lap",
+      "reason": "Run 386 declined: translucent chiffon shirt-dress hem resting across bare lap/thigh hooked over armrest reads as sheer lower-body exposure.",
+      "fix": "Keep translucent chiffon/organza in a blouse above an opaque skirt below the waist (r385, r388-r390 saved).",
+      "runs": [
+        386
+      ]
     }
   ],
   "delta_verb_groups": {

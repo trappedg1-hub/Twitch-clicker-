@@ -172,3 +172,7 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 - Never write `doubled overlap / gathered yoke / pin-tucks / thick placket / dense lace motifs or cable panels over bust / cups`: the renderer turns those into opaque bra-like panels and modest blouses (HL14 scored 2.0 vs HL13 3.7).
 - Specify affirmative uniform construction: `a single continuous piece of weightless translucent chiffon with identical fine plain-weave transparency from collar to hem, unlined single-ply construction throughout`, with warm peach/bronze skin tone, thin dark-grey contour lines and cool pink-violet underbust shadow reading evenly through the same sheer weave across shoulders, bust, ribs and waist (smooth anime shading, zero nipple/apex terms).
 - Keep HL13-level heat: bold chair interaction, kinetic slips/zips/unclipped clips, close framing and full overdrive melting face. "Tasteful/modest natural drape" drops score to 2.0.
+
+### Rule 15g — REFERENCE-LOCKED GARMENT PATTERN (user standing rule)
+- Outfits are single-piece fashion garments (blouses, shirt-dresses, surplice wraps), never bra/bustier/corset/bikini/lingerie templates.
+- Lock construction affirmatively (`full raglan/bishop/kimono sleeves sewn into one continuous neckline/bodice`, `princess side seams + single center-back invisible zipper`, `folded collar + narrow single-ply placket + curved shirttail hem`) so the renderer cannot silently substitute spaghetti straps, separate cups, underwire or padding. Avoid `no/not/without` negation priming.
