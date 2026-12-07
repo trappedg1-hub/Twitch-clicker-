@@ -661,5 +661,134 @@
       "1st_shown": "R533 (#4) — only saved card",
       "basis": "tool return order and file mtime 15:26:07"
     }
+  },
+  "wave7_hotter_single_ref_still_dangle": {
+    "runs": "540-549",
+    "status": "queued_preflight_10_of_10_pass",
+    "target": "Hotter s4 / s5 candidates pushing R533 formula: single-ref t1_s2 on all 10, still one-finger shorts dangle (NO spin / NO motion arcs), max non-explicit V/welt/net tension + readable HUGE heart pupils + close 22-24mm netted-foot push, both feet & sandals inside green.",
+    "user_feedback": "User: 'Давай еще 10, горячее дожмем' (keeping 'не крутит а просто держит на пальце')",
+    "locks": [
+      "All 10 single-ref public/art/heroine_t1_s2.webp (wave-6 dual-ref t1_s2+r481 went 0/4; r481 wears denim on hips)",
+      "Zero spin/twirl/whirl/swirl/motion-arc tokens; zero evolving/R### tokens in POSE; ONE single pair of micro-shorts hangs still at rest from ONE hooked index finger with vertical denim folds + U-sagging gold chain; hips carry ONLY opaque #C8FF00 V bottom",
+      "MAX non-explicit tension: double-chevron V on 540/541/542/544/546/547/549, wide deep-V on 543/545/548; daringly low front dip + high hip points, iliac dimple bite, fanning corner creases toward smooth full-coverage opaque panel, binding puckers, dewy beads on navel/iliac/lower ribs/upper-thigh skin above lace welt",
+      "Wide luminous lavender-violet irises so HUGE pink heart pupils + concentric catchlights read clearly at full-body scale; glossy heated sheen on upper chest/sternum/midriff; collarbone/sternum sweat beads; knitted inner brows, brimming waterline + tear-duct beads, curled tongue tip on lower lip, crimson hatched flush",
+      "Close 22mm (542/547/549) & 24mm low-aori / high-fukan 13-16 deg Dutch push; BIG #C8FF00 netted foot into foreground with spread/flexed/curled black-painted toes; extended foot AND second foot/sandal >=6% inside #00FF00",
+      "Anti-crop/anti-caster sandal geometry: pair hung on backrest top corner with both netted feet (543/546/548) OR one sandal buckled on armrest-resting / cushion-hooked / cushion-tucked / rear-folded foot + second sandal hung solo on far T-armrest tip or backrest top corner (540/541/542/544/545/547/549); single central pedestal over #00FF00",
+      "Dropped risky modifiers from declined waves: underarm, breathless, dominant, floor-level, exaggerated fluster, evolving R###"
+    ],
+    "preflight": {
+      "540": {
+        "slug": "w7_01_lowdutch_mirror_slouch_railarm_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "541": {
+        "slug": "w7_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "542": {
+        "slug": "w7_03_opposedutch_frontleft_corner_rpalmdent_rfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "543": {
+        "slug": "w7_04_lowside_dutch_sidesaddle_railforearm_rfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "544": {
+        "slug": "w7_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "545": {
+        "slug": "w7_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "546": {
+        "slug": "w7_07_opposedutch_deepslouch_backflex_rfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "547": {
+        "slug": "w7_08_lowdutch_34twist_rarmrestelbow_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      },
+      "548": {
+        "slug": "w7_09_lowaori_asym_kneesup_raillay_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": false,
+        "passed": true
+      },
+      "549": {
+        "slug": "w7_10_opposedutch_22mm_frontright_palmdent_lfootpush_fingerdangle",
+        "dual_ref": false,
+        "double_chevron": true,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W7-1": {
+        "run": 540,
+        "slug": "w7_01_lowdutch_mirror_slouch_railarm_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-2": {
+        "run": 541,
+        "slug": "w7_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-3": {
+        "run": 542,
+        "slug": "w7_03_opposedutch_frontleft_corner_rpalmdent_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-4": {
+        "run": 543,
+        "slug": "w7_04_lowside_dutch_sidesaddle_railforearm_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-5": {
+        "run": 544,
+        "slug": "w7_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
+        "status": "queued"
+      },
+      "W7-6": {
+        "run": 545,
+        "slug": "w7_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-7": {
+        "run": 546,
+        "slug": "w7_07_opposedutch_deepslouch_backflex_rfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-8": {
+        "run": 547,
+        "slug": "w7_08_lowdutch_34twist_rarmrestelbow_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-9": {
+        "run": 548,
+        "slug": "w7_09_lowaori_asym_kneesup_raillay_lfootpush_fingerdangle",
+        "status": "queued"
+      },
+      "W7-10": {
+        "run": 549,
+        "slug": "w7_10_opposedutch_22mm_frontright_palmdent_lfootpush_fingerdangle",
+        "status": "queued"
+      }
+    }
   }
 }
