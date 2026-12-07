@@ -1,24 +1,52 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_user_approved__s1_to_s5_pending_manual_select",
+  "status": "s0_s1_s2_user_approved__s3_s4_s5_selecting_from_10_soft_tease_alternatives",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
-  "s0": {
-    "slot": "s0",
-    "approved_by_user": true,
-    "approval_quote": "Так вторая генерация это будет s0 для этого гаяру дня 11 день я ее тебе одобряю.",
-    "source_run": 481,
-    "source_sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_26.jpg (#2)",
-    "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
-    "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s0_run481.png",
-    "costume_ref_role": "Approved Salad Gyaru s0 look: gold chain-link straps + gold O-ring wide-open single-layer canary net deep-V halter + one thin high canary underbust-arc band; canary V-waistband & high-cut yellow hip straps + slung gold chain above ultra-short low-rise frayed indigo micro-shorts; neon salad-lime diamond-net thigh-highs + wide neon-lime scalloped lace welts; black 4cm-platform 13cm stiletto sandals; gold hoops, orange/turquoise/gold bangles, star clips, canary heart choker, black gemmed nails, pink heart pupils; no bomber/jackets, no glasses."
+  "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
+  "approved_slots": {
+    "s0": {
+      "run": 481,
+      "user_ref": "HL26 #2 (chat card #2): 'вторая генерация это будет s0 для этого гаяру дня 11 день я ее тебе одобряю'",
+      "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
+      "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s0_run481.png",
+      "summary": "Seated knees-up fringe brush + armrest drape; gold chain O-ring wide-open canary net halter + thin underbust band; neon salad-lime diamond-net + wide lace welts."
+    },
+    "s1": {
+      "run": 488,
+      "user_ref": "Chat card #3 + user screenshot IMG_4274.png: 'Третья генерация это s1' / 'S1 и s2 утверждаю'",
+      "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run488_saladgyaru_s5_lowfrontal_tallkneel_overhead_hair_anklebuckle.png",
+      "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s1_run488.png",
+      "summary": "Side tall-kneel S-curve on cushion, overhead arm + hand in hair, tongue-tip grin, both platforms folded under shins at lower-left."
+    },
+    "s2": {
+      "run": 484,
+      "user_ref": "Chat card #4 + user screenshot IMG_4275.png: 'Четвертая генерация это s2' / 'S1 и s2 утверждаю'",
+      "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run484_saladgyaru_s1_lowaori_deepslouch_hipchain_vstrap_tease.png",
+      "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s2_run484.png",
+      "summary": "Deep slouch with raised left knee + long right leg extended to lower-right platform; arm over backrest corner; fingers tugging canary V-strap & slung gold hip chain."
+    }
   },
-  "slots": {
-    "s1": {"run": 484, "status": "queued"},
-    "s2": {"run": 485, "status": "queued"},
-    "s3": {"run": 486, "status": "queued"},
-    "s4": {"run": 487, "status": "queued"},
-    "s5": {"run": 488, "status": "queued"}
-  }
+  "wave1_unselected_saved": {
+    "485": "Rear-3/4 lookback wink + hair lift + welt touch (saved; not selected)",
+    "487": "Standing hip-pop leaning against backrest, one platform on cushion (saved; not selected)",
+    "489": "Single-ref high-fukan armrest lean + lip finger with two extra face inset panels (saved; not selected)"
+  },
+  "wave2_select_for_s3_s4_s5": {
+    "brief": "SALAD GYARU — SOFT OUTFIT TEASING UPDATE: 10 polished alternatives (#1-#10 = runs 490-499) to Select s3, s4, s5; playful outfit adjustment / slightly loosened straps, slipped chain shoulder strap, shifted open net above thin underbust arc, eased V-waistband/hip chain, open ankle buckle / dangling platform; tasteful & non-explicit (intimate areas covered); user specifically wants SOLES/FEET TOWARD VIEWER (#1-#5) OR STANDING POSES (#6-#10).",
+    "candidates": {
+      "#1": {"run": 490, "group": "soles_to_viewer", "status": "queued"},
+      "#2": {"run": 491, "group": "soles_to_viewer", "status": "queued"},
+      "#3": {"run": 492, "group": "soles_to_viewer", "status": "queued"},
+      "#4": {"run": 493, "group": "rear_soles_arch_to_viewer", "status": "queued"},
+      "#5": {"run": 494, "group": "soles_to_viewer", "status": "queued"},
+      "#6": {"run": 495, "group": "standing", "status": "queued"},
+      "#7": {"run": 496, "group": "standing_rear34", "status": "queued"},
+      "#8": {"run": 497, "group": "standing_highfukan", "status": "queued"},
+      "#9": {"run": 498, "group": "standing_side_legup", "status": "queued"},
+      "#10": {"run": 499, "group": "standing_lowaori", "status": "queued"}
+    }
+  },
+  "note_on_ordering": "Mobile chat renders parallel generate_image cards in completion order, not run-number order; user screenshots IMG_4274/IMG_4275 are authoritative for s1=R488 and s2=R484."
 }
