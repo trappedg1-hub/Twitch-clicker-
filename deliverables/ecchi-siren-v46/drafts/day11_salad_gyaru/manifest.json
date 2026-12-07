@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_user_approved__s3_s4_s5_selecting_from_10_soft_tease_alternatives",
+  "status": "s0_s1_s2_s3_user_approved__s4_s5_wave4_sole_to_viewer_and_shorts_twirl",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -26,6 +26,13 @@
       "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run484_saladgyaru_s1_lowaori_deepslouch_hipchain_vstrap_tease.png",
       "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s2_run484.png",
       "summary": "Deep slouch with raised left knee + long right leg extended to lower-right platform; arm over backrest corner; fingers tugging canary V-strap & slung gold hip chain."
+    },
+    "s3": {
+      "run": 503,
+      "user_ref": "Wave 3 chat card #3 (both return order & mtime: R500 13:33, R501 13:34, R503 13:35, R507 13:37): '3 генерация это s3 утверждаю.'",
+      "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run503_saladgyaru_w3_04_rear34_cushionkneel_railelbow_nettedsoles_hipv.png",
+      "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s3_run503.png",
+      "summary": "Rear-3/4 cushion kneel lookback with left elbow/hand on backrest top corner holding left platform by lime straps, right hand on salad-lime lace welt, open-back low denim showing opaque salad-lime V back + gold chain, left netted sole toward camera + right platform below cushion."
     }
   },
   "wave1_unselected_saved": {
@@ -106,42 +113,128 @@
     "candidates": {
       "W3-1": {
         "run": 500,
-        "status": "queued"
+        "status": "saved",
+        "slug": "w3_01_backwardsseat_railforearms_openv",
+        "note": "SAVED 1st call (ref t1_s2); backwards-seat rear view on body-scaled cushion, both hands holding complete black platforms by lime straps over rail, BOTH netted feet pointed down with black pedicure through #C8FF00 net; back view shows buttoned back shorts + yellow V straps (front open-button brief not visible from rear); heart pupil over-shoulder look",
+        "green_border": 0.975,
+        "white_border": 0.0
       },
       "W3-2": {
         "run": 501,
-        "status": "queued"
+        "status": "saved_with_crop_and_caster_artifact",
+        "slug": "w3_02_armresthipperch_cornerelbow_hiprv",
+        "note": "SAVED 1st call (ref t1_s2); front perch with raised left leg on T-armrest, open copper button + OPAQUE vivid salad-lime deep V front clearly readable, slipped gold chain straps, wink + heart pupil + tongue-tip grin; artifacts: right lower leg cropped at bottom edge, caster base, yellow sandal straps",
+        "green_border": 0.917,
+        "white_border": 0.0
       },
       "W3-3": {
         "run": 502,
-        "status": "queued"
+        "status": "input_declined",
+        "slug": "w3_03_stand_hipshoulder_meshlean_hiprv",
+        "note": "INPUT_DECLINED 1st call (refs t1_s2 + r481); never resend verbatim"
       },
       "W3-4": {
         "run": 503,
-        "status": "queued"
+        "status": "saved_approved_s3",
+        "slug": "w3_04_rear34_cushionkneel_railelbow_nettedsoles_hipv",
+        "note": "SAVED 1st call (refs t1_s2 + r481); USER APPROVED AS s3 ('3 генерация это s3 утверждаю'; 3rd saved card both by return order & mtime 13:35 after 500 13:33 & 501 13:34); rear-3/4 kneeling lookback on body-scaled cushion, left elbow/hand on backrest top corner dangling left platform by lime straps, right hand on lime lace welt, open-back denim eased low revealing opaque salad-lime V back + gold chain, left netted sole toward camera lower-left + right platform below cushion, heart pupils + tongue-tip grin",
+        "green_border": 0.975,
+        "white_border": 0.0
       },
       "W3-5": {
         "run": 504,
-        "status": "queued"
+        "status": "output_blocked",
+        "slug": "w3_05_highfukan_doublearmrest_elbowlean_openv",
+        "note": "OUTPUT_BLOCKED 1st call (ref t1_s2); not retried (wave4 brief superseded s4/s5 search)"
       },
       "W3-6": {
         "run": 505,
-        "status": "queued"
+        "status": "input_declined",
+        "slug": "w3_06_halfkneel_cushionbrace_railarm_hiplv",
+        "note": "INPUT_DECLINED 1st call (ref t1_s2); never resend verbatim"
       },
       "W3-7": {
         "run": 506,
-        "status": "queued"
+        "status": "transport_error",
+        "slug": "w3_07_stand_overrail_palmlean_arch_hipv",
+        "note": "Transport error ('Image generation failed. Try again.') 1st call (refs t1_s2 + r481); NOT retried because user's new wave4 s4/s5 brief superseded this direction"
       },
       "W3-8": {
         "run": 507,
-        "status": "queued"
+        "status": "saved_with_crop_artifact",
+        "slug": "w3_08_armrestshoulder_figurefour_nettedsole_hiplv",
+        "note": "SAVED 1st call (ref t1_s2; 4th saved card); front slouch wink + heart pupil + tongue-tip grin, OPAQUE salad-lime V above open-button micro-shorts, right hand on T-armrest, left fingers holding sandal over armrest; artifacts: figure-four leg rendered with platform still on & lower shin cropped at bottom edge",
+        "green_border": 0.949,
+        "white_border": 0.0
       },
       "W3-9": {
         "run": 508,
-        "status": "queued"
+        "status": "output_blocked",
+        "slug": "w3_09_stand_kneeoncushion_railbrace_hiplv",
+        "note": "OUTPUT_BLOCKED 1st call (refs t1_s2 + r481); not retried (wave4 brief superseded s4/s5 search)"
       },
       "W3-10": {
         "run": 509,
+        "status": "output_blocked",
+        "slug": "w3_10_palmbraced_cushionslouch_dangle_hiprv",
+        "note": "OUTPUT_BLOCKED 1st call (ref t1_s2); not retried (wave4 brief superseded s4/s5 search)"
+      }
+    },
+    "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_28.jpg",
+    "select_copy": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_wave3_s3_approved.jpg",
+    "approved_strip": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/approved_s0_s1_s2_s3.jpg",
+    "user_feedback": "User: '3 генерация это s3 утверждаю.' -> s3 = R503 APPROVED (3rd saved card in wave 3). For s4/s5: 'Для s4, s5 помимо всего этого хочу прямо ступню в кадр, она прямо тычет в «зрителя» и только в салатовом шорты уже тоже в руках, на пальчике крутит. В общем делай 10 различных вариантов поз.' -> wave 4 R510-R519: ONE big foreshortened neon salad-lime netted foot thrust straight into the close low camera; ONLY opaque vivid salad-lime (#C8FF00) high-cut V brief on hips (plus canary O-ring net halter, salad-lime net thigh-highs & gyaru jewelry); ultra-short frayed indigo micro-shorts ALREADY in hand twirling around one hooked index fingertip by a belt loop; body-scaled chair with real weight-bearing contact retained."
+  },
+  "wave4_sole_to_viewer_shorts_twirl": {
+    "runs": "510-519",
+    "target": "Candidates for s4 / s5 only; s0=R481, s1=R488, s2=R484, s3=R503 locked by user. Manual user Select only.",
+    "locks": [
+      "ONE extended neon salad-lime (#C8FF00) diamond-netted foot pushed straight into the close wide-angle low lens with bold foreshortening (soft heel, high arch, ball of foot & five black-painted toes crisp over warm peach-bronze skin), whole foot kept inside #00FF00 margin",
+      "ONLY OPAQUE vivid neon salad-lime (#C8FF00) high-cut V stage-bikini brief with wide deep-V satin-elastic waistband & smooth full-coverage front panel over intimate areas (non-explicit)",
+      "Ultra-short low-rise frayed indigo micro-shorts ALREADY off her hips and held in her free hand, spinning playfully around ONE hooked gemmed black-nailed index finger through a belt loop (ochre stitching, copper rivets & slung gold hip chain swinging in an arc)",
+      "Body-scaled single-pedestal mesh T-armrest chair with real weight-bearing contact (palm/forearm/elbow/hip/knee denting pads or flexing mesh)",
+      "s0 R481 look lock: gold chain-link O-ring single-layer wide-open canary net halter + one thin underbust arc, slipped chain strap or mm net shift, heart pupils, tongue-tip gasp-grin / wink, crimson hatched flush, star clips, hoops & bangles, no outerwear, no glasses",
+      "All sandals accounted for inside #00FF00 (on supporting foot / dangling from open lime ankle buckle / resting on cushion / hanging from rail) + >=5-7% bottom green"
+    ],
+    "candidates": {
+      "W4-1": {
+        "run": 510,
+        "status": "queued"
+      },
+      "W4-2": {
+        "run": 511,
+        "status": "queued"
+      },
+      "W4-3": {
+        "run": 512,
+        "status": "queued"
+      },
+      "W4-4": {
+        "run": 513,
+        "status": "queued"
+      },
+      "W4-5": {
+        "run": 514,
+        "status": "queued"
+      },
+      "W4-6": {
+        "run": 515,
+        "status": "queued"
+      },
+      "W4-7": {
+        "run": 516,
+        "status": "queued"
+      },
+      "W4-8": {
+        "run": 517,
+        "status": "queued"
+      },
+      "W4-9": {
+        "run": 518,
+        "status": "queued"
+      },
+      "W4-10": {
+        "run": 519,
         "status": "queued"
       }
     }
