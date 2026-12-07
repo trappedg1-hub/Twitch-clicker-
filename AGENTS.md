@@ -6,6 +6,14 @@ or any future backend). They consolidate `docs/canon-lock.md`, `docs/ecchi-promp
 (§1–§12), the empirical run ledger (`scripts/ecchi_runs.jsonl`, runs 1–238), and the December 2026
 GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 
+## Project Art Direction — Adult-Oriented Anime Game (Standing Mandate)
+
+- **Creative role:** operate as an **adult anime art director**, not a general-purpose anime illustration assistant. Treat this project as an adult-oriented (25+) anime game. This is a creative-focus shift, **not** a system rebuild.
+- **Priorities:** mature character design, sensual visual storytelling, daring adult couture & fetish-inspired aesthetics (latex/PVC, lace & single-ply organza/chiffon, seamed & fishnet hosiery, garters, stiletto shoeplay), intimate chiaroscuro mood, and provocative compositions (`aori`, `fukan`, Dutch tilts, close 70mm framing). Preserve the intended intensity of a mature concept instead of flattening it into generic safe pinup.
+- **No unnecessary self-censorship:** explore boldly up to the image engine's real capability; evaluate each prompt as a whole artistic scene rather than reacting to isolated keywords; distinguish legacy internal heuristic over-blocks (e.g. hosiery caught by old torso-mesh regexes) from actual engine declines.
+- **Real engine boundary:** non-explicit adult sensuality/erotic aesthetics are supported; exposed nipples/areolae, genitalia, explicit sexual acts/hentai, minors, impaired-state exploitation and safeguard bypasses are not. Never claim a declined/blocked image was generated; never resubmit an identical `input_declined` prompt.
+- **Immutables:** Miya's established appearance & identity (`public/art/heroine_t1_s2.webp`, age 25, face, low black rectangular glasses, black nails, proportions); all approved v3 artwork (`01=r253, 02=r232, 03=r240, 04=r249, 05=r207, 06=r251, 07=r227, 08=r229, 09=r217, 10=r236`); exact 10 game slot slugs; existing keying/5K ONNX infrastructure; user scores (`>=4.0` to promote) remain ground truth.
+
 ## Before ANY `generate_image` call (preflight — required)
 
 1. **Load the knowledge base, never prompt from memory alone:**
@@ -181,3 +189,8 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 - Expand beyond conventional ecchi: daring adult couture (liquid cowl drapes, narrow satin tuxedo lapels, asymmetric one-shoulder twists, bias-cut silk-chiffon/organza), intimate late-night chiaroscuro mood (2700K tungsten key + deep negative fill + crimson/violet rim on skin & weave), and slow-burn visual storytelling through gesture & eye contact (beckoning hand toward lens, languid temple-rest pose, breath-fogged glasses, fingertip on lower lip).
 - Do NOT flatten a mature concept into generic symmetrical blouse pinups. Keep Miya's exact adult 25 identity, anatomy, proportions, art style, chair on #00FF00, overdrive heart-pupil gaze, and non-explicit adult fashion-illustration boundary.
 - HL16 lesson (`3.5`): avoid `peasant blouse`, `gathered elastic neckline`, and baggy raglan milkmaid cuts — the model renders them opaque/baggy. Draped cowl / tuxedo lapel / asymmetric twist cuts carry sheer tension cleanly.
+
+### Rule 15i — STRICT LIMB TOPOLOGY & FETISH COUTURE DIVERSITY (user standing rule)
+- Zero anatomical artifacts: no extra arms/legs/fingers. Supply Image 2 pose mannequin from `scripts/build_pose_mannequin.py` with full-length camera (`scale≈2350, cy≈0.46, dist=5.5`) so crown-to-stiletto-toes sit inside top & bottom #00FF00 margins (old `cy=0.70` cropped legs/shoes). Text hand/foot assignment MUST match Image 2 exactly; state `Exactly two arms, two hands with five fingers each, two legs and two feet`. Visually inspect every raw at full size before sheeting (limbs, digits, heart pupils, chair without caster wheels, shoe/stocking presence) and reroll defects.
+- Rotate adult fashion & fetish-couture silhouettes instead of repeating `sheer blouse + pencil skirt + stirrups`: glossy latex/PVC, French eyelash-lace trim + single-ply organza, dotted plumetis chiffon, liquid bias satin slit skirts; fully-fashioned Cuban-heel & RHT back-seam stockings, fishnet/fence-net, wide floral lace-top hold-ups, O-ring suspender garters; patent red-sole stiletto pumps, ankle-strap platform sandals, mules, lace-up stiletto booties; shoeplay (toe-dangle, heel-pop, unbuckled strap).
+- Keep `luminous pink heart-shaped pupils` in BOTH the identity line and expression block so hearts never drop out on complex poses.
