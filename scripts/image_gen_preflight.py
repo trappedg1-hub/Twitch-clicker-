@@ -185,9 +185,12 @@ def evaluate_prompt(
     images: list[Path] | None = None,
     kb: dict[str, Any] | None = None,
     pack: dict[str, Any] | None = None,
+    profile: str = "office_siren",
 ) -> dict[str, Any]:
     kb = kb or load_kb()
-    floors = kb["floors"]
+    floors = dict(kb["floors"])
+    if profile != "office_siren":
+        floors.update(kb.get("profiles", {}).get(profile, {}))
     score = ed.score_text(text, pack)
     eng = score["engineering"]
     issues: list[dict[str, str]] = []

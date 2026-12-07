@@ -132,3 +132,18 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     suspender dangle) — at most ONE new accent on top of an active pose (`r252` stacked 3 → declined;
     solo in `r250/251` passed). Pixel PASS still requires a costume-lock eye check: thigh-occluding
     poses can drop skirt/stockings/tie into a slip dress (`r257` → `art_reject costume_drift`).
+
+15. **FAST HEAT-LAB MODE + Human 0–5 heat ratings are ground truth ("от обратного", `scripts/siren_rater.py`):** after
+    each batch render a numbered rating sheet (`siren_rater.py queue --runs <a-b> --all --sheet
+    deliverables/ecchi-siren-v46/previews/rate_sheet_<...>.jpg`) and wait for the user's 0–5 scores
+    (0.5 steps; >=4 hot, 3–3.5 borderline, <=2 cold, 0 reject) before promoting further slots.
+    Record compact replies verbatim via `siren_rater.py rate-batch "249=4 251=5(н=4,с=4,в=5,ф=5)"`
+    into `scripts/ecchi_ratings.jsonl` (`judge="user"`, latest per run wins). NEVER write assistant
+    self-scores into user truth: pre-registered priors stay in `scripts/ecchi_assistant_priors.json`;
+    `siren_rater.py report` measures prior MAE, Spearman(director, user) and per-lever/pose/expression
+    lift so the next batch targets what the user actually rates 4–5 within the non-explicit ceiling.
+    **Speed rule (user directive):** during heat training decouple from the Office Siren costume/chair
+    (`image_gen_preflight.py` `profile="heat_lab"` keeps all safety/art-reject blocks but drops garter/stocking
+    floors). Generate 5 in parallel immediately from canon ref, composite a raw 5–8-up sheet in <2 s (NO
+    mannequins, keying, 5K ONNX, 168-test pipeline or doc rewrites before rating), present and stop. Only
+    user-rated >=4 plates earn keying/5K/promotion.

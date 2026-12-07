@@ -415,5 +415,13 @@
     "posture_cleavage_roll": "\\b(shoulders rolled slightly inward|rolled forward|narrows her collarbones)\\b",
     "lip_catch": "\\b(lower lip caught|lip caught lightly between her teeth)\\b",
     "unfastened_dangle": "\\b(unfastened|hanging free against|dangling loose)\\b"
+  },
+  "profiles": {
+    "heat_lab": {
+      "fresh_min_ecchi_index": 38.0,
+      "fresh_min_heat_axes": 3,
+      "fresh_min_fabric_tension": 1,
+      "fresh_min_expression": 40
+    }
   }
 }
