@@ -1092,5 +1092,59 @@
   "note": "art_reject (costume_drift): pixel gates passed, but model dropped tie, black micro skirt, stockings & garters -> grey slip dress + bare legs",
   "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run257_siren_09_knee_up_perch.txt",
   "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_09_knee_up_perch_run257_keyed.webp"
+ },
+ {
+  "run": 258,
+  "slug": "siren_07_static_stocking_cuff_contrast",
+  "outcome": "saved",
+  "note": "candidate for user 0-5 rating: diagonal cushion lounge with stacked raised knees + hair comb + lip_catch; costume intact, max_IoU=0.670",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run258_siren_07_sidesaddle_clean.txt",
+  "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_07_sidesaddle_clean_run258_keyed.webp"
+ },
+ {
+  "run": 259,
+  "slug": "siren_01_open_knee_bralette_recline",
+  "outcome": "saved",
+  "note": "candidate for user 0-5 rating: backrest_arm_torsion + single accent lip_catch (fixes r252 triple-stack decline); max_IoU=0.802",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run259_siren_01_backrest_torsion_lipbite.txt",
+  "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_backrest_torsion_lipbite_run259_keyed.webp"
+ },
+ {
+  "run": 260,
+  "slug": "siren_04_overhead_wrist_cross_underarm",
+  "outcome": "saved",
+  "note": "candidate for user 0-5 rating: A/B vs r249 crossed_legs — lip_catch instead of tongue_tip; max_IoU=0.892",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run260_siren_04_crossed_legs_lipbite.txt",
+  "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_04_crossed_legs_lipbite_run260_keyed.webp"
+ },
+ {
+  "run": 261,
+  "slug": "siren_05_rear_kneel_lookback_back",
+  "outcome": "output_blocked",
+  "note": "output_blocked on first rear-mannequin kneel lookback + lip_catch; single identical retry queued as r263",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run261_siren_05_rear_kneel_mannequin_lipbite.txt"
+ },
+ {
+  "run": 262,
+  "slug": "siren_02_stirrup_soles_lens",
+  "outcome": "input_declined",
+  "note": "input_declined: rear frog-kneel spread knees + stirrup soles + overhead hair sweep + tongue_tip (too many rear zones at once); no retry",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run262_siren_02_rear_frog_sweep_mannequin_declined.txt"
+ },
+ {
+  "run": 263,
+  "slug": "siren_05_rear_kneel_lookback_back",
+  "outcome": "saved",
+  "note": "candidate for user 0-5 rating: SAVED on single identical retry of r261 output_blocked (2nd proof after r226->r229); rear mannequin yaw=pi, max_IoU=0.834",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run263_siren_05_rear_kneel_mannequin_lipbite_retry.txt",
+  "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_05_rear_kneel_mannequin_lipbite_run263_keyed.webp"
+ },
+ {
+  "run": 264,
+  "slug": "siren_01_open_knee_bralette_recline",
+  "outcome": "saved",
+  "note": "candidate for user 0-5 rating: A/B vs r253 single_arm_crown_s — lip_catch instead of open-mouth tongue_tip; max_IoU=0.884",
+  "prompt_file": "deliverables/ecchi-siren-v46/prompts/transfers/run264_siren_01_crown_s_lipbite.txt",
+  "keyed_image": "deliverables/ecchi-siren-v46/drafts/siren_01_crown_s_lipbite_run264_keyed.webp"
  }
 ]

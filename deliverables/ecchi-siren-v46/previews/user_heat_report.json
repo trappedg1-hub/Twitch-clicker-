@@ -1,0 +1,17 @@
+{
+  "rated_runs": 0,
+  "hot_threshold": 4.0,
+  "mean_score": null,
+  "median_score": null,
+  "verdicts": {
+    "hot": 0,
+    "borderline": 0,
+    "not_hot": 0
+  },
+  "axis_means": {},
+  "spearman_director_vs_user": null,
+  "spearman_prior_vs_user": null,
+  "prior_mae": null,
+  "by_tag": [],
+  "runs": []
+}

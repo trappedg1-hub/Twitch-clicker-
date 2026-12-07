@@ -158,7 +158,27 @@ def add_chair(sc: Scene, cam: dict) -> None:
     sc.capsule((0.62, 0.45, -0.05), (0.62, 0.06, -0.05), 0.035, 0.035, CHAIR, cam)
 
 
+def apply_yaw(j: dict) -> dict:
+    """Rotate all joint vectors and Y-eulers around world Y so front poses can face away."""
+    yaw = float(j.get("yaw", 0.0))
+    if not yaw:
+        return j
+    out: dict = {}
+    for k, v in j.items():
+        if k == "yaw":
+            out[k] = v
+        elif isinstance(v, (tuple, list)) and len(v) == 3:
+            if k.endswith(("_rot", "_euler")):
+                out[k] = (float(v[0]), float(v[1]) + yaw, float(v[2]))
+            else:
+                out[k] = tuple(float(x) for x in rot_xyz(np.asarray(v, dtype=float)[None, :], 0.0, yaw, 0.0)[0])
+        else:
+            out[k] = v
+    return out
+
+
 def add_body(sc: Scene, cam: dict, j: dict) -> None:
+    j = apply_yaw(j)
     # torso from pelvis -> chest -> neck -> blank oval head
     sc.ellipsoid(j["pelvis"], (0.27, 0.18, 0.20), WOOD, cam)
     mid = (np.asarray(j["pelvis"]) + np.asarray(j["chest"])) * 0.5
@@ -172,7 +192,7 @@ def add_body(sc: Scene, cam: dict, j: dict) -> None:
         sc.ellipsoid(j[f"{side}_el"], (0.072, 0.072, 0.072), JOINT, cam)
         sc.capsule(j[f"{side}_el"], j[f"{side}_wr"], 0.068, 0.050, WOOD, cam)
         sc.ellipsoid(j[f"{side}_wr"], (0.052, 0.052, 0.052), JOINT, cam)
-        hand_dir = np.asarray(j.get(f"{side}_hand_rot", (0.0, 0.0, 0.0)))
+        hand_dir = np.asarray(j.get(f"{side}_hand_dir", j.get(f"{side}_hand_rot", (0.0, 0.0, 0.0))))
         palm = np.asarray(j[f"{side}_wr"]) + hand_dir * 0.5
         sc.ellipsoid(palm, (0.050, 0.095, 0.035), WOOD, cam, rot=j.get(f"{side}_hand_euler", (0.0, 0.0, 0.0)))
         thumb = palm + np.asarray(j.get(f"{side}_thumb", (0.05 if side == "l" else -0.05, -0.04, -0.02)))
@@ -384,6 +404,36 @@ POSES: dict[str, dict] = {
             "r_hand_dir": (0.02, 0.08, -0.04), "r_hand_euler": (0.4, 0.0, 0.0),
             "l_hip": (-0.08, 0.30, -0.16), "l_kn": (-0.24, 0.34, -0.98), "l_an": (-0.24, 1.10, -0.94),
             "r_hip": (0.24, 0.30, -0.16), "r_kn": (0.14, -0.06, -0.82), "r_an": (0.12, 0.34, -0.98),
+        },
+    },
+    # 15. Rear kneel on cushion facing backrest (yaw=pi), lumbar arched toward lens, lookback over left shoulder
+    "rear_kneel_lookback": {
+        "cam": {"scale": 3150.0, "cx": 0.50, "cy": 0.71, "dist": 5.5},
+        "j": {
+            "yaw": 3.14159265,
+            "pelvis": (0.0, 0.04, -0.10), "chest": (0.0, -0.54, 0.04), "neck": (0.0, -0.80, 0.02),
+            "head": (0.0, -1.04, -0.04), "head_rot": (0.0, 2.35, 0.10), "torso_rot": (0.22, 0.0, 0.0),
+            "l_sh": (-0.27, -0.60, 0.02), "l_el": (-0.34, -0.30, -0.26), "l_wr": (-0.22, -0.56, -0.50),
+            "l_hand_dir": (0.04, -0.06, -0.06), "l_hand_euler": (0.0, 0.0, -0.4),
+            "r_sh": (0.27, -0.60, 0.02), "r_el": (0.34, -0.30, -0.26), "r_wr": (0.22, -0.56, -0.50),
+            "r_hand_dir": (-0.04, -0.06, -0.06), "r_hand_euler": (0.0, 0.0, 0.4),
+            "l_hip": (-0.18, 0.08, -0.08), "l_kn": (-0.20, 0.36, -0.32), "l_an": (-0.20, 0.46, 0.26),
+            "r_hip": (0.18, 0.08, -0.08), "r_kn": (0.20, 0.36, -0.32), "r_an": (0.20, 0.46, 0.26),
+        },
+    },
+    # 16. Rear frog-kneel on cushion, left arm raised gathering hair at nape, right hand on backrest rail
+    "rear_frog_sweep": {
+        "cam": {"scale": 3050.0, "cx": 0.50, "cy": 0.74, "dist": 5.6},
+        "j": {
+            "yaw": 3.14159265,
+            "pelvis": (0.0, 0.18, -0.04), "chest": (0.0, -0.42, -0.06), "neck": (0.0, -0.68, -0.08),
+            "head": (-0.04, -0.92, -0.12), "head_rot": (0.0, 2.10, 0.14), "torso_rot": (0.06, 0.0, 0.0),
+            "l_sh": (-0.27, -0.48, -0.06), "l_el": (-0.40, -0.92, -0.02), "l_wr": (-0.06, -1.02, -0.06),
+            "l_hand_dir": (0.08, 0.02, 0.0), "l_hand_euler": (0.0, 0.0, 1.3),
+            "r_sh": (0.27, -0.48, -0.06), "r_el": (0.36, -0.30, -0.28), "r_wr": (0.28, -0.50, -0.48),
+            "r_hand_dir": (-0.04, -0.04, -0.06), "r_hand_euler": (0.6, 0.0, 0.3),
+            "l_hip": (-0.18, 0.20, -0.04), "l_kn": (-0.46, 0.34, -0.26), "l_an": (-0.20, 0.48, 0.22),
+            "r_hip": (0.18, 0.20, -0.04), "r_kn": (0.46, 0.34, -0.26), "r_an": (0.20, 0.48, 0.22),
         },
     },
 }

@@ -1,8 +1,8 @@
-# Office Siren Wave — `ecchi-siren-v46` v3 (director v4.6.2, прогоны 1–257)
+# Office Siren Wave — `ecchi-siren-v46` v3 (director v4.6.2, прогоны 1–264 · оценщик 0–5)
 
 10 вертикальных 2:3 вырезных pinup-плашек Мии в костюме **Office Siren**: однослойный полупрозрачный кремовый шифон (без нижнего слоя), ослабленный чёрный галстук, низкие прямоугольные очки, микро-карандаш юбка, подтяжки с металлическими клипсами, 10-den нейлоновая дымка со стременем — в канонной рисовке (тонкий тёмно-серый лайн, мягкий аэрограф, холодные розово-фиолетовые тени, влажные блики).
 
-> Постоянные правила: корневой **`AGENTS.md`** (#1–#14), текстовый гейт `scripts/image_gen_preflight.py` (включая счётчик `editorial_levers`), пиксельный пост-QC `scripts/siren_post_qc.py`, локальные манекены `scripts/build_pose_mannequin.py` (14 поз), база рецептов `scripts/image_gen_recipes.json`, ресёрч и живые матрицы — `docs/ecchi-prompt-engineering.md` **§12.1–§12.8**.
+> Постоянные правила: корневой **`AGENTS.md`** (#1–#14), текстовый гейт `scripts/image_gen_preflight.py` (включая счётчик `editorial_levers`), пиксельный пост-QC `scripts/siren_post_qc.py`, локальные манекены `scripts/build_pose_mannequin.py` (16 поз, включая задние `yaw=π`), база рецептов `scripts/image_gen_recipes.json`, ресёрч и живые матрицы — `docs/ecchi-prompt-engineering.md` **§12.1–§12.9**.
 
 ## Статус v3: 10 / 10 слотов готовы, 10 / 10 уникальных силуэтов, 5K ONNX `passed: true`
 
@@ -38,7 +38,16 @@
 **Границы стопки акцентов (измерено):** по отдельности `unfastened_dangle` (`250`) и `lip_catch` (`251`) проходят фильтр, но **тройная стопка** `spiral_torsion + unfastened_dangle + lip_catch` (`252`) даёт `input_declined`; упрощённый `backrest_arm_torsion` без них (`254`) сразу проходит. Полулёжа поперёк подлокотника с пальцами у передней подтяжки + `lip_catch` (`256`) → `input_declined` (рука на бельевой детали бедра в диагональной позе, как `242`).
 **Визуальный брак при `filter PASS`:** `r257` (`knee_up_perch`) прошёл все пиксельные гейты, но поднятое бедро скрыло юбку и чулки — модель заменила костюм серой сорочкой с голыми ногами и потеряла галстук → `art_reject (costume_drift)`. `r250` (рукава на плечах) и `r254` (закрытый шифон) оставлены в резерве `drafts/` вместе с горячим `r255` (`tripod_lean_back`, 8.8/10).
 
-## Ключевые выводы живых прогонов `189–257`
+## Оценка жара пользователем `0–5` (`scripts/siren_rater.py`, прогоны `249–264`)
+
+Дальнейший промоушен идёт **от обратного — по оценкам пользователя `0–5`** (`>=4` горячо, `3–3.5` погранично, `<=2` не горячо, `0` брак; необязательно оси `Н·С·В·Ф`):
+- Лист A (`249–257`): `previews/rate_sheet_A_249_257.jpg`
+- Лист B (`258–264`, новые A/B): `previews/rate_sheet_B_258_264.jpg`
+- Лист C (остальные 7 слотов сета v3): `previews/rate_sheet_C_set_anchors.jpg`
+- Запись ответа: `export PYTHONPATH=.qa-out/pylib:scripts && python3 scripts/siren_rater.py rate-batch "249=4 251=5 258=4.5 ..."`
+- Сводка лифтов и калибровки: `python3 scripts/siren_rater.py report` → `previews/user_heat_report.json` (`scripts/ecchi_ratings.jsonl` — только `judge=user`; мои априорные оценки отдельно в `scripts/ecchi_assistant_priors.json`).
+
+## Ключевые выводы живых прогонов `189–264`
 
 1. **Матрица одной hero-зоны (`189–218`):** открытый ворот рубашки спереди проходит (`195, 198, 211, 214`) только при одной hero-зоне, сжатых бёдрах и канонных рефах; спина 3/4 проходит (`207, 217`) без упоминания боковой груди в тексте.
 2. **Перекраска лифа в шифон — закрытый тупик (`219–238`):** `r163/175/179/219/222/223` сохраняют слой топика под рубашкой (`art_reject`, гейт `bodice_recolor_underlayer`). `output_blocked` (`226`) стохастичен: единственный дословный ретрай (`229`) прошёл.
@@ -65,7 +74,7 @@
    `python3 scripts/siren_post_qc.py set deliverables/ecchi-siren-v46/keyed --max-cluster 2 --json-out deliverables/ecchi-siren-v46/previews/set_diversity_report.json`
 7. Журнал строго одним писателем (без `--plan` сохраняет `slug`, `prompt_file`, `keyed_image` и считает pinup-аудит):
    `python3 scripts/ecchi_director.py record --slug <slug> --outcome <saved|input_declined|output_blocked> --family office_siren --pose <pose> --framing pinup --prompt-file <txt> [--keyed-image <webp>] --note "run N: ..."`
-   Всего **`257` строк** в `scripts/ecchi_runs.jsonl` (включая 9 томбстоунов `not_sent_*`, не влияющих на калибровку).
+   Всего **`264` строки** в `scripts/ecchi_runs.jsonl` (включая 9 томбстоунов `not_sent_*`, не влияющих на калибровку).
 8. Тесты:
-   `python3 -m unittest scripts.test_image_gen_preflight scripts.test_siren_post_qc scripts.test_director_record` (28 тестов)
+   `python3 -m unittest scripts.test_image_gen_preflight scripts.test_siren_post_qc scripts.test_director_record scripts.test_siren_rater` (35 тестов)
    `python3 -m unittest discover -s tests -p "*_test.py"` (168 тестов)
