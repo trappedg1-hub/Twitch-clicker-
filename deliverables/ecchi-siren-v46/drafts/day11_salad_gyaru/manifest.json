@@ -1,0 +1,24 @@
+{
+  "set_id": "day11_salad_gyaru",
+  "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
+  "status": "s0_user_approved__s1_to_s5_pending_manual_select",
+  "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
+  "identity_ref": "public/art/heroine_t1_s2.webp",
+  "s0": {
+    "slot": "s0",
+    "approved_by_user": true,
+    "approval_quote": "Так вторая генерация это будет s0 для этого гаяру дня 11 день я ее тебе одобряю.",
+    "source_run": 481,
+    "source_sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_26.jpg (#2)",
+    "canonical_raw": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
+    "staged_raw": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/salad_gyaru_day11_s0_run481.png",
+    "costume_ref_role": "Approved Salad Gyaru s0 look: gold chain-link straps + gold O-ring wide-open single-layer canary net deep-V halter + one thin high canary underbust-arc band; canary V-waistband & high-cut yellow hip straps + slung gold chain above ultra-short low-rise frayed indigo micro-shorts; neon salad-lime diamond-net thigh-highs + wide neon-lime scalloped lace welts; black 4cm-platform 13cm stiletto sandals; gold hoops, orange/turquoise/gold bangles, star clips, canary heart choker, black gemmed nails, pink heart pupils; no bomber/jackets, no glasses."
+  },
+  "slots": {
+    "s1": {"run": 484, "status": "queued"},
+    "s2": {"run": 485, "status": "queued"},
+    "s3": {"run": 486, "status": "queued"},
+    "s4": {"run": 487, "status": "queued"},
+    "s5": {"run": 488, "status": "queued"}
+  }
+}
