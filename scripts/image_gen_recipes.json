@@ -186,6 +186,36 @@
       "runs": [
         350
       ]
+    },
+    {
+      "id": "bare_thigh_ridge_press",
+      "severity": "block",
+      "pattern": "(?is)press a soft two-millimetre ridge into her plush upper-thigh skin",
+      "reason": "Run 356 declined: explicit 2-mm ridge pressed directly into bare upper-thigh skin under a high towel hem.",
+      "fix": "Describe openwork scallops resting/pressing against the thigh hem without millimetre flesh-ridge depth on bare thighs (r352 saved).",
+      "runs": [
+        356
+      ]
+    },
+    {
+      "id": "prone_dipping_neckline",
+      "severity": "block",
+      "pattern": "(?is)unsupported (?:left |right )?(?:side|neckline) (?:hangs|dips) low",
+      "reason": "Run 357 declined: unsupported neckline hanging/dipping low from a fallen strap while prone on a bed.",
+      "fix": "Keep both straps supported in prone framing (r303, r335) or hook straps back UP while seated/kneeling upright (r339, r348).",
+      "runs": [
+        357
+      ]
+    },
+    {
+      "id": "leotard_sheer_sternum_bed",
+      "severity": "block",
+      "pattern": "(?is)leotard.{0,300}from between the cups down her sternum",
+      "reason": "Run 358 declined: sheer net running unbroken from between bust cups down sternum on a single-piece leotard with straps at biceps on silk bed.",
+      "fix": "Keep sheer mesh on waist/ribs below opaque cups without connecting sheer from cleavage down on a bed (r309, r348).",
+      "runs": [
+        358
+      ]
     }
   ],
   "delta_verb_groups": {

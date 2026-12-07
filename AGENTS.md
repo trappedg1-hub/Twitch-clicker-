@@ -147,3 +147,9 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
     floors). Generate 5 in parallel immediately from canon ref, composite a raw 5–8-up sheet in <2 s (NO
     mannequins, keying, 5K ONNX, 168-test pipeline or doc rewrites before rating), present and stop. Only
     user-rated >=4 plates earn keying/5K/promotion.
+
+### Rule 15b — OUTFIT & BODY FIDELITY (user standing rule)
+- Do NOT auto-add bras, bandeau tops, built-in dance shorts, modesty liners, extra opaque skirts below a one-piece garment, or unrequested accessories.
+- Preserve the exact requested neckline, cut, silhouette, sheer zones and exposed-skin areas; make only the smallest necessary adjustment if a hosted filter rejects an element, keeping the rest of the artistic concept intact.
+- Bold adult ecchi art direction by default (character stays adult 25 with locked Miya face/proportions); do not sanitize into commercial catalog posing (no default `knees pressed together` eye-level void portraits).
+- Combine kinetic clothing tension (static strained button/zip, hooking straps UP, pulling back-zip UP, gripping rails) with real single-layer sheer micro-weave (12° raking light + contre-jour ivory-peach glow, NO rose-mauve/pink blooms) and expressive angles (aori, fukan, rear chaise with soles).
