@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_user_approved__s4_s5_open_pool_including_wave6_r533_still_finger_hold",
+  "status": "s0_s1_s2_s3_user_approved__look_ok__wave8_interesting_poses_queued_next__s4_s5_open_pool_w4_to_w7",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -458,7 +458,10 @@
     }
   },
   "s4_s5_open_pool": {
-    "select_sheet": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_s4_s5_pool_w4_w5_w6.jpg",
+    "select_sheet": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_s4_s5_pool_w4_w5_w6_w7.jpg",
+    "wave7_still_finger_hold": [
+      542
+    ],
     "wave6_still_finger_hold": [
       533
     ],
@@ -664,7 +667,7 @@
   },
   "wave7_hotter_single_ref_still_dangle": {
     "runs": "540-549",
-    "status": "queued_preflight_10_of_10_pass",
+    "status": "closed_1_saved_7_input_declined_1_output_blocked_1_transport_error",
     "target": "Hotter s4 / s5 candidates pushing R533 formula: single-ref t1_s2 on all 10, still one-finger shorts dangle (NO spin / NO motion arcs), max non-explicit V/welt/net tension + readable HUGE heart pupils + close 22-24mm netted-foot push, both feet & sandals inside green.",
     "user_feedback": "User: 'Давай еще 10, горячее дожмем' (keeping 'не крутит а просто держит на пальце')",
     "locks": [
@@ -742,53 +745,118 @@
       "W7-1": {
         "run": 540,
         "slug": "w7_01_lowdutch_mirror_slouch_railarm_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 540 (Day11 wave7 #1): INPUT_DECLINED 1st call (single ref t1_s2); never resend verbatim",
+        "prompt_sha256": "5b0050b05504fc580c05c70a0743fc669717d71ee5a3653ac9bc0ac0671ae11f"
       },
       "W7-2": {
         "run": 541,
         "slug": "w7_02_armresthipperch_overheadarm_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "output_blocked",
+        "note": "run 541 (Day11 wave7 #2): OUTPUT_BLOCKED 1st call (single ref t1_s2; wink); no retry within 10-image turn cap",
+        "prompt_sha256": "5092429d8fa4e3faf9075e38faf1c628ee1ad2f314c73e30021ad9273cfee953"
       },
       "W7-3": {
         "run": 542,
         "slug": "w7_03_opposedutch_frontleft_corner_rpalmdent_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "saved",
+        "note": "run 542 (Day11 wave7 #3): SAVED 1st call (single ref t1_s2; 22mm; 1st & only shown card, mtime 15:46:19); mirrored R533-type split-sandal geometry on front-left cushion corner: ONE single pair of frayed indigo denim shorts HANGS STILL AT REST from ONE hooked left index finger upper-left, frayed hems down and gold hip chain sagging in a clean U-curve (zero motion arcs, zero duplicate denim); OPAQUE #C8FF00 double-chevron deep-V front ONLY with smooth full-coverage opaque panel + high V corners + dewy navel/waist; wide scalloped lace welts + warm peach-bronze cells inside #C8FF00 diamond net; BIG right netted sole pushed into lower-right foreground with 5 spread/curled black-painted toes fully inside green; EXACTLY TWO complete black platform sandals inside green (left worn at bottom-left, right hanging by lime ankle strap at right backrest/armrest corner); left palm draped over left T-armrest, single central pedestal over #00FF00; gold chain straps + O-rings + canary net with smooth non-explicit apex coverage; crimson hatched blush + gasp-grin with pink tongue tip on lower lip + chest/midriff dew beads; honest drift notes: camera reads nearly frontal with symmetric raised knees (weaker Dutch diagonal than R533), heart pupils small under heavy lashes, net top slightly denser/cup-shaped with two upper O-rings vs R481 single-layer look, denim reads slightly longer than 2cm micro-shorts",
+        "prompt_sha256": "828015a9863ecaab8c1f637305b0a68185a29ef5c6224d836983e5b22cb3e767",
+        "raw": "deliverables/ecchi-siren-v46/heat_lab/run542_saladgyaru_w7_03_opposedutch_frontleft_corner_rpalmdent_rfootpush_fingerdangle.png",
+        "image_sha256": "954b8bd50ca1868962e6b6a402ed51ef928c2f455110ba86cef26ddae6278e8c",
+        "mtime": "15:46:19",
+        "shown_order": "1st_shown_only_saved",
+        "width": 848,
+        "height": 1264,
+        "green_border": 0.972,
+        "white_border": 0.0,
+        "subject_fraction": 0.577
       },
       "W7-4": {
         "run": 543,
         "slug": "w7_04_lowside_dutch_sidesaddle_railforearm_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": false,
+        "status": "transport_error",
+        "note": "run 543 (Day11 wave7 #4): TRANSPORT_ERROR 1st call (\"Image generation failed. Try again.\", single ref t1_s2; wink; pair-hung sandals); no retry within 10-image turn cap",
+        "prompt_sha256": "fe9d7e3acbef1e7c8dac33e98ba159ebff7a162bbc665258745480c0ad3e4363"
       },
       "W7-5": {
         "run": 544,
         "slug": "w7_05_highfukan_opposedutch_armrestelbow_rfootup_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 544 (Day11 wave7 #5): INPUT_DECLINED 1st call (single ref t1_s2); never resend verbatim",
+        "prompt_sha256": "53d88a759d7ff79e86be8d073a036d746e08bf46ad978eb6f5c127b781e12bc9"
       },
       "W7-6": {
         "run": 545,
         "slug": "w7_06_side34_cushionkneel_backcornerelbow_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": false,
+        "status": "input_declined",
+        "note": "run 545 (Day11 wave7 #6): INPUT_DECLINED 1st call (single ref t1_s2); never resend verbatim",
+        "prompt_sha256": "eeffd263f15f82fe845aae08fb67fff14f08fed140ae46305a58b811131e3726"
       },
       "W7-7": {
         "run": 546,
         "slug": "w7_07_opposedutch_deepslouch_backflex_rfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 546 (Day11 wave7 #7): INPUT_DECLINED 1st call (single ref t1_s2; pair-hung sandals); never resend verbatim",
+        "prompt_sha256": "5592bc828e95801f769cf028e37e22cd646b277bf951813cc5898fe92f18e20a"
       },
       "W7-8": {
         "run": 547,
         "slug": "w7_08_lowdutch_34twist_rarmrestelbow_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 547 (Day11 wave7 #8): INPUT_DECLINED 1st call (single ref t1_s2; wink); never resend verbatim",
+        "prompt_sha256": "b4152583c4ee51fccceab7fad7af3f84ded4a129124016120b06102ddc9982e7"
       },
       "W7-9": {
         "run": 548,
         "slug": "w7_09_lowaori_asym_kneesup_raillay_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": false,
+        "status": "input_declined",
+        "note": "run 548 (Day11 wave7 #9): INPUT_DECLINED 1st call (single ref t1_s2; pair-hung sandals); never resend verbatim",
+        "prompt_sha256": "be46fdb60ae4ce638c9a29ec5cf20201d86b474079a93bc7c5f4e185978346c6"
       },
       "W7-10": {
         "run": 549,
         "slug": "w7_10_opposedutch_22mm_frontright_palmdent_lfootpush_fingerdangle",
-        "status": "queued"
+        "dual_ref": false,
+        "double_chevron": true,
+        "status": "input_declined",
+        "note": "run 549 (Day11 wave7 #10): INPUT_DECLINED 1st call (single ref t1_s2); never resend verbatim",
+        "prompt_sha256": "a79ddc709b658f8554c953d11a12bb75ad814b83a23eaa062daea5c35226f5d3"
       }
-    }
+    },
+    "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_32.jpg",
+    "select_copy": "deliverables/ecchi-siren-v46/drafts/day11_salad_gyaru/select_wave7_s4_s5.jpg",
+    "shown_card_order": {
+      "1st_shown": "R542 (#3) — only saved card",
+      "basis": "tool return order and file mtime 15:46:19"
+    },
+    "filter_learning": [
+      "Single-ref t1_s2 on all 10 kept identity safe but pass rate stayed 1/10 (542 saved; 540/544-549 input_declined, 541 output_blocked, 543 transport_error).",
+      "Winks across W6-W7 went 0/4 saved (532/536/538/541 output_blocked or declined; 547 input_declined); both W6 R533 and W7 R542 survivors have BOTH EYES OPEN.",
+      "Both-sandals-hung-as-pair runs (543/546/548) went 0/3; split sandal geometry (one worn/tucked low + one hung solo on T-armrest/backrest) produced both survivors R533 & R542.",
+      "Asking for front pelvis + double-chevron V front + one knee up beside extended leg keeps pulling renders back to near-frontal M-knees (R542 drifted frontal despite 15-deg opposite-Dutch wording)."
+    ]
+  },
+  "latest_user_direction": {
+    "quote": "Я думаю нужны более интересные позы, а так все окей, еще 10 генераций",
+    "interpretation": "Look / palette / heat / still one-finger dangle accepted as OK; wave 8 (r550-r559) must prioritize much more interesting non-frontal asymmetric poses & camera geometry while keeping all look locks."
   }
 }
