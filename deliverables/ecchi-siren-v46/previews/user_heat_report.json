@@ -1,12 +1,12 @@
 {
-  "rated_runs": 70,
+  "rated_runs": 75,
   "hot_threshold": 4.0,
-  "mean_score": 2.931,
+  "mean_score": 2.869,
   "median_score": 3.0,
   "verdicts": {
     "hot": 0,
     "borderline": 38,
-    "not_hot": 32
+    "not_hot": 37
   },
   "axis_means": {},
   "spearman_director_vs_user": null,
@@ -18,560 +18,595 @@
       "n": 1,
       "mean": 3.7,
       "hot_rate": 0.0,
-      "lift": 0.769
+      "lift": 0.831
     },
     {
       "tag": "pose:chair_leg_over_armrest_single_button_cardigan",
       "n": 1,
       "mean": 3.7,
       "hot_rate": 0.0,
-      "lift": 0.769
+      "lift": 0.831
     },
     {
       "tag": "pose:chair_rear_kneel_sheer_blades_backzip_stirrups",
       "n": 1,
       "mean": 3.7,
       "hot_rate": 0.0,
-      "lift": 0.769
+      "lift": 0.831
     },
     {
       "tag": "pose:chair_reverse_straddle_knotted_sheer_chiffon",
       "n": 1,
       "mean": 3.7,
       "hot_rate": 0.0,
-      "lift": 0.769
+      "lift": 0.831
     },
     {
       "tag": "pose:chantilly_lace_illusion_mesh_prone",
       "n": 1,
       "mean": 3.7,
       "hot_rate": 0.0,
-      "lift": 0.769
+      "lift": 0.831
     },
     {
       "tag": "pose:plush_towel_after_bath_close",
       "n": 1,
       "mean": 3.6,
       "hot_rate": 0.0,
-      "lift": 0.669
+      "lift": 0.731
     },
     {
       "tag": "pose:towel_clutch_cleavage_roll_hot",
       "n": 1,
       "mean": 3.6,
       "hot_rate": 0.0,
-      "lift": 0.669
+      "lift": 0.731
     },
     {
       "tag": "pose:aori_reverse_straddle_cardigan_organza",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:back_zip_up_reach_arch_satin",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:chaise_bend_backless_halter_hip_strain",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:chaise_sheer_back_shoulder_blades_hip_zip_stirrups",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:chaise_sheer_chiffon_ribbon_teeth_stirrups",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:close_prone_jacquard_cleavage_hot",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:cropped_cardigan_single_underbust_button",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:double_fallen_straps_silk_cami_rescue",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:fallen_strap_ribbed_tank_rescue",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:fixed_velvet_bench_reverse_straddle_mesh_cardigan",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:fulllength_halter_dress_backzip_stilettos",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:overhead_fukan_underarm_strap_rescue_mesh",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:prone_velvet_chin_hands",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:steam_towel_crochet_hem_lipbite",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:tiptoe_back_zip_mesh_sides_heels",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "pose:underarm_overhead_knotted_sheer_chiffon",
       "n": 1,
       "mean": 3.5,
       "hot_rate": 0.0,
-      "lift": 0.569
+      "lift": 0.631
     },
     {
       "tag": "lever:posture_cleavage_roll",
       "n": 2,
       "mean": 3.4,
       "hot_rate": 0.0,
-      "lift": 0.469
+      "lift": 0.531
     },
     {
       "tag": "pose:arms_under_bust_satin_cowl",
       "n": 1,
       "mean": 3.4,
       "hot_rate": 0.0,
-      "lift": 0.469
+      "lift": 0.531
     },
     {
       "tag": "pose:chantilly_mesh_bodice_satin_skirt",
       "n": 1,
       "mean": 3.4,
       "hot_rate": 0.0,
-      "lift": 0.469
+      "lift": 0.531
     },
     {
       "tag": "pose:very_close_prone_glasses_touch",
       "n": 1,
       "mean": 3.3,
       "hot_rate": 0.0,
-      "lift": 0.369
+      "lift": 0.431
     },
     {
       "tag": "pose:openwork_pointelle_prone_glasses",
       "n": 1,
       "mean": 3.2,
       "hot_rate": 0.0,
-      "lift": 0.269
-    },
-    {
-      "tag": "lever:spiral_torsion",
-      "n": 4,
-      "mean": 3.175,
-      "hot_rate": 0.0,
-      "lift": 0.244
-    },
-    {
-      "tag": "view:rear",
-      "n": 13,
-      "mean": 3.092,
-      "hot_rate": 0.0,
-      "lift": 0.161
-    },
-    {
-      "tag": "lever:rembrandt_negative_fill",
-      "n": 62,
-      "mean": 3.019,
-      "hot_rate": 0.0,
-      "lift": 0.088
+      "lift": 0.331
     },
     {
       "tag": "pose:backrest_arm_torsion",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:ivory_organza_applique_wrap_close",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:low_angle_wall_black_satin",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:offshoulder_knit_all_fours",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:plum_silk_kimono_sash",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:pointelle_openwork_stretch_mini",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:rear_kneel_lookback",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:sheer_poet_blouse_bandeau",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:sidesaddle_armrest",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:velvet_chaise_ivory_slip",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
     },
     {
       "tag": "pose:wine_lace_sheer_mesh_halter_close",
       "n": 1,
       "mean": 3.0,
       "hot_rate": 0.0,
-      "lift": 0.069
+      "lift": 0.131
+    },
+    {
+      "tag": "lever:rembrandt_negative_fill",
+      "n": 64,
+      "mean": 2.987,
+      "hot_rate": 0.0,
+      "lift": 0.118
+    },
+    {
+      "tag": "view:rear",
+      "n": 15,
+      "mean": 2.947,
+      "hot_rate": 0.0,
+      "lift": 0.077
+    },
+    {
+      "tag": "lever:spiral_torsion",
+      "n": 5,
+      "mean": 2.94,
+      "hot_rate": 0.0,
+      "lift": 0.071
     },
     {
       "tag": "expr:tongue_tip",
-      "n": 52,
-      "mean": 2.998,
+      "n": 57,
+      "mean": 2.911,
       "hot_rate": 0.0,
-      "lift": 0.067
+      "lift": 0.041
     },
     {
       "tag": "expr:heart_pupils",
-      "n": 66,
-      "mean": 2.958,
+      "n": 71,
+      "mean": 2.89,
       "hot_rate": 0.0,
-      "lift": 0.026
+      "lift": 0.021
     },
     {
       "tag": "lever:lip_catch",
-      "n": 19,
-      "mean": 2.958,
+      "n": 21,
+      "mean": 2.867,
       "hot_rate": 0.0,
-      "lift": 0.026
-    },
-    {
-      "tag": "expr:lip_bite",
-      "n": 20,
-      "mean": 2.935,
-      "hot_rate": 0.0,
-      "lift": 0.004
+      "lift": -0.003
     },
     {
       "tag": "view:front",
-      "n": 57,
-      "mean": 2.895,
+      "n": 60,
+      "mean": 2.85,
       "hot_rate": 0.0,
-      "lift": -0.037
+      "lift": -0.019
+    },
+    {
+      "tag": "expr:lip_bite",
+      "n": 22,
+      "mean": 2.85,
+      "hot_rate": 0.0,
+      "lift": -0.019
     },
     {
       "tag": "pose:arms_under_bust_sheer_blouse_hot",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:arms_up_camisole_midriff",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:backlit_organza_shawl_rear_twist",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:backlit_voile_shirt_dewy",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:chaise_lookback_sheer_back_stirrup_soles",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:close_rear_twist_satin_sheets",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:close_towel_raking_terry_retry",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:crimson_charmeuse_arms_under_bust_hot",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:crinkle_chiffon_wrap_dewy",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:crossed_legs_editorial",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:dewy_ribbed_tank_side_contour",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:green_control_morning_stretch_sheer_chiffon",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:knotted_sheer_chiffon_underbust_arch",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:knotted_sheer_glasses_push_silk",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:ottoman_chantilly_mesh_garter_clips",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:ottoman_wine_lace_mesh_garters",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:oversized_shirt_wall_lean",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:plum_stretch_sweetheart_braced_hot",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:r303_exact_grammar_raking_lace",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:rear_lowback_silk_slip",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:ribbed_knit_tension_cami",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:scene_rain_neon_window_slipping_silk_shirt",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:scene_steamed_mirror_satin_slip_caught_look",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:scene_vanity_bend_openwork_sweater_wink",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:sheer_ivory_robe_lapel_bandeau_hot",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "pose:towel_lace_trim_stocking_welt_dewy",
       "n": 1,
       "mean": 2.5,
       "hot_rate": 0.0,
-      "lift": -0.431
+      "lift": -0.369
     },
     {
       "tag": "ref:mannequin",
       "n": 8,
       "mean": 2.438,
       "hot_rate": 0.0,
-      "lift": -0.494
+      "lift": -0.432
     },
     {
       "tag": "pose:knee_hug_silk_pajama_close",
       "n": 1,
       "mean": 2.2,
       "hot_rate": 0.0,
-      "lift": -0.731
+      "lift": -0.669
+    },
+    {
+      "tag": "pose:chair_armrest_ivory_silk_organza_wrap_blouse",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.869
+    },
+    {
+      "tag": "pose:chair_backrest_wine_chiffon_poet_blouse_bishop_sleeves",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.869
+    },
+    {
+      "tag": "pose:chair_edge_pearl_chiffon_cowl_halter_open_back",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.869
+    },
+    {
+      "tag": "pose:chair_rear_kneel_close_black_chiffon_unclipped_garter",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.869
+    },
+    {
+      "tag": "pose:chair_reverse_straddle_close_sheer_button_hairlocks",
+      "n": 1,
+      "mean": 2.0,
+      "hot_rate": 0.0,
+      "lift": -0.869
     },
     {
       "tag": "pose:control_r236_verbatim",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.931
+      "lift": -0.869
     },
     {
       "tag": "pose:control_r240_verbatim_retry",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.931
+      "lift": -0.869
     },
     {
       "tag": "pose:r240costume_glasses_push_close",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.931
+      "lift": -0.869
     },
     {
       "tag": "pose:r240costume_kneel_tall_close",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.931
+      "lift": -0.869
     },
     {
       "tag": "pose:single_arm_crown_s",
       "n": 1,
       "mean": 2.0,
       "hot_rate": 0.0,
-      "lift": -0.931
+      "lift": -0.869
     }
   ],
   "runs": [
@@ -1786,6 +1821,93 @@
         "expr:tongue_tip",
         "lever:rembrandt_negative_fill",
         "view:front"
+      ]
+    },
+    {
+      "run": 372,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #14 all 2.0 ('very weak'): doubled overlap/yoke/pin-tucks/placket phrasing made model draw opaque panels & modest blouses; HL15 restores HL13 3.7 heat with uniform single-ply chiffon across entire garment",
+      "tags": [
+        "pose:chair_reverse_straddle_close_sheer_button_hairlocks",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "expr:tongue_tip",
+        "lever:lip_catch",
+        "lever:rembrandt_negative_fill",
+        "lever:spiral_torsion",
+        "view:front"
+      ]
+    },
+    {
+      "run": 373,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #14 all 2.0 ('very weak'): doubled overlap/yoke/pin-tucks/placket phrasing made model draw opaque panels & modest blouses; HL15 restores HL13 3.7 heat with uniform single-ply chiffon across entire garment",
+      "tags": [
+        "pose:chair_rear_kneel_close_black_chiffon_unclipped_garter",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "lever:rembrandt_negative_fill",
+        "view:rear"
+      ]
+    },
+    {
+      "run": 377,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #14 all 2.0 ('very weak'): doubled overlap/yoke/pin-tucks/placket phrasing made model draw opaque panels & modest blouses; HL15 restores HL13 3.7 heat with uniform single-ply chiffon across entire garment",
+      "tags": [
+        "pose:chair_armrest_ivory_silk_organza_wrap_blouse",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "view:front"
+      ]
+    },
+    {
+      "run": 378,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #14 all 2.0 ('very weak'): doubled overlap/yoke/pin-tucks/placket phrasing made model draw opaque panels & modest blouses; HL15 restores HL13 3.7 heat with uniform single-ply chiffon across entire garment",
+      "tags": [
+        "pose:chair_backrest_wine_chiffon_poet_blouse_bishop_sleeves",
+        "expr:heart_pupils",
+        "expr:lip_bite",
+        "expr:tongue_tip",
+        "lever:lip_catch",
+        "view:front"
+      ]
+    },
+    {
+      "run": 379,
+      "score": 2.0,
+      "verdict": "not_hot",
+      "axes": {},
+      "director_ecchi_index": null,
+      "assistant_prior": null,
+      "prior_error": null,
+      "note": "Heat Lab #14 all 2.0 ('very weak'): doubled overlap/yoke/pin-tucks/placket phrasing made model draw opaque panels & modest blouses; HL15 restores HL13 3.7 heat with uniform single-ply chiffon across entire garment",
+      "tags": [
+        "pose:chair_edge_pearl_chiffon_cowl_halter_open_back",
+        "expr:heart_pupils",
+        "expr:tongue_tip",
+        "view:rear"
       ]
     }
   ]

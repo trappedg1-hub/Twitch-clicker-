@@ -167,3 +167,8 @@ GitHub vision-filter research (`docs/ecchi-prompt-engineering.md` §12).
 ### Rule 15e — TEXTILE-FIRST NATURAL DRAPE (user standing rule)
 - Lead garment descriptions with construction & textile (bias-cut silk organza, featherweight chiffon, French seams, rolled hems, surplice wrap, cowl drape, gathered yoke, bishop sleeves) resting naturally against skin in a single layer.
 - Avoid repeating anatomy-compression hyperbole (`drum-tight across full bust`, `squeeze/press cleavage crescent` stacks): let soft diffused lighting, fine weave translucency and natural folds carry sensuality tastefully and non-explicitly.
+
+### Rule 15f — UNIFORM SINGLE-PLY TRANSLUCENCY (user correction after HL14=2.0)
+- Never write `doubled overlap / gathered yoke / pin-tucks / thick placket / dense lace motifs or cable panels over bust / cups`: the renderer turns those into opaque bra-like panels and modest blouses (HL14 scored 2.0 vs HL13 3.7).
+- Specify affirmative uniform construction: `a single continuous piece of weightless translucent chiffon with identical fine plain-weave transparency from collar to hem, unlined single-ply construction throughout`, with warm peach/bronze skin tone, thin dark-grey contour lines and cool pink-violet underbust shadow reading evenly through the same sheer weave across shoulders, bust, ribs and waist (smooth anime shading, zero nipple/apex terms).
+- Keep HL13-level heat: bold chair interaction, kinetic slips/zips/unclipped clips, close framing and full overdrive melting face. "Tasteful/modest natural drape" drops score to 2.0.
