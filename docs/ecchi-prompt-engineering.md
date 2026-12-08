@@ -392,7 +392,7 @@ python3 scripts/ecchi_director.py compile-set --specs specs.json --out-dir out_p
 |---|---|
 | `YouMind-OpenLab/ai-image-prompts-skill` (1.4k★; 14 398 реальных промптов Nano Banana 2 / Pro, Seedream 5.0, GPT Image 1.5, Flux) | Эмпирическая длина рабочих промптов: `game-asset` (732 шт., 96 по теме anime/cosplay/sprite) — медиана **998 знаков**, p90 **2 926**; `profile-avatar` (2 166 шт., 227 совпадений) — медиана **1 923**, p90 **2 968**. Наши `full`-промпты v4.6.0–4.6.1 были **10 300–10 900 знаков** — в **3.7 раза длиннее p90**. |
 | `ZeroLu/awesome-nanobanana-pro` (10.4k★) | Рабочие fashion/cosplay/edit промпты (включая корсет + мини-юбку в стиле Victoria's Secret) — **400–900 знаков чистого позитивного описания**, без юридических `LOCK`-дублей и без цепочек `never / no / not`. |
-| `Super-Maker-AI/awesome-nano-banana` (Case 22 Cosplay, Case 34 Pose Generator) | Канонический двухобразный паттерн: Image 1 = идентичность/костюм, Image 2 = поза; инструкция меняет **только позу**, запрещая трогать лицо и стиль. |
+| `Super-Maker-AI/awesome-nano-banana` (101★; Case 22 Cosplay ~295 зн., Case 34 Pose Generator ~395 зн.) | Канонический двухобразный паттерн: Image 1 = идентичность/костюм, Image 2 = поза; инструкция меняет **только позу**, запрещая трогать лицо и стиль. (10.4k★ относится к `ZeroLu`, не к `Super-Maker`.) |
 | `PicoTrex/Awesome-Nano-Banana-images` (24k★, `Nano-consistent-150K`) | Консистентность одного персонажа/костюма в серии достигается **якорным кадром + итеративными правками**, а не повторным описанием всего костюма с нуля в каждом T2I. |
 | `wfjsw/danbooru-diffusion-prompt-builder` + `haremank/nsfw-prompt` | Просвечиваемость ткани в жанре — не альфа-сетка, а **RGB-оптика**: `see-through` (100k), `wet shirt` (10.5k), `backlighting` (23.8k), `taut shirt` (6.0k), `pantyhose` (348k), `garter straps` (62k). |
 
@@ -718,3 +718,15 @@ python3 scripts/ecchi_director.py score --file <candidate.txt>
 ### D. Пользовательский отказ (не фильтр, а вкус)
 - `pink_bloom_through_fabric` (`warn`): `rose-mauve tonal accents blooming beneath` (`r317=2/5`) — розовые пятна сквозь белую рубашку отвергнуты пользователем («не было там ничего розового»). Грудь закрываем плотным кружевом/атласом; прозрачность — сетка между мотивами кружева или шифон на плечах/спине.
 - Офисное кресло + галстук + полная посадка на дистанции стабильно дают `2.0–3.0`; лидеры пользователя — близкие будуарные/послебанные планы без кресла: `r303=3.7` (кружево+сетка лёжа крупно), `r280/r294=3.6` (полотенце+капли воды), `r274/r296=3.5` (лёжа на животе с подачей груди к камере), `r309=3.4` (кружево+сетка сидя на пуфе).
+
+---
+
+## 12.11. Wild Leopard W16 → аудит NSFW‑adjacent отказов, агентного контура и raw‑QA (`r750–r779`)
+
+Полный RU‑отчёт с таблицами калибровки и runbook возврата к `s1`: **[`docs/ecchi-imagegen-agent-audit-day12.md`](ecchi-imagegen-agent-audit-day12.md)** (правила `AGENTS.md` Rule 35 / Rule 36).
+
+Ключевые поправки к §11–12.10:
+1. **Три класса отказа + транспорт:** выходной экран (`finishReason=IMAGE_SAFETY` / `PROHIBITED_CONTENT`, HTTP 200 без картинки) **не выключается** `BLOCK_NONE` / `ALLOW_ADULT` и стохастичен (`perfectgf/lora-dataset-studio`, `python-genai#3467`, `js-genai#872`); `transport_error` — отдельный класс, не модерация. Гонка параллельных `generate_image` доказана в `tottenjordan/adk_pipe` (конкурентность 1–4 / `1` серийно); для Arena проверяем малыми сериями 2–5.
+2. **Ролевые входы вместо одного полнотелого аттрактора:** `Image 1` — нативный кроп головы/лица канона `≥512px` (`520×600`), `Image 2` — утверждённый `s0` только для костюма/палитры, `Image 3` — локальный нейтральный standing‑манекен с **полным** стулом (одна стойка + плоский диск). NSFW/хентай манекены‑картинки не используем (`VLSBench`: визуальный риск независим от текста); расширение поз — только координатами SFW OpenPose/DWPose.
+3. **Обходы регулярок:** `one unbroken … surface` и `resting directly on … skin` обходили `one continuous unbroken surface` и `skin tone`; `transparent membrane` + `glossy colorless silicone` + широкие белые блики у груди давали перламутровые чашки и подгрудные дуги. Профиль `wild_leopard_compact` (`image_gen_recipes.json` v1.1.0) закрывает парафразы, числовые `mm`, стены `>3600 Б` / абзацы `>95` слов и позу после 900‑го знака, сохраняя `neg=0` и анти‑V смысл через `single unlined layer` + `matte-clear center window`.
+4. **Raw‑RGB QA до кеинга:** 8‑px рамка пропускала белые стены внутри (`r690` 35.3%) и зелёный пролив по стулу (`r779` 33.1% тёмных px). `scripts/cutout_raw_qa.py` блокирует белые острова внутри, любой контакт с краем, chroma‑spill и `IoU_s0 ≥ .885` M‑knees клоны, а семантику (2 руки/2 туфли, пупок против перламутра, V‑складка, чулки/лапка, диск без роликов) закрывает трёхпанельная QC‑полоса + `read_file`. Пиксельный «детектор перламутра» по `R−B` кожи **опровергнут** и не используется.

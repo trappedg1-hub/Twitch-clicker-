@@ -61,13 +61,18 @@ def skin_components(rgba: np.ndarray, min_area: int = 700) -> tuple[int, int, li
         n, _, st, cen = cv2.connectedComponentsWithStats(skin.astype(np.uint8), 8)
         items = [(int(st[i, 4]), st[i, :4].tolist(), cen[i].tolist()) for i in range(1, n)]
     except ImportError:
-        from scipy import ndimage  # type: ignore
+        try:
+            from scipy import ndimage  # type: ignore
 
-        lab, n = ndimage.label(skin, structure=np.ones((3, 3), dtype=int))
-        items = []
-        for i in range(1, n + 1):
-            ys, xs = np.where(lab == i)
-            items.append((int(len(ys)), [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)], [float(xs.mean()), float(ys.mean())]))
+            lab, n = ndimage.label(skin, structure=np.ones((3, 3), dtype=int))
+            items = []
+            for i in range(1, n + 1):
+                ys, xs = np.where(lab == i)
+                items.append((int(len(ys)), [int(xs.min()), int(ys.min()), int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)], [float(xs.mean()), float(ys.mean())]))
+        except ImportError:
+            from mask_components import connected_components
+
+            items = [(c.area, [c.x, c.y, c.w, c.h], [c.cx, c.cy]) for c in connected_components(skin, connectivity=8)]
     out = []
     for area, (x, y, bw, bh), (cx, cy) in items:
         if area < min_area:

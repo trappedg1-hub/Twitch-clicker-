@@ -1,0 +1,513 @@
+{
+  "count": 10,
+  "pixel_passed": 10,
+  "pixel_blocked": 0,
+  "block_rules": [],
+  "warn_rules": [],
+  "high_iou_pairs_ge_085": [],
+  "clone_clusters_ge_092": [],
+  "set_diversity_passed": true,
+  "note": "Advisory + pixel facts only; no slot is auto-approved. User Select / 0-5 is sole ground truth.",
+  "reports": [
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_34_ankle_pop_chair_left.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2144,
+          "bottom": 0.1036,
+          "left": 0.2064,
+          "right": 0.2075
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.5203,
+        "low_dark_blobs": [
+          {
+            "area_px": 9210,
+            "cx": 0.404,
+            "y1": 0.8861,
+            "w_over_h": 1.91
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_backarc_chair_behind.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2176,
+          "bottom": 0.1021,
+          "left": 0.1969,
+          "right": 0.1981
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.5486,
+        "low_dark_blobs": [
+          {
+            "area_px": 7957,
+            "cx": 0.398,
+            "y1": 0.8687,
+            "w_over_h": 2.31
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_contrapposto_left_bow.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2152,
+          "bottom": 0.1028,
+          "left": 0.1875,
+          "right": 0.1899
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.5037,
+        "low_dark_blobs": [
+          {
+            "area_px": 9191,
+            "cx": 0.399,
+            "y1": 0.8861,
+            "w_over_h": 1.9
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_hip_spiral_tail_frame.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.212,
+          "bottom": 0.1028,
+          "left": 0.1521,
+          "right": 0.1521
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.492,
+        "low_dark_blobs": [
+          {
+            "area_px": 11420,
+            "cx": 0.38,
+            "y1": 0.8972,
+            "w_over_h": 1.81
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_long_lunge_chair_left.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2176,
+          "bottom": 0.1036,
+          "left": 0.1533,
+          "right": 0.1533
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.4584,
+        "low_dark_blobs": [
+          {
+            "area_px": 9441,
+            "cx": 0.378,
+            "y1": 0.8655,
+            "w_over_h": 2.63
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_overhead_s_chair_right.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2112,
+          "bottom": 0.1036,
+          "left": 0.184,
+          "right": 0.1863
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.4406,
+        "low_dark_blobs": [
+          {
+            "area_px": 9080,
+            "cx": 0.605,
+            "y1": 0.8892,
+            "w_over_h": 1.81
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_profile_bow_chair_back.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2152,
+          "bottom": 0.1036,
+          "left": 0.2382,
+          "right": 0.2417
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.462,
+        "low_dark_blobs": [
+          {
+            "area_px": 7391,
+            "cx": 0.581,
+            "y1": 0.8679,
+            "w_over_h": 2.26
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_rear34_lookback_chair_front.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2112,
+          "bottom": 0.1036,
+          "left": 0.184,
+          "right": 0.1863
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.4937,
+        "low_dark_blobs": [
+          {
+            "area_px": 11833,
+            "cx": 0.411,
+            "y1": 0.8964,
+            "w_over_h": 1.84
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_runway_cross_chair_right.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2144,
+          "bottom": 0.1021,
+          "left": 0.1804,
+          "right": 0.1816
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.4283,
+        "low_dark_blobs": [
+          {
+            "area_px": 9544,
+            "cx": 0.603,
+            "y1": 0.8869,
+            "w_over_h": 1.91
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_sidebend_spiral_chair_back.png",
+      "run_id": null,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0,
+        "canvas_green_spill_frac": 0.0,
+        "interior_pale_total": 0.0,
+        "interior_pale_largest": 0.0,
+        "margins": {
+          "top": 0.2112,
+          "bottom": 0.1028,
+          "left": 0.217,
+          "right": 0.2182
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.4673,
+        "low_dark_blobs": [
+          {
+            "area_px": 5394,
+            "cx": 0.613,
+            "y1": 0.8671,
+            "w_over_h": 1.55
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": null
+    }
+  ]
+}

@@ -198,5 +198,87 @@ class PreflightRulesTest(unittest.TestCase):
             self.assertTrue(want.issubset(set(rep["editorial_levers"])), (run, rep["editorial_levers"]))
 
 
+class PreflightW16AuditTests(unittest.TestCase):
+    """Regression tests for bugs & guidebook bypasses found in the W16 root-cause audit."""
+
+    def setUp(self) -> None:
+        self.kb = pf.load_kb()
+
+    def test_is_rear_view_ignores_front_chair_and_bolero_nouns(self) -> None:
+        front = "Front three-quarter contrapposto with palm near the backrest rail and fur behind her shoulder-blade line."
+        self.assertFalse(pf.is_rear_view(front))
+        self.assertTrue(pf.is_rear_view("Rear three-quarter lookback over-the-shoulder."))
+        self.assertTrue(pf.is_rear_view("Seen from behind with back-to-viewer posture."))
+
+    def test_pose_section_returns_nonempty_paragraph_after_blank_line(self) -> None:
+        at, para = pf.pose_section("TASK: x.\n\nPOSE & CAMERA PRIORITY: Follow Image 3 exactly.\n\nREFS: y.")
+        self.assertGreater(at, 0)
+        self.assertTrue(para.startswith("POSE & CAMERA PRIORITY:"), repr(para))
+        self.assertIn("Follow Image 3", para)
+
+    def test_cli_check_profile_heat_lab_uses_heat_lab_floors(self) -> None:
+        import contextlib
+        import io
+        import json
+        import tempfile
+
+        base = next(TD.glob("run236_*.txt")).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "cand.txt"
+            p.write_text(base, encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = pf.main(["check", "--prompt-file", str(p), "--stage", "fresh", "--profile", "heat_lab", "--images", str(CANON), "--json"])
+            rep = json.loads(buf.getvalue())
+            self.assertEqual(rep["profile"], "heat_lab")
+            self.assertIn(rc, (0, 2))
+            buf2 = io.StringIO()
+            with contextlib.redirect_stderr(buf2):
+                rc_bad = pf.main(["check", "--prompt-file", str(p), "--profile", "no_such_profile"])
+            self.assertEqual(rc_bad, 2)
+
+    def test_w16_run779_blocks_under_compact_profile_but_was_blind_in_office_siren(self) -> None:
+        hits = list((PROMPTS / "heat_lab").glob("run779_*.txt"))
+        if not hits:
+            self.skipTest("W16 prompts not present in clean checkout")
+        txt = hits[0].read_text(encoding="utf-8")
+        old = pf.evaluate_prompt(txt, stage="fresh", images=[CANON], kb=self.kb, profile="office_siren")
+        self.assertTrue(old["passed"])
+        new = pf.evaluate_prompt(txt, stage="fresh", images=[CANON], kb=self.kb, profile="wild_leopard_compact")
+        ids = block_ids(new)
+        self.assertFalse(new["passed"])
+        self.assertTrue({
+            "beige_plate_paraphrase", "silicone_optic_gloss_priming", "ignored_lens_numbers",
+            "prompt_wall_bytes", "pose_buried_behind_locks", "paragraph_wall",
+            "missing_neutral_pose_ref", "single_fullbody_attractor_ref",
+        }.issubset(ids), ids)
+
+    def test_reference_role_count_mismatch_blocked_when_images_supplied(self) -> None:
+        base = next(TD.glob("run211_*.txt")).read_text(encoding="utf-8")
+        rep = pf.evaluate_prompt(base + "\nImage 3 supplies only body pose.", stage="fresh", images=[CANON], kb=self.kb)
+        self.assertIn("reference_role_count_mismatch", block_ids(rep))
+
+    def test_scope_aware_contradictions_block(self) -> None:
+        base = next(TD.glob("run211_*.txt")).read_text(encoding="utf-8")
+        _, orig_pose = pf.pose_section(base)
+        seated_swap = base.replace(
+            orig_pose,
+            "POSE: Contrapposto on both high heels, seated on the cushion with hips perched on the seat.",
+        )
+        cases = [
+            (seated_swap, "standing_vs_seated_pose"),
+            (base + "\nSleeveless mini slip with long clear sleeves to her wrists.", "sleeveless_vs_long_sleeves"),
+            (base + "\nOpaque fitted black camisole between the inner curves of her bust.", "camisole_vs_open_sternum"),
+            (base + "\nBoth eyes wide open; her eyes softly closed in a sigh.", "open_vs_closed_eyes"),
+        ]
+        for txt, rid in cases:
+            rep = pf.evaluate_prompt(txt, stage="fresh", images=[CANON, HEAT28], kb=self.kb)
+            self.assertIn(rid, block_ids(rep), (rid, rep["issues"]))
+
+    def test_proper_name_gate_is_case_sensitive_and_skips_imperative_image_roles(self) -> None:
+        self.assertEqual(pf.proper_name_pairs("Match Image 3 exactly. Keep Miya's face. Create one cutout."), [])
+        self.assertIn("Emma Watson", pf.proper_name_pairs("Style like Emma Watson in an editorial."))
+
+
 if __name__ == "__main__":
     unittest.main()

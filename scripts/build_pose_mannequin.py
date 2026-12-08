@@ -158,6 +158,41 @@ def add_chair(sc: Scene, cam: dict) -> None:
     sc.capsule((0.62, 0.45, -0.05), (0.62, 0.06, -0.05), 0.035, 0.035, CHAIR, cam)
 
 
+def add_full_chair(
+    sc: Scene,
+    cam: dict,
+    *,
+    origin: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    yaw: float = 0.0,
+    floor_y: float = 1.60,
+) -> None:
+    """Natural-scale streamer chair drawn ENTIRELY: rail, T-arms, empty cushion, ONE column, whole disc.
+
+    Root-cause fix vs `add_chair`: the 16 seated close-ups omitted pedestal & base, so zero
+    full-body references showed where the single central column ends. Here the disc rests
+    on the same floor plane (`floor_y`) as both stiletto heels.
+    """
+    ox, oy, oz = origin
+
+    def P(x: float, y: float, z: float) -> tuple[float, float, float]:
+        v = rot_xyz(np.array([[x, y, z]], dtype=float), 0.0, yaw, 0.0)[0]
+        return (float(v[0] + ox), float(v[1] + oy), float(v[2] + oz))
+
+    sc.box(P(0.0, 0.42, 0.0), (1.06, 0.16, 0.85), CHAIR, cam)               # unoccupied seat cushion
+    sc.box(P(0.0, -0.17, 0.48), (0.88, 1.16, 0.12), CHAIR, cam)             # backrest, top rail y=-0.75 (anti-throne)
+    for sx in (-0.62, 0.62):
+        sc.box(P(sx, 0.08, -0.05), (0.20, 0.08, 0.48), CHAIR, cam)          # T-armrest pad
+        sc.capsule(P(sx, 0.44, -0.05), P(sx, 0.12, -0.05), 0.032, 0.032, CHAIR, cam)
+    # Under-seat hub + ONE central cylindrical pedestal + WHOLE flat round floor disc.
+    # NOTE: capsule() adds spherical end-caps of radius r, so capsule(r=0.46) would draw
+    # a giant ball ("wheel"); an oblate Y-symmetric ellipsoid is a true flat disc.
+    sc.box(P(0.0, 0.52, 0.04), (0.34, 0.08, 0.30), CHAIR, cam)
+    disc_top = floor_y - 0.07
+    sc.capsule(P(0.0, 0.54, 0.04), P(0.0, disc_top, 0.04), 0.050, 0.055, CHAIR, cam)
+    sc.ellipsoid(P(0.0, floor_y - 0.035, 0.04), (0.46, 0.035, 0.46), CHAIR, cam, lat=8, lon=28)
+    sc.ellipsoid(P(0.0, disc_top, 0.04), (0.11, 0.035, 0.11), CHAIR, cam, lat=6, lon=16)
+
+
 def apply_yaw(j: dict) -> dict:
     """Rotate all joint vectors and Y-eulers around world Y so front poses can face away."""
     yaw = float(j.get("yaw", 0.0))
@@ -201,8 +236,17 @@ def add_body(sc: Scene, cam: dict, j: dict) -> None:
             sc.capsule(palm, j[f"{side}_index_to"], 0.020, 0.016, WOOD, cam)
         sc.capsule(j[f"{side}_hip"], j[f"{side}_kn"], 0.155, 0.110, WOOD, cam)
         sc.ellipsoid(j[f"{side}_kn"], (0.112, 0.112, 0.112), JOINT, cam)
-        sc.capsule(j[f"{side}_kn"], j[f"{side}_an"], 0.105, 0.065, WOOD, cam)
+        sc.capsule(j[f"{side}_kn"], j[f"{side}_an"], 0.105, 0.062, WOOD, cam)
         sc.ellipsoid(np.asarray(j[f"{side}_an"]) + np.array([0.0, 0.02, -0.12]), (0.09, 0.07, 0.17), WOOD, cam)
+        if j.get("high_heels"):
+            # Arched instep + needle heel touching the same floor plane as the chair disc.
+            an = np.asarray(j[f"{side}_an"], dtype=float)
+            yaw = float(j.get("yaw", 0.0))
+            fwd = rot_xyz(np.array([[0.0, 0.0, -1.0]]), 0.0, yaw, 0.0)[0]
+            toe = an + np.array([0.0, 0.10, 0.0]) + fwd * 0.21
+            heel = an + np.array([0.0, 0.16, 0.0]) - fwd * 0.03
+            sc.ellipsoid(an + np.array([0.0, 0.055, 0.0]) + fwd * 0.11, (0.075, 0.065, 0.15), WOOD, cam, rot=(0.35, yaw, 0.0))
+            sc.capsule(an + np.array([0.0, 0.02, 0.0]) - fwd * 0.03, heel, 0.022, 0.016, WOOD, cam, sides=10, rings=2)
 
 
 POSES: dict[str, dict] = {
@@ -439,7 +483,217 @@ POSES: dict[str, dict] = {
 }
 
 
+def _stand_base(**over) -> dict:
+    """Long-legged standing adult mannequin on arched high heels; floor plane y=+1.60."""
+    j: dict = {
+        "high_heels": True,
+        "pelvis": (0.0, -0.56, 0.0), "chest": (0.0, -1.20, 0.0), "neck": (0.0, -1.50, 0.0),
+        "head": (0.0, -1.76, 0.0), "head_rot": (0.0, 0.0, 0.0), "torso_rot": (0.0, 0.0, 0.0),
+        "l_sh": (-0.27, -1.34, 0.0), "l_el": (-0.40, -0.98, -0.04), "l_wr": (-0.34, -0.72, -0.14),
+        "l_hand_dir": (0.02, 0.08, -0.02), "l_hand_euler": (0.0, 0.0, 0.2),
+        "r_sh": (0.27, -1.34, 0.0), "r_el": (0.40, -0.98, -0.04), "r_wr": (0.34, -0.72, -0.14),
+        "r_hand_dir": (-0.02, 0.08, -0.02), "r_hand_euler": (0.0, 0.0, -0.2),
+        "l_hip": (-0.16, -0.54, 0.0), "l_kn": (-0.17, 0.46, -0.02), "l_an": (-0.17, 1.42, 0.0),
+        "r_hip": (0.16, -0.54, 0.0), "r_kn": (0.17, 0.46, 0.02), "r_an": (0.17, 1.42, 0.0),
+    }
+    j.update(over)
+    return j
+
+
+# Full-body standing / arched / side-bent / spiraled / runway / lunge poses with the chair
+# BESIDE or BEHIND her (user W16 override: hands are free, never forced onto two chair contacts).
+# Floor y=+1.60: both stiletto heels and the chair's single-column round disc share one plane.
+STANDING_POSES: dict[str, dict] = {
+    "stand_contrapposto_left_bow": {
+        "chair": {"origin": (-1.02, 0.0, 0.42), "yaw": -0.18},
+        "brief": "standing contrapposto on right leg with left knee softly popped inward; chair behind-left",
+        "hands": "left wrist lifted to left twin-tail base; right hand resting on right waist chain",
+        "j": _stand_base(
+            pelvis=(0.06, -0.56, 0.0), chest=(-0.04, -1.20, -0.02), head=(-0.06, -1.76, -0.04),
+            torso_rot=(0.0, -0.10, 0.08), head_rot=(0.0, 0.12, -0.06),
+            l_el=(-0.48, -1.52, -0.02), l_wr=(-0.32, -1.84, -0.04), l_hand_dir=(0.06, -0.06, 0.0),
+            r_el=(0.42, -1.00, -0.04), r_wr=(0.30, -0.76, -0.18),
+            l_hip=(-0.10, -0.54, 0.0), l_kn=(0.02, 0.46, -0.12), l_an=(-0.06, 1.42, -0.10),
+            r_hip=(0.22, -0.56, 0.0), r_kn=(0.20, 0.46, 0.02), r_an=(0.20, 1.42, 0.0),
+        ),
+    },
+    "stand_runway_cross_chair_right": {
+        "chair": {"origin": (1.06, 0.0, 0.28), "yaw": 0.22},
+        "brief": "standing runway step with a low ankle cross, long diagonal leg line; chair beside-right",
+        "hands": "right fingertips at the O-ring choker; left hand resting at the side waist",
+        "j": _stand_base(
+            pelvis=(-0.04, -0.56, 0.0), chest=(0.03, -1.21, -0.03), head=(0.04, -1.77, -0.04),
+            torso_rot=(0.0, 0.14, -0.05),
+            r_el=(0.46, -1.14, -0.10), r_wr=(0.12, -1.48, -0.24), r_hand_dir=(-0.05, -0.04, 0.0),
+            l_el=(-0.42, -1.00, -0.02), l_wr=(-0.30, -0.80, -0.18),
+            l_hip=(-0.20, -0.55, 0.0), l_kn=(0.04, 0.46, -0.16), l_an=(0.12, 1.42, -0.22),
+            r_hip=(0.12, -0.56, 0.0), r_kn=(0.10, 0.46, 0.02), r_an=(0.04, 1.42, 0.04),
+        ),
+    },
+    "stand_sidebend_spiral_chair_back": {
+        "chair": {"origin": (0.88, 0.0, 0.88), "yaw": 0.20},
+        "brief": "standing deep side-bend toward viewer-left with right leg extended long; chair behind",
+        "hands": "right arm curves overhead in one arc; left hand rests on the upper hip",
+        "j": _stand_base(
+            pelvis=(0.14, -0.56, 0.04), chest=(-0.20, -1.16, 0.0), neck=(-0.32, -1.44, 0.0),
+            head=(-0.40, -1.70, -0.02), torso_rot=(0.0, -0.08, 0.42), head_rot=(0.0, 0.10, 0.18),
+            l_sh=(-0.44, -1.26, 0.0), l_el=(-0.52, -0.92, -0.06), l_wr=(-0.26, -0.68, -0.16),
+            r_sh=(0.04, -1.38, 0.0), r_el=(0.24, -1.82, -0.02), r_wr=(-0.16, -2.02, -0.04),
+            r_hand_dir=(-0.08, 0.02, 0.0),
+            l_hip=(-0.02, -0.54, 0.04), l_kn=(-0.06, 0.46, 0.0), l_an=(-0.08, 1.42, 0.0),
+            r_hip=(0.30, -0.56, 0.04), r_kn=(0.42, 0.44, -0.04), r_an=(0.56, 1.42, -0.10),
+        ),
+    },
+    "stand_hip_spiral_tail_frame": {
+        "chair": {"origin": (-1.08, 0.0, -0.22), "yaw": -0.35},
+        "brief": "standing three-quarter hip spiral with weight on left leg and right knee eased forward; chair front-left",
+        "hands": "right hand gathers right twin-tail; left hand hovers beside outer-left thigh above the paw tattoo",
+        "j": _stand_base(
+            pelvis=(0.08, -0.55, 0.0), chest=(-0.06, -1.20, -0.06), head=(-0.08, -1.76, -0.06),
+            torso_rot=(0.0, -0.28, 0.08), head_rot=(0.0, 0.30, -0.05),
+            r_el=(0.50, -1.52, -0.02), r_wr=(0.40, -1.84, -0.02), r_hand_dir=(-0.04, -0.06, 0.0),
+            l_el=(-0.42, -0.88, -0.08), l_wr=(-0.32, -0.32, -0.18), l_hand_dir=(0.0, 0.08, 0.0),
+            l_hip=(-0.08, -0.54, 0.0), l_kn=(-0.10, 0.46, 0.0), l_an=(-0.12, 1.42, 0.0),
+            r_hip=(0.24, -0.56, 0.0), r_kn=(0.22, 0.46, -0.18), r_an=(0.28, 1.42, -0.14),
+        ),
+    },
+    "stand_long_lunge_chair_left": {
+        "chair": {"origin": (-1.12, 0.0, 0.30), "yaw": -0.20},
+        "brief": "standing long low runway lunge on open green, front right knee bent and back left leg extended; chair beside-left",
+        "hands": "right palm skims the front right thigh; left arm sweeps back and up",
+        "j": _stand_base(
+            pelvis=(0.10, -0.22, -0.14), chest=(0.06, -0.92, -0.20), neck=(0.06, -1.20, -0.22),
+            head=(0.06, -1.46, -0.24), torso_rot=(0.10, 0.10, 0.0),
+            l_sh=(-0.21, -1.04, -0.18), r_sh=(0.33, -1.04, -0.22),
+            r_el=(0.44, -0.66, -0.30), r_wr=(0.28, -0.02, -0.46), r_hand_dir=(-0.02, 0.08, 0.0),
+            l_el=(-0.42, -0.98, 0.14), l_wr=(-0.40, -1.38, 0.28), l_hand_dir=(0.0, -0.08, 0.04),
+            r_hip=(0.24, -0.22, -0.16), r_kn=(0.26, 0.40, -0.55), r_an=(0.26, 1.42, -0.55),
+            l_hip=(-0.04, -0.22, -0.12), l_kn=(-0.16, 0.54, 0.28), l_an=(-0.24, 1.44, 0.55),
+        ),
+    },
+    "stand_backarc_chair_behind": {
+        "chair": {"origin": (-0.92, 0.0, 0.88), "yaw": -0.22},
+        "brief": "standing backward thoracic arc with hips forward and both heels planted apart; chair behind",
+        "hands": "both hands lift outward to the two twin-tail bases",
+        "j": _stand_base(
+            pelvis=(0.0, -0.54, -0.18), chest=(0.0, -1.20, 0.10), neck=(0.0, -1.48, 0.18),
+            head=(0.0, -1.72, 0.24), torso_rot=(0.24, 0.0, 0.0), head_rot=(-0.18, 0.0, 0.0),
+            l_sh=(-0.27, -1.32, 0.12), l_el=(-0.50, -1.50, 0.14), l_wr=(-0.42, -1.76, 0.16),
+            r_sh=(0.27, -1.32, 0.12), r_el=(0.50, -1.50, 0.14), r_wr=(0.42, -1.76, 0.16),
+            l_hip=(-0.17, -0.53, -0.18), l_kn=(-0.22, 0.46, -0.10), l_an=(-0.24, 1.42, -0.04),
+            r_hip=(0.17, -0.53, -0.18), r_kn=(0.22, 0.46, -0.10), r_an=(0.24, 1.42, -0.04),
+        ),
+    },
+    "stand_34_ankle_pop_chair_left": {
+        "chair": {"origin": (-1.00, 0.0, 0.45), "yaw": 0.30},
+        "brief": "standing three-quarter turn with left knee bent and left heel popped onto the toe tip; chair behind-left",
+        "hands": "right hand rests at the collarbone chain; left arm hangs long beside the outer thigh",
+        "j": _stand_base(
+            yaw=0.45,
+            pelvis=(0.04, -0.56, 0.0), chest=(-0.02, -1.20, 0.0), head=(-0.03, -1.76, -0.02),
+            head_rot=(0.0, -0.35, -0.04),
+            r_el=(0.44, -1.10, -0.10), r_wr=(0.20, -1.28, -0.24), r_hand_dir=(-0.06, -0.02, 0.0),
+            l_el=(-0.36, -0.94, 0.02), l_wr=(-0.34, -0.58, -0.08),
+            l_hip=(-0.12, -0.55, 0.0), l_kn=(-0.14, 0.44, -0.22), l_an=(-0.16, 1.36, -0.04),
+            r_hip=(0.20, -0.56, 0.0), r_kn=(0.20, 0.46, 0.02), r_an=(0.20, 1.42, 0.02),
+        ),
+    },
+    "stand_overhead_s_chair_right": {
+        "chair": {"origin": (1.08, 0.0, 0.32), "yaw": 0.25},
+        "brief": "tall standing S-curve with weight on right leg and left leg in a long outward diagonal; chair beside-right",
+        "hands": "left arm rises in a single crown curve; right hand rests in the right waist hollow",
+        "j": _stand_base(
+            pelvis=(0.06, -0.56, 0.0), chest=(-0.05, -1.22, -0.02), head=(-0.07, -1.78, -0.02),
+            torso_rot=(0.0, -0.08, 0.07), head_rot=(0.0, 0.08, -0.08),
+            l_el=(-0.44, -1.80, -0.02), l_wr=(-0.14, -2.02, -0.04), l_hand_dir=(0.08, 0.02, 0.0),
+            r_el=(0.42, -1.02, -0.04), r_wr=(0.30, -0.80, -0.18),
+            l_hip=(-0.10, -0.55, 0.0), l_kn=(-0.24, 0.46, -0.06), l_an=(-0.38, 1.42, -0.12),
+            r_hip=(0.22, -0.56, 0.0), r_kn=(0.20, 0.46, 0.02), r_an=(0.20, 1.42, 0.02),
+        ),
+    },
+    "stand_profile_bow_chair_back": {
+        "chair": {"origin": (0.88, 0.0, 0.92), "yaw": 0.55},
+        "brief": "near-profile standing bow facing viewer-left with gentle thoracic extension; chair behind-right",
+        "hands": "right hand cups the back of the crown; left hand rests low at the front waist chain",
+        "j": _stand_base(
+            yaw=1.35,
+            pelvis=(0.0, -0.55, -0.06), chest=(0.0, -1.20, 0.06), neck=(0.0, -1.48, 0.10),
+            head=(0.0, -1.74, 0.12), head_rot=(0.0, -0.55, 0.0), torso_rot=(0.14, 0.0, 0.0),
+            r_el=(0.30, -1.62, 0.20), r_wr=(0.08, -1.86, 0.18), r_hand_dir=(-0.04, -0.04, -0.02),
+            l_el=(-0.24, -0.98, -0.08), l_wr=(-0.16, -0.72, -0.20),
+            l_hip=(-0.15, -0.54, -0.06), l_kn=(-0.15, 0.46, -0.14), l_an=(0.02, 1.42, -0.18),
+            r_hip=(0.15, -0.54, -0.06), r_kn=(0.15, 0.46, 0.02), r_an=(0.04, 1.42, 0.04),
+        ),
+    },
+    "stand_rear34_lookback_chair_front": {
+        "chair": {"origin": (-0.98, 0.0, -0.42), "yaw": -0.40},
+        "brief": "rear three-quarter standing plate on both high heels with back and waist chain visible; chair front-left",
+        "hands": "right hand lifts to right ponytail; left hand rests at outer-left hip",
+        "j": _stand_base(
+            yaw=2.55,
+            pelvis=(0.04, -0.56, 0.0), chest=(-0.02, -1.20, 0.02), head=(-0.03, -1.76, 0.02),
+            head_rot=(0.04, 2.30, 0.10), torso_rot=(0.04, -0.12, 0.05),
+            r_el=(0.46, -1.50, 0.10), r_wr=(0.34, -1.80, 0.12), r_hand_dir=(-0.04, -0.06, 0.0),
+            l_el=(-0.40, -0.98, 0.08), l_wr=(-0.30, -0.68, 0.12),
+            l_hip=(-0.13, -0.55, 0.0), l_kn=(-0.15, 0.46, 0.0), l_an=(-0.16, 1.42, 0.0),
+            r_hip=(0.20, -0.56, 0.0), r_kn=(0.20, 0.46, -0.10), r_an=(0.24, 1.42, -0.10),
+        ),
+    },
+}
+
+
+def fit_full_body_camera(
+    draw,
+    *,
+    margin_x: float = 0.07,
+    margin_y: float = 0.10,
+    headroom: float = 0.035,
+    dist: float = 6.5,
+) -> dict:
+    """Exact two-pass affine camera fit: `sx' = cx' + (sx-cx)*k` leaves depth unchanged.
+
+    Guarantees EVERY projected primitive (crown + headroom for twin-tails, BOTH stiletto
+    heels, BOTH T-armrests and the WHOLE round floor disc) lands inside the margins with
+    zero bottom-edge contact, regardless of pose width or lunge depth.
+    """
+    cam = {"scale": 700.0, "cx": 0.5, "cy": 0.5, "dist": dist}
+    sc = Scene()
+    draw(sc, cam)
+    ys, xs = np.nonzero(np.isfinite(sc.zbuf))
+    if not len(xs):
+        raise ValueError("empty mannequin scene")
+    x0, x1 = float(xs.min()), float(xs.max() + 1)
+    y0, y1 = float(ys.min()) - headroom * H, float(ys.max() + 1)
+    bw, bh = max(1.0, x1 - x0), max(1.0, y1 - y0)
+    k = min((W * (1.0 - 2.0 * margin_x)) / bw, (H * (1.0 - 2.0 * margin_y)) / bh)
+    old_cx, old_cy = W * cam["cx"], H * cam["cy"]
+    return {
+        "scale": cam["scale"] * k,
+        "cx": (W * 0.5 + (old_cx - 0.5 * (x0 + x1)) * k) / W,
+        "cy": (H * (0.5 + headroom * 0.5) + (old_cy - 0.5 * (y0 + y1)) * k) / H,
+        "dist": dist,
+    }
+
+
+def render_standing_pose(name: str, out_dir: Path, *, margin_x: float = 0.07, margin_y: float = 0.12) -> Path:
+    spec = STANDING_POSES[name]
+    chair = spec.get("chair", {"origin": (1.05, 0.0, 0.35), "yaw": 0.0})
+
+    def draw(sc: Scene, cam: dict) -> None:
+        add_full_chair(sc, cam, **chair)
+        add_body(sc, cam, spec["j"])
+
+    cam = fit_full_body_camera(draw, margin_x=margin_x, margin_y=margin_y)
+    sc = Scene()
+    draw(sc, cam)
+    dst = out_dir / f"mannequin_{name}.png"
+    sc.save(dst)
+    return dst
+
+
 def render_pose(name: str, out_dir: Path) -> Path:
+    if name in STANDING_POSES:
+        return render_standing_pose(name, out_dir)
     spec = POSES[name]
     cam = spec["cam"]
     sc = Scene()
@@ -454,13 +708,20 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("poses", nargs="*")
     ap.add_argument("--out-dir", type=Path, default=Path("deliverables/ecchi-siren-v46/layouts"))
+    ap.add_argument("--standing", action="store_true", help="Render only the 10 full-body standing + whole-disc poses")
+    ap.add_argument("--list", action="store_true")
     args = ap.parse_args()
-    unknown = [p for p in args.poses if p not in POSES]
+    registry = {**POSES, **STANDING_POSES}
+    if args.list:
+        print(json.dumps({k: v.get("brief", "seated close-up") for k, v in registry.items()}, indent=2))
+        return 0
+    unknown = [p for p in args.poses if p not in registry]
     if unknown:
-        ap.error(f"unknown poses {unknown}; choose from {list(POSES)}")
-    for name in (args.poses or list(POSES)):
+        ap.error(f"unknown poses {unknown}; choose from {list(registry)}")
+    chosen = args.poses or (list(STANDING_POSES) if args.standing else list(POSES))
+    for name in chosen:
         p = render_pose(name, args.out_dir)
-        print(json.dumps({"pose": name, "file": str(p)}))
+        print(json.dumps({"pose": name, "file": str(p), "full_body": name in STANDING_POSES}))
     return 0
 
 

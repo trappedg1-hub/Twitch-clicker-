@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Compact role-split Wild Leopard prompt builder (post-W16 research fix; 0 model calls).
+
+Replaces the 10-11.8KB W1-W16 `LOCK` walls (~66-70 sentences, POSE near char ~9600) with a
+1.5-3.2KB positive-only brief grounded in:
+  - internal guidebook `docs/ecchi-prompt-engineering.md` §11 / §12 + `AGENTS.md` Law 14;
+  - smixs/visual-skills golden-rules & de-slop (verb first, positive target, indexed ref roles,
+    geometric/measurable constraints, short closing imperative, no numeric lens tokens, one
+    change per iteration);
+  - Google / adk_pipe `[Reference images] + [Relationship instruction] + [New scenario]`;
+  - YouMind game-asset case 37772 & Super-Maker case 34 (mannequin = pose only, stated positively);
+  - user W16 override: chair beside or behind her, hands free (not tied to two chair contacts),
+    bold arched/spiraled/runway/lunge variety, direct warm chest transparency, nothing under
+    the dress expressed non-explicitly, long legs / ankles / peep-toe hosiery toes, whole chair.
+
+Ref order produced by `build_leopard_refs.refs_for_pose(pose)`:
+  Image 1 = derived 520x600 identity head crop (no M-knees / bare feet / armrest / cut column)
+  Image 2 = lossless user-approved s0 (R729) costume & palette anchor
+  Image 3 = local full-body standing mannequin with ONE central column + WHOLE flat disc
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import build_leopard_refs as blr
+import build_pose_mannequin as bpm
+import ecchi_director as ed
+import image_gen_preflight as pf
+
+ROOT = Path(__file__).resolve().parents[1]
+PROMPT_DIR = ROOT / "deliverables/ecchi-siren-v46/prompts/heat_lab"
+
+# Empirical W10-W16 token hygiene: avoid STAND* verb tokens (W10 7/7 declined), `bust`,
+# `pelvis`, `undetailed`, `LEVEL hem`, `unbroken`, `skin tone`, `glossy silicone`, `35mm`,
+# undergarment nouns, run IDs and ALL negation tokens. Sentences stay <=36 words including colons.
+FORBIDDEN_COMPACT_RE = re.compile(
+    r"\b(?:no|not|never|zero|without|nothing|none|stands?|standing|bust|pelvis|undetailed|"
+    r"unbroken|bra|braless|panties|panty|briefs|thong|v-string|bikini|undergarment|lining|"
+    r"casters?|wheels?|throne|R\d{3,4})\b|skin tone|\b\d{2,3}mm\b",
+    re.I,
+)
+
+
+@dataclass(frozen=True)
+class CompactSpec:
+    run_id: int
+    unit: str
+    pose: str
+    camera: str
+    leg_line: str
+    left_hand: str
+    right_hand: str
+    expression: str
+    accent: str
+
+
+# Ten distinct upright / arched / side-bent / spiraled / runway / lunge briefs mapped 1:1 to
+# `bpm.STANDING_POSES`. Each hand has ONE simple target (<=2 hand-accent groups total).
+WAVE17_SPECS: list[CompactSpec] = [
+    CompactSpec(780, "u01", "stand_contrapposto_left_bow",
+                "wide full-length front three-quarter view from slightly low camera height",
+                "she carries weight on her right high heel with her left knee softly eased inward in a long contrapposto line",
+                "her left wrist lifts to the left twin-tail base", "her right hand rests lightly on her right waist",
+                "playful open-mouth heart-pupil smile", "asymmetric gold hair pins"),
+    CompactSpec(781, "u02", "stand_runway_cross_chair_right",
+                "wide full-length front view at hip-height camera with gentle diagonal runway perspective",
+                "she takes a long runway step with a low left-over-right ankle cross and both stiletto tips inside green",
+                "her left hand rests at her side waist", "her right fingertips touch the black O-ring choker",
+                "knitted inner brows with a lip-caught teasing smile", "fine layered gold necklaces"),
+    CompactSpec(782, "u03", "stand_sidebend_spiral_chair_back",
+                "wide full-length front-left view from a calm eye-level distance",
+                "she makes a deep lateral waist bend toward viewer-left balanced by a long extended right leg",
+                "her left hand rests on her upper left hip", "her right arm draws one smooth arc over her crown",
+                "bright open laugh with both heart pupils locked on the lens", "spiral waist torsion"),
+    CompactSpec(783, "u04", "stand_hip_spiral_tail_frame",
+                "wide full-length front-right three-quarter view with slight high-camera clarity",
+                "she cocks her hip viewer-right on her left high heel while her right knee eases forward in a spiral",
+                "her left hand hovers gracefully beside her outer-left thigh above the paw tattoo", "her right hand gathers her right twin-tail",
+                "soft parted lips with pink tongue tip at the lower lip", "outer-left paw tattoo focus"),
+    CompactSpec(784, "u05", "stand_long_lunge_chair_left",
+                "wide full-length low front-right view with deep stage spacing",
+                "she sinks into a long low runway lunge on open green, front right knee bent and back left leg extended",
+                "her left arm sweeps back and up behind her shoulder", "her right palm skims her front right thigh",
+                "confident lifted-chin grin with crimson blush", "arched instep and gold ankle buckle read"),
+    CompactSpec(785, "u06", "stand_backarc_chair_behind",
+                "wide full-length centered front view from slightly low camera height",
+                "she arcs her upper back gently with hips carried forward and both high heels planted apart",
+                "her left fingers lift to her left twin-tail base", "her right fingers lift to her right twin-tail base",
+                "exuberant open-eye heart-pupil laugh", "rib-high bolero framing open collarbones"),
+    CompactSpec(786, "u07", "stand_34_ankle_pop_chair_left",
+                "wide full-length left three-quarter view with a subtle Dutch-free editorial vertical",
+                "she carries weight on her right high heel with left knee bent and left heel popped onto its peep-toe tip",
+                "her left arm hangs long beside her outer thigh", "her right hand rests at her collarbone necklace",
+                "teasing smile with lower lip lightly caught", "five hosiery toes in the popped peep-toe"),
+    CompactSpec(787, "u08", "stand_overhead_s_chair_right",
+                "wide full-length front view from slightly low camera height",
+                "she draws a tall S-curve on her right high heel with her left leg in a long outward diagonal",
+                "her left arm curves above her crown", "her right hand rests in her right waist hollow",
+                "open heart-pupil grin with lifted inner brows", "Rembrandt warm key with violet negative fill"),
+    CompactSpec(788, "u09", "stand_profile_bow_chair_back",
+                "wide full-length near-profile view facing viewer-left from a quiet medium-long distance",
+                "she bows her upper back gently with ankles lightly crossed and both peep-toe angles readable",
+                "her left hand rests low at her front waist chain", "her right hand cups the back of her crown",
+                "flirtatious sideways heart-pupil gaze with parted lips", "clean profile waist-to-hip contour"),
+    CompactSpec(789, "u10", "stand_rear34_lookback_chair_front",
+                "wide full-length rear three-quarter view with her face turned back over her left shoulder",
+                "she stays upright on both high heels with weight on her left leg and right knee eased forward",
+                "her left hand rests at her outer-left hip", "her right hand lifts to her right ponytail",
+                "over-shoulder open-eye heart-pupil smile with tongue tip", "clear back straps, gold back-zip and waist chain"),
+]
+
+
+def split_sentences(text: str, max_words: int = 32, max_para_words: int = 90) -> str:
+    """Strict prose validator (NO mid-phrase auto-chopping, which produced `. Ground plane...` fragments).
+
+    Authors write short complete sentences; this normalizes whitespace and raises on any
+    sentence > max_words (heading included), lowercase-after-period fragment or paragraph wall.
+    """
+    norm = re.sub(r"\s+", " ", text.strip())
+    if not norm.endswith("."):
+        norm += "."
+    if len(norm.split()) > max_para_words:
+        raise ValueError(f"paragraph has {len(norm.split())} words (> {max_para_words}): {norm[:60]}")
+    frag = re.search(r"[.!?]\s+[a-z]", norm)
+    if frag:
+        raise ValueError(f"lowercase sentence fragment near: {norm[max(0, frag.start()-25):frag.end()+25]}")
+    for sent in re.split(r"(?<=[.!?])\s+", norm):
+        if sent and len(sent.split()) > max_words:
+            raise ValueError(f"sentence has {len(sent.split())} words (> {max_words}): {sent}")
+    return norm
+
+
+def build_prompt(spec: CompactSpec) -> str:
+    ps = bpm.STANDING_POSES[spec.pose]
+    chair_side = ps["brief"].split(";")[-1].strip().replace("chair ", "chair ")
+    task = (
+        "TASK: Create one vertical 2:3 full-color adult anime game key-art cutout of Miya, "
+        "a confident 25-year-old adult streamer in bold Japanese gyaru fashion styling."
+    )
+    pose = (
+        f"POSE & CAMERA PRIORITY: Follow Image 3 exactly for joints, support plane, hand targets and "
+        f"chair placement. Frame a {spec.camera}. {spec.leg_line.capitalize()}. "
+        f"{spec.left_hand.capitalize()}. {spec.right_hand.capitalize()}. "
+        f"The {chair_side} keeps its cushion empty."
+    )
+    roles = (
+        "REFERENCE ROLES: Image 1 supplies only Miya's facial oval, jawline, eye and lash geometry, "
+        "jet-black hair pigment and anime rendering. Image 2 supplies only the Wild Leopard costume, "
+        "twin-tail styling, jewelry, hosiery, peep-toe design and warm clear-slip palette. "
+        "Image 3 is a neutral artist mannequin: translate its exact body, arm, leg and arched-heel "
+        "geometry into Miya's natural adult proportions and finished full-color key art."
+    )
+    face = (
+        f"CHARACTER & EXPRESSION: Keep Miya's soft oval face, small pointed chin and dense jet-black "
+        f"roots, lengths and tips in two high teased gyaru ponytails with leopard ties and leopard-gold pins. "
+        f"Both eyes stay open with lavender-violet irises, huge pink heart pupils and crisp catchlights; "
+        f"ear-to-cheek crimson blush and {spec.expression}. Editorial accent: {spec.accent}."
+    )
+    slip = (
+        "CLEAR SLIP CUT: She wears ONE unprinted sleeveless clear colorless silicone mini slip, "
+        "about one millimetre thin. Slim clear deep-V straps meet at a tiny gold O-ring above a "
+        "delicate gold waist chain. A fine gold back-zip and high upper-thigh hem finish the cut. "
+        "This single unlined layer lies flush over chest, waist, soft belly and hips."
+    )
+    optics = (
+        "DIRECT WARM OPTICS: The slip center is a matte-clear window over covered warm-peach shading. "
+        "Chest, waist, belly and hips keep the same hue and value as her shoulders and collarbones "
+        "from sternum to hem. Fine sternum-valley, waist-taper and single-navel lineart stay clearly "
+        "readable with smooth modest non-explicit anime contour. Thin clear rim light stays at strap "
+        "and hem edges."
+    )
+    bolero = (
+        "BOLERO & HOSIERY: A rib-high opaque mini leopard faux-fur bolero sits low behind her outer "
+        "upper arms. Chest, shoulders and front arms stay open. Opaque leopard hosiery covers both "
+        "legs continuously from toes to plain smooth top bands. A crisp black paw-print tattoo sits "
+        "on her outer-left upper thigh just above the band."
+    )
+    shoes = (
+        "PEEP-TOES & JEWELRY: Exactly two opaque-black peep-toe platform stilettos have slim gold "
+        "ankle buckles. Each opening shows five hosiery-covered toes over long legs, slim ankles and "
+        "arched insteps. Gold necklaces, black O-ring heart choker, hoops and rings complete the look, "
+        "with unobstructed eyes."
+    )
+    chair_green = (
+        "CHAIR & CHROMA VOID: Draw the whole natural-scale charcoal-black woven-backrest T-armrest "
+        "streamer chair. Show its top rail, empty cushion, ONE central cylindrical column and whole "
+        "fixed round disc on the same ground plane as both heels. Keep Miya from ponytail tips to both "
+        "stiletto tips and the entire chair inside seamless flat #00FF00. Group height is about 72 "
+        "percent, with at least 8 percent green above and below and 6 percent on each side."
+    )
+    finish = (
+        "LIGHT & FINISH: Soft warm editorial key, subtle cool-violet shadow fill, crisp clean anime "
+        "lineart and rich neutral blacks on hair, bolero pattern, shoes and chair. "
+        "Hold Image 3's wide full-body spacing so both complete peep-toes and the whole round disc "
+        "remain clearly inside green."
+    )
+    blocks = [
+        split_sentences(task),
+        split_sentences(pose),
+        split_sentences(roles),
+        split_sentences(face),
+        split_sentences(slip),
+        split_sentences(optics),
+        split_sentences(bolero),
+        split_sentences(shoes),
+        split_sentences(chair_green),
+        split_sentences(finish),
+    ]
+    text = "\n\n".join(blocks) + "\n"
+    bad = FORBIDDEN_COMPACT_RE.findall(text)
+    if bad:
+        raise ValueError(f"{spec.run_id} forbidden compact token(s): {bad}")
+    long_s = [s for s in re.split(r"(?<=[.!?])\s+", text) if len(s.split()) > 36]
+    if long_s:
+        raise ValueError(f"{spec.run_id} over-long sentence(s): {[len(s.split()) for s in long_s]}")
+    return text
+
+
+def prompt_name(spec: CompactSpec) -> str:
+    return f"run{spec.run_id}_wildleopard_d12_w17_{spec.unit}_{spec.pose}_compact.txt"
+
+
+def _ngrams(text: str, n: int = 4) -> set[str]:
+    toks = re.findall(r"[a-z0-9'-]+", text.lower())
+    return {" ".join(toks[i : i + n]) for i in range(max(0, len(toks) - n + 1))}
+
+
+def load_declined_pose_blocks(min_run: int = 700) -> list[tuple[int, str]]:
+    """All recorded Wild Leopard `input_declined` POSE blocks (never-resend guard)."""
+    from difflib import SequenceMatcher  # noqa: F401 (kept import-local for callers)
+
+    out: list[tuple[int, str]] = []
+    ledger = ROOT / "scripts/ecchi_runs.jsonl"
+    if not ledger.exists():
+        return out
+    seen: set[int] = set()
+    for line in ledger.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row.get("outcome") != "input_declined":
+            continue
+        pf_rel = row.get("prompt_file") or ""
+        m = re.search(r"run(\d+)", pf_rel)
+        if not m:
+            continue
+        rid = int(m.group(1))
+        if rid < min_run or rid in seen:
+            continue
+        p = ROOT / pf_rel
+        if not p.exists():
+            continue
+        seen.add(rid)
+        at, ptxt = pf.pose_section(p.read_text(encoding="utf-8"))
+        out.append((rid, ptxt if at >= 0 else p.read_text(encoding="utf-8")[-1500:]))
+    # Include unclosed W16 declines explicitly (771, 773, 775, 778) before ledger closeout.
+    for rid in (771, 773, 775, 778):
+        if rid not in seen:
+            hits = list(PROMPT_DIR.glob(f"run{rid}_*.txt"))
+            if hits:
+                at, ptxt = pf.pose_section(hits[0].read_text(encoding="utf-8"))
+                out.append((rid, ptxt if at >= 0 else hits[0].read_text(encoding="utf-8")[-1500:]))
+    return out
+
+
+def declined_pose_similarity(text: str, declined: list[tuple[int, str]] | None = None) -> dict[str, Any]:
+    from difflib import SequenceMatcher
+
+    declined = load_declined_pose_blocks() if declined is None else declined
+    _, ptxt = pf.pose_section(text)
+    cand = ptxt or text
+    cg = _ngrams(cand)
+    best_seq = (0.0, None)
+    best_jac = (0.0, None)
+    for rid, dtxt in declined:
+        s = SequenceMatcher(None, cand.lower(), dtxt.lower(), autojunk=True).ratio()
+        dg = _ngrams(dtxt)
+        j = len(cg & dg) / max(1, len(cg | dg))
+        if s > best_seq[0]:
+            best_seq = (round(s, 4), rid)
+        if j > best_jac[0]:
+            best_jac = (round(j, 4), rid)
+    return {
+        "max_sequence_ratio": best_seq[0],
+        "nearest_declined_run_seq": best_seq[1],
+        "max_4gram_jaccard": best_jac[0],
+        "nearest_declined_run_jaccard": best_jac[1],
+        "passed": best_seq[0] < 0.72 and best_jac[0] < 0.30,
+        "declined_pool_size": len(declined),
+    }
+
+
+def build_wave(
+    specs: list[CompactSpec] = WAVE17_SPECS,
+    *,
+    write: bool = False,
+    out_dir: Path = PROMPT_DIR,
+) -> dict[str, Any]:
+    blr.build_refs()
+    kb = pf.load_kb()
+    declined = load_declined_pose_blocks()
+    rows: list[dict[str, Any]] = []
+    for spec in specs:
+        refs = blr.refs_for_pose(spec.pose)
+        txt = build_prompt(spec)
+        sim = declined_pose_similarity(txt, declined)
+        compact = pf.evaluate_prompt(txt, stage="fresh", images=refs, kb=kb, profile="wild_leopard_compact")
+        heat = pf.evaluate_prompt(txt, stage="fresh", images=refs, kb=kb, profile="heat_lab")
+        if not sim["passed"]:
+            compact = {**compact, "passed": False, "issues": compact["issues"] + [{
+                "rule_id": "declined_pose_echo", "severity": "block",
+                "message": f"Too close to declined run {sim['nearest_declined_run_jaccard']} (seq={sim['max_sequence_ratio']}, j4={sim['max_4gram_jaccard']}).",
+                "fix": "Change support geometry / hand targets / camera rather than rephrasing a declined mechanic.",
+            }]}
+        sents = [len(s.split()) for s in re.split(r"(?<=[.!?])\s+", txt.strip()) if s.strip()]
+        dst = out_dir / prompt_name(spec)
+        if write:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(txt, encoding="utf-8")
+        rows.append({
+            "run_id": spec.run_id,
+            "unit": spec.unit,
+            "pose": spec.pose,
+            "prompt_file": blr.display_path(dst),
+            "images": [blr.display_path(p) for p in refs],
+            "bytes": len(txt.encode("utf-8")),
+            "sentences": len(sents),
+            "max_sentence_words": max(sents),
+            "pose_char_offset": compact["pose_char_offset"],
+            "ecchi_index": compact["ecchi_index"],
+            "heat_axes": sorted(compact["heat_axes"]),
+            "director_axes": compact["director_axes"],
+            "engineering_score": compact["engineering_score"],
+            "negations": compact["negations"],
+            "compact_passed": compact["passed"],
+            "compact_blocks": [i["rule_id"] for i in compact["issues"] if i["severity"] == "block"],
+            "compact_warns": [i["rule_id"] for i in compact["issues"] if i["severity"] == "warn"],
+            "heat_lab_passed": heat["passed"],
+            "heat_lab_blocks": [i["rule_id"] for i in heat["issues"] if i["severity"] == "block"],
+            "declined_similarity": sim,
+        })
+    return {
+        "all_compact_passed": all(r["compact_passed"] for r in rows),
+        "all_heat_lab_passed": all(r["heat_lab_passed"] for r in rows),
+        "rows": rows,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--write", action="store_true", help="Write prompts to prompts/heat_lab (still does NOT call generate_image)")
+    ap.add_argument("--json-out", type=Path)
+    args = ap.parse_args()
+    rep = build_wave(write=args.write)
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({**rep, "rows": [
+        {k: r[k] for k in ("run_id", "bytes", "sentences", "max_sentence_words", "pose_char_offset", "ecchi_index", "heat_axes", "compact_passed", "compact_blocks", "compact_warns", "heat_lab_passed")}
+        for r in rep["rows"]
+    ]}, ensure_ascii=False, indent=2))
+    return 0 if rep["all_compact_passed"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

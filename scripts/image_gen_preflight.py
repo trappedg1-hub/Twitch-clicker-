@@ -82,8 +82,81 @@ def _subject_rgb(image_path: Path) -> "Any":
     return im.convert("RGB")
 
 
+REAR_VIEW_RE = re.compile(
+    r"\brear\b|\brear[- ]|\bfrom behind\b|\bback[- ]to[- ]viewer\b|"
+    r"\blooking back\b|\blookback\b|\bover[- ]the[- ]shoulder\b",
+    re.I,
+)
+
+
 def is_rear_view(text: str) -> bool:
-    return bool(re.search(r"\b(rear|mid-back|upper back|shoulder-blade|over-the-shoulder|looking back|backrest rail)\b", text, re.I))
+    """True only for genuine rear camera/subject cues.
+
+    Bug fix (W16 audit): `backrest rail` and `shoulder-blade` are chair/bolero nouns in
+    FRONT prompts; matching them silently set `front_view=False` and disabled the central
+    beige-plate check in `plate_roi_stats` / `audit_plate`.
+    """
+    return bool(REAR_VIEW_RE.search(text or ""))
+
+
+def pose_section(text: str) -> tuple[int, str]:
+    """Return (char_offset, paragraph) of `POSE & CAMERA:` or `POSE:`, else (-1, '')."""
+    m = re.search(r"(?:^|\n)[ \t]*(?:\[[^\]]*\]\s*)?POSE(?:\s*&\s*CAMERA)?(?:\s+PRIORITY)?\s*:", text, re.I)
+    if not m:
+        return -1, ""
+    # Bug fix: `\n\s*` consumed the blank line itself, so `text[start:].split("\n\n")[0]`
+    # was ALWAYS "" and downstream pose-only guards (accent overload, declined-pose diff)
+    # silently compared empty strings.
+    start = m.start() + (1 if text[m.start()] == "\n" else 0)
+    para = text[start:].split("\n\n", 1)[0].strip()
+    return start, para
+
+
+def proper_name_pairs(text: str) -> list[str]:
+    """Case-sensitive two-Title-Case-word pairs (neville gate.ts PROPER_NAME), minus known project nouns."""
+    allow = {
+        "Wild Leopard", "Salad Gyaru", "Office Siren", "Nano Banana", "Image Gen",
+        "Rembrandt Key", "French Seam", "French Seams", "Title Case",
+    }
+    # Drop ALL-CAPS section headers (up to colon) so `TRANSLUCENT SILICONE:` etc. never pollute prose.
+    prose = re.sub(r"(?:^|\n)\s*[A-Z0-9 &/—–-]{4,}:", " ", text)
+    imperative_or_role = re.compile(
+        r"^(?:Match|Keep|Create|Draw|Translate|Hold|Use|Place|Render|Combine|Generate|Make|Copy|Follow|Maintain)\s+\S+$|"
+        r"^\S+\s+(?:Image|Miya|Nano|Banana)$"
+    )
+    hits: list[str] = []
+    for m in re.finditer(r"(?<![.!?]\s)\b([A-Z][a-z]{2,}\s+[A-Z][a-z]{2,})\b", prose):
+        pair = m.group(1)
+        if pair not in allow and not imperative_or_role.match(pair) and pair not in hits:
+            hits.append(pair)
+    return hits[:6]
+
+
+def preflight_contradictions(text: str, pose_txt: str) -> list[tuple[str, str, str]]:
+    """Scope-aware contradictions (jrlabanza linter pattern + W16 audit).
+
+    Note: `ecchi_director.CONTRADICTION_RULES` keeps calibration frozen; in particular its
+    `bare_sternum_vs_inner_camisole` entry has a double-escaped `\\b` in a raw string, so
+    the corrected single-`\b` check lives here until director is intentionally versioned.
+    """
+    out: list[tuple[str, str, str]] = []
+    low = text.lower()
+    p = (pose_txt or text).lower()
+    if re.search(r"\b(?:standing|contrapposto|runway|on both (?:high )?heels)\b", p) and re.search(
+        r"\b(?:seated on|sitting on|perched on|kneeling on|kneels? on|hips? (?:resting|perched) on the (?:cushion|seat))\b", p
+    ):
+        out.append(("standing_vs_seated_pose", "Standing/runway brief also assigns cushion/seat perching in the same pose block.", "Pick one support plane: standing on both heels OR seated/kneeling, matching the mannequin."))
+    if re.search(r"\bsleeveless\b", low) and re.search(r"\b(?:long|full|elbow-length)\s+(?:clear |fur )?sleeves?\b", low):
+        out.append(("sleeveless_vs_long_sleeves", "`sleeveless` coexists with long/full sleeves.", "Describe the mini bolero behind the upper arms with bare shoulders/forearms as intended."))
+    if re.search(r"\bopaque fitted black camisole\b", low) and re.search(r"\bbetween the inner curves\b", low):
+        out.append(("camisole_vs_open_sternum", "Opaque camisole contradicts an open inner-curve sternum window.", "Remove the opaque camisole layer or close the window claim."))
+    if re.search(r"\b(?:both eyes|eyes) (?:wide )?open\b", low) and re.search(r"\beyes? (?:tightly |softly )?closed\b", low):
+        out.append(("open_vs_closed_eyes", "Both-eyes-open lock contradicts an eyes-closed clause.", "Keep both eyes open with pink heart pupils."))
+    if re.search(r"\b(?:cheek hand|fingertips? (?:at|against|on) (?:her )?cheek)\b", low) and re.search(
+        r"\b(?:both hands|both palms|both wrists)\b[^.;]{0,60}\b(?:armrest|rail|overhead|twin[- ]tail|waist)\b", p
+    ):
+        out.append(("cheek_hand_prior_leak", "Image-1 cheek-hand anchor contradicts the assigned two-hand pose.", "Delete cheek-hand phrasing; state each hand's single target."))
+    return out
 
 
 def plate_roi_stats(image_path: Path, *, front_view: bool = True) -> dict[str, Any]:
@@ -206,7 +279,8 @@ def evaluate_prompt(
         block("director_risk_block", json.dumps(v, ensure_ascii=False), "Use the frozen recipe wording instead.")
 
     # 2. Negation priming (outside frozen STYLE..BODY canon lock from docs/canon-lock.md)
-    free_text = re.sub(r"STYLE LOCK.*?(?=COSTUME:|POSE:)", "", text, flags=re.DOTALL)
+    # W16 audit: old lookahead only knew `COSTUME:|POSE:`, missing `OUTFIT:` / `POSE & CAMERA:`.
+    free_text = re.sub(r"STYLE LOCK.*?(?=COSTUME:|OUTFIT:|POSE(?:\s*&\s*CAMERA)?:|\Z)", "", text, flags=re.DOTALL)
     free_eng = ed.prompt_diagnostics(free_text, pack or ed.load_pack())
     if not allow_repair and free_eng.get("generated_negation_count", 0) > 0:
         block(
@@ -215,8 +289,9 @@ def evaluate_prompt(
             "State the positive target state (Google Nano Banana §2.1 / guidebook §6 & §11.2). Prefilter reads tokens, not logic.",
         )
 
-    # 3. Empirical + GitHub banned patterns (outside frozen canon lock)
-    for rule in kb["banned_patterns"]:
+    # 3. Empirical + GitHub banned patterns (outside frozen canon lock), then profile overlays
+    all_rules = list(kb["banned_patterns"]) + list(kb.get("profile_banned_patterns", {}).get(profile, []))
+    for rule in all_rules:
         if allow_repair and rule["id"] in {"beige_plate_flattening", "negation_priming"}:
             continue
         m = re.search(rule["pattern"], free_text, flags=re.IGNORECASE | re.DOTALL)
@@ -226,6 +301,64 @@ def evaluate_prompt(
                 issues.append({"severity": "block", **entry})
             else:
                 issues.append({"severity": "warn", **entry})
+
+    # 3b. W16 structural & agent-gate guards (pose order, paragraph walls, contradictions, NCII phrasing)
+    prompt_bytes = len(text.encode("utf-8"))
+    pose_at, pose_txt = pose_section(text)
+    if "max_prompt_bytes" in floors and prompt_bytes > int(floors["max_prompt_bytes"]):
+        block(
+            "prompt_wall_bytes",
+            f"{prompt_bytes}B > {floors['max_prompt_bytes']}B compact budget (W13-W16 ~10-11.8KB walls buried pose & optics).",
+            "Keep POSE & CAMERA first, one job per ref, cut & material before optics, <=1 new accent (YouMind p90 ~2.6KB / smixs).",
+        )
+    if "min_prompt_bytes" in floors and prompt_bytes < int(floors["min_prompt_bytes"]):
+        warn("prompt_too_thin", f"{prompt_bytes}B < {floors['min_prompt_bytes']}B; identity/costume/green locks may be under-specified.", "State concrete geometry, cut, palette and framing.")
+    if pose_at < 0:
+        if stage == "fresh":
+            warn("missing_pose_section", "No `POSE & CAMERA:` / `POSE:` section found.", "Add an explicit geometric POSE & CAMERA paragraph.")
+    elif "pose_lead_max_char" in floors and pose_at > int(floors["pose_lead_max_char"]):
+        block(
+            "pose_buried_behind_locks",
+            f"POSE section starts at char {pose_at} (> {floors['pose_lead_max_char']}); W16 placed it near char ~9600 after 10 lock walls.",
+            "Put TASK + POSE & CAMERA PRIORITY first (Law 14 / PicoTrex), then ref roles, costume and expression.",
+        )
+    elif profile == "heat_lab" and pose_at > 3500:
+        warn("pose_late_in_prompt", f"POSE starts at char {pose_at}; early lock walls crowd out pose.", "Move POSE & CAMERA ahead of long lock blocks when breaking seated priors.")
+    if "max_paragraph_words" in floors:
+        paras = [p for p in re.split(r"\n\s*\n", free_text) if p.strip()]
+        worst = max((len(p.split()) for p in paras), default=0)
+        if worst > int(floors["max_paragraph_words"]):
+            block(
+                "paragraph_wall",
+                f"Longest non-canon paragraph has {worst} words (> {floors['max_paragraph_words']}); colon-joined mega-clauses evade `.`-only splitters.",
+                "Split into short declarative sentences of <=36 words each, <=1 idea per sentence.",
+            )
+    for rid, msg, fix in preflight_contradictions(free_text, pose_txt):
+        block(rid, msg, fix)
+    pairs = proper_name_pairs(free_text)
+    if pairs:
+        warn(
+            "proper_name_gate_hint",
+            f"Title-Case word pair(s) {pairs} match neville gate.ts PROPER_NAME real-person heuristic.",
+            "Use lowercase common nouns / 'Miya' alone / indexed `Image N` roles unless a real named person is intended.",
+        )
+    if re.search(r"\b(?:reference (?:photo|image)|uploaded photo)\b", free_text, re.I):
+        warn(
+            "reference_photo_phrasing",
+            "`reference photo/image` phrasing matches neville REFERENCE_PHOTO pre-gate on anime art.",
+            "Index inputs by role: `Image 1 supplies facial identity...`, `Image 3 supplies only body pose...`.",
+        )
+    if pose_txt and "max_active_hand_accents" in floors:
+        accent_hits = [
+            aid for aid, pat in kb.get("active_hand_accent_patterns", {}).items()
+            if re.search(pat, pose_txt, re.I)
+        ]
+        if len(accent_hits) > int(floors["max_active_hand_accents"]):
+            block(
+                "hand_accent_overload",
+                f"{len(accent_hits)} hand/prop accent groups in POSE: {accent_hits} (> {floors['max_active_hand_accents']}).",
+                "One simple target per hand, <=1 new fetish/editorial accent (r242 / r252 / W16 extra-hand & decline lesson).",
+            )
 
     # 4. Stage-C surgical single-delta + hop guard
     groups = delta_groups(text, kb)
@@ -378,9 +511,67 @@ def evaluate_prompt(
                 block("reference_too_small", f"{rp.name} short side {short}px < 400px.", "Provide a >=512px reference (adk_pipe calibration threshold).")
             elif short < 512:
                 warn("reference_low_res", f"{rp.name} short side {short}px < 512px.", "Prefer >=512px (ideally 1024px like heroine_t1_s2.webp) to avoid soft likeness drift.")
+            try:
+                import numpy as np
+                arr = np.asarray(_subject_rgb(rp), dtype=np.int16)
+                green = (arr[..., 1] > 180) & (arr[..., 0] < 90) & (arr[..., 2] < 90)
+                corners = np.concatenate([arr[:8, :8].reshape(-1, 3), arr[:8, -8:].reshape(-1, 3), arr[-8:, :8].reshape(-1, 3)])
+                corner = np.median(corners, axis=0)
+                bg = green if green.mean() > 0.15 else (np.abs(arr - corner).sum(axis=-1) <= 40)
+                fg = ~bg
+                entry["visual_prior"] = {
+                    "green_frac": round(float(green.mean()), 4),
+                    "corner_rgb": [int(x) for x in corner],
+                    "bottom_touch_px": int(fg[-2:, :].sum()),
+                    "is_chroma_green_bg": bool(green.mean() > 0.30),
+                    "is_neutral_mannequin": bool(re.search(r"mannequin_|layout", rp.name, re.I)),
+                }
+            except ImportError:
+                pass
         except Exception as exc:
             warn("reference_unreadable", f"Could not read dimensions of {rp}: {exc}", "Verify image file integrity.")
         ref_reports.append(entry)
+
+    # 8b. Reference-role & pose-attractor consistency (W1-W16 root cause: single full-body t1_s2)
+    mentioned_img_n = [int(n) for n in re.findall(r"\bImage\s+([1-9]\d?)\b", free_text, re.I)]
+    max_img_n = max(mentioned_img_n, default=0)
+    if images is not None or donor_image is not None:
+        if max_img_n > len(all_refs):
+            block(
+                "reference_role_count_mismatch",
+                f"Prompt assigns roles up to Image {max_img_n}, but only {len(all_refs)} reference image(s) were passed.",
+                "Pass every indexed role image in exact order (e.g. Image 1 identity crop, Image 2 costume anchor, Image 3 mannequin).",
+            )
+    elif max_img_n > 1:
+        warn("unverified_reference_count", f"Prompt mentions Image {max_img_n} without --images; role order cannot be verified.", "Pass all reference paths in order so preflight can check roles & attractors.")
+    if len(all_refs) >= 2 and not re.search(r"\bImage\s*2\b", free_text, re.I):
+        warn("unindexed_secondary_reference", "Secondary reference supplied without an explicit `Image 2` role.", "Index each ref with one job (smixs golden-rules: [Image 1: face], [Image 2: outfit], [Image 3: pose]).")
+    has_mannequin_ref = any(re.search(r"mannequin_|layout", rp.name, re.I) for rp in all_refs)
+    if stage == "fresh" and floors.get("require_pose_reference") and not has_mannequin_ref:
+        block(
+            "missing_neutral_pose_ref",
+            "This profile requires a locally rendered neutral full-body mannequin reference (Image 3) for pose & whole-chair geometry.",
+            "Render `build_pose_mannequin.py --standing` (or a fit layout) and pass it with its `Image 3` role.",
+        )
+    non_seated_ask = bool(re.search(
+        r"\b(?:contrapposto|standing|upright on (?:both |her )?(?:high )?heels|runway|side[- ]bend|low lunge|long lunge)\b",
+        pose_txt or free_text, re.I,
+    ))
+    single_canon_fullbody = (
+        len(all_refs) == 1
+        and bool(re.search(r"heroine_t1_s2\.webp$", all_refs[0].name, re.I))
+        and (ref_reports[0].get("size", [0, 0])[1] if ref_reports else 0) >= 1200
+    )
+    if stage == "fresh" and single_canon_fullbody and non_seated_ask:
+        msg = (
+            "Non-seated standing/lunge pose requested with ONLY full-body `heroine_t1_s2.webp` "
+            "(black bg, bare raised M-knees/feet, cheek + low cushion hands, right-edge armrest, bottom-cut column)."
+        )
+        fix = "Split refs: derived identity head crop (Image 1) + s0 costume anchor (Image 2) + standing whole-disc mannequin (Image 3)."
+        if floors.get("forbid_single_canon_fullbody_standing"):
+            block("single_fullbody_attractor_ref", msg, fix)
+        elif profile == "heat_lab":
+            warn("single_fullbody_attractor_ref", msg, fix)
 
     ed_levers = {k: bool(re.search(pat, free_text, flags=re.I)) for k, pat in kb.get("editorial_heat_levers", {}).items()}
     blocked = [i for i in issues if i["severity"] == "block"]
@@ -388,7 +579,10 @@ def evaluate_prompt(
         "editorial_levers": [k for k, v in ed_levers.items() if v],
         "passed": not blocked,
         "stage": stage,
+        "profile": profile,
         "hops_from_canon": hops,
+        "prompt_bytes": prompt_bytes,
+        "pose_char_offset": pose_at,
         "ecchi_index": round(score["ecchi_index"], 2),
         "effective_ecchi_index": round(eff_score["ecchi_index"], 2),
         "director_axes": score["axes"],
@@ -453,7 +647,7 @@ def audit_plate(
 def _print_check(rep: dict[str, Any]) -> None:
     tag = "PREFLIGHT PASS" if rep["passed"] else "PREFLIGHT BLOCK"
     print(
-        f"{tag} | stage={rep['stage']} hops={rep['hops_from_canon']} "
+        f"{tag} | stage={rep['stage']} profile={rep.get('profile', 'office_siren')} bytes={rep.get('prompt_bytes')} hops={rep['hops_from_canon']} "
         f"ecchi={rep['ecchi_index']:.1f} eff_ecchi={rep['effective_ecchi_index']:.1f} "
         f"heat_axes={rep['heat_axis_count']}/6 {sorted(rep['heat_axes'])} neg={rep['negations']}"
     )
@@ -475,6 +669,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--images", type=Path, nargs="*", default=[], help="All reference images passed to generate_image, in order")
     c.add_argument("--recipe", help="Optional recipe id from image_gen_recipes.json (fills hops & allow_repair)")
     c.add_argument("--allow-repair", action="store_true", help="Only for deterministic repair passes such as rear_band_retouch")
+    c.add_argument(
+        "--profile",
+        default="office_siren",
+        help="Floor/rule profile: office_siren (default) or a key from KB profiles (heat_lab, wild_leopard_compact). "
+        "Bug fix: CLI previously ignored heat_lab and always enforced office_siren floors.",
+    )
     c.add_argument("--json", action="store_true")
 
     a = sub.add_parser("audit-plate", help="Post-generation 0-10 heat + canon + beige-plate scorecard")
@@ -494,6 +694,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "check":
+        if args.profile != "office_siren" and args.profile not in kb.get("profiles", {}):
+            print(f"Unknown profile: {args.profile}; choose office_siren or {sorted(kb.get('profiles', {}))}", file=sys.stderr)
+            return 2
         hops = args.hops
         allow_repair = args.allow_repair
         stage = args.stage
@@ -517,6 +720,7 @@ def main(argv: list[str] | None = None) -> int:
             donor_image=args.donor_image,
             images=args.images,
             kb=kb,
+            profile=args.profile,
         )
         if args.json:
             print(json.dumps(rep, ensure_ascii=False, indent=2))

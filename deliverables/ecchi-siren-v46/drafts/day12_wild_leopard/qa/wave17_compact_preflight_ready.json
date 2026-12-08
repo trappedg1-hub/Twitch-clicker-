@@ -1,0 +1,466 @@
+{
+  "all_compact_passed": true,
+  "all_heat_lab_passed": true,
+  "rows": [
+    {
+      "run_id": 780,
+      "unit": "u01",
+      "pose": "stand_contrapposto_left_bow",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run780_wildleopard_d12_w17_u01_stand_contrapposto_left_bow_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_contrapposto_left_bow.png"
+      ],
+      "bytes": 3527,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 52.0,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1184,
+        "nearest_declined_run_seq": 748,
+        "max_4gram_jaccard": 0.0102,
+        "nearest_declined_run_jaccard": 711,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 781,
+      "unit": "u02",
+      "pose": "stand_runway_cross_chair_right",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run781_wildleopard_d12_w17_u02_stand_runway_cross_chair_right_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_runway_cross_chair_right.png"
+      ],
+      "bytes": 3548,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 53.8,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 63,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0579,
+        "nearest_declined_run_seq": 702,
+        "max_4gram_jaccard": 0.0051,
+        "nearest_declined_run_jaccard": 711,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 782,
+      "unit": "u03",
+      "pose": "stand_sidebend_spiral_chair_back",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run782_wildleopard_d12_w17_u03_stand_sidebend_spiral_chair_back_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_sidebend_spiral_chair_back.png"
+      ],
+      "bytes": 3510,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 52.0,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0581,
+        "nearest_declined_run_seq": 702,
+        "max_4gram_jaccard": 0.0053,
+        "nearest_declined_run_jaccard": 731,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 783,
+      "unit": "u04",
+      "pose": "stand_hip_spiral_tail_frame",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run783_wildleopard_d12_w17_u04_stand_hip_spiral_tail_frame_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_hip_spiral_tail_frame.png"
+      ],
+      "bytes": 3571,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 52.0,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0849,
+        "nearest_declined_run_seq": 748,
+        "max_4gram_jaccard": 0.0051,
+        "nearest_declined_run_jaccard": 730,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 784,
+      "unit": "u05",
+      "pose": "stand_long_lunge_chair_left",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run784_wildleopard_d12_w17_u05_stand_long_lunge_chair_left_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_long_lunge_chair_left.png"
+      ],
+      "bytes": 3532,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 52.0,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0561,
+        "nearest_declined_run_seq": 746,
+        "max_4gram_jaccard": 0.0051,
+        "nearest_declined_run_jaccard": 711,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 785,
+      "unit": "u06",
+      "pose": "stand_backarc_chair_behind",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run785_wildleopard_d12_w17_u06_stand_backarc_chair_behind_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_backarc_chair_behind.png"
+      ],
+      "bytes": 3518,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 55.1,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 100,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0576,
+        "nearest_declined_run_seq": 702,
+        "max_4gram_jaccard": 0.0041,
+        "nearest_declined_run_jaccard": 773,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 786,
+      "unit": "u07",
+      "pose": "stand_34_ankle_pop_chair_left",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run786_wildleopard_d12_w17_u07_stand_34_ankle_pop_chair_left_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_34_ankle_pop_chair_left.png"
+      ],
+      "bytes": 3555,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 55.1,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 100,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0846,
+        "nearest_declined_run_seq": 748,
+        "max_4gram_jaccard": 0.008,
+        "nearest_declined_run_jaccard": 778,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 787,
+      "unit": "u08",
+      "pose": "stand_overhead_s_chair_right",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run787_wildleopard_d12_w17_u08_stand_overhead_s_chair_right_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_overhead_s_chair_right.png"
+      ],
+      "bytes": 3513,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 52.0,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 86,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0585,
+        "nearest_declined_run_seq": 702,
+        "max_4gram_jaccard": 0.0047,
+        "nearest_declined_run_jaccard": 751,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 788,
+      "unit": "u09",
+      "pose": "stand_profile_bow_chair_back",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run788_wildleopard_d12_w17_u09_stand_profile_bow_chair_back_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_profile_bow_chair_back.png"
+      ],
+      "bytes": 3548,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 58.4,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 100,
+        "fabric_tension": 51,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0535,
+        "nearest_declined_run_seq": 702,
+        "max_4gram_jaccard": 0.0052,
+        "nearest_declined_run_jaccard": 711,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    },
+    {
+      "run_id": 789,
+      "unit": "u10",
+      "pose": "stand_rear34_lookback_chair_front",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run789_wildleopard_d12_w17_u10_stand_rear34_lookback_chair_front_compact.txt",
+      "images": [
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+        "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_rear34_lookback_chair_front.png"
+      ],
+      "bytes": 3559,
+      "sentences": 34,
+      "max_sentence_words": 30,
+      "pose_char_offset": 162,
+      "ecchi_index": 55.1,
+      "heat_axes": [
+        "aperture_opening",
+        "expression_gaze",
+        "pose_camera_heat",
+        "skin_specular",
+        "undone_tension"
+      ],
+      "director_axes": {
+        "exposure": 100,
+        "fabric_tension": 36,
+        "framing": 62,
+        "expression": 50,
+        "surface": 28,
+        "stage_viability": 24
+      },
+      "engineering_score": 100,
+      "negations": 0,
+      "compact_passed": true,
+      "compact_blocks": [],
+      "compact_warns": [],
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "declined_similarity": {
+        "max_sequence_ratio": 0.0786,
+        "nearest_declined_run_seq": 748,
+        "max_4gram_jaccard": 0.0154,
+        "nearest_declined_run_jaccard": 714,
+        "passed": true,
+        "declined_pool_size": 47
+      }
+    }
+  ]
+}

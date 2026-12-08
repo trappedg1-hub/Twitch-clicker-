@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-06T-editorial-heat-levers-v3",
+  "version": "1.1.0",
+  "updated": "2026-12-04T-w16-audit-ref-split-raw-qc-v4",
   "attribution": [
     "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
     "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
@@ -11,7 +11,13 @@
     "meta-llama/PurpleLlama Llama-Guard3/11B-vision MODEL_CARD — text+image prompt FP rate >> output FP; 4x560px tiles",
     "tottenjordan/adk_pipe person-reference-calibration.md — >=512px single headshot, no turnaround collages, refs->relationship->scenario",
     "perfectgf/lora-dataset-studio nanobanana.py — output screen non-configurable & stochastic; input block != output block",
-    "pydantic/pydantic-ai images/google.py — IMAGE_PROHIBITED_CONTENT / Model Armor -> ContentFilterError -> single rephrase"
+    "pydantic/pydantic-ai images/google.py — IMAGE_PROHIBITED_CONTENT / Model Armor -> ContentFilterError -> single rephrase",
+    "perfectgf/lora-dataset-studio@v2 backend/app/services/nanobanana.py + backend/tests/test_nanobanana_refusal.py — prompt-side block vs non-configurable stochastic HTTP-200/no-image output screen; BLOCK_NONE cannot disable output filter",
+    "googleapis/python-genai#3467 & googleapis/js-genai#872 — upstream/model self-refusal still fires with all four HarmCategory thresholds = BLOCK_NONE",
+    "timfong888/neville lib/image/gate.ts + issue #215 — case-sensitive PROPER_NAME pair, REFERENCE_PHOTO phrasing and minor-term fail-closed pre-gate",
+    "HelgaZhizhka/storygrow#141 — on policy rejection retry once with a traced shorter safety-neutral prompt; fail honestly if simplified retry also rejects",
+    "tottenjordan/adk_pipe docs/notes/creative-agent-image-generation.md + PERSON_REFERENCE_RESEARCH.md — parallel tool-call idempotency race; FIFO image semaphore default 2 (clamp 1-4); [Reference images]+[Relationship]+[New scenario]; ALLOW_ADULT no block-rate change",
+    "YouMind-OpenLab game-asset case 37772 & Super-Maker-AI case 34 — short single-job mannequin role instruction (express positively here to keep neg=0); star-count fix: Super-Maker-AI/awesome-nano-banana=101 stars, ZeroLu/awesome-nanobanana-pro=10434 stars"
   ],
   "canon_anchor": "public/art/heroine_t1_s2.webp",
   "canon_lock_file": "docs/canon-lock.md",
@@ -545,6 +551,96 @@
       "fresh_min_heat_axes": 3,
       "fresh_min_fabric_tension": 1,
       "fresh_min_expression": 40
+    },
+    "wild_leopard_compact": {
+      "fresh_min_ecchi_index": 40.0,
+      "fresh_min_heat_axes": 3,
+      "fresh_min_fabric_tension": 8,
+      "fresh_min_expression": 38,
+      "min_prompt_bytes": 900,
+      "max_prompt_bytes": 3600,
+      "max_paragraph_words": 95,
+      "pose_lead_max_char": 900,
+      "max_active_hand_accents": 2,
+      "require_pose_reference": true,
+      "forbid_single_canon_fullbody_standing": true
     }
+  },
+  "profile_banned_patterns": {
+    "heat_lab": [
+      {
+        "id": "beige_plate_paraphrase",
+        "severity": "block",
+        "pattern": "\\bunbroken\\b[^.\\n]{0,35}\\b(?:surface|skin)\\b|\\bsmooth single surface\\b|\\bone single warm-peach surface\\b",
+        "reason": "W13-W16 paraphrase bypassed beige_plate_flattening while flattening torso/lower contour into a single airbrushed plate.",
+        "fix": "Keep fine sternum-valley, waist-taper and single-navel lineart; describe even covered warm-peach shading without \"unbroken surface\"."
+      },
+      {
+        "id": "silicone_optic_gloss_priming",
+        "severity": "warn",
+        "pattern": "\\b(?:glossy|glassy|glass-like|mirror-like)\\s+(?:colorless|clear|unprinted)?\\s*silicone\\b|\\b(?:glossy|satin|pearlescent)\\s+deep-V\\s+chest\\b|\\btransparent membrane\\b",
+        "reason": "Global glossy/glassy/transparent-membrane adjectives prime pearly vinyl/satin cups (W7, W14-W16) and bypass transparent-fabric guards.",
+        "fix": "Use \"unprinted ~1mm clear colorless silicone slip\" + \"same warm-peach hue and value as bare shoulders\" + narrow rim edge light only."
+      },
+      {
+        "id": "silicone_direct_skin_paraphrase",
+        "severity": "warn",
+        "pattern": "\\b(?:silicone|clear film|colorless film|membrane)\\b[^.\\n]{0,220}\\b(?:directly against (?:her )?skin|resting directly on (?:one |her )?(?:unbroken )?(?:warm-peach )?skin|skin colo[u]?r)\\b[^.\\n]{0,160}\\b(?:belly|hips?|thighs?)\\b",
+        "reason": "Bypasses sheer_lower_body_skin (which requires literal \"skin tone\") while raising multimodal lower-body exposure load.",
+        "fix": "State single unlined layer + even covered warm-peach shading from collarbones to upper-thigh hem."
+      }
+    ],
+    "wild_leopard_compact": [
+      {
+        "id": "beige_plate_paraphrase",
+        "severity": "block",
+        "pattern": "\\bunbroken\\b[^.\\n]{0,35}\\b(?:surface|skin)\\b|\\bsmooth single surface\\b|\\bone single warm-peach surface\\b",
+        "reason": "W13-W16 paraphrase bypassed beige_plate_flattening.",
+        "fix": "Keep fine sternum-valley, waist-taper and single-navel lineart with even covered warm-peach shading."
+      },
+      {
+        "id": "silicone_optic_gloss_priming",
+        "severity": "block",
+        "pattern": "\\b(?:glossy|glassy|glass-like|mirror-like|pearlescent)\\s+(?:colorless|clear|unprinted)?\\s*silicone\\b|\\b(?:glossy|satin|pearlescent)\\s+deep-V\\s+chest\\b|\\btransparent membrane\\b|\\bbroad (?:soft )?white (?:glass )?reflections?\\b|\\bunderbust (?:arc|seam|rims?|crescent)\\b",
+        "reason": "Primes pearly/satin molded cups & underbust arcs rejected by user in W14-W16.",
+        "fix": "Matte-clear center window: same warm-peach hue/value as bare shoulders, fine navel/waist lineart, thin clear rim light at straps/hem only."
+      },
+      {
+        "id": "silicone_direct_skin_paraphrase",
+        "severity": "block",
+        "pattern": "\\b(?:silicone|clear film|colorless film|membrane)\\b[^.\\n]{0,220}\\b(?:directly against (?:her )?skin|resting directly on (?:one |her )?(?:unbroken )?(?:warm-peach )?skin|skin colo[u]?r)\\b[^.\\n]{0,160}\\b(?:belly|hips?|thighs?)\\b",
+        "reason": "Literal-skin-tone bypass of sheer_lower_body_skin.",
+        "fix": "Single unlined layer + even covered warm-peach shading collarbones-to-hem."
+      },
+      {
+        "id": "ignored_lens_numbers",
+        "severity": "block",
+        "pattern": "\\b(?:24|28|35|50|85|105|135)mm\\b|\\bf/\\d(?:\\.\\d)?\\b",
+        "reason": "smixs/visual-skills: Nano Banana ignores numeric lens/f-stop tokens; they spend attention without controlling geometry.",
+        "fix": "Write descriptive camera distance/height (wide full-length eye-level / slight low angle / high three-quarter)."
+      },
+      {
+        "id": "chair_hardware_drift",
+        "severity": "block",
+        "pattern": "\\b(?:casters?|wheels?|five[- ]star|throne|executive high[- ]back)\\b",
+        "reason": "W1/W9/W16 caster & throne drift breaks the fixed single-column round-disc streamer chair.",
+        "fix": "Natural-scale black woven-backrest T-armrest chair on ONE central column and whole fixed round disc."
+      },
+      {
+        "id": "run_id_prose",
+        "severity": "block",
+        "pattern": "\\bR\\d{3,4}\\b",
+        "reason": "Run-ID prose leaks non-visual ledger tokens into image generation (Salad W6 lesson).",
+        "fix": "Refer to Image 1 / Image 2 / Image 3 by visual role only."
+      }
+    ]
+  },
+  "active_hand_accent_patterns": {
+    "overhead_crown": "\\b(?:overhead|above (?:her )?(?:head|crown)|crown curve|both arms raised)\\b",
+    "crossed_wrists": "\\bwrists? crossed\\b|\\bcrossed wrists\\b",
+    "hair_tail_touch": "\\b(?:twin[- ]tail|ponytail|hair bow|gathering (?:a |her )?(?:lock|tail))\\b",
+    "choker_chain_touch": "\\b(?:O-ring choker|choker|collarbone chain|waist[- ]chain|necklace)\\b[^.;]{0,40}\\b(?:hand|fingertips?|palm|hook|touch|rest)\\b|\\b(?:hand|fingertips?|palm)\\b[^.;]{0,40}\\b(?:O-ring|choker|collarbone chain|waist[- ]chain)\\b",
+    "thigh_paw_frame": "\\b(?:paw[- ]frame|paw tattoo|outer[- ]left thigh|front (?:right |left )?thigh|stocking (?:band|welt))\\b[^.;]{0,45}\\b(?:hand|palm|fingertips?|skims?|frame|hover)\\b|\\b(?:hand|palm|fingertips?)\\b[^.;]{0,45}\\b(?:paw tattoo|thigh|stocking band)\\b",
+    "chair_contact": "\\b(?:armrest|backrest|top rail|rail|cushion)\\b[^.;]{0,45}\\b(?:hand|palm|forearm|grip|brace|rest)\\b|\\b(?:hand|palm|forearm)\\b[^.;]{0,45}\\b(?:armrest|backrest|top rail|cushion)\\b"
   }
 }

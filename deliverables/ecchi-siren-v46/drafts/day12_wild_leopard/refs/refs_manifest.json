@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "sources": {
+    "canon_t1_s2": {
+      "path": "public/art/heroine_t1_s2.webp",
+      "sha256": "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f",
+      "modified": false
+    },
+    "s0_r729": {
+      "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/wild_leopard_day12_s0_run729.png",
+      "sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
+      "user_approved": true,
+      "modified": false
+    }
+  },
+  "references": [
+    {
+      "image_index": 1,
+      "role": "identity_only",
+      "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+      "derived_from": "public/art/heroine_t1_s2.webp",
+      "crop_box_xyxy": [
+        300,
+        40,
+        820,
+        640
+      ],
+      "resampled": false,
+      "sha256": "49bdddf7b7038d4c6bd2c1eae2c280465395708061267f57e938861404786b62",
+      "pixel_guard": {
+        "size": [
+          520,
+          600
+        ],
+        "short_side_ge_512": true,
+        "lower_15pct_skin_frac": 0.0337,
+        "bottom_5pct_skin_frac": 0.0,
+        "max_lower_skin_run_w_px": 58,
+        "border_skin_px": 0,
+        "no_knee_or_foot_band": true,
+        "background_streak_px_cleaned": 334
+      },
+      "carries": "facial oval, jaw, eye/lash geometry, jet-black hair pigment, anime line/shading",
+      "excluded_by_crop": [
+        "bare raised M-knees",
+        "bare feet",
+        "low cushion hand",
+        "right-edge armrest",
+        "bottom-cut column"
+      ]
+    },
+    {
+      "image_index": 2,
+      "role": "costume_palette_only",
+      "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+      "sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
+      "carries": "unprinted ~1mm clear mini slip over warm peach chest/waist/navel, behind-upper-arms mini leopard bolero, opaque leopard hosiery with plain bands, outer-left paw tattoo, opaque-black peep-toe platforms with gold buckles, twin-tail gyaru styling, chains/O-ring choker/hoops",
+      "pose_authority": false
+    },
+    {
+      "image_index": 3,
+      "role": "pose_camera_chair_geometry",
+      "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
+      "generator": "scripts/build_pose_mannequin.py --standing",
+      "carries": "standing/arched/side-bent/runway/lunge joint geometry, two free hands, arched high-heel support plane, camera distance & complete single-column fixed-disc chair placement",
+      "appearance_authority": false
+    }
+  ]
+}
