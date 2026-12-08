@@ -181,23 +181,24 @@ def build_prompt(spec: CompactSpec) -> str:
         "on her outer-left upper thigh just above the band."
     )
     shoes = (
-        "PEEP-TOES & JEWELRY: Exactly two opaque-black peep-toe platform stilettos have slim gold "
+        f"PEEP-TOES & JEWELRY: {LIMB_LOCK_CLAUSE} "
+        "Exactly two opaque-black peep-toe platform stilettos have slim gold "
         "ankle buckles. Each opening shows five hosiery-covered toes over long legs, slim ankles and "
         "arched insteps. Gold necklaces, black O-ring heart choker, hoops and rings complete the look, "
         "with unobstructed eyes."
     )
     chair_green = (
-        "CHAIR & CHROMA VOID: Draw the whole natural-scale charcoal-black woven-backrest T-armrest "
-        "streamer chair. Show its top rail, empty cushion, ONE central cylindrical column and whole "
-        "fixed round disc on the same ground plane as both heels. Keep Miya from ponytail tips to both "
-        "stiletto tips and the entire chair inside seamless flat #00FF00. Group height is about 72 "
-        "percent, with at least 8 percent green above and below and 6 percent on each side."
+        "CHAIR & CHROMA VOID: Draw the whole natural-scale charcoal woven-back T-armrest "
+        "streamer chair. Show its top rail, empty cushion, ONE central column and whole "
+        "fixed round disc on the same ground plane as both heels. Keep ponytail tips, both "
+        "stiletto tips and the whole chair inside flat #00FF00. Group height is about 72 "
+        "percent, with at least 8 percent green above and below and 6 percent per side."
     )
     finish = (
-        "LIGHT & FINISH: Soft warm editorial key, subtle cool-violet shadow fill, crisp clean anime "
-        "lineart and rich neutral blacks on hair, bolero pattern, shoes and chair. "
-        "Hold Image 3's wide full-body spacing so both complete peep-toes and the whole round disc "
-        "remain clearly inside green."
+        "LIGHT & FINISH: Soft warm editorial key, cool-violet shadow fill, crisp anime "
+        "lineart and rich neutral blacks on hair, bolero spots, shoes and chair. "
+        "Hold Image 3's wide full-body spacing so both peep-toes and the whole disc "
+        "stay inside green."
     )
     blocks = [
         split_sentences(task),
@@ -228,6 +229,9 @@ def prompt_name(spec: CompactSpec) -> str:
 def _ngrams(text: str, n: int = 4) -> set[str]:
     toks = re.findall(r"[a-z0-9'-]+", text.lower())
     return {" ".join(toks[i : i + n]) for i in range(max(0, len(toks) - n + 1))}
+
+
+LIMB_LOCK_CLAUSE = "Exactly two arms, two hands with five fingers each, two legs and two feet."
 
 
 def load_declined_pose_blocks(min_run: int = 700) -> list[tuple[int, str]]:

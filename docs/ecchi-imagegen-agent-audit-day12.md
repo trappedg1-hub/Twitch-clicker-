@@ -125,7 +125,7 @@
 - **Standing‑манекены:** `10/10` raw‑QA `PASS`, **0 блоков, 0 варнов**, `bottom_touch=0`, `fill_h≈68%`, `bottom≈10.2–10.4%`, `top≈21.1–21.8%` (запас под хвосты), бока `≥15.2%`, 0 пар IoU≥0.85. Лист: `drafts/day12_wild_leopard/layouts/standing_mannequins_sheet_v2.jpg`.
 - **Ретро W14–W16 (`qa/w14_w16_raw_qa_calibration.json`):** `753, 756, 758, 762, 766, 767, 779` получают жёсткие блоки; `756` (`IoU_s0=.8816`) дополнительно сцеплен с `762` парным **IoU `.9637`**; `750, 759, 768, 777` проходят жёсткие пиксельные гейты с честными варнами, семантический брак (`768` 3‑я рука, `777/779` перламутр) остаётся в eye‑check.
 - **W16 закрыт честно:** ledger `760→770 (+10)`, повтор `+0`; `heat_lab_sheet_51.jpg`, `select_s1_wave16_vs_s0.jpg`, `qa/wave16_raw_qa.json`; `s1..s5 = null`, `ecchi_ratings.jsonl` = `132` строки без изменений.
-- **Готовая, НЕ отправленная W17 (`780–789`):** `10/10 PASS` в `wild_leopard_compact` и `heat_lab`, **0 issues**, `3,510–3,571 Б` (**−70%** к W16), `eng=100`, `neg=0`, `ecchi 52.0–58.4`, 5/6 heat‑осей, `pose_at=160`, `seq 0.054–0.118` / `j4 0.004–0.015` против 47 отказов. Промпты: `prompts/heat_lab/run780..789_*_compact.txt`; отчёт: `drafts/day12_wild_leopard/qa/wave17_compact_preflight_ready.json`.
+- **Готовая, НЕ отправленная W17 (`780–789`):** `10/10 PASS` в `wild_leopard_compact` и `heat_lab`, **0 issues**, `3,497–3,558 Б` (**−70%** к W16), `eng=100`, `neg=0`, `ecchi 52.0–58.4`, 5/6 heat‑осей, `pose_at=160`, `seq 0.0535–0.118` / `j4 0.004–0.015` против 47 отказов. Промпты: `prompts/heat_lab/run780..789_*_compact.txt`; отчёт: `drafts/day12_wild_leopard/qa/wave17_compact_preflight_ready.json`.
 
 ---
 

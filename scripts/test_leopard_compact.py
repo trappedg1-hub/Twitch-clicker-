@@ -29,6 +29,7 @@ class LeopardCompactTests(unittest.TestCase):
                 self.assertGreaterEqual(nb, 2500)
                 self.assertLessEqual(nb, 3600)
                 self.assertIsNone(lc.FORBIDDEN_COMPACT_RE.search(txt))
+                self.assertIn(lc.LIMB_LOCK_CLAUSE, txt)
                 self.assertIsNone(re.search(r"[.!?]\s+[a-z]", txt))
                 for prof in ("wild_leopard_compact", "heat_lab"):
                     rep = pf.evaluate_prompt(txt, stage="fresh", images=refs, kb=self.kb, profile=prof)
