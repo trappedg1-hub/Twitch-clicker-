@@ -18,13 +18,14 @@ TRIGGER_RE = re.compile(r"\b(?:open|parted|wide)\s+knees|knees\s+(?:open|parted)
 
 class LeopardCanonV2Tests(unittest.TestCase):
     def test_grid_optics_booties_and_filter_calm_poses(self) -> None:
-        self.assertEqual([s.run_id for s in lc2.ACTIVE_SPECS], list(range(811, 821)))
+        self.assertEqual([s.run_id for s in lc2.CANON_V2_SPECS], list(range(811, 821)))
+        self.assertEqual([s.run_id for s in lc2.ACTIVE_SPECS], [811, 812, 813])
         self.assertEqual(
-            {st: [s.run_id for s in lc2.ACTIVE_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
+            {st: [s.run_id for s in lc2.CANON_V2_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
             {"s1": [811, 812], "s2": [813, 814], "s3": [815, 816], "s4": [817, 818], "s5": [819, 820]},
         )
         self.assertEqual(hashlib.sha256(lc2.CANON_REF.read_bytes()).hexdigest(), CANON_SHA)
-        for spec in lc2.ACTIVE_SPECS:
+        for spec in lc2.CANON_V2_SPECS:
             with self.subTest(run=spec.run_id):
                 self.assertEqual(lc2.refs_for_run(spec), [lc2.CANON_REF])
                 txt = lc2.build_prompt(spec)
@@ -49,8 +50,8 @@ class LeopardCanonV2Tests(unittest.TestCase):
 
     def test_all_ten_pass_heat_lab_unique_vs_prior_and_never_resend_56(self) -> None:
         declined = lc.load_declined_pose_blocks()
-        self.assertGreaterEqual(len(declined), 56)
-        rep = lc2.build_wave(write=False)
+        self.assertGreaterEqual(len(declined), 57)
+        rep = lc2.build_wave(lc2.CANON_V2_SPECS, write=False)
         prior_shas = set()
         for line in (ROOT / "scripts/ecchi_runs.jsonl").read_text(encoding="utf-8").splitlines():
             if line.strip():
@@ -69,8 +70,14 @@ class LeopardCanonV2Tests(unittest.TestCase):
                 self.assertNotIn(r["prompt_sha256"], prior_shas)
                 self.assertNotIn(r["prompt_sha256"], seen)
                 seen.add(r["prompt_sha256"])
-                s = r["declined_similarity"]
-                self.assertTrue(s["passed"])
+                # Sent W20d runs (811-813) were checked pre-send against the 56-entry pool (<811);
+                # paused unsent runs (814-820, superseded by Wave 21) must also clear the full pool.
+                pool = [(rid, t) for rid, t in declined if rid < 811] if r["run_id"] <= 813 else declined
+                s = lc.declined_pose_similarity(
+                    lc2.build_prompt(next(x for x in lc2.CANON_V2_SPECS if x.run_id == r["run_id"])),
+                    pool, exclude_run_id=r["run_id"],
+                )
+                self.assertTrue(s["passed"], s)
                 self.assertLess(s["max_sequence_ratio"], 0.40)
 
     def test_written_w20d_prompts_match_builder(self) -> None:

@@ -1,6 +1,6 @@
 {
-  "count": 4,
-  "pixel_passed": 3,
+  "count": 6,
+  "pixel_passed": 5,
   "pixel_blocked": 1,
   "block_rules": [
     "bottom_edge_crop",
@@ -8,11 +8,18 @@
     "side_edge_crop"
   ],
   "warn_rules": [
+    "hardware_bottom_graze",
     "low_outer_hand_check",
     "raw_orphan_limb",
     "tight_frame_margins"
   ],
-  "high_iou_pairs_ge_085": [],
+  "high_iou_pairs_ge_085": [
+    {
+      "a": "run812_wildleopard_d12_w20d_s1b_v2_diagonal_longlegs_twintail_gather.png",
+      "b": "run813_wildleopard_d12_w20d_s2a_v2_frontedge_high_thigh_cross.png",
+      "iou": 0.8791
+    }
+  ],
   "clone_clusters_ge_092": [],
   "set_diversity_passed": true,
   "note": "raw_qa PASS + IoU<.85 = cutout/pose-break only; canon art hand & s0 outfit verified visually.",
@@ -302,6 +309,142 @@
         }
       ],
       "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run809_w20c_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run812_wildleopard_d12_w20d_s1b_v2_diagonal_longlegs_twintail_gather.png",
+      "run_id": 812,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0236,
+        "canvas_green_spill_frac": 0.0065,
+        "interior_pale_total": 0.0018,
+        "interior_pale_largest": 0.0002,
+        "margins": {
+          "top": 0.0261,
+          "bottom": 0.0134,
+          "left": 0.013,
+          "right": 0.0271
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.6249,
+        "low_dark_blobs": [
+          {
+            "area_px": 44241,
+            "cx": 0.588,
+            "y1": 0.9335,
+            "w_over_h": 2.25
+          },
+          {
+            "area_px": 18125,
+            "cx": 0.198,
+            "y1": 0.9866,
+            "w_over_h": 0.74
+          },
+          {
+            "area_px": 6646,
+            "cx": 0.099,
+            "y1": 0.8513,
+            "w_over_h": 2.38
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.6%, bottom=1.3%, left=1.3%, right=2.7% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run812_w20d_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run813_wildleopard_d12_w20d_s2a_v2_frontedge_high_thigh_cross.png",
+      "run_id": 813,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 2,
+      "metrics": {
+        "border_soft_green": 0.9964,
+        "dark_green_spill_frac": 0.0386,
+        "canvas_green_spill_frac": 0.01,
+        "interior_pale_total": 0.0029,
+        "interior_pale_largest": 0.0002,
+        "margins": {
+          "top": 0.0206,
+          "bottom": 0.004,
+          "left": 0.0071,
+          "right": 0.0236
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.579,
+        "low_dark_blobs": [
+          {
+            "area_px": 61323,
+            "cx": 0.6,
+            "y1": 0.996,
+            "w_over_h": 2.0
+          },
+          {
+            "area_px": 2930,
+            "cx": 0.075,
+            "y1": 0.8291,
+            "w_over_h": 2.95
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.1%, bottom=0.4%, left=0.7%, right=2.4% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "hardware_bottom_graze",
+          "severity": "warn",
+          "message": "Largest low dark mass reaches y=0.996 (within 1% of bottom edge).",
+          "fix": "Keep disc rim and stiletto tips clearly above green floor margin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run813_w20d_qc.jpg"
     }
   ]
 }

@@ -145,7 +145,11 @@ CANON_V2_SPECS: list[CanonV2Spec] = [
     ),
 ]
 
-ACTIVE_SPECS = CANON_V2_SPECS
+# Sent: R811 input_declined (pool 57), R812/R813 saved (warm clear optics + navel back, raw-QA PASS,
+# but calm full-disc leg-cross framing). Unsent R814-R820 W20d superseded by user game-days direction
+# -> `scripts/leopard_gamedays.py` Wave 21 (`R814–R823`) following t1..t6 + Salad D11 s0..s5 ladder.
+WAVE20D_SENT_SPECS: list[CanonV2Spec] = [s for s in CANON_V2_SPECS if s.run_id in (811, 812, 813)]
+ACTIVE_SPECS = WAVE20D_SENT_SPECS
 STAGE_BY_RUN = {s.run_id: s.stage for s in CANON_V2_SPECS}
 
 

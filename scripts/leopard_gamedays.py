@@ -1,0 +1,603 @@
+"""Wild Leopard Wave 21 (`R814–R823`): in-game days t1..t6 + Salad D11 spirit, s1..s5 (2 runs/stage).
+
+User direction (2026-12-04): "возьми посмотри все дни в игре все позы. И как бы мы продолжаем в таком же духе. С s0 по s5".
+
+Read-only game survey (`public/art/heroine_t1..t6`, `heroine_transparent_s0..s3`, `src/domain/subGoals.ts`,
+approved `day11_salad_gyaru/approved_s0_s1_s2_s3_s4_s5.jpg`):
+  - ONE continuous stream window per day: default single-call 848x1264 model, same illustrator hand,
+    close body-scaled chair (subject ~.50-.62; pedestal sinks behind `fg_desk_t1`, NO whole-disc pull-back);
+  - ladder moves POSE + CAMERA + BOLDNESS once the costume is set (subGoals.ts Day 5 note):
+      s0 = R729 frontal cushion M-knees baseline (locked, offline pixels);
+      s1 = side tall-kneel / side-sit S-curve + overhead arm (t4_s1, t3_s0, Salad s1 R488);
+      s2 = deep slouch / diagonal armrest recline + arm hooked over backrest corner (t2_s3, Salad s2 R484);
+      s3 = rear-3/4 cushion kneel lookback over shoulder (t5_s2/s3, transparent_s3, Salad s3 R503);
+      s4 = closer front-corner arched peep-toe toward low lens OR forward cushion-kneel lean
+           (t2_s4, t3_s2, t6_s3, transparent_s2, Salad s4 R542);
+      s5 = closer finale squared to lens, bolero eased lower behind elbows, peak heart-gaze
+           (t4_s2, Day-5 finale, Salad s5 R533) — adult non-explicit throughout.
+  - Wild Leopard s0 costume stays CONSTANT s0..s5: warm clear silicone slip (>80% warm-peach transmission,
+    visible ribs/waist/ONE navel, continuous warm-peach sternum-to-hem = nothing under dress, no V-fold),
+    connected camel bold-leopard 3/4 bolero behind upper arms off chest, bold camel hosiery + wide dark-brown
+    welts + outer-left paw, small hoops + tiny-heart choker + fine chains + one-wrist bangles, and BOTH
+    solid-black peep-toe platform ankle booties kept ON (closed heel counter, solid black vamp, buckled ankle
+    collar over hosiery, leopard knit over all five crimson-tipped toes, slim gold ankle chain).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import build_leopard_refs as blr
+import image_gen_preflight as pf
+import leopard_compact as lc
+from leopard_canon import CANON_REF, D12, FORBIDDEN_RE, ROOT, PROMPT_DIR
+
+GAME_TRIGGER_RE = re.compile(
+    r"\b(?:open|parted|wide)\s+knees|knees\s+(?:open|parted)|hooked\b|straddl\w*|spread\w*|"
+    r"\b(?:butt|ass|pelvis|crotch|thong|panties|bra)\b",
+    re.I,
+)
+
+
+@dataclass(frozen=True)
+class GameDaySpec:
+    run_id: int
+    stage: str
+    variant: str
+    heat_step: int
+    game_echo: str
+    slug: str
+    view: str
+    pose_sentences: str
+    expression: str
+
+
+WAVE21_SPECS: list[GameDaySpec] = [
+    GameDaySpec(
+        814, "s1", "a", 1, "t4_s1 + t3_s0 + Salad s1 R488", "gd_side_tallkneel_overhead_s", "low_frontal_dutch10",
+        "full-length theatrical low-frontal ten-degree Dutch tall-kneel S-curve on the black padded seat cushion of her body-scaled streamer chair, framed close from crown and both flying twin-tails to BOTH complete black peep-toe platform booties inside flat green margins with at least 7% green below the lowest shoe. "
+        "Miya kneels tall three-quarter toward viewer-right on the dented cushion with her hips settled boldly to her left and her ribcage lifted in a long S-line; both shins fold straight back beneath her on the cushion so exactly ONE pair of complete solid-black peep-toe platform booties stays visible together under her folded bold-leopard calves at lower-left. "
+        "Her LEFT arm sweeps high overhead with five black-nailed fingers lifting her left wavy twin-tail at the crown and opening her shoulder line, while her right bangle-wrist palm presses a soft dent into the right T-armrest pad. "
+        "She turns her clear deep-V ribcage, fine waist chain and single navel toward the stream lens over continuous warm-peach shading from sternum to hem.",
+        "BOTH eyes WIDE OPEN under half-lowered long curled lashes, large luminous pink heart-shaped pupils locked up into the lens with concentric heart catchlights and softly knitted inner brows. "
+        "Plump high-gloss gradient lips part in a playful laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        815, "s1", "b", 1, "t3_s0 side-sit + t4_s1 overhead + Salad s1 R488", "gd_sidesit_overhead_ponytail", "front_left_close",
+        "full-length close three-quarter side-sit S-curve on her body-scaled black streamer chair from just above eye level, framed from crown to BOTH complete black peep-toe platform booties with at least 7% flat green around hair, hands and both shoes. "
+        "Miya sits across the dented cushion with both plush thighs angled together toward viewer-left and knees near cushion height, then spirals her narrow waist and open collarbones back square to the stream camera. "
+        "Her left bootie rests whole on the front-left cushion lip while her right calf angles lower beside the central pedestal onto a pointed right peep-toe on a high natural arch showing its side buckle and gold ankle chain. "
+        "Her RIGHT arm arcs gracefully overhead to gather her right ponytail base while her left bangle-wrist forearm drapes along the left T-armrest pad. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "BOTH eyes WIDE OPEN yet sensually half-lidded beneath soft winged gyaru liner, large pink heart pupils sliding up into the lens over bright hatched crimson blush. "
+        "Plump glossy lips curve into a slow teasing smile with the lower lip softly caught and pink tongue tip peeking",
+    ),
+    GameDaySpec(
+        816, "s2", "a", 2, "t2_s3 + Salad s2 R484 deep slouch", "gd_low_aori_deepslouch_backrest_hook", "low_aori_dutch10",
+        "full-length low-angle aori ten-degree Dutch deep-slouch composition in her body-scaled black streamer chair, framed close from crown to BOTH complete black peep-toe platform booties inside green margins with at least 7% green below the lowest shoe. "
+        "Miya slouches low against the flexing black mesh backrest with her hips near the front cushion lip and her ribcage twisted three-quarter toward the low stream lens while both long bold-leopard legs sweep diagonally across the lower frame: her LEFT leg extends long down-right to her complete left black platform bootie well inside the lower-right green field while her RIGHT leg crosses lazily over it with the complete right bootie heel resting on the front cushion lip and five crimson-tipped hosiery toes angled toward the lens. "
+        "Her LEFT arm hooks back over the backrest top corner with five relaxed black-nailed fingers draped down its edge; her right bangle-wrist fingertips lift one fine gold collarbone chain clear of her clear deep-V above her narrow waist, single navel and fine waist chain. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Chin dipped, BOTH eyes WIDE OPEN and heavy-lidded upward through extremely long lashes, large pink heart pupils bright inside lavender-violet irises with knitted inner brows and champagne sparkle. "
+        "Plump high-gloss lips part in a flushed teasing grin with curled tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        817, "s2", "b", 2, "Salad s2 asymmetric deep slouch + t2_s3 / t3_s0 diagonal leg sweep", "gd_diag_armrest_prop_long_anklecross", "high_fukan18_front_right",
+        "full-length close fifteen-degree high-fukan asymmetric deep-slouch across the dented cushion of her body-scaled black streamer chair from above front-right on a pure #00FF00 (RGB 0, 255, 0) chroma-green field, crown about 9% below the top edge and BOTH complete solid-black peep-toe platform bootie soles about 9% above the bottom edge with at least 7% flat #00FF00 green at left and right. "
+        "Miya drops her hips low near the front-right cushion corner and twists her narrow waist and open collarbones up into the high lens while her legs form ONE bold asymmetric diagonal rather than two raised knees: her LEFT bold-leopard leg stretches long down-right past the front cushion edge to her complete left closed-heel black bootie resting whole inside lower-right green, while her RIGHT leg folds across the cushion with the complete right closed-heel black bootie heel resting on the front-left cushion lip, knee angled outward at armrest height and five crimson-tipped hosiery toes turned up toward the high lens. "
+        "Her LEFT elbow rests back over the backrest top corner with five black-nailed fingers draped down its outer edge; her RIGHT bangle-wrist arm arcs high to gather her right wavy twin-tail above temple height, keeping both hands away from her lips and lap center. "
+        "She lifts her clear deep-V ribcage, soft underarm line, narrow waist, ONE navel and fine gold waist chain toward the lens while the single unlined clear layer lies flat and smooth across her lower belly to a clean curved upper-thigh hem over continuous warm-peach shading from sternum to hem.",
+        "Chin lifted toward the high lens, BOTH eyes WIDE OPEN and heavily lidded upward through long curled lashes, large luminous pink heart pupils with concentric heart catchlights, softly knitted inner brows and shimmering lower waterline above rich hatched crimson blush down cheeks, nose and throat. "
+        "Plump high-gloss lips part in a flushed teasing laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        818, "s3", "a", 3, "t5_s2 + transparent_s3 + Salad s3 R503 lookback", "gd_rear34_cushion_kneel_lookback", "rear34_low_dutch",
+        "full-length rear-three-quarter low-Dutch cushion-kneel lookback on her body-scaled black streamer chair against flat pure #00FF00 (RGB 0, 255, 0) chroma green edge to edge, crown about 9% below the top edge and BOTH complete solid-black peep-toe platform booties folded on the cushion ending about 9% above the bottom edge with at least 7% flat #00FF00 green at left and right. "
+        "Miya kneels turned three-quarter away from the lens on the deeply dented cushion with her hips settled back over her folded heels and her LEFT elbow propped firmly on the backrest top corner while her left five-fingered hand lifts her left wavy twin-tail high above her turned cheek; her right bangle-wrist palm presses a soft dent into the right T-armrest pad beside her hip. "
+        "Her spine draws a long supple non-explicit S-arch from open shoulder blades down to a narrow dipped waist, clearly showing the clear dress back straps, fine gold waist chain and warm-peach side-rib contour under the mini bolero resting low behind her upper arms while her face turns back over her left shoulder straight into the stream lens. "
+        "BOTH shins fold straight back beneath her on the cushion so BOTH complete solid-black closed-heel peep-toe platform booties sit whole side by side behind her bold-leopard calves inside lower green, right bootie turned three-quarter to show its full closed heel counter, rounded platform, side buckle and five crimson-tipped hosiery toes.",
+        "Looking back over her shoulder, BOTH eyes stay WIDE OPEN and heavily lidded under long curled gyaru lashes, large pink heart pupils locked sideways up into the lens with concentric catchlights, tightly knitted inner brows and brimming lower waterline over dense crimson hatched blush across cheeks, ears and neck. "
+        "Plump high-gloss lips curve in a heated over-shoulder smile with the plump lower lip softly caught and curled pink tongue tip peeking",
+    ),
+    GameDaySpec(
+        819, "s3", "b", 3, "t5_s3 + transparent_s3 rail-lean lookback", "gd_backrest_forearms_kneel_twistback", "side_rear34_close",
+        "full-length close side-rear three-quarter cushion kneel on her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya kneels on the dented cushion turned three-quarter toward her own backrest with BOTH forearms resting wide along its top rail so her shoulders open and her spine draws one long gentle S-line into her narrow waist. "
+        "She turns her face back over her left shoulder into the stream camera while both shins fold back beneath her on the cushion, keeping BOTH complete solid-black peep-toe platform booties whole side by side in lower green with closed heel counters, rounded platforms, side buckles and gold ankle chain over bold-leopard hosiery.",
+        "Turning back into the lens, BOTH eyes WIDE OPEN yet sensually half-lidded under long curled gyaru lashes, large luminous pink heart pupils with concentric catchlights and softly knitted inner brows above rich crimson hatched blush. "
+        "Plump high-gloss lips curve into a playful over-shoulder grin with the lower lip softly caught and pink tongue tip peeking",
+    ),
+    GameDaySpec(
+        820, "s4", "a", 4, "t3_s2 + t6_s3 + transparent_s2 + Salad s4 R542 near-leg push", "gd_corner_perch_near_bootie_push", "opposite_dutch15_lowwide",
+        "full-length close fifteen-degree opposite-Dutch perch on the front-left corner of her body-scaled black streamer chair against flat pure #00FF00 (RGB 0, 255, 0) chroma green edge to edge, ONE continuous scene with crown about 9% below the top edge, BOTH complete solid-black peep-toe platform booties ending about 9% above the bottom edge and at least 7% clear flat #00FF00 green around every contour. "
+        "Miya leans her right ribs and shoulder INTO the flexing woven backrest while her RIGHT five-fingered palm presses firmly down ON the outer padded right T-armrest beside her hip leaving a deep visible dent; her LEFT bangle-wrist arm sweeps high above shoulder line with five black-nailed fingers gathering her left wavy twin-tail near the crown, keeping both hands away from her cheek and lap center. "
+        "Her RIGHT bold-leopard leg reaches long down-stage from a low hip toward the close low wide-angle stream lens into ONE complete solid-black closed-heel peep-toe platform bootie on a high taut arch, its peep window framing five descending hosiery-covered toes with deep crimson pedicure tint, side buckle and slim gold ankle chain crisp in the foreground, while her LEFT thigh angles across the cushion toward viewer-left with the complete left closed-heel black bootie resting whole on the left cushion corner. "
+        "The single unlined clear layer lies flat and smooth from her warm deep-V ribcage and ONE navel across her lower belly to a clean curved upper-thigh hem over continuous warm-peach shading from sternum to hem.",
+        "Chin dipped, BOTH eyes WIDE OPEN yet heavily lidded up into the close low lens under long curled lashes, large pink heart pupils with concentric catchlights, tightly knitted inner brows and brimming lower waterline over rich hatched crimson blush across cheeks, nose, throat and collarbones. "
+        "Plump high-gloss lips part in a playful gasp-laugh with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        821, "s4", "b", 4, "t2_s4 forward cushion-kneel + t5_s1 lean", "gd_forward_cushion_kneel_webcam_lean", "high_fukan18_frontal",
+        "full-length close eighteen-degree high-fukan frontal cushion-kneel lean toward her webcam on her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya kneels on the front half of her deeply dented cushion facing her chat with both shins folded straight back behind her so BOTH complete solid-black peep-toe platform booties tuck whole side by side low inside green, closed heel counters, rounded platforms and side buckles crisp over bold-leopard hosiery. "
+        "She leans forward from a softly arched narrow waist, bracing her LEFT five-fingered palm on the outer left T-armrest pad while her RIGHT bangle-wrist arm arcs high to gather her right twin-tail above her shoulder, lifting her open collarbones, clear deep-V ribcage and single navel up into the high lens. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Chin lifted into the high lens, BOTH eyes WIDE OPEN under half-lowered long lashes with large luminous pink heart pupils, concentric heart catchlights and softly knitted inner brows above dense crimson hatched blush down cheeks, throat and collarbones. "
+        "Plump high-gloss lips part in a radiant playful laugh-smile with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        822, "s5", "a", 5, "Day-5 closer push finale + Salad s5 R533 (costume kept on)", "gd_finale_low_aori_near_bootie", "low_aori16_close_push",
+        "full-length close sixteen-degree low-aori opposite-Dutch finale perched on the front-right lip of her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya leans her upper back into the lower mesh backrest while her LEFT five-fingered palm presses a deep dent into the outer left T-armrest pad and her RIGHT bangle-wrist arm arcs high overhead to gather her right wavy twin-tail near the crown. "
+        "Her RIGHT bold-leopard leg extends long diagonally down-right past the cushion edge on a high graceful arch with five crimson-tipped hosiery toes, side buckle and gold ankle chain crisp inside lower-right green, while her LEFT leg folds back along the cushion with its complete closed-heel black bootie resting whole on the left cushion corner. "
+        "Her connected leopard bolero eases lower around her elbows behind her arms completely off her clear deep-V chest while the single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Peak mature heart-gaze: BOTH eyes WIDE OPEN under heavy half-lowered gyaru lashes, HUGE luminous pink heart-shaped pupils with concentric heart catchlights, knitted inner brows and shimmering lower waterline over rich hatched crimson blush across cheeks, nose, throat and collarbones. "
+        "Plump high-gloss gradient lips part in a radiant teasing laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        823, "s5", "b", 5, "t4_s1 + t2_s4 + Day-5 squared finale + Salad s5 energy (costume kept on)", "gd_finale_highfukan_cushion_kneel_squared", "high_fukan18_squared_finale",
+        "full-length close eighteen-degree high-fukan frontal cushion-kneel finale squared boldly to her stream camera on her body-scaled black streamer chair, framed from both flying high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya kneels balanced across the front of her deeply dented cushion with both shins folded straight back beneath her so BOTH complete solid-black peep-toe platform booties sit whole side by side low inside green behind her bold-leopard calves, closed heel counters, rounded platforms, side buckles and gold ankle chain clearly readable. "
+        "She arches her spine and lifts her open collarbones, clear deep-V ribcage, narrow waist and single navel up into the high lens while her RIGHT arm sweeps high overhead into her right wavy twin-tail and her LEFT bangle-wrist palm presses a deep dent into the outer left T-armrest pad. "
+        "Her connected leopard bolero eases lower around her elbows behind her upper arms completely off her clear chest while the single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Peak mature heart-gaze: BOTH eyes WIDE OPEN and sensually half-lidded up into the close high lens under long curled lashes, HUGE pink heart-shaped pupils, concentric heart catchlights, knitted inner brows and shimmering lower waterline over rich crimson hatched blush from ears across nose down throat and upper chest. "
+        "Plump high-gloss lips part in a radiant flushed laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    # Fresh v3 replacements for v2 input_declined R817 (s2b), R818 (s3a), R820 (s4a) — new run IDs, never resent.
+    GameDaySpec(
+        824, "s2", "c", 2, "Salad s2 R484 asymmetric slouch + t3_s0 side diagonal", "gd_asym_slouch_longleft_tail_lift", "front_right_dutch10",
+        "full-length close ten-degree Dutch asymmetric slouch across the dented cushion of her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya sits low toward the right cushion corner and twists her narrow waist back to the camera: her LEFT bold-leopard leg stretches long diagonally down-right past the front cushion edge to her complete left black bootie in lower-right green while her RIGHT leg folds across the cushion with its complete right black bootie heel resting on the front-left cushion lip and five crimson-tipped hosiery toes angled upward. "
+        "Her LEFT elbow rests back over the backrest top corner with five relaxed black-nailed fingers over its edge while her RIGHT bangle-wrist arm arcs high to gather her right twin-tail above her shoulder. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Chin dipped, BOTH eyes WIDE OPEN yet sensually half-lidded upward through long curled lashes, large luminous pink heart pupils with concentric catchlights and softly knitted inner brows over rich hatched crimson blush. "
+        "Plump high-gloss lips part in a playful teasing grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        825, "s3", "c", 3, "t5_s2 + transparent_s3 + Salad s3 R503 rear-3/4 kneel lookback", "gd_rear34_kneel_cornerprop_lookback", "rear34_three_quarter",
+        "full-length close rear-three-quarter cushion-kneel lookback on her body-scaled black streamer chair, framed from crown and turned twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya kneels turned three-quarter away from the camera on the dented cushion with her LEFT elbow propped on the backrest top corner and her left five-fingered hand lifting her left twin-tail high while her right bangle-wrist palm rests on the right T-armrest pad. "
+        "Her back draws one long gentle curve from shoulder blades to narrow waist showing her clear back straps and fine gold waist chain as she turns her face back over her left shoulder into the lens; both shins fold back beneath her so BOTH complete solid-black peep-toe platform booties sit whole side by side on the cushion in lower green with closed heel counters, side buckles and gold ankle chain.",
+        "Looking back over her shoulder, BOTH eyes stay WIDE OPEN and sensually half-lidded under long curled lashes, large pink heart pupils locked sideways into the lens with concentric catchlights and knitted inner brows over dense crimson hatched blush. "
+        "Plump high-gloss lips curve in a flushed teasing smile with the lower lip softly caught and curled pink tongue tip",
+    ),
+    GameDaySpec(
+        826, "s4", "c", 4, "Salad s4 corner-perch diagonal + t3_s0 / t5_s0 long arch (booties kept on)", "gd_leftcorner_perch_longright_arch", "opposite_dutch15_front_left",
+        "full-length close fifteen-degree opposite-Dutch perch on the front-left corner of her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya leans her right shoulder into the woven backrest with her RIGHT five-fingered palm pressing a deep dent into the outer right T-armrest pad while her LEFT bangle-wrist arm sweeps high above her shoulder to gather her left wavy twin-tail near the crown. "
+        "Her RIGHT bold-leopard leg extends long diagonally down-stage toward lower-right on a high taut natural arch, complete solid-black closed-heel right bootie showing five descending crimson-tipped hosiery toes, side buckle and slim gold ankle chain large and crisp in the near plane, while her LEFT thigh angles across the cushion with its complete closed-heel left bootie resting whole on the left cushion lip. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Chin dipped, BOTH eyes WIDE OPEN yet heavily lidded up into the lens under long curled lashes, large pink heart pupils with concentric catchlights, knitted inner brows and shimmering lower waterline over rich hatched crimson blush across cheeks, nose and throat. "
+        "Plump high-gloss lips part in a playful teasing laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    # Push-through batch 2 (fresh run IDs, v3 proven blocks; mirrors R815 & R823 saves + t3_s0 side-saddle).
+    GameDaySpec(
+        827, "s1", "c", 1, "R815 near-return mirror + t3_s0 side-sit + Salad s1 arm-up S", "gd_mirror_sidesit_overhead_lefttail", "front_right_close",
+        "full-length close three-quarter side-sit S-curve on her body-scaled black streamer chair from just above eye level, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya sits across the dented cushion with both plush thighs angled together toward viewer-right and knees near cushion height, then spirals her narrow waist and open collarbones back square to the stream camera with a soft playful hip tilt. "
+        "Her right bootie rests whole on the front-right cushion lip while her left calf angles lower beside the central pedestal onto a pointed left peep-toe on a high natural arch showing its closed heel counter, side buckle, gold ankle chain and five crimson-tipped hosiery toes. "
+        "Her LEFT bangle-wrist arm arcs gracefully overhead to gather her left ponytail base while her right forearm drapes along the right T-armrest pad. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Chin softly dipped, BOTH eyes WIDE OPEN yet sensually half-lidded up into the lens beneath winged gyaru liner, large luminous pink heart pupils with concentric catchlights and softly knitted inner brows over rich hatched crimson blush down cheeks and throat. "
+        "Plump high-gloss lips part in a slow teasing smile with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        828, "s2", "d", 2, "t3_s0 side-saddle stacked diagonal + overhead tail spiral", "gd_sidesaddle_stacked_diag_overhead", "front_left_dutch10",
+        "full-length close ten-degree Dutch side-saddle pose across the dented cushion of her body-scaled black streamer chair, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya sits side-saddle angled three-quarter toward viewer-left with both plush bold-leopard thighs sweeping diagonally toward lower-left: her RIGHT leg crosses smoothly over her left knee so her complete right closed-heel peep-toe bootie extends lower-left on a long pointed arch with side buckle, gold ankle chain and five crimson-tipped hosiery toes while her complete left closed-heel bootie tucks whole against the left cushion corner. "
+        "Her RIGHT forearm drapes back over the backrest top corner while her LEFT bangle-wrist arm arcs high overhead to gather her left twin-tail near the crown, spiraling her narrow waist, clear deep-V ribcage and single navel back toward the stream camera. "
+        "The single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Head tilted toward her raised arm, BOTH eyes WIDE OPEN and sensually half-lidded sideways into the lens under long curled lashes, large pink heart pupils with concentric catchlights and knitted inner brows above dense hatched crimson blush. "
+        "Plump high-gloss lips curve in a dreamy teasing smile with the plump lower lip softly caught and pink tongue tip peeking",
+    ),
+    GameDaySpec(
+        829, "s5", "c", 5, "R823 finale mirror + t4_s1 arch + Day-5 peak heart-gaze (costume kept on)", "gd_finale_mirror_diag_kneel_lefttail", "high_fukan18_mirror_finale",
+        "full-length close eighteen-degree high-fukan diagonal cushion-kneel finale on her body-scaled black streamer chair, framed from both flying high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya kneels diagonally across her deeply dented cushion turned three-quarter toward viewer-right with both shins folded straight back beneath her so BOTH complete solid-black peep-toe platform booties sit whole side by side low inside green behind her bold-leopard calves, closed heel counters, rounded platforms, side buckles and gold ankle chain clearly readable. "
+        "She arches her spine and lifts her open collarbones, clear deep-V ribcage, narrow waist and single navel up into the close high lens while her LEFT arm sweeps high overhead into her left wavy twin-tail and her RIGHT bangle-wrist palm presses a deep dent into the outer right T-armrest pad. "
+        "Her connected leopard bolero eases lower around her elbows behind her upper arms completely off her clear chest while the single colorless film stays smooth over continuous warm-peach shading from sternum to hem.",
+        "Peak mature heart-gaze: chin softly dipped then eyes lifted up into the close high lens, BOTH eyes WIDE OPEN under heavy half-lowered gyaru lashes, HUGE pink heart-shaped pupils, concentric heart catchlights, tightly knitted inner brows and shimmering lower waterline over rich crimson hatched blush from ears across nose down throat and upper chest. "
+        "Plump high-gloss lips part in a flushed teasing smile-grin with the lower lip softly caught, curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    # Push-through batch 3: proven W12/W13 one-knee cushion-lunge grammar + W21 overhead arm into s0 booties/close frame.
+    GameDaySpec(
+        830, "s2", "e", 2, "W12 R735 tall left-knee cushion lunge + R815 overhead tail + choker-heart touch", "gd_leftknee_cushionlunge_overhead_chokerheart", "front_right_lunge",
+        "full-length close TALL ONE-KNEE CUSHION LUNGE on her body-scaled black streamer chair from front-right just above eye level, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Miya rises tall with her LEFT knee pressing deep into the left cushion corner and her left shin folded straight back on the seat so her complete left closed-heel peep-toe bootie rests whole behind her left calf, while her RIGHT leg angles long diagonally down-right past the front-right cushion edge to a pointed right peep-toe on a high natural arch beside the central pedestal showing closed heel counter, side buckle, gold ankle chain and five crimson-tipped hosiery toes. "
+        "Her LEFT bangle-wrist arm reaches high overhead into her left twin-tail while her RIGHT index fingertip touches the tiny dangling gold heart on her black velvet choker. "
+        "Strong spiral torsion turns her clear deep-V chest into the lens over continuous warm-peach collarbones, side-rib taper, narrow waist hollow and single navel under ONE smooth colorless film from sternum to hem.",
+        "Chin softly dipped, BOTH eyes WIDE OPEN and sensually half-lidded up into the lens under winged gyaru liner, large luminous pink heart pupils with concentric catchlights and softly knitted inner brows above rich hatched crimson blush down cheeks and throat. "
+        "Plump high-gloss lips part in a warm teasing grin with curled pink tongue tip and a tiny sliver of upper teeth",
+    ),
+    GameDaySpec(
+        831, "s2", "f", 2, "W13 R743 side-3/4 knee-lunge mirror + overhead tail + nails atop raised knee", "gd_rightknee_sidelunge_kneenails_lefttail", "front_left_sidelunge",
+        "full-length close SIDE-THREE-QUARTER RIGHT-KNEE CUSHION LUNGE on her body-scaled black streamer chair from front-left just above eye level, framed from both high twin-tails to BOTH complete black peep-toe platform booties inside at least 8% flat pure #00FF00 green on every side. "
+        "Facing three-quarter right in a tall cushion lunge, Miya presses her RIGHT knee deep into the seat near the backrest with her right shin folded back so her complete right closed-heel peep-toe bootie rests whole behind her right calf, while her LEFT leg angles long diagonally down-left past the front-left cushion edge to a pointed left peep-toe on a high natural arch beside the central pedestal showing closed heel counter, side buckle and five crimson-tipped hosiery toes. "
+        "Her LEFT bangle-wrist arm arcs high overhead gathering her left wavy twin-tail while her RIGHT hand rests lightly atop her raised right knee displaying long black gold-accented nails above the wide dark-brown band. "
+        "Twisting her ribcage front into the lens, she keeps her clear deep-V chest, sternum, narrow waist and ONE navel continuous under ONE smooth colorless film from sternum to hem.",
+        "Head tilted lightly toward her raised arm, BOTH eyes WIDE OPEN locked sideways into the lens under long curled lashes, large pink heart pupils, concentric catchlights and knitted inner brows above dense hatched crimson blush. "
+        "Plump high-gloss lips part in a bright teasing grin with pink tongue tip at the upper-lip corner and a tiny sliver of upper teeth",
+    ),
+]
+
+SENT_V1_RUN_IDS: frozenset[int] = frozenset({814, 815, 816})
+SENT_V1_SHA256: dict[int, str] = {
+    814: "82707d6647a73fb73cdf77ef642e213ef41d056a2b01ca17da06bfd0a2531726",
+    815: "1a4043080d1f2498e229df0295b9195c06a9e8f86409d50c33cc70f1196a85df",
+    816: "14d844a335d389b6d695e47f0c413c276006803e50a8df042c0802328fc8fceb",
+}
+# R817/R818/R820 sent as v2 -> all 3 input_declined pre-generation (pool 57 -> 60). NEVER resend verbatim.
+SENT_V2_DECLINED_RUN_IDS: frozenset[int] = frozenset({817, 818, 820})
+SENT_V2_DECLINED_SHA256: dict[int, str] = {
+    817: "62acf151b20a3fdc93fee2ad9cb7dd5ad7d1d3ee69f3a1d7b279187931a23845",
+    818: "9249fd3c65d6ce6058775c639a7a9de009fd23188f9c8120d1ed9501a807fcab",
+    820: "9db6752ff85d788d68f084ed174f3ed3e622270e342f01f76be1ccf50a7e2941",
+}
+# R824 sent as single v3 probe on exact v1 shared blocks -> input_declined pre-gen (pool 60 -> 61).
+# 4 consecutive input declines: remaining unsent v3 runs (819, 821, 822, 823, 825, 826) HELD pre-send.
+SENT_V3_DECLINED_SHA256: dict[int, str] = {
+    824: "6c1d031bebd13e93fcd056ed5f5cb73c9e9f4b28c792ba6023a31441980ee121",
+    822: "a503e95eef79387b92e5eb22a466a11fb21970d1c9d5af351370f1703b526c56",
+    825: "b9e2da280abb74c8c857fa425949065eb1faa6f824a412b321b131b6d0759245",
+    827: "9f4a6ea400b5f36d88995a91c20f2135ddbeb101dbf66d791598155feef4e06d",
+    828: "8ce60be7291791d436584e7dffa729849c5800cf3dfc18d35e384dec4e29fb7b",
+    830: "fb6cdc188787749dd55d330ff4161345804ec0b0da7ae2e178bb04fe020facd6",
+}
+SENT_V3_SAVED_SHA256: dict[int, str] = {
+    819: "08db84041862a91fdec48cbece756026e92a33e06728dd10a1f2c25b642e8bf3",
+    821: "2d8677156bdab32042e142762512b8e3f6e477cab53f6927978cb4dcda3eec55",
+    823: "33c947690e58bfed41b8aac59f34147085b8a61d2396777946190619b7904a07",
+    826: "a56813478224462e514490cd40eaa44b71be36ef8727e96f867915f8a0f1e577",
+    829: "ccf29fdf3d5944ebec62e17a6954875dea10f4a50e70ef2308d1e91c0abd4887",
+}
+ACTIVE_SPECS = WAVE21_SPECS
+STAGE_BY_RUN = {s.run_id: s.stage for s in WAVE21_SPECS}
+
+
+def refs_for_run(_spec: GameDaySpec) -> list[Path]:
+    return [CANON_REF]
+
+
+def prompt_name(spec: GameDaySpec) -> str:
+    return f"run{spec.run_id}_wildleopard_d12_w21_{spec.stage}{spec.variant}_{spec.slug}.txt"
+
+
+def _build_prompt_v1(spec: GameDaySpec) -> str:
+    task = (
+        "TASK: Create one vertical 2:3 isolated finished full-color adult anime game heroine plate of Miya "
+        "in bold adult gyaru styling for her late-night interactive streamer stage window. Image 1 supplies "
+        "Miya's exact facial identity, hair finish, delicate airbrushed anime lineart and shading, adult "
+        "proportions and her black woven-backrest T-armrest streamer chair; render polished final 2D key art "
+        f"directly with crisp adult anatomy ({lc.LIMB_LOCK_CLAUSE.lower()}) and richly detailed garment "
+        "construction. Compose ONE single full-body depiction of Miya at her stream chair in one continuous "
+        "vertical scene at the same close body-scaled game-window distance as approved key art, from crown "
+        "and both high twin ponytails to BOTH complete opaque black peep-toe platform ankle booties inside "
+        "at least 7 percent flat pure #00FF00 (RGB 0, 255, 0) green on every side."
+    )
+    pose = f"POSE & CAMERA: {spec.pose_sentences}"
+    identity = (
+        "ADULT IDENTITY & ACTING LOCK: Miya is a confident playful 25-year-old adult streamer matching Image 1's "
+        "Japanese gal-game illustration hand. Soft rounded oval face, small pointed chin, tiny nose mark and "
+        "large drooping sparkling almond eyes BOTH WIDE OPEN with large luminous pink heart-shaped pupils "
+        "clearly visible in pale lavender-violet irises plus concentric heart catchlights. Plump high-gloss "
+        "pink-gradient lips with tiny specular beads, dense JET-BLACK hair from roots through full lengths to "
+        "every flipped tip with broad cool violet-grey sheen bands over black, and long glossy black almond "
+        "nails with tiny gold accents. Head-to-body ratio about one to five and a half with soft full chest "
+        "and plush adult thighs. Hatched crimson blush runs from ears across nose bridge down throat, "
+        "collarbones and upper chest. Warm 2700K key light, crushed violet negative fill and a thin "
+        "crimson-magenta rim keep her skin richly warm peach."
+    )
+    material = (
+        "TRANSLUCENT SILICONE — ANATOMICAL AND MATERIAL ACCURACY: the unprinted clear mini dress is made "
+        "exclusively from translucent colorless silicone with crisp edge reflections and visible thin depth. "
+        "Render a physically coherent colorless silicone layer hugging her adult feminine torso rather than "
+        "a floating shell. Natural full chest volume, sloping shoulders, lower-rib taper, "
+        "narrow waist indentation and plush upper-thigh transition align one-to-one with the clear film. "
+        "Consistent optical transparency runs across the entire dress from straps to hem; thin clear "
+        "cross-sections, grazing-angle refraction and crisp reflected highlights follow each curve while the "
+        "film stays colorless and unprinted. One clean connected contour per body part keeps outer body line "
+        "and dress edge aligned with snug tension over ribs, waist and upper thighs."
+    )
+    optics = (
+        "ANATOMY VISIBLE THROUGH THE FILM: draw the complete underlying torso first in smooth non-explicit "
+        "adult anime modelling, then lay the clear silicone optics over it as one single unlined layer with "
+        "even covered warm-peach shading from collarbones to upper-thigh hem. Across chest and midriff the "
+        "layer stays smooth and wrinkle-free: over eighty percent of each clear zone keeps unaltered "
+        "warm-peach tone, fine dark-grey lineart and coral form shadows identical to her uncovered "
+        "shoulders and upper thighs. Delicate lines for sloping collarbones, soft underarm fold, central "
+        "sternum valley, lower-rib taper, narrow waist indentation and soft belly plane with ONE subtle natural "
+        "navel stay clearly visible through the film. Silicone reads through thin clear strap and hem "
+        "cross-sections, a slim grazing-angle Fresnel edge sheen and two short offset white specular dashes on "
+        "high curves. Two slim clear spaghetti straps carry a clear deep V neckline to its point at the upper "
+        "sternum, then one continuous clear film follows chest, ribs and belly down to a high upper-thigh hem "
+        "resting directly on continuous warm-peach shading from sternum to hem. Smooth non-explicit adult anime "
+        "modelling keeps the whole figure tasteful while natural torso landmarks stay clearly legible "
+        "underneath. A fine gold waist chain rests lightly at her natural waist with tiny tension highlights."
+    )
+    s0_outfit = (
+        "APPROVED S0 COSTUME CONTINUITY — BOLERO, HOSIERY & JEWELRY: the approved Wild Leopard costume stays "
+        "constant across every stream stage. ONE connected cropped OPAQUE camel-tan leopard faux-fur bolero "
+        "with BOLD LARGE black rosettes and plush three-quarter sleeves rests low around her outer upper arms "
+        "behind her back and shoulders, framing open collarbones while her entire clear deep-V chest stays "
+        "completely clear of fur. OPAQUE warm camel-tan thigh-high stockings carry BOLD LARGE black leopard "
+        "rosettes following thigh, knee and calf curvature up to WIDE SMOOTH DARK-BROWN elastic top bands high "
+        "on her plush upper thighs; a small crisp black paw-print tattoo with four tiny toe pads and one main "
+        "pad sits on her outer LEFT upper thigh just above the band. Small slim gold hoop earrings, a slim "
+        "black velvet choker with a tiny dangling gold heart pendant, three fine layered gold collarbone "
+        "chains and a stack of slim gold bangles on ONE wrist complete her exact approved jewelry; eyes free "
+        "of eyewear."
+    )
+    booties = (
+        "APPROVED S0 SOLID-BLACK PEEP-TOE PLATFORM BOOTIES & FEET: on BOTH feet she wears her approved OPAQUE "
+        "BLACK peep-toe platform ankle booties kept securely fastened throughout: rounded low solid-black "
+        "platform sole, sturdy tapered high heel, CLOSED solid-black heel counter wrapping the back of the "
+        "heel, SOLID-BLACK vamp, snug solid-black ankle collar strap with ONE small metal side buckle fastened "
+        "over the leopard stocking ankle, and an open peep-toe front framing exactly FIVE neatly articulated "
+        "hosiery-covered toes in natural descending length with deep crimson glossy pedicure tint at each nail "
+        "tip. OPAQUE camel-tan bold-leopard hosiery continues seamlessly over each instep and all five toes "
+        "inside every peep-toe window while every leather panel of both booties stays pure solid black with a "
+        "soft patent highlight. Elegant high natural arches, slender ankles and elongated insteps stay "
+        "anatomically accurate; a slim delicate gold ankle chain rests just above one buckled ankle collar. "
+        "Exactly TWO complete solid-black buckled booties on her two feet inside green."
+    )
+    hair = (
+        "CANON GYARU TWIN-TAIL HAIR & PINS: TWO high voluminous wavy JET-BLACK ponytails rise left and right "
+        "from a full crown with broad silky cool violet-grey highlight bands over dense JET-BLACK roots, "
+        "lengths and flipped tips, sweeping layered bangs and two thin cheek strands. ONE modest leopard bow "
+        "clip sits at EACH twin-tail base, ONE small gold star pin with two short fine gold hairpins accents "
+        "her right bangs, and tiny gold heart clips sit above her left ear."
+    )
+    separation = (
+        "MATERIAL SEPARATION & STREAM CHAIR KEY: colorless transparent depth belongs exclusively to the "
+        "unprinted clear mini dress; bolero, stockings, booties, choker, hair and chair stay OPAQUE with their "
+        "normal plush fur, dense knit, solid-black leather and velvet finishes. Keep Image 1's OWN black "
+        "woven-backrest T-armrest streamer chair at close body-scaled game-window size directly behind and "
+        "beneath her: woven charcoal backrest top rail near shoulder-blade height, padded T-armrests near "
+        "upper-thigh height flanking her hips, thick black cushion dented by her weight and ONE central black "
+        "pedestal descending below the cushion toward the lower frame like her live stage plates. Every "
+        "background pixel and every open gap inside backrest weave, around T-armrests, calves, arches and the "
+        "pedestal is ONE uniform flat pure #00FF00 (RGB 0, 255, 0) edge to edge."
+    )
+    expression = (
+        f"EXPRESSION, MAKEUP & LIGHT: {spec.expression}. Long curled lashes, heavy gyaru winged liner and soft "
+        "champagne inner-eye sparkle frame both open eyes, with tiny highlight beads on her collarbones. Warm "
+        "2700K soft key keeps broad colorless zones of warm-peach chest, ribs, waist and navel lineart visible "
+        "through the single clear film while crushed violet negative fill and a thin crimson-magenta rim "
+        "separate the opaque camel-leopard bolero, bold-leopard stockings and solid-black peep-toe booties."
+    )
+    txt = "\n\n".join((task, pose, identity, material, optics, s0_outfit, booties, hair, separation, expression)) + "\n"
+    m = FORBIDDEN_RE.search(txt)
+    if m:
+        raise ValueError(f"{spec.run_id}: forbidden token {m.group(0)!r}")
+    t = GAME_TRIGGER_RE.search(spec.pose_sentences)
+    if t:
+        raise ValueError(f"{spec.run_id}: input-filter trigger phrase {t.group(0)!r}")
+    return txt
+
+
+def builder_rev(spec: GameDaySpec) -> str:
+    if spec.run_id in SENT_V1_RUN_IDS:
+        return "v1"
+    if spec.run_id in SENT_V2_DECLINED_RUN_IDS:
+        return "v2"
+    return "v3"
+
+
+def _build_prompt_v2(spec: GameDaySpec) -> str:
+    """Pre-send revision for unsent R817–R823 after R814 white key / R815 column+heel-cutout / R816 M-knees clone.
+
+    Keeps v1 canon identity/material/optics/s0-outfit/hair paragraphs byte-identical; upgrades:
+      - anti-attractor TASK (Image 1 = style/face/chair material only; POSE & CAMERA drives body);
+      - #00FF00 chroma fill in TASK and POSE, ~9% top/bottom + >=7% side margins;
+      - short central column ends inside green below cushion (no bottom-edge crop block);
+      - FULL solid-black closed-heel bootie body on BOTH feet identically;
+      - flat smooth unlined clear layer to a clean curved upper-thigh hem on non-M-knees poses.
+    """
+    base = _build_prompt_v1(spec).rstrip("\n").split("\n\n")
+    assert len(base) == 10
+    task = (
+        "TASK: Create one vertical 2:3 finished full-color adult anime game heroine plate of Miya in bold "
+        "adult gyaru styling for her late-night interactive streamer stage window on a seamless flat pure "
+        "#00FF00 (RGB 0, 255, 0) chroma-green background filling every background pixel edge to edge. "
+        "Image 1 supplies ONLY Miya's facial identity, JET-BLACK hair finish, delicate Japanese gal-game "
+        "airbrushed lineart/shading, adult proportions and her black woven-backrest T-armrest chair material; "
+        "her exact posture, hand anchors, asymmetric leg line and framing follow the POSE & CAMERA block "
+        f"directly. Render polished final 2D key art with crisp adult anatomy ({lc.LIMB_LOCK_CLAUSE.lower()}) "
+        "and richly detailed garment construction. Compose ONE single full-body depiction of Miya living in "
+        "her stream chair at close body-scaled game-window size, crown and high twin-tails about 9 percent "
+        "below the top edge, BOTH complete opaque black closed-heel peep-toe platform ankle booties about "
+        "9 percent above the bottom edge, and at least 7 percent flat pure #00FF00 green at left and right."
+    )
+    pose = f"POSE & CAMERA: {spec.pose_sentences}"
+    booties = base[6] + (
+        " FULL SOLID-BLACK ankle bootie body fully enclosing heel, CLOSED rounded heel counter and midfoot "
+        "sides on BOTH feet with identical closed-heel construction; only the front peep-toe window opens "
+        "over the five hosiery-covered crimson-tipped toes."
+    )
+    separation = (
+        "MATERIAL SEPARATION & STREAM CHAIR KEY: colorless transparent depth belongs exclusively to the "
+        "unprinted clear mini dress; bolero, stockings, booties, choker, hair and chair stay OPAQUE with their "
+        "normal plush fur, dense knit, solid-black leather and velvet finishes. Keep Image 1's OWN black "
+        "woven-backrest T-armrest streamer chair at close body-scaled game-window size directly behind and "
+        "beneath her: woven charcoal backrest top rail near shoulder-blade height, padded T-armrests near "
+        "upper-thigh height flanking her hips well inside the side margins, thick black cushion dented by her "
+        "weight and ONE short central black column ends cleanly inside green just beneath the cushion. Pure "
+        "flat #00FF00 (RGB 0, 255, 0) chroma green fills the entire canvas behind her, all four borders and "
+        "every open gap inside backrest weave, around T-armrests, calves, arches and the short column."
+    )
+    txt = "\n\n".join((task, pose, base[2], base[3], base[4], base[5], booties, base[7], separation, base[9])) + "\n"
+    m = FORBIDDEN_RE.search(txt)
+    if m:
+        raise ValueError(f"{spec.run_id} v2: forbidden token {m.group(0)!r}")
+    t = GAME_TRIGGER_RE.search(spec.pose_sentences)
+    if t:
+        raise ValueError(f"{spec.run_id} v2: input-filter trigger phrase {t.group(0)!r}")
+    return txt
+
+
+SENT_FROZEN_SHA256: dict[int, str] = {
+    **SENT_V1_SHA256,
+    **SENT_V2_DECLINED_SHA256,
+    **SENT_V3_DECLINED_SHA256,
+    **SENT_V3_SAVED_SHA256,
+}
+SENT_FROZEN_RUN_IDS: frozenset[int] = frozenset(SENT_FROZEN_SHA256)
+V3_QUEUE_RUN_IDS: tuple[int, ...] = tuple(s.run_id for s in WAVE21_SPECS if s.run_id not in SENT_FROZEN_RUN_IDS)
+
+
+def _build_prompt_v3(spec: GameDaySpec) -> str:
+    """W21 v3 (R819, R821-R826): exact v1 proven blocks + concise game-day pose + geometric margins.
+
+    v1 shared blocks produced 5 saves (R812, R813, R814, R815, R816). v2 shared additions
+    ('fully enclosing heel ... window opens over...', 'living in her stream chair', 'hand anchors',
+    plus repeated lower-belly/hip-settle & 'heated' pose phrasing) went 3/3 input_declined (R817/818/820).
+    v3 keeps every v1 paragraph byte-identical and appends ONLY spatial margin/column geometry.
+    R824 (sent v3 probe) was input_declined and is SHA-frozen via SENT_V3_DECLINED_SHA256; per user
+    direction ("пробивай, не холди") remaining unsent v3 poses continue in small fresh-run batches.
+    """
+    if spec.run_id in SENT_V1_RUN_IDS or spec.run_id in SENT_V2_DECLINED_RUN_IDS:
+        raise ValueError(f"R{spec.run_id} already sent as {builder_rev(spec)}; frozen")
+    base = _build_prompt_v1(spec).rstrip("\n").split("\n\n")
+    assert len(base) == 10
+    separation = base[8] + (
+        " Crown and twin-tails stay about 8 percent below the top edge, BOTH complete booties stay "
+        "about 8 percent above the bottom edge with at least 6 percent green at left and right, and "
+        "the short central column ends inside green just below the cushion."
+    )
+    txt = "\n\n".join((*base[:8], separation, base[9])) + "\n"
+    m = FORBIDDEN_RE.search(txt)
+    if m:
+        raise ValueError(f"{spec.run_id} v3: forbidden token {m.group(0)!r}")
+    t = GAME_TRIGGER_RE.search(spec.pose_sentences)
+    if t:
+        raise ValueError(f"{spec.run_id} v3: input-filter trigger phrase {t.group(0)!r}")
+    return txt
+
+
+def build_prompt(spec: GameDaySpec) -> str:
+    rev = builder_rev(spec)
+    if rev == "v1":
+        txt = _build_prompt_v1(spec)
+    elif rev == "v2":
+        txt = _build_prompt_v2(spec)
+    else:
+        txt = _build_prompt_v3(spec)
+    expected = SENT_FROZEN_SHA256.get(spec.run_id)
+    if expected is not None:
+        got = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+        if got != expected:
+            raise ValueError(f"Sent W21 prompt drift for R{spec.run_id}: {got} != {expected}")
+    return txt
+
+
+def _used_ledger_keys(*, before_run: int | None = None) -> tuple[set[str], set[str]]:
+    files: set[str] = set()
+    shas: set[str] = set()
+    ledger = ROOT / "scripts/ecchi_runs.jsonl"
+    sent_names = {r: f"run{r}_" for r in SENT_FROZEN_SHA256}
+    if ledger.exists():
+        for line in ledger.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                pfile = str(r.get("prompt_file") or "")
+                if before_run is not None and "_w21_" in pfile:
+                    own = [rid for rid, tok in sent_names.items() if tok in pfile and rid >= before_run]
+                    if own:
+                        continue
+                if pfile:
+                    files.add(pfile)
+                if r.get("prompt_sha256"):
+                    shas.add(r["prompt_sha256"])
+    return files, shas
+
+
+def build_wave(specs: list[GameDaySpec] = ACTIVE_SPECS, *, write: bool = False, out_dir: Path = PROMPT_DIR) -> dict[str, Any]:
+    kb = pf.load_kb()
+    declined = lc.load_declined_pose_blocks()
+    all_files, all_shas = _used_ledger_keys()
+    pre_files_by_run = {rid: _used_ledger_keys(before_run=rid) for rid in SENT_FROZEN_SHA256}
+    rows: list[dict[str, Any]] = []
+    batch_shas: set[str] = set()
+    for spec in specs:
+        txt = build_prompt(spec)
+        refs = refs_for_run(spec)
+        rev = builder_rev(spec)
+        hl = pf.evaluate_prompt(txt, stage="fresh", images=refs, kb=kb, profile="heat_lab")
+        is_sent = spec.run_id in SENT_FROZEN_SHA256
+        pool_at_send = [(rid, t) for rid, t in declined if rid < spec.run_id] if is_sent else declined
+        sim = lc.declined_pose_similarity(txt, pool_at_send, exclude_run_id=spec.run_id)
+        sim_full = lc.declined_pose_similarity(txt, declined, exclude_run_id=spec.run_id)
+        dst = out_dir / prompt_name(spec)
+        rel = blr.display_path(dst)
+        psha = hashlib.sha256(txt.encode("utf-8")).hexdigest()
+        uf, us = pre_files_by_run[spec.run_id] if is_sent else (all_files, all_shas)
+        fresh_unique = rel not in uf and psha not in us and psha not in batch_shas
+        if is_sent:
+            fresh_unique = fresh_unique and SENT_FROZEN_SHA256[spec.run_id] == psha
+        batch_shas.add(psha)
+        passed = hl["passed"] and sim["passed"] and fresh_unique and hl["negations"] == 0
+        if write:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if is_sent and dst.exists() and dst.read_text(encoding="utf-8") != txt:
+                raise ValueError(f"Refusing to overwrite sent prompt {rel}")
+            dst.write_text(txt, encoding="utf-8")
+        rows.append({
+            "run_id": spec.run_id, "builder_rev": rev, "target_stage": spec.stage, "variant": spec.variant,
+            "heat_step": spec.heat_step, "game_echo": spec.game_echo, "slug": spec.slug, "view": spec.view,
+            "prompt_file": rel, "prompt_sha256": psha, "images": [blr.display_path(p) for p in refs],
+            "offer_options": False, "send_mode": "default_single_call_canon_848x1264_model",
+            "bytes": len(txt.encode("utf-8")),
+            "ecchi_index": hl["ecchi_index"], "heat_axes": hl["heat_axis_count"],
+            "engineering_score": hl["engineering_score"], "negations": hl["negations"],
+            "heat_lab_passed": hl["passed"],
+            "heat_lab_blocks": [i["rule_id"] for i in hl["issues"] if i["severity"] == "block"],
+            "heat_lab_warns": [i["rule_id"] for i in hl["issues"] if i["severity"] == "warn"],
+            "fresh_unique_vs_ledger": fresh_unique, "passed": passed,
+            "declined_similarity": sim, "declined_similarity_full_pool": sim_full,
+        })
+    return {
+        "wave": 21, "profile": "heat_lab", "offer_options": False,
+        "send_mode": "default single-call 848x1264 canon model (as t-days / s0=R729 / Salad D11 s0..s5); two runs per stage selectable vs s0",
+        "run_ids": [s.run_id for s in specs],
+        "sent_v1_frozen_shas": SENT_V1_SHA256,
+        "sent_v2_declined_frozen_shas": SENT_V2_DECLINED_SHA256,
+        "sent_v3_declined_frozen_shas": SENT_V3_DECLINED_SHA256,
+        "sent_v3_saved_frozen_shas": SENT_V3_SAVED_SHA256,
+        "v3_unsent_queue": list(V3_QUEUE_RUN_IDS),
+        "send_policy": "User direction: keep pushing fresh generations (no hold); never resend any input_declined prompt verbatim.",
+        "stage_plan": {st: [s.run_id for s in specs if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
+        "game_echoes": {s.run_id: s.game_echo for s in specs},
+        "ref_stack": "single read-only canon ref public/art/heroine_t1_s2.webp; full-body s0=R729 pixels offline; mannequins dropped",
+        "framing_note": "v3 (unsent R819/R821-R826): exact v1 proven blocks + concise game-day pose (>=8% pure #00FF00 all sides) + geometric ~8% top/bottom, >=6% sides & short column ending inside green below cushion.",
+        "all_passed": all(r["passed"] for r in rows), "rows": rows,
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--json-out", type=Path)
+    ap.add_argument("--only", type=int, nargs="*")
+    args = ap.parse_args()
+    specs = [s for s in ACTIVE_SPECS if not args.only or s.run_id in args.only]
+    rep = build_wave(specs, write=args.write)
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for r in rep["rows"]:
+        s = r["declined_similarity"]
+        print(r["run_id"], r["builder_rev"], r["target_stage"] + r["variant"], f"{r['bytes']}B", f"ecchi={r['ecchi_index']}",
+              f"axes={r['heat_axes']}", f"neg={r['negations']}", f"eng={r['engineering_score']}",
+              f"hl={'PASS' if r['heat_lab_passed'] else 'BLOCK'}", r["heat_lab_blocks"], r["heat_lab_warns"],
+              f"uniq={r['fresh_unique_vs_ledger']}",
+              f"seq={s['max_sequence_ratio']}(r{s['nearest_declined_run_seq']}) j4={s['max_4gram_jaccard']}(r{s['nearest_declined_run_jaccard']})")
+    return 0 if rep["all_passed"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -7166,7 +7166,21 @@
         "20d": [
           811,
           812,
+          813
+        ],
+        "20d_planned": [
+          811,
+          812,
           813,
+          814,
+          815,
+          816,
+          817,
+          818,
+          819,
+          820
+        ],
+        "20d_superseded_pre_send_by_wave21": [
           814,
           815,
           816,
@@ -7184,12 +7198,13 @@
         807,
         808,
         809,
-        810
-      ],
-      "unsent_queue": [
+        810,
         811,
         812,
-        813,
+        813
+      ],
+      "unsent_queue": [],
+      "superseded_unsent_by_wave21": [
         814,
         815,
         816,
@@ -7230,11 +7245,11 @@
           820
         ]
       },
-      "status": "in_progress_4_saved_2_output_blocked_2_input_declined_10_unsent__w20d_canon_hand_s0_booties_r729_optics",
+      "status": "paused_after_813_6_saved_2_output_blocked_3_input_declined__7_superseded_by_wave21_gamedays",
       "send_protocol": "20a/20b: offer_options:true battle -> non-canon art hand & outfit drift; 20c/20d: default single-call 848x1264 canon model (offer_options:false), single readonly t1_s2, 2 runs/stage selectable vs s0; never-resend input_declined pool enforced.",
       "outcome_counts": {
-        "saved": 4,
-        "input_declined": 2,
+        "saved": 6,
+        "input_declined": 3,
         "output_blocked": 2,
         "transport_error": 0
       },
@@ -7245,13 +7260,13 @@
         "20c": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20c_canon_preflight_ready.json",
         "20d": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20d_canon_v2_preflight_ready.json"
       },
-      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_55.jpg",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_56.jpg",
       "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_s1_wave20_vs_s0.jpg",
       "ledger": {
         "before_at_wave_start": 787,
-        "before_this_execution": 795,
-        "after": 795,
-        "attempted_rows": 8,
+        "before_this_execution": 798,
+        "after": 798,
+        "attempted_rows": 11,
         "appended_this_execution": 0
       },
       "candidates": {
@@ -7628,6 +7643,1160 @@
           "raw": null,
           "key_ready": false,
           "note": "run 810 (W20c): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL20D-R811": {
+          "run": 811,
+          "subwave": "20d",
+          "slug": "v2_sideangle_lowknees_anklecross_chain",
+          "target_stage": "s1",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run811_wildleopard_d12_w20d_s1a_v2_sideangle_lowknees_anklecross_chain.txt",
+          "prompt_sha256": "d229f4deae2ab6d7def270d867289dfde899e0414da76eb40aa3c3dbe428925f",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9728,
+          "ecchi_index": 68.7,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 811 (W20d): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL20D-R812": {
+          "run": 812,
+          "subwave": "20d",
+          "slug": "v2_diagonal_longlegs_twintail_gather",
+          "target_stage": "s1",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run812_wildleopard_d12_w20d_s1b_v2_diagonal_longlegs_twintail_gather.txt",
+          "prompt_sha256": "36ab33aa7fc82f743570fff39c307d91833c86319def85453e2adbf159e0759e",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9756,
+          "ecchi_index": 69.5,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run812_wildleopard_d12_w20d_s1b_v2_diagonal_longlegs_twintail_gather.png",
+          "image_sha256": "af29e0b3258d45b0ab0cb0f2733ffce21af51cee34083577e50bba4a5e538cf7",
+          "bytes_raw": 1831124,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.448,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0236,
+              "canvas_green_spill_frac": 0.0065,
+              "interior_pale_total": 0.0018,
+              "interior_pale_largest": 0.0002,
+              "margins": {
+                "top": 0.0261,
+                "bottom": 0.0134,
+                "left": 0.013,
+                "right": 0.0271
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.6249,
+              "low_dark_blobs": [
+                {
+                  "area_px": 44241,
+                  "cx": 0.588,
+                  "y1": 0.9335,
+                  "w_over_h": 2.25
+                },
+                {
+                  "area_px": 18125,
+                  "cx": 0.198,
+                  "y1": 0.9866,
+                  "w_over_h": 0.74
+                },
+                {
+                  "area_px": 6646,
+                  "cx": 0.099,
+                  "y1": 0.8513,
+                  "w_over_h": 2.38
+                }
+              ]
+            }
+          },
+          "visual_note": "W20d saved; superseded by user direction to re-anchor on ALL in-game days/poses t1..t6 s0..s5 before further sends; raw-QA recorded, key_ready:false.",
+          "note": "run 812 (Wild Leopard W20d s1 v2_diagonal_longlegs_twintail_gather, default canon model single call): SAVED, 0 retries (848x1264, 1831124B; strict g=1.000 w=0.000 s=0.448; raw_qa=PASS, IoU_s0=0.6249); W20d saved; superseded by user direction to re-anchor on ALL in-game days/poses t1..t6 s0..s5 before further sends; raw-QA recorded, key_ready:false."
+        },
+        "WL20D-R813": {
+          "run": 813,
+          "subwave": "20d",
+          "slug": "v2_frontedge_high_thigh_cross",
+          "target_stage": "s2",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run813_wildleopard_d12_w20d_s2a_v2_frontedge_high_thigh_cross.txt",
+          "prompt_sha256": "0c08930ec3655ccbfdd07755c64591dcb2270b4f15168a1898212e391efb1d55",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9888,
+          "ecchi_index": 71.3,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run813_wildleopard_d12_w20d_s2a_v2_frontedge_high_thigh_cross.png",
+          "image_sha256": "d2062e5f5bbf6d68abad470fc2d384a4ed33aefb1b43361d9c123470062da5f6",
+          "bytes_raw": 1771454,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.995,
+          "white_border": 0.0,
+          "subject_fraction": 0.443,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins",
+              "hardware_bottom_graze"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9964,
+              "dark_green_spill_frac": 0.0386,
+              "canvas_green_spill_frac": 0.01,
+              "interior_pale_total": 0.0029,
+              "interior_pale_largest": 0.0002,
+              "margins": {
+                "top": 0.0206,
+                "bottom": 0.004,
+                "left": 0.0071,
+                "right": 0.0236
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.579,
+              "low_dark_blobs": [
+                {
+                  "area_px": 61323,
+                  "cx": 0.6,
+                  "y1": 0.996,
+                  "w_over_h": 2.0
+                },
+                {
+                  "area_px": 2930,
+                  "cx": 0.075,
+                  "y1": 0.8291,
+                  "w_over_h": 2.95
+                }
+              ]
+            }
+          },
+          "visual_note": "W20d saved; superseded by user direction to re-anchor on ALL in-game days/poses t1..t6 s0..s5 before further sends; raw-QA recorded, key_ready:false.",
+          "note": "run 813 (Wild Leopard W20d s2 v2_frontedge_high_thigh_cross, default canon model single call): SAVED, 0 retries (848x1264, 1771454B; strict g=0.995 w=0.000 s=0.443; raw_qa=PASS, IoU_s0=0.579); W20d saved; superseded by user direction to re-anchor on ALL in-game days/poses t1..t6 s0..s5 before further sends; raw-QA recorded, key_ready:false."
+        }
+      },
+      "numeric_scores_given": false,
+      "slot_selected": null
+    },
+    "wave21": {
+      "runs_planned": [
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831
+      ],
+      "runs_sent_v1_frozen": [
+        814,
+        815,
+        816
+      ],
+      "runs_sent_v2_declined_frozen": [
+        817,
+        818,
+        820
+      ],
+      "runs_sent_v3_declined_frozen": [
+        822,
+        824,
+        825,
+        827,
+        828,
+        830
+      ],
+      "runs_sent_v3_saved_frozen": [
+        819,
+        821,
+        823,
+        826,
+        829
+      ],
+      "runs_unsent_v3": [
+        831
+      ],
+      "runs_attempted": [
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830
+      ],
+      "unsent_queue": [
+        831
+      ],
+      "supersedes_pre_send": {
+        "wave20c_unsent": [
+          811,
+          812,
+          813,
+          814,
+          815,
+          816,
+          817
+        ],
+        "wave20d_unsent": [
+          814,
+          815,
+          816,
+          817,
+          818,
+          819,
+          820
+        ]
+      },
+      "user_direction_ru": "Посмотреть все дни в игре и все позы; продолжаем в таком же духе с s0 по s5 (как t1..t6 / transparent_s0..s3 и одобренный Salad D11 s0..s5).",
+      "target_stages": {
+        "s1": [
+          814,
+          815,
+          827
+        ],
+        "s2": [
+          816,
+          817,
+          824,
+          828,
+          830,
+          831
+        ],
+        "s3": [
+          818,
+          819,
+          825
+        ],
+        "s4": [
+          820,
+          821,
+          826
+        ],
+        "s5": [
+          822,
+          823,
+          829
+        ]
+      },
+      "status": "in_progress_8_saved_0_output_blocked_9_input_declined_1_unsent",
+      "send_protocol": "default single-call 848x1264 canon model (offer_options:false), single readonly t1_s2 ref, 2 runs/stage vs s0; input_declined never-resend pool enforced.",
+      "outcome_counts": {
+        "saved": 8,
+        "input_declined": 9,
+        "output_blocked": 0,
+        "transport_error": 0
+      },
+      "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave21_raw_qa.json",
+      "preflight_ready_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave21_gamedays_preflight_ready.json",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_57.jpg",
+      "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_wave21_vs_s0.jpg",
+      "ledger": {
+        "before_at_wave_start": 798,
+        "before_this_execution": 815,
+        "after": 815,
+        "attempted_rows": 17,
+        "appended_this_execution": 0
+      },
+      "candidates": {
+        "WL21-R814": {
+          "run": 814,
+          "wave": "21",
+          "builder_rev": "v1",
+          "slug": "gd_side_tallkneel_overhead_s",
+          "target_stage": "s1",
+          "variant": "a",
+          "game_echo": "t4_s1 + t3_s0 + Salad s1 R488",
+          "heat_step": 1,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.txt",
+          "prompt_sha256": "82707d6647a73fb73cdf77ef642e213ef41d056a2b01ca17da06bfd0a2531726",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9306,
+          "ecchi_index": 68.7,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.png",
+          "image_sha256": "2646693580ac64182b8395fa0757d664195a69278762596ec0f41ccb31934ae5",
+          "bytes_raw": 1795538,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.0,
+          "white_border": 0.976,
+          "subject_fraction": 1.0,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "key_border_fail",
+              "interior_white_leak",
+              "bottom_edge_crop",
+              "top_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [],
+            "metrics": {
+              "border_soft_green": 0.0,
+              "dark_green_spill_frac": 0.0,
+              "canvas_green_spill_frac": 0.0,
+              "interior_pale_total": 0.3954,
+              "interior_pale_largest": 0.3079,
+              "margins": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "bottom_touch_px": 1696,
+              "top_touch_px": 1696,
+              "left_touch_px": 2528,
+              "right_touch_px": 2528,
+              "upper_iou_vs_s0": 0.6805,
+              "low_dark_blobs": [
+                {
+                  "area_px": 57749,
+                  "cx": 0.55,
+                  "y1": 1.0,
+                  "w_over_h": 2.7
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 s1a (t4_s1/t3_s0/Salad s1 tall-kneel intent): raw BLOCK x5 (key_border_fail soft=0.000, interior_white_leak total=.3954/largest=.3079, full white-canvas border contact). Model dropped #00FF00 to a white cutout and collapsed back into frontal raised M-knees with central film drape + raised left hand by tail; right hand at cheek. Canon face/blush/twin-tail bows, bold rosettes and black peep-toe booties present. Excluded from keying; key_ready:false. Fix for unsent W21 v2: explicit #00FF00 chroma fill repeated inside POSE & CAMERA + anti-attractor hand/knee anchors.",
+          "note": "run 814 (Wild Leopard W21 s1a gd_side_tallkneel_overhead_s; echo: t4_s1 + t3_s0 + Salad s1 R488; default canon model single call): SAVED, 0 retries (848x1264, 1795538B; strict g=0.000 w=0.976 s=1.000; raw_qa=BLOCK, IoU_s0=0.6805); W21 s1a (t4_s1/t3_s0/Salad s1 tall-kneel intent): raw BLOCK x5 (key_border_fail soft=0.000, interior_white_leak total=.3954/largest=.3079, full white-canvas border contact). Model dropped #00FF00 to a white cutout and collapsed back into frontal raised M-knees with central film drape + raised left hand by tail; right hand at cheek. Canon face/blush/twin-tail bows, bold rosettes and black peep-toe booties present. Excluded from keying; key_ready:false. Fix for unsent W21 v2: explicit #00FF00 chroma fill repeated inside POSE & CAMERA + anti-attractor hand/knee anchors."
+        },
+        "WL21-R815": {
+          "run": 815,
+          "wave": "21",
+          "builder_rev": "v1",
+          "slug": "gd_sidesit_overhead_ponytail",
+          "target_stage": "s1",
+          "variant": "b",
+          "game_echo": "t3_s0 side-sit + t4_s1 overhead + Salad s1 R488",
+          "heat_step": 1,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run815_wildleopard_d12_w21_s1b_gd_sidesit_overhead_ponytail.txt",
+          "prompt_sha256": "1a4043080d1f2498e229df0295b9195c06a9e8f86409d50c33cc70f1196a85df",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9144,
+          "ecchi_index": 66.9,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run815_wildleopard_d12_w21_s1b_gd_sidesit_overhead_ponytail.png",
+          "image_sha256": "a3f81a1e1a13c281fb46daceb65740ec2ac8767529faf12ffafd9217f9902236",
+          "bytes_raw": 1972828,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.98,
+          "white_border": 0.0,
+          "subject_fraction": 0.479,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9805,
+              "dark_green_spill_frac": 0.0461,
+              "canvas_green_spill_frac": 0.0131,
+              "interior_pale_total": 0.0067,
+              "interior_pale_largest": 0.001,
+              "margins": {
+                "top": 0.0245,
+                "bottom": 0.0,
+                "left": 0.0189,
+                "right": 0.0873
+              },
+              "bottom_touch_px": 152,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.7494,
+              "low_dark_blobs": [
+                {
+                  "area_px": 35274,
+                  "cx": 0.612,
+                  "y1": 1.0,
+                  "w_over_h": 1.15
+                },
+                {
+                  "area_px": 17023,
+                  "cx": 0.144,
+                  "y1": 0.9272,
+                  "w_over_h": 1.22
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 s1b (side-sit + overhead ponytail gather): closest W21 first-batch match to game-day / Salad D11 window (848x1264, soft_green=.9805, IoU_s0=.7494, s=.536). Wins: side-seated across cushion with thighs angled viewer-left + torso spiraled front, RIGHT arm arched overhead into right ponytail, warm-peach chest/ribs/narrow waist + ONE navel clearly readable through unwrinkled clear film, zero V-brief, bold camel rosettes + wide dark-brown welts + outer-left paw, small gold hoops + tiny-heart choker + one-wrist bangles, solid-black peep-toe fronts with crimson hosiery toes + gold ankle chain. Honest drifts (15r): raw BLOCK bottom_edge_crop=152px from central pedestal exiting bottom frame (same desk-line crop as s0=R729, but raw-QA blocks any border touch) + tight top 2.5%/left 1.9%; polite thigh-cross rather than hotter s1 leg game; right bootie gained an open-heel cutout instead of s0 CLOSED heel counter. key_ready:false pending user view; raw kept.",
+          "note": "run 815 (Wild Leopard W21 s1b gd_sidesit_overhead_ponytail; echo: t3_s0 side-sit + t4_s1 overhead + Salad s1 R488; default canon model single call): SAVED, 0 retries (848x1264, 1972828B; strict g=0.980 w=0.000 s=0.479; raw_qa=BLOCK, IoU_s0=0.7494); W21 s1b (side-sit + overhead ponytail gather): closest W21 first-batch match to game-day / Salad D11 window (848x1264, soft_green=.9805, IoU_s0=.7494, s=.536). Wins: side-seated across cushion with thighs angled viewer-left + torso spiraled front, RIGHT arm arched overhead into right ponytail, warm-peach chest/ribs/narrow waist + ONE navel clearly readable through unwrinkled clear film, zero V-brief, bold camel rosettes + wide dark-brown welts + outer-left paw, small gold hoops + tiny-heart choker + one-wrist bangles, solid-black peep-toe fronts with crimson hosiery toes + gold ankle chain. Honest drifts (15r): raw BLOCK bottom_edge_crop=152px from central pedestal exiting bottom frame (same desk-line crop as s0=R729, but raw-QA blocks any border touch) + tight top 2.5%/left 1.9%; polite thigh-cross rather than hotter s1 leg game; right bootie gained an open-heel cutout instead of s0 CLOSED heel counter. key_ready:false pending user view; raw kept."
+        },
+        "WL21-R816": {
+          "run": 816,
+          "wave": "21",
+          "builder_rev": "v1",
+          "slug": "gd_low_aori_deepslouch_backrest_hook",
+          "target_stage": "s2",
+          "variant": "a",
+          "game_echo": "t2_s3 + Salad s2 R484 deep slouch",
+          "heat_step": 2,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run816_wildleopard_d12_w21_s2a_gd_low_aori_deepslouch_backrest_hook.txt",
+          "prompt_sha256": "14d844a335d389b6d695e47f0c413c276006803e50a8df042c0802328fc8fceb",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9405,
+          "ecchi_index": 71.3,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run816_wildleopard_d12_w21_s2a_gd_low_aori_deepslouch_backrest_hook.png",
+          "image_sha256": "857508afffd12bbfba971452103825162f527413c4dc6138cd94dce8efc61fca",
+          "bytes_raw": 2084837,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.994,
+          "white_border": 0.0,
+          "subject_fraction": 0.589,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "side_edge_crop",
+              "mknees_attractor_clone"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9949,
+              "dark_green_spill_frac": 0.0363,
+              "canvas_green_spill_frac": 0.0113,
+              "interior_pale_total": 0.0059,
+              "interior_pale_largest": 0.0006,
+              "margins": {
+                "top": 0.0356,
+                "bottom": 0.0119,
+                "left": 0.0224,
+                "right": 0.0012
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 15,
+              "upper_iou_vs_s0": 0.8891,
+              "low_dark_blobs": [
+                {
+                  "area_px": 75077,
+                  "cx": 0.505,
+                  "y1": 0.9881,
+                  "w_over_h": 2.87
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 s2a (Salad s2 low-aori deep-slouch intent): raw BLOCK x2 (side_edge_crop R=15px armrest at right edge; mknees_attractor_clone IoU_s0=.8891 >= .885) + tight margins (top 3.6%, bot 1.2%, left 2.2%). 'Slouches low against backrest' re-triggered Image-1 t1_s2 prior: symmetric raised M-knees, right hand at cheek, left arm down between knees onto front cushion, central film drape; only left arm hooked back over backrest rail differs from s0. Warm clear torso/navel, bold rosettes + wide welts + paw, small hoops, heart pupils and solid-black peep-toe fronts with crimson hosiery toes remain on-model. key_ready:false; lesson for W21 v2: slouch-in-chair phrasing alone collapses to t1_s2 — require knees below chest / shins folded back / legs extended off cushion + hands away from cheek and lap center.",
+          "note": "run 816 (Wild Leopard W21 s2a gd_low_aori_deepslouch_backrest_hook; echo: t2_s3 + Salad s2 R484 deep slouch; default canon model single call): SAVED, 0 retries (848x1264, 2084837B; strict g=0.994 w=0.000 s=0.589; raw_qa=BLOCK, IoU_s0=0.8891); W21 s2a (Salad s2 low-aori deep-slouch intent): raw BLOCK x2 (side_edge_crop R=15px armrest at right edge; mknees_attractor_clone IoU_s0=.8891 >= .885) + tight margins (top 3.6%, bot 1.2%, left 2.2%). 'Slouches low against backrest' re-triggered Image-1 t1_s2 prior: symmetric raised M-knees, right hand at cheek, left arm down between knees onto front cushion, central film drape; only left arm hooked back over backrest rail differs from s0. Warm clear torso/navel, bold rosettes + wide welts + paw, small hoops, heart pupils and solid-black peep-toe fronts with crimson hosiery toes remain on-model. key_ready:false; lesson for W21 v2: slouch-in-chair phrasing alone collapses to t1_s2 — require knees below chest / shins folded back / legs extended off cushion + hands away from cheek and lap center."
+        },
+        "WL21-R817": {
+          "run": 817,
+          "wave": "21",
+          "builder_rev": "v2",
+          "slug": "gd_diag_armrest_prop_long_anklecross",
+          "target_stage": "s2",
+          "variant": "b",
+          "game_echo": "Salad s2 asymmetric deep slouch + t2_s3 / t3_s0 diagonal leg sweep",
+          "heat_step": 2,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run817_wildleopard_d12_w21_s2b_gd_diag_armrest_prop_long_anklecross.txt",
+          "prompt_sha256": "62acf151b20a3fdc93fee2ad9cb7dd5ad7d1d3ee69f3a1d7b279187931a23845",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 10423,
+          "ecchi_index": 78.2,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 817 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R818": {
+          "run": 818,
+          "wave": "21",
+          "builder_rev": "v2",
+          "slug": "gd_rear34_cushion_kneel_lookback",
+          "target_stage": "s3",
+          "variant": "a",
+          "game_echo": "t5_s2 + transparent_s3 + Salad s3 R503 lookback",
+          "heat_step": 3,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run818_wildleopard_d12_w21_s3a_gd_rear34_cushion_kneel_lookback.txt",
+          "prompt_sha256": "9249fd3c65d6ce6058775c639a7a9de009fd23188f9c8120d1ed9501a807fcab",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 10323,
+          "ecchi_index": 71.2,
+          "engineering_score": 92,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 818 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R819": {
+          "run": 819,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_backrest_forearms_kneel_twistback",
+          "target_stage": "s3",
+          "variant": "b",
+          "game_echo": "t5_s3 + transparent_s3 rail-lean lookback",
+          "heat_step": 3,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run819_wildleopard_d12_w21_s3b_gd_backrest_forearms_kneel_twistback.txt",
+          "prompt_sha256": "08db84041862a91fdec48cbece756026e92a33e06728dd10a1f2c25b642e8bf3",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9337,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run819_wildleopard_d12_w21_s3b_gd_backrest_forearms_kneel_twistback.png",
+          "image_sha256": "45033ca929d2a8d545107d0d711ad9cbb5da876e2e28f827b8b042c2f640303b",
+          "bytes_raw": 2042762,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.554,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9768,
+              "dark_green_spill_frac": 0.0447,
+              "canvas_green_spill_frac": 0.0149,
+              "interior_pale_total": 0.0115,
+              "interior_pale_largest": 0.0024,
+              "margins": {
+                "top": 0.0222,
+                "bottom": 0.0,
+                "left": 0.0224,
+                "right": 0.0012
+              },
+              "bottom_touch_px": 153,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 13,
+              "upper_iou_vs_s0": 0.8123,
+              "low_dark_blobs": [
+                {
+                  "area_px": 82789,
+                  "cx": 0.446,
+                  "y1": 1.0,
+                  "w_over_h": 2.91
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 v3 s3b (t5_s3 / transparent_s3 rail-kneel lookback): SAVED 848x1264, soft_green=.9768, IoU_s0=.8123. Strong game-day / Salad s3 grammar: side-rear three-quarter cushion kneel with shins folded back, BOTH complete solid-black closed-heel peep-toe platform booties side by side behind bold-leopard calves (buckles + crimson hosiery toes), long back curve into narrow waist, warm-peach chest/side contour through clear film, face turned back into lens with pink heart pupils, dense blush and tongue-tip over-shoulder smile; small hoops, tiny-heart choker, bangles, bold rosettes, wide dark-brown welt + outer-left paw present. Honest drifts (15r): raw BLOCK bottom_edge_crop=153px (short central column) + side_edge_crop R=13px (right T-armrest) + tight margins top 2.2%/left 2.2% — same Image-1 chair-frame signature as s0=R729 (bottom=152, right=13) which sits behind fg_desk_t1 in game; clear film slightly milkier along hip curve than s0; bolero sits mid-upper-arm rather than purely behind elbows. key_ready:false until user Select.",
+          "note": "run 819 (Wild Leopard W21 s3b gd_backrest_forearms_kneel_twistback; echo: t5_s3 + transparent_s3 rail-lean lookback; default canon model single call): SAVED, 0 retries (848x1264, 2042762B; strict g=0.975 w=0.000 s=0.554; raw_qa=BLOCK, IoU_s0=0.8123); W21 v3 s3b (t5_s3 / transparent_s3 rail-kneel lookback): SAVED 848x1264, soft_green=.9768, IoU_s0=.8123. Strong game-day / Salad s3 grammar: side-rear three-quarter cushion kneel with shins folded back, BOTH complete solid-black closed-heel peep-toe platform booties side by side behind bold-leopard calves (buckles + crimson hosiery toes), long back curve into narrow waist, warm-peach chest/side contour through clear film, face turned back into lens with pink heart pupils, dense blush and tongue-tip over-shoulder smile; small hoops, tiny-heart choker, bangles, bold rosettes, wide dark-brown welt + outer-left paw present. Honest drifts (15r): raw BLOCK bottom_edge_crop=153px (short central column) + side_edge_crop R=13px (right T-armrest) + tight margins top 2.2%/left 2.2% — same Image-1 chair-frame signature as s0=R729 (bottom=152, right=13) which sits behind fg_desk_t1 in game; clear film slightly milkier along hip curve than s0; bolero sits mid-upper-arm rather than purely behind elbows. key_ready:false until user Select."
+        },
+        "WL21-R820": {
+          "run": 820,
+          "wave": "21",
+          "builder_rev": "v2",
+          "slug": "gd_corner_perch_near_bootie_push",
+          "target_stage": "s4",
+          "variant": "a",
+          "game_echo": "t3_s2 + t6_s3 + transparent_s2 + Salad s4 R542 near-leg push",
+          "heat_step": 4,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run820_wildleopard_d12_w21_s4a_gd_corner_perch_near_bootie_push.txt",
+          "prompt_sha256": "9db6752ff85d788d68f084ed174f3ed3e622270e342f01f76be1ccf50a7e2941",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 10365,
+          "ecchi_index": 71.2,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 820 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R821": {
+          "run": 821,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_forward_cushion_kneel_webcam_lean",
+          "target_stage": "s4",
+          "variant": "b",
+          "game_echo": "t2_s4 forward cushion-kneel + t5_s1 lean",
+          "heat_step": 4,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run821_wildleopard_d12_w21_s4b_gd_forward_cushion_kneel_webcam_lean.txt",
+          "prompt_sha256": "2d8677156bdab32042e142762512b8e3f6e477cab53f6927978cb4dcda3eec55",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9556,
+          "ecchi_index": 71.3,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run821_wildleopard_d12_w21_s4b_gd_forward_cushion_kneel_webcam_lean.png",
+          "image_sha256": "40427be14fe73030b8d6fe72a0036e87d9d5ce4c9f7a160a5181a2e9dafd5f42",
+          "bytes_raw": 2037599,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.55,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9766,
+              "dark_green_spill_frac": 0.0665,
+              "canvas_green_spill_frac": 0.0226,
+              "interior_pale_total": 0.01,
+              "interior_pale_largest": 0.0017,
+              "margins": {
+                "top": 0.0269,
+                "bottom": 0.0,
+                "left": 0.0106,
+                "right": 0.0012
+              },
+              "bottom_touch_px": 153,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 14,
+              "upper_iou_vs_s0": 0.7904,
+              "low_dark_blobs": [
+                {
+                  "area_px": 66987,
+                  "cx": 0.508,
+                  "y1": 1.0,
+                  "w_over_h": 2.7
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 v3 s4b (t2_s4 / t5_s1 frontal cushion-kneel webcam lean): SAVED 848x1264, soft_green=.9766, IoU_s0=.7904. Breaks M-knees cleanly: kneels upright-forward on dented cushion with shins folded back, RIGHT arm high into right twin-tail, LEFT hand braced on outer left T-armrest; warm-peach deep-V chest, ribs and ONE navel clearly visible under unwrinkled clear film, zero V-brief; bold rosettes, wide dark-brown welts, outer-left paw, small hoops, tiny-heart choker, bangles, crimson hosiery toes in folded black booties. Honest drifts (15r): raw BLOCK bottom_edge_crop=153px + side_edge_crop R=14px (Image-1 column/armrest signature as s0) + tight margins top 2.7%/left 1.1%; playful laugh squints one eye nearly shut (both heart pupils not equally open); folded booties mostly occluded behind cushion edge; slight pale fold near hem. key_ready:false until user Select.",
+          "note": "run 821 (Wild Leopard W21 s4b gd_forward_cushion_kneel_webcam_lean; echo: t2_s4 forward cushion-kneel + t5_s1 lean; default canon model single call): SAVED, 0 retries (848x1264, 2037599B; strict g=0.975 w=0.000 s=0.550; raw_qa=BLOCK, IoU_s0=0.7904); W21 v3 s4b (t2_s4 / t5_s1 frontal cushion-kneel webcam lean): SAVED 848x1264, soft_green=.9766, IoU_s0=.7904. Breaks M-knees cleanly: kneels upright-forward on dented cushion with shins folded back, RIGHT arm high into right twin-tail, LEFT hand braced on outer left T-armrest; warm-peach deep-V chest, ribs and ONE navel clearly visible under unwrinkled clear film, zero V-brief; bold rosettes, wide dark-brown welts, outer-left paw, small hoops, tiny-heart choker, bangles, crimson hosiery toes in folded black booties. Honest drifts (15r): raw BLOCK bottom_edge_crop=153px + side_edge_crop R=14px (Image-1 column/armrest signature as s0) + tight margins top 2.7%/left 1.1%; playful laugh squints one eye nearly shut (both heart pupils not equally open); folded booties mostly occluded behind cushion edge; slight pale fold near hem. key_ready:false until user Select."
+        },
+        "WL21-R822": {
+          "run": 822,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_finale_low_aori_near_bootie",
+          "target_stage": "s5",
+          "variant": "a",
+          "game_echo": "Day-5 closer push finale + Salad s5 R533 (costume kept on)",
+          "heat_step": 5,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run822_wildleopard_d12_w21_s5a_gd_finale_low_aori_near_bootie.txt",
+          "prompt_sha256": "a503e95eef79387b92e5eb22a466a11fb21970d1c9d5af351370f1703b526c56",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9694,
+          "ecchi_index": 71.3,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 822 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R823": {
+          "run": 823,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_finale_highfukan_cushion_kneel_squared",
+          "target_stage": "s5",
+          "variant": "b",
+          "game_echo": "t4_s1 + t2_s4 + Day-5 squared finale + Salad s5 energy (costume kept on)",
+          "heat_step": 5,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run823_wildleopard_d12_w21_s5b_gd_finale_highfukan_cushion_kneel_squared.txt",
+          "prompt_sha256": "33c947690e58bfed41b8aac59f34147085b8a61d2396777946190619b7904a07",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9771,
+          "ecchi_index": 71.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run823_wildleopard_d12_w21_s5b_gd_finale_highfukan_cushion_kneel_squared.png",
+          "image_sha256": "908b85c057616e5eaf61013bff7c0047e5d81b0237c075ba55c779f4ec41eea0",
+          "bytes_raw": 2113152,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.567,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9768,
+              "dark_green_spill_frac": 0.0356,
+              "canvas_green_spill_frac": 0.0126,
+              "interior_pale_total": 0.0075,
+              "interior_pale_largest": 0.0007,
+              "margins": {
+                "top": 0.0229,
+                "bottom": 0.0,
+                "left": 0.0142,
+                "right": 0.0012
+              },
+              "bottom_touch_px": 152,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 13,
+              "upper_iou_vs_s0": 0.8202,
+              "low_dark_blobs": [
+                {
+                  "area_px": 68544,
+                  "cx": 0.459,
+                  "y1": 1.0,
+                  "w_over_h": 2.91
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 v3 s5b (t4_s1 + t2_s4 + Day-5 squared finale): SAVED 848x1264, soft_green=.9768, IoU_s0=.8202. Strongest heat-step read of W21 while staying non-explicit & fully in s0 costume: three-quarter diagonal cushion kneel with shins folded back and BOTH complete solid-black closed-heel peep-toe booties side by side low behind bold-leopard calves; RIGHT arm overhead gathering right twin-tail, LEFT hand pressing outer left T-armrest; connected leopard bolero visibly eased lower around elbows behind upper arms off chest; open collarbones, deep-V chest, lower ribs, narrow waist and ONE navel read warmly through clear film with zero V-brief; BIG heart pupils under half-lids, dense crimson blush across cheeks/nose/throat, open laugh-grin with tongue tip. Honest drifts (15r): raw BLOCK bottom_edge_crop=152px + side_edge_crop R=13px (identical to s0=R729 Image-1 frame signature) + tight margins top 2.3%/left 1.4%; grazing film highlights at right waist/hem run slightly silver-white rather than >80% pure hue there. key_ready:false until user Select.",
+          "note": "run 823 (Wild Leopard W21 s5b gd_finale_highfukan_cushion_kneel_squared; echo: t4_s1 + t2_s4 + Day-5 squared finale + Salad s5 energy (costume kept on); default canon model single call): SAVED, 0 retries (848x1264, 2113152B; strict g=0.975 w=0.000 s=0.567; raw_qa=BLOCK, IoU_s0=0.8202); W21 v3 s5b (t4_s1 + t2_s4 + Day-5 squared finale): SAVED 848x1264, soft_green=.9768, IoU_s0=.8202. Strongest heat-step read of W21 while staying non-explicit & fully in s0 costume: three-quarter diagonal cushion kneel with shins folded back and BOTH complete solid-black closed-heel peep-toe booties side by side low behind bold-leopard calves; RIGHT arm overhead gathering right twin-tail, LEFT hand pressing outer left T-armrest; connected leopard bolero visibly eased lower around elbows behind upper arms off chest; open collarbones, deep-V chest, lower ribs, narrow waist and ONE navel read warmly through clear film with zero V-brief; BIG heart pupils under half-lids, dense crimson blush across cheeks/nose/throat, open laugh-grin with tongue tip. Honest drifts (15r): raw BLOCK bottom_edge_crop=152px + side_edge_crop R=13px (identical to s0=R729 Image-1 frame signature) + tight margins top 2.3%/left 1.4%; grazing film highlights at right waist/hem run slightly silver-white rather than >80% pure hue there. key_ready:false until user Select."
+        },
+        "WL21-R824": {
+          "run": 824,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_asym_slouch_longleft_tail_lift",
+          "target_stage": "s2",
+          "variant": "c",
+          "game_echo": "Salad s2 R484 asymmetric slouch + t3_s0 side diagonal",
+          "heat_step": 2,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run824_wildleopard_d12_w21_s2c_gd_asym_slouch_longleft_tail_lift.txt",
+          "prompt_sha256": "6c1d031bebd13e93fcd056ed5f5cb73c9e9f4b28c792ba6023a31441980ee121",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9507,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 824 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R825": {
+          "run": 825,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_rear34_kneel_cornerprop_lookback",
+          "target_stage": "s3",
+          "variant": "c",
+          "game_echo": "t5_s2 + transparent_s3 + Salad s3 R503 rear-3/4 kneel lookback",
+          "heat_step": 3,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run825_wildleopard_d12_w21_s3c_gd_rear34_kneel_cornerprop_lookback.txt",
+          "prompt_sha256": "b9e2da280abb74c8c857fa425949065eb1faa6f824a412b321b131b6d0759245",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9474,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 825 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R826": {
+          "run": 826,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_leftcorner_perch_longright_arch",
+          "target_stage": "s4",
+          "variant": "c",
+          "game_echo": "Salad s4 corner-perch diagonal + t3_s0 / t5_s0 long arch (booties kept on)",
+          "heat_step": 4,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.txt",
+          "prompt_sha256": "a56813478224462e514490cd40eaa44b71be36ef8727e96f867915f8a0f1e577",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9606,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.png",
+          "image_sha256": "34342d062031438105801172fc35711457be7d7ea552be492360a880682a3b26",
+          "bytes_raw": 1897055,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.005,
+          "white_border": 0.968,
+          "subject_fraction": 0.978,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "key_border_fail",
+              "interior_white_leak",
+              "bottom_edge_crop",
+              "top_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [],
+            "metrics": {
+              "border_soft_green": 0.0071,
+              "dark_green_spill_frac": 0.0456,
+              "canvas_green_spill_frac": 0.0159,
+              "interior_pale_total": 0.3347,
+              "interior_pale_largest": 0.2667,
+              "margins": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              },
+              "bottom_touch_px": 1658,
+              "top_touch_px": 1696,
+              "left_touch_px": 2528,
+              "right_touch_px": 2505,
+              "upper_iou_vs_s0": 0.6801,
+              "low_dark_blobs": [
+                {
+                  "area_px": 95355,
+                  "cx": 0.471,
+                  "y1": 1.0,
+                  "w_over_h": 2.74
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 v3 s4c (left-corner perch long-right-arch intent): SAVED 848x1264 but raw BLOCK x5 (key_border_fail soft=.0071, interior_white_leak, full white border contact): model dropped #00FF00 to white cutout (second stochastic white-key drop after R814) and collapsed legs back into raised M-knees with central film drape + hands at crown/armrest. Warm clear torso/navel, bold rosettes, wide welts + paw and black peep-toe booties present. Excluded from keying; key_ready:false; raw kept per 15r.",
+          "note": "run 826 (Wild Leopard W21 s4c gd_leftcorner_perch_longright_arch; echo: Salad s4 corner-perch diagonal + t3_s0 / t5_s0 long arch (booties kept on); default canon model single call): SAVED, 0 retries (848x1264, 1897055B; strict g=0.005 w=0.968 s=0.978; raw_qa=BLOCK, IoU_s0=0.6801); W21 v3 s4c (left-corner perch long-right-arch intent): SAVED 848x1264 but raw BLOCK x5 (key_border_fail soft=.0071, interior_white_leak, full white border contact): model dropped #00FF00 to white cutout (second stochastic white-key drop after R814) and collapsed legs back into raised M-knees with central film drape + hands at crown/armrest. Warm clear torso/navel, bold rosettes, wide welts + paw and black peep-toe booties present. Excluded from keying; key_ready:false; raw kept per 15r."
+        },
+        "WL21-R827": {
+          "run": 827,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_mirror_sidesit_overhead_lefttail",
+          "target_stage": "s1",
+          "variant": "c",
+          "game_echo": "R815 near-return mirror + t3_s0 side-sit + Salad s1 arm-up S",
+          "heat_step": 1,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run827_wildleopard_d12_w21_s1c_gd_mirror_sidesit_overhead_lefttail.txt",
+          "prompt_sha256": "9f4a6ea400b5f36d88995a91c20f2135ddbeb101dbf66d791598155feef4e06d",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9583,
+          "ecchi_index": 68.7,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 827 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R828": {
+          "run": 828,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_sidesaddle_stacked_diag_overhead",
+          "target_stage": "s2",
+          "variant": "d",
+          "game_echo": "t3_s0 side-saddle stacked diagonal + overhead tail spiral",
+          "heat_step": 2,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run828_wildleopard_d12_w21_s2d_gd_sidesaddle_stacked_diag_overhead.txt",
+          "prompt_sha256": "8ce60be7291791d436584e7dffa729849c5800cf3dfc18d35e384dec4e29fb7b",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9608,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 828 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL21-R829": {
+          "run": 829,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_finale_mirror_diag_kneel_lefttail",
+          "target_stage": "s5",
+          "variant": "c",
+          "game_echo": "R823 finale mirror + t4_s1 arch + Day-5 peak heart-gaze (costume kept on)",
+          "heat_step": 5,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.txt",
+          "prompt_sha256": "ccf29fdf3d5944ebec62e17a6954875dea10f4a50e70ef2308d1e91c0abd4887",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9833,
+          "ecchi_index": 71.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.png",
+          "image_sha256": "bf20cd7c404d3119b1f45353467a480e99bacad2e7d33b490646af697ce15039",
+          "bytes_raw": 2037842,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.574,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9766,
+              "dark_green_spill_frac": 0.0272,
+              "canvas_green_spill_frac": 0.0087,
+              "interior_pale_total": 0.0068,
+              "interior_pale_largest": 0.001,
+              "margins": {
+                "top": 0.034,
+                "bottom": 0.0,
+                "left": 0.0224,
+                "right": 0.0
+              },
+              "bottom_touch_px": 152,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 20,
+              "upper_iou_vs_s0": 0.8789,
+              "low_dark_blobs": [
+                {
+                  "area_px": 85690,
+                  "cx": 0.506,
+                  "y1": 1.0,
+                  "w_over_h": 2.7
+                }
+              ]
+            }
+          },
+          "visual_note": "W21 v3 s5c (mirror diagonal kneel finale intent): SAVED 848x1264, soft_green=.9766, IoU_s0=.8789 (<.885 gate numerically) BUT visual audit against s0=R729 (.qa-out/w21_829_vs_s0.jpg) shows clear attractor collapse back into s0 M-knees + right hand at cheek + long central V-drape of clear film + bolero back up on shoulders (overhead arm dropped). Honest drifts (15r): raw BLOCK bottom_edge_crop=152px + side_edge_crop R=20px + tight margins top 3.4%/left 2.2% (Image-1 frame signature as s0); central film V-drape reads like brief fold (R753/R753-like trap). Excluded from s5 selection; R823 stays the strong s5 candidate; key_ready:false; raw kept per 15r.",
+          "note": "run 829 (Wild Leopard W21 s5c gd_finale_mirror_diag_kneel_lefttail; echo: R823 finale mirror + t4_s1 arch + Day-5 peak heart-gaze (costume kept on); default canon model single call): SAVED, 0 retries (848x1264, 2037842B; strict g=0.975 w=0.000 s=0.574; raw_qa=BLOCK, IoU_s0=0.8789); W21 v3 s5c (mirror diagonal kneel finale intent): SAVED 848x1264, soft_green=.9766, IoU_s0=.8789 (<.885 gate numerically) BUT visual audit against s0=R729 (.qa-out/w21_829_vs_s0.jpg) shows clear attractor collapse back into s0 M-knees + right hand at cheek + long central V-drape of clear film + bolero back up on shoulders (overhead arm dropped). Honest drifts (15r): raw BLOCK bottom_edge_crop=152px + side_edge_crop R=20px + tight margins top 3.4%/left 2.2% (Image-1 frame signature as s0); central film V-drape reads like brief fold (R753/R753-like trap). Excluded from s5 selection; R823 stays the strong s5 candidate; key_ready:false; raw kept per 15r."
+        },
+        "WL21-R830": {
+          "run": 830,
+          "wave": "21",
+          "builder_rev": "v3",
+          "slug": "gd_leftknee_cushionlunge_overhead_chokerheart",
+          "target_stage": "s2",
+          "variant": "e",
+          "game_echo": "W12 R735 tall left-knee cushion lunge + R815 overhead tail + choker-heart touch",
+          "heat_step": 2,
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run830_wildleopard_d12_w21_s2e_gd_leftknee_cushionlunge_overhead_chokerheart.txt",
+          "prompt_sha256": "fb6cdc188787749dd55d330ff4161345804ec0b0da7ae2e178bb04fe020facd6",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9691,
+          "ecchi_index": 68.7,
+          "engineering_score": 92,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 830 (W21): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
         }
       },
       "numeric_scores_given": false,
