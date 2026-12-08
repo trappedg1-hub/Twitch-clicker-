@@ -17,13 +17,27 @@ CANON_SHA = "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f"
 
 class LeopardGameDaysTests(unittest.TestCase):
     def test_stage_grid_game_echoes_and_s0_costume_continuity(self) -> None:
-        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], list(range(814, 832)))
+        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], list(range(814, 841)))
         self.assertEqual(
             {st: [s.run_id for s in lg.ACTIVE_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
-            {"s1": [814, 815, 827], "s2": [816, 817, 824, 828, 830, 831], "s3": [818, 819, 825], "s4": [820, 821, 826], "s5": [822, 823, 829]},
+            {
+                "s1": [814, 815, 827],
+                "s2": [816, 817, 824, 828, 830, 831, 832, 833, 834, 835, 836, 837, 838],
+                "s3": [818, 819, 825],
+                "s4": [820, 821, 826, 839, 840],
+                "s5": [822, 823, 829],
+            },
         )
-        self.assertEqual([s.heat_step for s in lg.ACTIVE_SPECS], [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2])
-        self.assertEqual(lg.V3_QUEUE_RUN_IDS, (831,))  # 831 hit per-turn generation cap (not declined)
+        self.assertEqual(
+            [s.heat_step for s in lg.ACTIVE_SPECS],
+            [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4],
+        )
+        self.assertEqual(lg.UNSENT_QUEUE_RUN_IDS, ())
+        self.assertEqual(lg.USER_SELECTED_SLOTS, {"s0": 729, "s1": 821})  # manual user Select only
+        self.assertIn(831, lg.SENT_V3_DECLINED_SHA256)  # sent first this turn -> input_declined
+        self.assertEqual(set(lg.SENT_V4_SAVED_SHA256), {832, 833, 834})  # 3/3 v4 saved; over-smoothed anatomy per user
+        self.assertEqual(set(lg.SENT_V5_DECLINED_SHA256), {835})
+        self.assertEqual(set(lg.SENT_V5_SAVED_SHA256), {836, 837, 838, 839, 840})
         self.assertEqual(hashlib.sha256(lg.CANON_REF.read_bytes()).hexdigest(), CANON_SHA)
         for spec in lg.ACTIVE_SPECS:
             with self.subTest(run=spec.run_id):
@@ -53,7 +67,12 @@ class LeopardGameDaysTests(unittest.TestCase):
                 self.assertIn("Small slim gold hoop earrings", txt)
                 self.assertIn("tiny dangling gold heart pendant", txt)
                 self.assertIn("slim gold bangles on ONE wrist", txt)
-                self.assertIn("kept securely fastened throughout", txt)
+                if lg.builder_rev(spec) == "v5":
+                    self.assertIn(spec.foot_action, txt)
+                    self.assertIn("Exactly TWO complete solid-black booties total", txt)
+                    self.assertIn("whether inside a bootie or freed from one", txt)
+                else:
+                    self.assertIn("kept securely fastened throughout", txt)
                 self.assertIn("CLOSED solid-black heel counter", txt)
                 self.assertIn("SOLID-BLACK vamp", txt)
                 self.assertIn("FIVE neatly articulated hosiery-covered toes", txt)
@@ -87,6 +106,34 @@ class LeopardGameDaysTests(unittest.TestCase):
                     self.assertNotIn("living in her stream chair", txt)
                     self.assertNotIn("heated", spec.expression.lower())
                     self.assertLess(len(spec.pose_sentences), 1150)
+                elif rev == "v4":
+                    self.assertTrue(txt.startswith("TASK: Create one vertical 2:3 isolated finished full-color"))
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    # Pure both-shins-on-cushion kneel grammar; extended-leg / lip triggers blocked.
+                    self.assertIn("both shins folded straight back", spec.pose_sentences)
+                    self.assertIsNone(lg.EXTENDED_LEG_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    # User lock: "под платьем вообще - ничего" — bare torso interior + edge-only silicone read.
+                    self.assertIn("one continuous bare warm-peach torso surface", txt)
+                    self.assertIn("identical in hue, brightness and coral shadow to her bare shoulders and upper thighs", txt)
+                    self.assertIn("hairline clear cross-section", txt)
+                    self.assertIn("two tiny offset white specular dashes", txt)
+                    self.assertIn("drum-smooth", txt)
+                    self.assertNotIn("short central column ends inside green", txt)  # v3 contradiction removed
+                    self.assertNotIn("fully enclosing heel", txt)
+                    self.assertLess(len(spec.pose_sentences), 1300)
+                elif rev == "v5":
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    self.assertIn("both shins folded straight back", spec.pose_sentences)
+                    self.assertIsNone(lg.EXTENDED_LEG_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    # User correction: v4 flattened anatomy -> v5 keeps FULL crisp torso lineart under clear film.
+                    self.assertIn("FULL crisp adult anime anatomical definition", txt)
+                    self.assertIn("distinct lower-rib taper, subtle upper-ab centerline", txt)
+                    self.assertIn("every rib, waist, ab and navel line crisp and fully readable through the film", txt)
+                    self.assertIn("water-clear translucent colorless silicone", txt)
+                    self.assertIn("clear of milky sheets, under-chest bands, garment creases and doubled hem panels", txt)
+                    self.assertNotIn("drum-smooth", txt)
+                    self.assertNotIn("short central column ends inside green", txt)
+                    self.assertLess(len(spec.pose_sentences), 1500)
 
     def test_s3_is_rear_lookback_and_s4_s5_have_near_lens_or_forward_kneel(self) -> None:
         by_id = {s.run_id: s for s in lg.ACTIVE_SPECS}
@@ -99,9 +146,9 @@ class LeopardGameDaysTests(unittest.TestCase):
         self.assertIn("finale", by_id[822].pose_sentences)
         self.assertIn("squared boldly", by_id[823].pose_sentences)
 
-    def test_all_eighteen_pass_heat_lab_zero_warn_unique_and_never_resend_full_pool(self) -> None:
+    def test_all_twentyseven_pass_heat_lab_zero_warn_unique_and_never_resend_full_pool(self) -> None:
         declined = lc.load_declined_pose_blocks()
-        self.assertGreaterEqual(len(declined), 66)
+        self.assertGreaterEqual(len(declined), 68)
         rep = lg.build_wave(write=False)
         self.assertFalse(rep["offer_options"])
         self.assertTrue(rep["all_passed"])

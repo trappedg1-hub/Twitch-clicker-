@@ -94,7 +94,13 @@ class LeopardCompactTests(unittest.TestCase):
         self.assertEqual(len(w18), 10)
         man = json.loads((d12 / "manifest.json").read_text())
         self.assertEqual(man["approved_slots"]["s0"]["run"], 729)
-        for s in ("s1", "s2", "s3", "s4", "s5"):
+        # User explicitly selected R821 as s1 in W21; s2..s5 remain user-only selections.
+        s1 = man["approved_slots"]["s1"]
+        if s1 is not None:
+            self.assertEqual(s1["run"], 821)
+            s1_sha = hashlib.sha256((d12 / "wild_leopard_day12_s1_run821.png").read_bytes()).hexdigest()
+            self.assertEqual(s1_sha, s1["sha256"])
+        for s in ("s2", "s3", "s4", "s5"):
             self.assertIsNone(man["approved_slots"][s])
         self.assertIsNone(man["waves"]["wave18"]["slot_selected"])
         s0_sha = hashlib.sha256((d12 / "wild_leopard_day12_s0_run729.png").read_bytes()).hexdigest()
