@@ -6930,6 +6930,174 @@
         "4) Chair contact lost: R729 had tactile armrest/cushion/backrest contact & recline toward lens; W18 kept every cushion empty beside/behind a distant standing mannequin.",
         "5) Metric blind spot: raw-QA & strict green (g1.000, 0 edge touches, IoU_s0 .52-.66) measure cutout safety & pose break, NOT heat / camera intimacy / material transparency; pixel PASS was over-trusted."
       ]
+    },
+    "wave19": {
+      "runs_planned": [
+        800,
+        801,
+        802,
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809
+      ],
+      "runs_attempted": [
+        800,
+        801,
+        802
+      ],
+      "unsent_queue": [
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809
+      ],
+      "retryable_output_blocked": [
+        801,
+        802
+      ],
+      "target_stage": "s1",
+      "status": "in_progress_1_picked_2_output_blocked_7_unsent__offer_options_true_cap3_per_response__no_mannequins",
+      "send_protocol": "offer_options:true (1 of 2 picked by user), 1-ref head520 only; Arena max 3 option selections per response; 0 retries so far.",
+      "outcome_counts": {
+        "saved": 1,
+        "input_declined": 0,
+        "output_blocked": 2,
+        "transport_error": 0
+      },
+      "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave19_raw_qa.json",
+      "preflight_ready_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave19_editorial_preflight_ready.json",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_54.jpg",
+      "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_s1_wave19_vs_s0.jpg",
+      "ledger": {
+        "before_at_wave_start": 784,
+        "after": 787,
+        "attempted_rows": 3,
+        "appended_this_execution": 0
+      },
+      "candidates": {
+        "WL19-V01": {
+          "run": 800,
+          "unit": "v01",
+          "slug": "armrest_perch_high_gaze",
+          "target_stage": "s1",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run800_wildleopard_d12_w19_v01_armrest_perch_high_gaze_editorial.txt",
+          "prompt_sha256": "a556868075194999cf780418e6c2038d50aa43915d6ebf3cde9c55f488e2551a",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 5516,
+          "ecchi_index": 67.1,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "chat_order": 1,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run800_wildleopard_d12_w19_v01_armrest_perch_high_gaze_editorial.png",
+          "image_sha256": "f332f39d6a6eb033a9a9942cf59bdd727a6309c3be99a2b764bd11dd37d07e11",
+          "bytes_raw": 4905832,
+          "width": 1664,
+          "height": 2496,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.445,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins",
+              "low_outer_hand_check"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0108,
+              "canvas_green_spill_frac": 0.0032,
+              "interior_pale_total": 0.0158,
+              "interior_pale_largest": 0.002,
+              "margins": {
+                "top": 0.0389,
+                "bottom": 0.0377,
+                "left": 0.1058,
+                "right": 0.101
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.7725,
+              "low_dark_blobs": [
+                {
+                  "area_px": 202561,
+                  "cx": 0.483,
+                  "y1": 0.9619,
+                  "w_over_h": 2.77
+                }
+              ]
+            }
+          },
+          "visual_note": "USER-PICKED from 2-option battle (1664x2496). Wins vs W18: close high-angle intimacy (subject_fraction=0.445 vs W18 0.223-0.335), sensual half-lidded heart pupils under heavy lashes, dense crimson blush, glossy parted lips w/ tongue tip, collarbone-chain lift hand + 5-finger armrest grip, MINI fur bolero back behind upper arms off chest, big leopard twin-tail bows + star/needle pins + hoops + heart O-ring choker, full leopard hosiery + outer-left paw, crimson pedicure + gold ankle bracelet + BOTH whole peep-toes, whole 1-column disc chair, pure #00FF00 (strict g1.000 w0, soft 1.000, dark spill only 1.1%), ALL edge contacts 0, NO V-brief/V-fold. Honest drifts (Rule 15r, not re-rendered): (1) ponytail lengths fade magenta-pink instead of JET-BLACK tips; (2) clear film reads cool silver-grey/latex over torso instead of R729 warm bronze-peach transmission; (3) leopard print leaked onto shoe vamps; (4) hosiery top bands read thicker solid black; (5) armrest-perch + ankle cross collapsed toward seated knees-together parallel shins (upper_iou_vs_s0=0.7725 <0.85 block, >0.70 watch); (6) tight t3.9% / b3.8% margins.",
+          "note": "run 800 (Wild Leopard W19 v01 armrest_perch_high_gaze, offer_options:true user pick #1): SAVED selected candidate, 0 retries (4905832B; strict g=1.000 w=0.000 s=0.445; raw_qa=PASS, IoU_s0=0.7725); USER-PICKED from 2-option battle (1664x2496). Wins vs W18: close high-angle intimacy (subject_fraction=0.445 vs W18 0.223-0.335), sensual half-lidded heart pupils under heavy lashes, dense crimson blush, glossy parted lips w/ tongue tip, collarbone-chain lift hand + 5-finger armrest grip, MINI fur bolero back behind upper arms off chest, big leopard twin-tail bows + star/needle pins + hoops + heart O-ring choker, full leopard hosiery + outer-left paw, crimson pedicure + gold ankle bracelet + BOTH whole peep-toes, whole 1-column disc chair, pure #00FF00 (strict g1.000 w0, soft 1.000, dark spill only 1.1%), ALL edge contacts 0, NO V-brief/V-fold. Honest drifts (Rule 15r, not re-rendered): (1) ponytail lengths fade magenta-pink instead of JET-BLACK tips; (2) clear film reads cool silver-grey/latex over torso instead of R729 warm bronze-peach transmission; (3) leopard print leaked onto shoe vamps; (4) hosiery top bands read thicker solid black; (5) armrest-perch + ankle cross collapsed toward seated knees-together parallel shins (upper_iou_vs_s0=0.7725 <0.85 block, >0.70 watch); (6) tight t3.9% / b3.8% margins."
+        },
+        "WL19-V02": {
+          "run": 801,
+          "unit": "v02",
+          "slug": "toprail_backlean_low34",
+          "target_stage": "s1",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run801_wildleopard_d12_w19_v02_toprail_backlean_low34_editorial.txt",
+          "prompt_sha256": "0ae8b112e9086cfbfbc680306c56df7e465435f5bbe0633ecd8570feb5c9b647",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png"
+          ],
+          "outcome": "output_blocked",
+          "bytes_prompt": 5433,
+          "ecchi_index": 65.2,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "output_blocked",
+          "raw": null,
+          "note": "run 801 (Wild Leopard W19 v02 toprail_backlean_low34, offer_options:true): OUTPUT_BLOCKED — every model in 2-option battle failed to return an image on 1st call; 0 retries (turn cap preserved for distinct runs; <=1 retry allowed later); NOT in input_declined never-resend pool."
+        },
+        "WL19-V03": {
+          "run": 802,
+          "unit": "v03",
+          "slug": "cushion_edge_legcross_high",
+          "target_stage": "s1",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run802_wildleopard_d12_w19_v03_cushion_edge_legcross_high_editorial.txt",
+          "prompt_sha256": "24ab564e433ab4b1b2d1fc00eace448c1061df5fbba8def945cddf1b5f39f116",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png"
+          ],
+          "outcome": "output_blocked",
+          "bytes_prompt": 5485,
+          "ecchi_index": 64.5,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "output_blocked",
+          "raw": null,
+          "note": "run 802 (Wild Leopard W19 v03 cushion_edge_legcross_high, offer_options:true): OUTPUT_BLOCKED — every model in 2-option battle failed to return an image on 1st call; 0 retries (turn cap preserved for distinct runs; <=1 retry allowed later); NOT in input_declined never-resend pool."
+        }
+      },
+      "numeric_scores_given": false,
+      "slot_selected": null
     }
   },
   "latest_user_direction": {
@@ -6976,7 +7144,8 @@
       "R777": "W16 U08 chat#1 — g1.000 w0 s.444; whole peep-toes + whole fixed disc, no V, navel visible; cushion-perched lunge + pearly/satin chest + underbust seam + wrist-length fur sleeves.",
       "R779": "W16 U10 chat#2 — g.975 w0 s.559; upright contrapposto on both heels + no V + navel; QC FAIL: 3 hands, pearly molded cups, wrist fur, no paw tattoo, leopard shoe uppers, green-spilled high-back throne + casters + cropped base (raw-QA BLOCK).",
       "R788": "W17 U09 chat#2 (2-ref) — TRUE STANDING near-profile ankle-cross: soft_green 1.000, bt/L/R=0, IoU_s0 .585, 2 hands (5 fingers on low hand), NO V under hem, navel + chains + O-ring choker, leopard bows + star/triangle pins, JET-BLACK tips, full hosiery + left paw, both whole peep-toes + whole single-column disc chair (no casters/spill). Gaps: satin/cream chest vs R729 warm clear film; muted ~#4CC24E green needs #00FF00 remap; leopard print on shoe vamps; bottom margin 7.0%.",
-      "R780": "W17 U01 chat#1 (3-ref diagnostic) — border g.975 w0 s.618, good face/hosiery/paw/warm chest, but full-body s0 R729 Image 2 cloned R729 M-knees + cheek hand + cushion hand + V-drape (IoU .9996, bt=152, R=15) -> raw-QA BLOCK, key_ready=false; ref stack fixed to 2-ref."
+      "R780": "W17 U01 chat#1 (3-ref diagnostic) — border g.975 w0 s.618, good face/hosiery/paw/warm chest, but full-body s0 R729 Image 2 cloned R729 M-knees + cheek hand + cushion hand + V-drape (IoU .9996, bt=152, R=15) -> raw-QA BLOCK, key_ready=false; ref stack fixed to 2-ref.",
+      "R800": "USER-PICKED from 2-option battle (1664x2496). Wins vs W18: close high-angle intimacy (subject_fraction=0.445 vs W18 0.223-0.335), sensual half-lidded heart pupils under heavy lashes, dense crimson blush, glossy parted lips w/ tongue tip, collarbone-chain lift hand + 5-finger armrest grip, MINI fur bolero back behind upper arms off chest, big leopard twin-tail bows + star/needle pins + hoops + heart O-ring choker, full leopard hosiery + outer-left paw, crimson pedicure + gold ankle bracelet + BOTH whole peep-toes, whole 1-column disc chair, pure #00FF00 (strict g1.000 w0, soft 1.000, dark spill only 1.1%), ALL edge contacts 0, NO V-brief/V-fold. Honest drifts (Rule 15r, not re-rendered): (1) ponytail lengths fade magenta-pink instead of JET-BLACK tips; (2) clear film reads cool silver-grey/latex over torso instead of R729 warm bronze-peach transmission; (3) leopard print leaked onto shoe vamps; (4) hosiery top bands read thicker solid black; (5) armrest-perch + ankle cross collapsed toward seated knees-together parallel shins (upper_iou_vs_s0=0.7725 <0.85 block, >0.70 watch); (6) tight t3.9% / b3.8% margins."
     },
     "order_lock": "Office Siren (live) -> Salad Gyaru Day 11 (staged) -> Wild Leopard (drafts only; assembly deferred; no PR)",
     "wave18_rejected": {
