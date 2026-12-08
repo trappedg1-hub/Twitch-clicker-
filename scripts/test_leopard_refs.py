@@ -19,7 +19,7 @@ class LeopardRefTests(unittest.TestCase):
     def test_identity_crop_is_native_520x600_without_knees_or_feet(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             rep = blr.build_refs(out_dir=Path(td))
-            id_ref = rep["references"][0]
+            id_ref = next(r for r in rep["references"] if r["role"] == "identity_only")
             self.assertFalse(id_ref["resampled"])
             self.assertEqual(id_ref["crop_box_xyxy"], [300, 40, 820, 640])
             pg = id_ref["pixel_guard"]
@@ -56,10 +56,15 @@ class LeopardRefTests(unittest.TestCase):
     def test_manifest_keeps_s0_copy_offline_only(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             rep = blr.build_refs(out_dir=Path(td))
-            self.assertEqual(rep["send_order"], [1, 2])
+            self.assertEqual(rep["send_order"], ["canon_t1_s2_readonly"])
+            active = [r for r in rep["references"] if r.get("send_as_pixel_ref")]
+            self.assertEqual([r["path"] for r in active], ["public/art/heroine_t1_s2.webp"])
             s0_entry = next(r for r in rep["references"] if "s0_r729_costume_anchor" in r.get("path", ""))
             self.assertFalse(s0_entry["send_as_pixel_ref"])
             self.assertEqual(s0_entry["blocked_by_preflight_rule"], "fullbody_character_ref_sent")
+            mann = next(r for r in rep["references"] if r["role"] == "pose_camera_chair_geometry")
+            self.assertFalse(mann["send_as_pixel_ref"])
+            self.assertEqual(mann["status"], "dropped_by_user")
 
     def test_full_chair_disc_is_flat_not_spherical_capsule_ball(self) -> None:
         with tempfile.TemporaryDirectory() as td:

@@ -1,9 +1,10 @@
 {
-  "version": 3,
+  "version": 4,
   "send_order": [
-    1
+    "canon_t1_s2_readonly"
   ],
-  "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); send ONLY [identity_head_native520, mannequin_stand_<pose>].",
+  "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); full-body s0 pixels stay OFFLINE.",
+  "w18_w20_user_direction": "Mannequins dropped by user ('Манекены отбрось в сторону'). W20/W20c active send stack = single read-only public/art/heroine_t1_s2.webp (canon gal-game art hand, Miya identity/proportions + her woven-backrest T-armrest streamer chair), default 848x1264 single-call model; s0 outfit (incl. black peep-toe platform booties) carried by text lock.",
   "sources": {
     "canon_t1_s2": {
       "path": "public/art/heroine_t1_s2.webp",
@@ -20,16 +21,21 @@
   "references": [
     {
       "image_index": 1,
-      "role": "canon_identity_proportions_and_game_chair_readonly",
+      "role": "canon_identity_art_style_proportions_and_streamer_chair_readonly",
       "path": "public/art/heroine_t1_s2.webp",
       "derived_from": null,
       "modified": false,
       "sha256": "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f",
-      "carries": "Miya canonical face, proportions, airbrushed anime finish + her exact compact low-back black padded game chair with curved loop armrests",
-      "note": "Proven W11/W14 donor behind s0=R729, R750, R759; sent read-only per user W20 direction (no mannequins, no pipeline bicycle)."
+      "send_as_pixel_ref": true,
+      "active_waves": [
+        "W20",
+        "W20b",
+        "W20c"
+      ],
+      "carries": "Miya canonical face, 1:5.5 proportions, Japanese gal-game airbrushed lineart/shading, JET-BLACK hair pigment + her own woven-backrest T-armrest streamer chair"
     },
     {
-      "image_index": 1,
+      "image_index": null,
       "role": "identity_only",
       "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
       "derived_from": "public/art/heroine_t1_s2.webp",
@@ -54,6 +60,11 @@
         "no_knee_or_foot_band": true,
         "background_streak_px_cleaned": 334
       },
+      "send_as_pixel_ref": false,
+      "active_waves": [
+        "W18",
+        "W19 (historical)"
+      ],
       "carries": "facial oval, jaw, eye/lash geometry, jet-black hair pigment, anime line/shading",
       "excluded_by_crop": [
         "bare raised M-knees",
@@ -65,14 +76,23 @@
     },
     {
       "image_index": null,
+      "role": "pose_camera_chair_geometry",
+      "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
+      "generator": "scripts/build_pose_mannequin.py --standing",
+      "carries": "standing/arched/side-bent/runway/lunge joint geometry (historical W17-W18 only)",
+      "appearance_authority": false,
+      "send_as_pixel_ref": false,
+      "status": "dropped_by_user"
+    },
+    {
+      "image_index": null,
       "role": "offline_ground_truth_costume_anchor",
       "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
       "sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
       "send_as_pixel_ref": false,
       "blocked_by_preflight_rule": "fullbody_character_ref_sent",
-      "carries": "offline visual ground truth for Wild Leopard costume/palette QC; text lock in leopard_compact.py carries costume construction",
+      "carries": "offline visual ground truth for Wild Leopard costume/palette QC (incl. black peep-toe platform booties); text lock in leopard_canon.py carries exact s0 construction",
       "pose_authority": false
     }
-  ],
-  "w20_user_direction": "W20: back to proven single read-only canon ref public/art/heroine_t1_s2.webp (carries Miya face/proportions + her exact compact low-back loop-armrest game chair). Mannequins dropped; s0=R729 pixels stay offline; chair may pivot/recline/lean as game-window prop."
+  ]
 }

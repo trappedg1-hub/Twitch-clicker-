@@ -114,9 +114,14 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
         s0_copy.write_bytes(S0.read_bytes())
 
     report = {
-        "version": 2,
-        "send_order": [1, 2],
-        "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); send ONLY [identity_head_native520, mannequin_stand_<pose>].",
+        "version": 4,
+        "send_order": ["canon_t1_s2_readonly"],
+        "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); full-body s0 pixels stay OFFLINE.",
+        "w18_w20_user_direction": (
+            "Mannequins dropped by user ('Манекены отбрось в сторону'). W20/W20c active send stack = single read-only "
+            "public/art/heroine_t1_s2.webp (canon gal-game art hand, Miya identity/proportions + her woven-backrest T-armrest "
+            "streamer chair), default 848x1264 single-call model; s0 outfit (incl. black peep-toe platform booties) carried by text lock."
+        ),
         "sources": {
             "canon_t1_s2": {"path": str(CANON.relative_to(ROOT)), "sha256": canon_sha, "modified": False},
             "s0_r729": {"path": str(S0.relative_to(ROOT)), "sha256": s0_sha, "user_approved": True, "modified": False},
@@ -124,6 +129,17 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
         "references": [
             {
                 "image_index": 1,
+                "role": "canon_identity_art_style_proportions_and_streamer_chair_readonly",
+                "path": str(CANON.relative_to(ROOT)),
+                "derived_from": None,
+                "modified": False,
+                "sha256": canon_sha,
+                "send_as_pixel_ref": True,
+                "active_waves": ["W20", "W20b", "W20c"],
+                "carries": "Miya canonical face, 1:5.5 proportions, Japanese gal-game airbrushed lineart/shading, JET-BLACK hair pigment + her own woven-backrest T-armrest streamer chair",
+            },
+            {
+                "image_index": None,
                 "role": "identity_only",
                 "path": display_path(id_path),
                 "derived_from": "public/art/heroine_t1_s2.webp",
@@ -131,17 +147,20 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
                 "resampled": False,
                 "sha256": sha256(id_path),
                 "pixel_guard": chk,
+                "send_as_pixel_ref": False,
+                "active_waves": ["W18", "W19 (historical)"],
                 "carries": "facial oval, jaw, eye/lash geometry, jet-black hair pigment, anime line/shading",
                 "excluded_by_crop": ["bare raised M-knees", "bare feet", "low cushion hand", "right-edge armrest", "bottom-cut column"],
             },
             {
-                "image_index": 2,
+                "image_index": None,
                 "role": "pose_camera_chair_geometry",
                 "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
                 "generator": "scripts/build_pose_mannequin.py --standing",
-                "carries": "standing/arched/side-bent/runway/lunge joint geometry, two free hands, arched high-heel support plane, camera distance & complete single-column fixed-disc chair placement",
+                "carries": "standing/arched/side-bent/runway/lunge joint geometry (historical W17-W18 only)",
                 "appearance_authority": False,
-                "send_as_pixel_ref": True,
+                "send_as_pixel_ref": False,
+                "status": "dropped_by_user",
             },
             {
                 "image_index": None,
@@ -150,7 +169,7 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
                 "sha256": s0_sha,
                 "send_as_pixel_ref": False,
                 "blocked_by_preflight_rule": "fullbody_character_ref_sent",
-                "carries": "offline visual ground truth for Wild Leopard costume/palette QC; text lock in leopard_compact.py carries costume construction",
+                "carries": "offline visual ground truth for Wild Leopard costume/palette QC (incl. black peep-toe platform booties); text lock in leopard_canon.py carries exact s0 construction",
                 "pose_authority": False,
             },
         ],
