@@ -158,7 +158,11 @@ WAVE20_SPECS: list[GameChairSpec] = [
     ),
 ]
 
-ACTIVE_SPECS = WAVE20_SPECS
+# R803 was sent & saved (user-rejected as non-game); R804 was sent -> output_blocked (0 retries).
+# R805+ W20a specs were NEVER sent (platform 10-image turn cap stopped R805 pre-send) and were
+# superseded by the user's seated streamer s0->s5 brief in `scripts/leopard_seated.py` (`R805–R814`).
+WAVE20A_SENT_SPECS: list[GameChairSpec] = [s for s in WAVE20_SPECS if s.run_id in (803, 804)]
+ACTIVE_SPECS = WAVE20A_SENT_SPECS
 
 
 def refs_for_run(_spec: GameChairSpec) -> list[Path]:

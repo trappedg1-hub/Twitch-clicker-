@@ -1,0 +1,29 @@
+{
+  "803": {
+    "outcome": "saved",
+    "offer_options": true,
+    "chat_order": 1,
+    "raw": "deliverables/ecchi-siren-v46/heat_lab/run803_wildleopard_d12_w20_g01_armrest_perch_high_chain_gamechair.png",
+    "sha256": "aa5d776a26941555a5482b71eb3866c6dca17718a70471e0b2d9564d227a4742",
+    "bytes": 7510000,
+    "retries": 0,
+    "user_verdict": "rejected_non_game",
+    "key_ready": false,
+    "eye_check_drifts": [
+      "Distant 3/4 catalog full-chair shot: subject_fraction 0.413 vs s0 0.617; towering mesh backrest above crown.",
+      "Ponytail lengths/tips fade lavender-purple instead of dense JET-BLACK tips.",
+      "Pink heart-shaped pupils lost (generic glossy violet irises).",
+      "Clear film reads cool pink-taupe with a dark V-fold / brief-like crease at lower hem (user: under dress = nothing).",
+      "Bolero grew long wrist-length sleeves instead of mini behind-upper-arms sleeve caps.",
+      "Tight top margin 3.2% (raw-QA warn tight_frame_margins); soft green 1.000, spill 1.02%, contacts 0/0/0/0, IoU_s0=0.7571."
+    ]
+  },
+  "804": {
+    "outcome": "output_blocked",
+    "offer_options": true,
+    "retries": 0,
+    "note": "offer_options battle: every model failed to return an image on 1st call; 0 retries.",
+    "key_ready": false
+  },
+  "w20a_805_812": "never sent (R805 stopped pre-send by 10-image turn cap; 806-812 unattempted); superseded by W20b seated s1..s5 R805-R814"
+}

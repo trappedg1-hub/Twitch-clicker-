@@ -23,8 +23,8 @@ class LeopardGameChairTests(unittest.TestCase):
     def test_partition_refs_and_canon_locks(self) -> None:
         import hashlib
 
-        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], [803, 804, 805, 806, 807, 808, 809, 810, 811, 812])
-        self.assertEqual(len({s.slug for s in lg.ACTIVE_SPECS}), 10)
+        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], [803, 804])
+        self.assertEqual(len({s.slug for s in lg.ACTIVE_SPECS}), 2)
         self.assertEqual(hashlib.sha256(lg.CANON_REF.read_bytes()).hexdigest(), CANON_SHA)
         for spec in lg.ACTIVE_SPECS:
             self.assertEqual(lg.refs_for_run(spec), [lg.CANON_REF])
@@ -63,7 +63,7 @@ class LeopardGameChairTests(unittest.TestCase):
             self.skipTest("W20 preflight JSON absent in clean checkout")
         rep = json.loads(ready.read_text(encoding="utf-8"))
         self.assertTrue(rep["all_passed"])
-        by_run = {r["run_id"]: r for r in rep["rows"]}
+        by_run = {r["run_id"]: r for r in rep["rows"] if r["run_id"] in (803, 804)}
         for spec in lg.ACTIVE_SPECS:
             p = ROOT / by_run[spec.run_id]["prompt_file"]
             self.assertEqual(p.read_text(encoding="utf-8"), lg.build_prompt(spec), spec.run_id)
