@@ -1,0 +1,19 @@
+TASK: Create one vertical 2:3 full-color adult anime game cutout of Miya, a confident 25-year-old gyaru streamer.
+
+POSE & CAMERA PRIORITY: Follow Image 2 exactly for joints, support plane, hand targets and chair placement. Frame a wide full-length front three-quarter view from low hip-height camera. She pours her weight onto her right high heel in a deep hip-led contrapposto while her left leg reaches long forward on an arched instep. Her left wrist lifts into her left twin-tail bow. Her right hand rests low across her right waist chain. The chair behind-left keeps its cushion empty.
+
+REFERENCE ROLES: Image 1 gives only Miya's face geometry, jet-black pigment and anime rendering. Image 2 is a neutral mannequin for pose, hand targets, heel support and whole-chair geometry. Translate its exact joints into Miya's adult proportions below.
+
+CHARACTER & EXPRESSION: Keep Miya's soft oval face, pointed chin and jet-black roots, lengths and tips. Two high teased ponytails carry leopard bows plus gold star and triangle pins. Both eyes stay wide open with huge pink heart pupils, concentric catchlights, champagne sparkle and knitted inner brows. Crimson blush runs from ears to collarbones over plump glossy lips with radiant parted-lip grin with curled tongue tip and a sliver of upper teeth. Accent: spiral rib-to-hip torsion under clear deep-V straps.
+
+CLEAR SLIP CUT: Draw warm bronze-peach torso lineart first, then ONE unprinted clear colorless silicone mini slip about one millimetre thin over it. Slim clear deep-V straps meet at a tiny gold O-ring above a fine waist chain. Gold back-zip and high upper-thigh hem follow her contour one-to-one.
+
+TRUE OPTICAL TRANSMISSION: Over eighty percent of each clear zone keeps unaltered warm-peach hue, fine dark-grey lineart and coral form shadows. Sternum valley, underarm fold, rib taper, waist indentation and ONE navel read sharply through. Clear-zone hue matches open shoulders and upper thighs exactly. Silicone reads only at thin strap and hem edges, a narrow grazing Fresnel rim and two short offset specular dashes. Smooth non-explicit anime modelling keeps intimate contours tastefully smoothed and covered.
+
+BOLERO & HOSIERY: A rib-high cropped opaque leopard fur bolero holds petite open lapels behind upper arms above the elbows. Chest, shoulders and front arms stay open. Opaque leopard hosiery sheathes both legs from toes to narrow plain top bands. A crisp black paw tattoo sits on outer-left thigh above the band.
+
+PEEP-TOES & JEWELRY: Exactly two arms, two hands with five fingers each, two legs and two feet. Exactly two opaque-black peep-toe stilettos have black vamps, platforms, needle heels, ankle straps and gold buckles. Leopard knit stays on hosiery; each opening shows five hosiery toes over long arched insteps. Layered gold collarbone chains, black O-ring heart choker, hoops and rings frame unobstructed eyes.
+
+CHAIR & CHROMA VOID: Draw the whole natural-scale charcoal woven-back T-armrest chair. Its top rail, empty cushion, ONE column and whole fixed disc share one ground plane with both heels. Keep ponytail tips, both heels and whole chair inside flat pure chroma-key #00FF00 (RGB 0, 255, 0). Group height is about 68 percent, leaving at least 9 percent green above and below and 7 percent per side.
+
+LIGHT & FINISH: Warm front-left key, violet negative fill and thin magenta rim keep warm-peach shading and neutral blacks on hair, fur, shoes and chair. Hold Image 2's wide spacing so both peep-toes and the whole disc stay inside green.

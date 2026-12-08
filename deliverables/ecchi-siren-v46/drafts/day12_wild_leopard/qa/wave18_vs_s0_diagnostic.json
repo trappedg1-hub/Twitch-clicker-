@@ -1,0 +1,196 @@
+{
+  "s0_run": 729,
+  "s0_sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
+  "user_verdict_ru": "Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.",
+  "framing_and_optics": {
+    "s0_R729": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 0.975,
+      "white_border": 0.0,
+      "subject_fraction": 0.617,
+      "fg_bbox_h": 0.9794,
+      "fg_bbox_w": 0.9752,
+      "torso_window_px": [
+        371,
+        413
+      ],
+      "torso_mean_rgb": [
+        171.0,
+        134.0,
+        122.5
+      ],
+      "torso_warm_frac": 0.7787,
+      "torso_white_spec_frac": 0.0127
+    },
+    "R788": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 0.0,
+      "white_border": 0.0,
+      "subject_fraction": 0.999,
+      "fg_bbox_h": 0.8378,
+      "fg_bbox_w": 0.5731,
+      "torso_window_px": [
+        317,
+        242
+      ],
+      "torso_mean_rgb": [
+        165.4,
+        136.1,
+        122.6
+      ],
+      "torso_warm_frac": 0.7247,
+      "torso_white_spec_frac": 0.0179
+    },
+    "R791": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 1.0,
+      "white_border": 0.0,
+      "subject_fraction": 0.305,
+      "fg_bbox_h": 0.9359,
+      "fg_bbox_w": 0.8054,
+      "torso_window_px": [
+        354,
+        341
+      ],
+      "torso_mean_rgb": [
+        180.2,
+        134.7,
+        114.2
+      ],
+      "torso_warm_frac": 0.889,
+      "torso_white_spec_frac": 0.0081
+    },
+    "R792": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 1.0,
+      "white_border": 0.0,
+      "subject_fraction": 0.335,
+      "fg_bbox_h": 0.9517,
+      "fg_bbox_w": 0.8113,
+      "torso_window_px": [
+        361,
+        344
+      ],
+      "torso_mean_rgb": [
+        185.3,
+        130.1,
+        104.2
+      ],
+      "torso_warm_frac": 0.8746,
+      "torso_white_spec_frac": 0.001
+    },
+    "R797": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 1.0,
+      "white_border": 0.0,
+      "subject_fraction": 0.223,
+      "fg_bbox_h": 0.8426,
+      "fg_bbox_w": 0.5755,
+      "torso_window_px": [
+        319,
+        244
+      ],
+      "torso_mean_rgb": [
+        162.8,
+        122.9,
+        108.9
+      ],
+      "torso_warm_frac": 0.7298,
+      "torso_white_spec_frac": 0.0084
+    },
+    "R798": {
+      "width": 848,
+      "height": 1264,
+      "green_border": 1.0,
+      "white_border": 0.0,
+      "subject_fraction": 0.282,
+      "fg_bbox_h": 0.9462,
+      "fg_bbox_w": 0.5825,
+      "torso_window_px": [
+        359,
+        246
+      ],
+      "torso_mean_rgb": [
+        184.8,
+        144.8,
+        124.3
+      ],
+      "torso_warm_frac": 0.8241,
+      "torso_white_spec_frac": 0.0079
+    }
+  },
+  "s0_prompt_preflight_parity": {
+    "heat_lab": {
+      "passed": false,
+      "ecchi_index": 68.0,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "blocks": [
+        {
+          "rule_id": "beige_plate_paraphrase",
+          "evidence": null
+        }
+      ],
+      "warns": [
+        {
+          "rule_id": "silicone_optic_gloss_priming",
+          "evidence": null
+        },
+        {
+          "rule_id": "pose_late_in_prompt",
+          "evidence": null
+        }
+      ]
+    },
+    "wild_leopard_compact": {
+      "passed": false,
+      "ecchi_index": 68.0,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "blocks": [
+        {
+          "rule_id": "beige_plate_paraphrase",
+          "evidence": null
+        },
+        {
+          "rule_id": "silicone_optic_gloss_priming",
+          "evidence": null
+        },
+        {
+          "rule_id": "ignored_lens_numbers",
+          "evidence": null
+        },
+        {
+          "rule_id": "prompt_wall_bytes",
+          "evidence": null
+        },
+        {
+          "rule_id": "pose_buried_behind_locks",
+          "evidence": null
+        },
+        {
+          "rule_id": "paragraph_wall",
+          "evidence": null
+        },
+        {
+          "rule_id": "missing_neutral_pose_ref",
+          "evidence": null
+        }
+      ],
+      "warns": []
+    }
+  },
+  "root_causes": [
+    "1) Camera & scale: R729 used close 18-deg high-fukan from above front-right (24mm close lens) turned up into the lens, subject_fraction=0.617; W18 used calm eye-level / gentle high / quiet medium-long full-length next to an empty chair at ~68% group height -> subject_fraction 0.223-0.335 (heroine ~half the visual weight, catalog distance).",
+    "2) Identity & proportions: R729 carried t1_s2 proportions + explicit head-to-body ~1:5.5, large drooping almond eyes in pale lavender-violet irises, full chest volume, plush upper thighs, gradient gloss lips w/ specular beads, long gold-studded black nails, heavy gyaru liner & maximal curled twin-tails; W18 stripped these to fit 3600B & mannequin joints -> generic lanky anime proportions & altered outfit (O-ring + back-zip + diagonal hip seams + long fur sleeves + leopard vamps).",
+    "3) Linter over-correction: wild_leopard_compact BLOCKS the approved R729 prompt itself (smooth single surface, glossy colorless silicone, 24mm, >3600B, POSE offset, paragraph wall); heat_lab blocks R729 only on smooth single surface & warns on glossy colorless silicone. Removing R729 optical vocabulary + adding O-ring/zip/Fresnel prose produced a glossy romper/bodysuit read instead of invisible film over continuous warm lineart.",
+    "4) Chair contact lost: R729 had tactile armrest/cushion/backrest contact & recline toward lens; W18 kept every cushion empty beside/behind a distant standing mannequin.",
+    "5) Metric blind spot: raw-QA & strict green (g1.000, 0 edge touches, IoU_s0 .52-.66) measure cutout safety & pose break, NOT heat / camera intimacy / material transparency; pixel PASS was over-trusted."
+  ],
+  "w19_single_hypothesis": "Restore R729 close high-fukan intimacy + 1:5.5 curvy anatomy + tactile chair contact + R729 optical transmission vocabulary; change ONLY pose/contact; keep full-body character refs blocked & never-resend guard; validate with 1-2 shots before any batch."
+}

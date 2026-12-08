@@ -564,8 +564,66 @@ def evaluate_prompt(
         return bool(re.search(r"heroine_t1_s2\.webp$|s0_r729|run729_", rp.name, re.I))
 
     fullbody_hits = [rp.name for rp, ent in zip(all_refs, ref_reports) if _is_fullbody_character(rp, ent)]
+    if stage == "fresh" and floors.get("forbid_mannequin_ref") and has_mannequin_ref:
+        block(
+            "mannequin_ref_dropped_by_user",
+            "User ordered mannequins dropped for W19 editorial (stiff distant posture); pose, contact & proportions must live in s0-parity prose.",
+            "Send ONLY the native Miya head identity crop (Image 1); keep full-body plates & mannequins offline.",
+        )
+    if stage == "fresh" and profile == "wild_leopard_editorial":
+        if images is not None and (
+            len(all_refs) != 1 or not re.search(r"head", all_refs[0].name, re.I) or (ref_reports[0].get("size") or [0, 9999])[1] > 900
+        ):
+            block(
+                "editorial_single_head_ref_required",
+                f"wild_leopard_editorial expects exactly ONE native head identity crop, got {[r.name for r in all_refs]}.",
+                "Pass images=[refs/miya_identity_head_native520.png] only.",
+            )
+        for rid, pat, msg, fix in (
+            (
+                "missing_s0_proportion_lock",
+                r"(?:one to five and a half|1:5\.5)",
+                "W18 drifted to lanky mannequin proportions; s0 R729 locks head-to-body ~1:5.5 with full chest & plush upper thighs.",
+                "State `Head-to-body ratio about one to five and a half` plus full chest volume, narrow waist and plush upper thighs.",
+            ),
+            (
+                "missing_s0_optics_lock",
+                r"over eighty percent[^.\n]{0,90}unaltered",
+                "s0 R729 optics require >80% unaltered warm-peach hue/lineart/form-shadow transmission through one colorless film.",
+                "State torso lineart first, then >80% unaltered transmission + exact hue match to open shoulders/upper thighs + edge-only silicone cues.",
+            ),
+            (
+                "missing_mature_acting_lock",
+                r"\b(?:half-lidded|heavy-lidded|sensually lidded)\b",
+                "User W19 brief requires mature sensual facial acting (half-lidded heart-pupil eyes, lashes, blush, glossy teasing lips).",
+                "Keep BOTH eyes open with visible pink heart pupils under half-lidded heavy gyaru lashes + crimson blush + glossy teasing lips.",
+            ),
+            (
+                "missing_foot_arch_pedicure_lock",
+                r"(?s)(?=.*natural arches)(?=.*\bpedicure\b)(?=.*\bankle bracelet\b)(?=.*FIVE hosiery toes)",
+                "User W19 brief elevates feet/footwear: natural arches, five articulated peep-toe toes, crimson pedicure tint, hosiery knit & ankle jewelry.",
+                "Specify high natural arches, FIVE descending hosiery toes per peep-toe with deep crimson glossy pedicure at nail tips, black ankle straps/buckles & gold ankle bracelet.",
+            ),
+            (
+                "missing_pure_00ff00_lock",
+                r"#00FF00 \(RGB 0, 255, 0\)",
+                "Exact #00FF00 (RGB 0, 255, 0) lock prevents W17 muted mid-green drift.",
+                "Specify flat pure chroma-key #00FF00 (RGB 0, 255, 0) edge to edge and inside every gap.",
+            ),
+        ):
+            if not re.search(pat, free_text, re.I):
+                block(rid, msg, fix)
+        if not (
+            re.search(r"\b(?:armrest|cushion|backrest|top rail)\b", pose_txt or "", re.I)
+            and re.search(r"\b(?:dents?|denting|presses|pressing|pressed|propped|perched|leans|leaning|rests|resting|flexes|slides|draped|hooked)\b", pose_txt or "", re.I)
+        ):
+            block(
+                "missing_tactile_chair_contact",
+                "W18 left every cushion empty beside/behind a distant figure; s0 R729 heat uses visible armrest/cushion/backrest contact.",
+                "Anchor palm, forearm, hip or shoulder blade visibly denting the cushion/armrest or flexing the backrest in POSE & CAMERA.",
+            )
     has_standing_mannequin = any(re.search(r"mannequin_stand_", rp.name, re.I) for rp in all_refs)
-    pose_break_context = non_seated_ask or has_standing_mannequin or profile == "wild_leopard_compact"
+    pose_break_context = non_seated_ask or has_standing_mannequin or profile in {"wild_leopard_compact", "wild_leopard_editorial"}
     if stage == "fresh" and floors.get("forbid_single_canon_fullbody_standing") and pose_break_context and fullbody_hits:
         block(
             "fullbody_character_ref_sent",

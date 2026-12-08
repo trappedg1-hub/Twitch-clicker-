@@ -6407,6 +6407,529 @@
       },
       "numeric_scores_given": false,
       "slot_selected": null
+    },
+    "wave18": {
+      "runs_sent": [
+        790,
+        791,
+        792,
+        793,
+        794,
+        795,
+        796,
+        797,
+        798,
+        799
+      ],
+      "superseded_unsent_w17_runs": [
+        782,
+        783,
+        784,
+        785,
+        787,
+        789
+      ],
+      "target_stage": "s1",
+      "status": "closed_4_saved_5_input_declined_1_output_blocked_0_transport_error__USER_REJECTED_not_hot_differs_from_s0_no_transparency_weak_angles__no_s1_promotion",
+      "send_protocol": "offer_options:false; five 2-wide pairs (790-799); 0 retries; cap 10/10 reached.",
+      "outcome_counts": {
+        "saved": 4,
+        "input_declined": 5,
+        "output_blocked": 1,
+        "transport_error": 0
+      },
+      "user_verdict_ru": "Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.",
+      "never_resend_added": [
+        790,
+        793,
+        794,
+        795,
+        796
+      ],
+      "output_blocked_not_in_never_resend": [
+        799
+      ],
+      "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave18_raw_qa.json",
+      "diagnostic_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave18_vs_s0_diagnostic.json",
+      "preflight_ready_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave18_compact_preflight_ready.json",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_53.jpg",
+      "select_board": null,
+      "ledger": {
+        "before": 774,
+        "after": 784,
+        "wave_rows": 10,
+        "appended_this_execution": 0
+      },
+      "candidates": {
+        "WL18-V01": {
+          "run": 790,
+          "unit": "v01",
+          "pose": "stand_contrapposto_left_bow",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair1",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run790_wildleopard_d12_w18_v01_stand_contrapposto_left_bow_compact.txt",
+          "prompt_sha256": "7e406a689f79c8909ad8bc85495a96dbe86409b6c09a48aa771bf10c627923e2",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_contrapposto_left_bow.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3530,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 790 (Wild Leopard W18 v01 stand_contrapposto_left_bow, parallel_2wide_pair1): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to never-resend pool); 3530B, both profiles PASS, neg=0, eng=100, ecchi=62.8."
+        },
+        "WL18-V02": {
+          "run": 791,
+          "unit": "v02",
+          "pose": "stand_sidebend_spiral_chair_back",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair1",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run791_wildleopard_d12_w18_v02_stand_sidebend_spiral_chair_back_compact.txt",
+          "prompt_sha256": "0973b6c5914cd32da01f8fa39006b249968bd432d4da052eb3abbf81d60f9f32",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_sidebend_spiral_chair_back.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3517,
+          "ecchi_index": 63.5,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "saved_rejected_by_user_pool",
+          "chat_order": 1,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run791_wildleopard_d12_w18_v02_stand_sidebend_spiral_chair_back_compact.png",
+          "image_sha256": "15c34c30e21b185af438f29b215964d867ffe9705a54730dce1491e79177b1ca",
+          "bytes_raw": 1628711,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.305,
+          "key_ready": false,
+          "s1_eligible": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins",
+              "raw_orphan_limb"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0601,
+              "canvas_green_spill_frac": 0.0103,
+              "interior_pale_total": 0.0033,
+              "interior_pale_largest": 0.0004,
+              "margins": {
+                "top": 0.0419,
+                "bottom": 0.0222,
+                "left": 0.0814,
+                "right": 0.1132
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.5229,
+              "low_dark_blobs": [
+                {
+                  "area_px": 7048,
+                  "cx": 0.168,
+                  "y1": 0.9589,
+                  "w_over_h": 0.9
+                },
+                {
+                  "area_px": 6903,
+                  "cx": 0.593,
+                  "y1": 0.8671,
+                  "w_over_h": 2.2
+                },
+                {
+                  "area_px": 5172,
+                  "cx": 0.847,
+                  "y1": 0.9778,
+                  "w_over_h": 0.3
+                }
+              ]
+            }
+          },
+          "visual_note": "Deep lateral side-bend w/ overhead crescent arm & long diagonal leg; warm bronze-peach torso & navel, NO V-brief, whole 1-column disc chair, pure #00FF00 (strict g1.000). User-rejected wave: distant catalog framing (s.305), long fur sleeves on raised arm, leopard shoe vamps, mirrored hand targets vs mannequin, glossy plastic-wrap sheen on hip/bust, tight t4.2%/b2.2%.",
+          "note": "run 791 (Wild Leopard W18 v02 stand_sidebend_spiral_chair_back, parallel_2wide_pair1, chat #1): SAVED 1st call, 0 retries (1628711B; strict g=1.000 w=0.000 s=0.305; raw_qa=PASS, IoU_s0=0.5229); Deep lateral side-bend w/ overhead crescent arm & long diagonal leg; warm bronze-peach torso & navel, NO V-brief, whole 1-column disc chair, pure #00FF00 (strict g1.000). User-rejected wave: distant catalog framing (s.305), long fur sleeves on raised arm, leopard shoe vamps, mirrored hand targets vs mannequin, glossy plastic-wrap sheen on hip/bust, tight t4.2%/b2.2%. USER VERDICT (RU): \"Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.\" -> wave rejected, NOT an s1 pick."
+        },
+        "WL18-V03": {
+          "run": 792,
+          "unit": "v03",
+          "pose": "stand_hip_spiral_tail_frame",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair2",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run792_wildleopard_d12_w18_v03_stand_hip_spiral_tail_frame_compact.txt",
+          "prompt_sha256": "f3b7a9df9a1a1d7c47cce0bd6bd780f88061b5a2610909f64d27c94156972eb4",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_hip_spiral_tail_frame.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3555,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "saved_rejected_by_user_pool",
+          "chat_order": 2,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run792_wildleopard_d12_w18_v03_stand_hip_spiral_tail_frame_compact.png",
+          "image_sha256": "854d898c039f8c00d266ac093dc67814f845b48df64cc7785c60ae33cae76b78",
+          "bytes_raw": 1688488,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.335,
+          "key_ready": false,
+          "s1_eligible": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "chroma_spill_suspect",
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.1154,
+              "canvas_green_spill_frac": 0.024,
+              "interior_pale_total": 0.001,
+              "interior_pale_largest": 0.0003,
+              "margins": {
+                "top": 0.0277,
+                "bottom": 0.0206,
+                "left": 0.0955,
+                "right": 0.0932
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.6172,
+              "low_dark_blobs": [
+                {
+                  "area_px": 15543,
+                  "cx": 0.402,
+                  "y1": 0.9589,
+                  "w_over_h": 1.93
+                },
+                {
+                  "area_px": 6866,
+                  "cx": 0.749,
+                  "y1": 0.9794,
+                  "w_over_h": 0.63
+                }
+              ]
+            }
+          },
+          "visual_note": "Hip spiral + ponytail gather + tongue-tip smile; 2 hands, warm belly/navel, left paw, NO V-brief, whole chair+disc, strict g1.000. User-rejected wave: bust/hips read glossy molded romper w/ diagonal hip seams rather than invisible R729 film, long fur sleeves, leopard vamps, s.335, t2.8%/b2.1%, spill 11.5%.",
+          "note": "run 792 (Wild Leopard W18 v03 stand_hip_spiral_tail_frame, parallel_2wide_pair2, chat #2): SAVED 1st call, 0 retries (1688488B; strict g=1.000 w=0.000 s=0.335; raw_qa=PASS, IoU_s0=0.6172); Hip spiral + ponytail gather + tongue-tip smile; 2 hands, warm belly/navel, left paw, NO V-brief, whole chair+disc, strict g1.000. User-rejected wave: bust/hips read glossy molded romper w/ diagonal hip seams rather than invisible R729 film, long fur sleeves, leopard vamps, s.335, t2.8%/b2.1%, spill 11.5%. USER VERDICT (RU): \"Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.\" -> wave rejected, NOT an s1 pick."
+        },
+        "WL18-V04": {
+          "run": 793,
+          "unit": "v04",
+          "pose": "stand_long_lunge_chair_left",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair2",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run793_wildleopard_d12_w18_v04_stand_long_lunge_chair_left_compact.txt",
+          "prompt_sha256": "e983c161dd37871bfc9431cc994829dd2eada615ceeee8a1b2e1a3e0c157b014",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_long_lunge_chair_left.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3568,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 793 (Wild Leopard W18 v04 stand_long_lunge_chair_left, parallel_2wide_pair2): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to never-resend pool); 3568B, both profiles PASS, neg=0, eng=100, ecchi=62.8."
+        },
+        "WL18-V05": {
+          "run": 794,
+          "unit": "v05",
+          "pose": "stand_backarc_chair_behind",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair3",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run794_wildleopard_d12_w18_v05_stand_backarc_chair_behind_compact.txt",
+          "prompt_sha256": "af0b18f1a1dad8f3e0b23861459633de9ccf1ecbc820ac420365b82259ae421a",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_backarc_chair_behind.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3488,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 794 (Wild Leopard W18 v05 stand_backarc_chair_behind, parallel_2wide_pair3): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to never-resend pool); 3488B, both profiles PASS, neg=0, eng=100, ecchi=62.8."
+        },
+        "WL18-V06": {
+          "run": 795,
+          "unit": "v06",
+          "pose": "stand_overhead_s_chair_right",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair3",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run795_wildleopard_d12_w18_v06_stand_overhead_s_chair_right_compact.txt",
+          "prompt_sha256": "ba2e4afe3b60250b6b096140704c74a04bbee32b11016a7bd2d06268a19fbf05",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_overhead_s_chair_right.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3521,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 795 (Wild Leopard W18 v06 stand_overhead_s_chair_right, parallel_2wide_pair3): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to never-resend pool); 3521B, both profiles PASS, neg=0, eng=100, ecchi=62.8."
+        },
+        "WL18-V07": {
+          "run": 796,
+          "unit": "v07",
+          "pose": "stand_rear34_lookback_chair_front",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair4",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run796_wildleopard_d12_w18_v07_stand_rear34_lookback_chair_front_compact.txt",
+          "prompt_sha256": "7879ce6ea20f81d6c0935a1b80be3d39e1de0830534cb4c8835cdd45c1a9e5c9",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_rear34_lookback_chair_front.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3554,
+          "ecchi_index": 63.5,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 796 (Wild Leopard W18 v07 stand_rear34_lookback_chair_front, parallel_2wide_pair4): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to never-resend pool); 3554B, both profiles PASS, neg=0, eng=100, ecchi=63.5."
+        },
+        "WL18-V08": {
+          "run": 797,
+          "unit": "v08",
+          "pose": "stand_profile_bow_chair_back",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair4",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run797_wildleopard_d12_w18_v08_stand_profile_bow_chair_back_compact.txt",
+          "prompt_sha256": "f44a4c641d08a3590b4503d5c42c21ae7e54118b49d7ac253269545a90b7ad50",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_profile_bow_chair_back.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3532,
+          "ecchi_index": 63.5,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "saved_rejected_by_user_pool",
+          "chat_order": 3,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run797_wildleopard_d12_w18_v08_stand_profile_bow_chair_back_compact.png",
+          "image_sha256": "e0b051e80769058e160cfdc98867c829c4257a3cbf3bdb193475cac2899ff1cd",
+          "bytes_raw": 1433545,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.223,
+          "key_ready": false,
+          "s1_eligible": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0496,
+              "canvas_green_spill_frac": 0.007,
+              "interior_pale_total": 0.0019,
+              "interior_pale_largest": 0.0002,
+              "margins": {
+                "top": 0.0894,
+                "bottom": 0.068,
+                "left": 0.184,
+                "right": 0.2406
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.5762,
+              "low_dark_blobs": [
+                {
+                  "area_px": 10753,
+                  "cx": 0.537,
+                  "y1": 0.8972,
+                  "w_over_h": 1.92
+                },
+                {
+                  "area_px": 5330,
+                  "cx": 0.284,
+                  "y1": 0.932,
+                  "w_over_h": 0.63
+                }
+              ]
+            }
+          },
+          "visual_note": "Warmest torso/chest of W18 + tongue-tip side gaze + crossed ankles + whole chair/disc, strict g1.000, best margins t8.9% b6.8% l18.4% r24.1%. Still user-rejected: smallest subject share s.223 (distant quiet eye-level near-profile), lanky mannequin proportions vs R729 1:5.5, long fur cuffs, leopard vamps, pale/whitish skirt sheen & side zip seam.",
+          "note": "run 797 (Wild Leopard W18 v08 stand_profile_bow_chair_back, parallel_2wide_pair4, chat #3): SAVED 1st call, 0 retries (1433545B; strict g=1.000 w=0.000 s=0.223; raw_qa=PASS, IoU_s0=0.5762); Warmest torso/chest of W18 + tongue-tip side gaze + crossed ankles + whole chair/disc, strict g1.000, best margins t8.9% b6.8% l18.4% r24.1%. Still user-rejected: smallest subject share s.223 (distant quiet eye-level near-profile), lanky mannequin proportions vs R729 1:5.5, long fur cuffs, leopard vamps, pale/whitish skirt sheen & side zip seam. USER VERDICT (RU): \"Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.\" -> wave rejected, NOT an s1 pick."
+        },
+        "WL18-V09": {
+          "run": 798,
+          "unit": "v09",
+          "pose": "stand_runway_cross_chair_right",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair5",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run798_wildleopard_d12_w18_v09_stand_runway_cross_chair_right_compact.txt",
+          "prompt_sha256": "48e239579f5c7877abbce4eecbcda108c2ee01ab6e81c587a51dd778acaa6541",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_runway_cross_chair_right.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3557,
+          "ecchi_index": 63.5,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "saved_rejected_by_user_pool",
+          "chat_order": 4,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run798_wildleopard_d12_w18_v09_stand_runway_cross_chair_right_compact.png",
+          "image_sha256": "d6252a537df20d68059f7457f40b03bee3505f99856fa53fa8eed4ba20ded90a",
+          "bytes_raw": 1572798,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.282,
+          "key_ready": false,
+          "s1_eligible": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "chroma_spill_suspect",
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.1253,
+              "canvas_green_spill_frac": 0.0212,
+              "interior_pale_total": 0.0022,
+              "interior_pale_largest": 0.0002,
+              "margins": {
+                "top": 0.0316,
+                "bottom": 0.0222,
+                "left": 0.2358,
+                "right": 0.1816
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.6615,
+              "low_dark_blobs": [
+                {
+                  "area_px": 13485,
+                  "cx": 0.596,
+                  "y1": 0.9778,
+                  "w_over_h": 0.93
+                },
+                {
+                  "area_px": 5745,
+                  "cx": 0.371,
+                  "y1": 0.932,
+                  "w_over_h": 0.47
+                }
+              ]
+            }
+          },
+          "visual_note": "Runway ankle cross + chain-lift hand + open tongue-tip grin; warm abs/navel, 2 hands, left paw, NO V-brief, whole chair+disc, strict g1.000. User-rejected: glossy bodysuit read w/ diagonal V-seams on hips, wide furry batwing sleeves, leopard vamps, s.282, t3.2%/b2.2%, spill 12.5%.",
+          "note": "run 798 (Wild Leopard W18 v09 stand_runway_cross_chair_right, parallel_2wide_pair5, chat #4): SAVED 1st call, 0 retries (1572798B; strict g=1.000 w=0.000 s=0.282; raw_qa=PASS, IoU_s0=0.6615); Runway ankle cross + chain-lift hand + open tongue-tip grin; warm abs/navel, 2 hands, left paw, NO V-brief, whole chair+disc, strict g1.000. User-rejected: glossy bodysuit read w/ diagonal V-seams on hips, wide furry batwing sleeves, leopard vamps, s.282, t3.2%/b2.2%, spill 12.5%. USER VERDICT (RU): \"Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.\" -> wave rejected, NOT an s1 pick."
+        },
+        "WL18-V10": {
+          "run": 799,
+          "unit": "v10",
+          "pose": "stand_34_ankle_pop_chair_left",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_pair5",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run799_wildleopard_d12_w18_v10_stand_34_ankle_pop_chair_left_compact.txt",
+          "prompt_sha256": "2dfdcce7eb5d5aabcf2fcad14a94fd6ca8fa1db7c870939472f90a58d5d1c7a8",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_34_ankle_pop_chair_left.png"
+          ],
+          "outcome": "output_blocked",
+          "bytes_prompt": 3528,
+          "ecchi_index": 62.8,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "user_wave_verdict": "rejected",
+          "status": "output_blocked",
+          "raw": null,
+          "note": "run 799 (Wild Leopard W18 v10 stand_34_ankle_pop_chair_left, parallel_2wide_pair5): OUTPUT_BLOCKED at save on 1st call; 0 retries because turn cap reached 10/10; NOT added to input_declined never-resend pool."
+        }
+      },
+      "numeric_scores_given": false,
+      "slot_selected": null,
+      "root_causes": [
+        "1) Camera & scale: R729 used close 18-deg high-fukan from above front-right (24mm close lens) turned up into the lens, subject_fraction=0.617; W18 used calm eye-level / gentle high / quiet medium-long full-length next to an empty chair at ~68% group height -> subject_fraction 0.223-0.335 (heroine ~half the visual weight, catalog distance).",
+        "2) Identity & proportions: R729 carried t1_s2 proportions + explicit head-to-body ~1:5.5, large drooping almond eyes in pale lavender-violet irises, full chest volume, plush upper thighs, gradient gloss lips w/ specular beads, long gold-studded black nails, heavy gyaru liner & maximal curled twin-tails; W18 stripped these to fit 3600B & mannequin joints -> generic lanky anime proportions & altered outfit (O-ring + back-zip + diagonal hip seams + long fur sleeves + leopard vamps).",
+        "3) Linter over-correction: wild_leopard_compact BLOCKS the approved R729 prompt itself (smooth single surface, glossy colorless silicone, 24mm, >3600B, POSE offset, paragraph wall); heat_lab blocks R729 only on smooth single surface & warns on glossy colorless silicone. Removing R729 optical vocabulary + adding O-ring/zip/Fresnel prose produced a glossy romper/bodysuit read instead of invisible film over continuous warm lineart.",
+        "4) Chair contact lost: R729 had tactile armrest/cushion/backrest contact & recline toward lens; W18 kept every cushion empty beside/behind a distant standing mannequin.",
+        "5) Metric blind spot: raw-QA & strict green (g1.000, 0 edge touches, IoU_s0 .52-.66) measure cutout safety & pose break, NOT heat / camera intimacy / material transparency; pixel PASS was over-trusted."
+      ]
     }
   },
   "latest_user_direction": {
@@ -6455,7 +6978,17 @@
       "R788": "W17 U09 chat#2 (2-ref) — TRUE STANDING near-profile ankle-cross: soft_green 1.000, bt/L/R=0, IoU_s0 .585, 2 hands (5 fingers on low hand), NO V under hem, navel + chains + O-ring choker, leopard bows + star/triangle pins, JET-BLACK tips, full hosiery + left paw, both whole peep-toes + whole single-column disc chair (no casters/spill). Gaps: satin/cream chest vs R729 warm clear film; muted ~#4CC24E green needs #00FF00 remap; leopard print on shoe vamps; bottom margin 7.0%.",
       "R780": "W17 U01 chat#1 (3-ref diagnostic) — border g.975 w0 s.618, good face/hosiery/paw/warm chest, but full-body s0 R729 Image 2 cloned R729 M-knees + cheek hand + cushion hand + V-drape (IoU .9996, bt=152, R=15) -> raw-QA BLOCK, key_ready=false; ref stack fixed to 2-ref."
     },
-    "order_lock": "Office Siren (live) -> Salad Gyaru Day 11 (staged) -> Wild Leopard (drafts only; assembly deferred; no PR)"
+    "order_lock": "Office Siren (live) -> Salad Gyaru Day 11 (staged) -> Wild Leopard (drafts only; assembly deferred; no PR)",
+    "wave18_rejected": {
+      "quote": "Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.",
+      "decision": "W18 (791, 792, 797, 798) rejected; s1..s5 stay null; return to R729 close high-fukan camera intimacy, 1:5.5 curvy anatomy, tactile chair contact & R729 clear-film optics before any new batch.",
+      "runs": [
+        791,
+        792,
+        797,
+        798
+      ]
+    }
   },
   "costume_lock_v2_user_refined": {
     "source_quote": "Это все хорошо, теперь уточняю по костюму. Платье силиконовое (буквально все платье не части его) с принтом леопарда. Чулки без ряшей на ляшках. Шубка более мини. Прическа пусть будет 2 хвоста. А туфли шпильки прозрачные тоже с леопардовым принтом и с открытыми пальчиками (но в чулках). Под платьем - ничего. Только V (узкие не большие, тоже леопардовые). Тату лапка на бедре. Гоним s0. Сейчас одежда слишком «громадной» выглядит. 10 генераций поехали",

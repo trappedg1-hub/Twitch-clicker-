@@ -282,10 +282,10 @@ class PreflightW16AuditTests(unittest.TestCase):
         d12 = ROOT / "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard"
         head = d12 / "refs/miya_identity_head_native520.png"
         s0_copy = d12 / "refs/wild_leopard_s0_r729_costume_anchor.png"
-        mann = d12 / "layouts/mannequin_stand_runway_cross_chair_right.png"
+        spec = lc.ACTIVE_SPECS[0]
+        mann = d12 / f"layouts/mannequin_{spec.pose}.png"
         if not (head.exists() and s0_copy.exists() and mann.exists()):
-            self.skipTest("derived W17 refs not built in clean checkout")
-        spec = next(s for s in lc.ACTIVE_SPECS if s.run_id == 782)
+            self.skipTest("derived refs not built in clean checkout")
         txt = lc.build_prompt(spec)
         good = pf.evaluate_prompt(txt, stage="fresh", images=[head, mann], kb=self.kb, profile="wild_leopard_compact")
         self.assertTrue(good["passed"], good["issues"])

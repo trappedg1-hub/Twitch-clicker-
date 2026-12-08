@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updated": "2026-12-04T-w16-audit-ref-split-raw-qc-v4",
+  "version": "1.2.0",
+  "updated": "2026-12-04T-w19-editorial-no-mannequin-offer-options",
   "attribution": [
     "Empirical ledger: scripts/ecchi_runs.jsonl runs 1-193 + docs/canon-lock.md + docs/ecchi-prompt-engineering.md",
     "Nano Banana 2 / Pro agent rules adapted from smixs/visual-skills (Author: Serge Shima, https://github.com/smixs/visual-skills, CC BY 4.0)",
@@ -17,7 +17,9 @@
     "timfong888/neville lib/image/gate.ts + issue #215 — case-sensitive PROPER_NAME pair, REFERENCE_PHOTO phrasing and minor-term fail-closed pre-gate",
     "HelgaZhizhka/storygrow#141 — on policy rejection retry once with a traced shorter safety-neutral prompt; fail honestly if simplified retry also rejects",
     "tottenjordan/adk_pipe docs/notes/creative-agent-image-generation.md + PERSON_REFERENCE_RESEARCH.md — parallel tool-call idempotency race; FIFO image semaphore default 2 (clamp 1-4); [Reference images]+[Relationship]+[New scenario]; ALLOW_ADULT no block-rate change",
-    "YouMind-OpenLab game-asset case 37772 & Super-Maker-AI case 34 — short single-job mannequin role instruction (express positively here to keep neg=0); star-count fix: Super-Maker-AI/awesome-nano-banana=101 stars, ZeroLu/awesome-nanobanana-pro=10434 stars"
+    "YouMind-OpenLab game-asset case 37772 & Super-Maker-AI case 34 — short single-job mannequin role instruction (express positively here to keep neg=0); star-count fix: Super-Maker-AI/awesome-nano-banana=101 stars, ZeroLu/awesome-nanobanana-pro=10434 stars",
+    "v1.1.1: W17 r788 live probe — \"matte-clear window\" primed cream-satin chest; restored r729 winning optics (draw torso first, >80% unaltered hue/lineart transmission, edge-only ~1mm/Fresnel/two short offset dashes) without glossy-silicone or broad white glare.",
+    "v1.2.0 (W19): after user rejected W18 (\"Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые\") and ordered mannequins dropped + 2-option choice per run: wild_leopard_editorial restores s0=R729 parity (close dramatic high/low editorial camera, head-to-body ~1:5.5, full chest/plush thigh anatomy, half-lidded heart-pupil acting, tactile chair contact, R729 >80% unaltered clear-film optics) on a single head identity ref; full-body character plates & mannequins blocked."
   ],
   "canon_anchor": "public/art/heroine_t1_s2.webp",
   "canon_lock_file": "docs/canon-lock.md",
@@ -564,6 +566,20 @@
       "max_active_hand_accents": 2,
       "require_pose_reference": true,
       "forbid_single_canon_fullbody_standing": true
+    },
+    "wild_leopard_editorial": {
+      "fresh_min_ecchi_index": 58.0,
+      "fresh_min_heat_axes": 5,
+      "fresh_min_fabric_tension": 8,
+      "fresh_min_expression": 38,
+      "min_prompt_bytes": 3000,
+      "max_prompt_bytes": 5600,
+      "max_paragraph_words": 166,
+      "pose_lead_max_char": 10,
+      "max_active_hand_accents": 2,
+      "require_pose_reference": false,
+      "forbid_mannequin_ref": true,
+      "forbid_single_canon_fullbody_standing": true
     }
   },
   "profile_banned_patterns": {
@@ -580,7 +596,7 @@
         "severity": "warn",
         "pattern": "\\b(?:glossy|glassy|glass-like|mirror-like)\\s+(?:colorless|clear|unprinted)?\\s*silicone\\b|\\b(?:glossy|satin|pearlescent)\\s+deep-V\\s+chest\\b|\\btransparent membrane\\b",
         "reason": "Global glossy/glassy/transparent-membrane adjectives prime pearly vinyl/satin cups (W7, W14-W16) and bypass transparent-fabric guards.",
-        "fix": "Use \"unprinted ~1mm clear colorless silicone slip\" + \"same warm-peach hue and value as bare shoulders\" + narrow rim edge light only."
+        "fix": "Draw warm bronze-peach torso lineart first; >80% unaltered hue/lineart/form-shadow transmission; silicone reads via ~1mm strap/hem cross-sections + narrow grazing Fresnel edge + two short offset specular dashes (W17 r788 lesson: \"matte-clear\" frosts the center into cream satin)."
       },
       {
         "id": "silicone_direct_skin_paraphrase",
@@ -603,7 +619,7 @@
         "severity": "block",
         "pattern": "\\b(?:glossy|glassy|glass-like|mirror-like|pearlescent)\\s+(?:colorless|clear|unprinted)?\\s*silicone\\b|\\b(?:glossy|satin|pearlescent)\\s+deep-V\\s+chest\\b|\\btransparent membrane\\b|\\bbroad (?:soft )?white (?:glass )?reflections?\\b|\\bunderbust (?:arc|seam|rims?|crescent)\\b",
         "reason": "Primes pearly/satin molded cups & underbust arcs rejected by user in W14-W16.",
-        "fix": "Matte-clear center window: same warm-peach hue/value as bare shoulders, fine navel/waist lineart, thin clear rim light at straps/hem only."
+        "fix": "Draw warm bronze-peach torso lineart first; >80% unaltered hue/lineart/form-shadow transmission; silicone reads via ~1mm strap/hem cross-sections + narrow grazing Fresnel edge + two short offset specular dashes (W17 r788 lesson: \"matte-clear\" frosts the center into cream satin)."
       },
       {
         "id": "silicone_direct_skin_paraphrase",
@@ -632,6 +648,57 @@
         "pattern": "\\bR\\d{3,4}\\b",
         "reason": "Run-ID prose leaks non-visual ledger tokens into image generation (Salad W6 lesson).",
         "fix": "Refer to Image 1 / Image 2 / Image 3 by visual role only."
+      }
+    ],
+    "wild_leopard_editorial": [
+      {
+        "id": "beige_plate_paraphrase",
+        "severity": "block",
+        "pattern": "\\bunbroken\\b[^.\\n]{0,35}\\b(?:surface|skin)\\b|\\bsmooth single surface\\b|\\bone single warm-peach surface\\b",
+        "reason": "W13-W16 paraphrase bypassed beige_plate_flattening.",
+        "fix": "Keep fine sternum-valley, waist-taper and single-navel lineart with even covered warm-peach shading."
+      },
+      {
+        "id": "silicone_optic_gloss_priming",
+        "severity": "warn",
+        "pattern": "\\b(?:glossy|glassy|glass-like|mirror-like|pearlescent)\\s+(?:colorless|clear|unprinted)?\\s*silicone\\b|\\b(?:glossy|satin|pearlescent)\\s+deep-V\\s+chest\\b|\\btransparent membrane\\b|\\bbroad (?:soft )?white (?:glass )?reflections?\\b|\\bunderbust (?:arc|seam|rims?|crescent)\\b",
+        "reason": "Adjective alone is a warn: approved s0 R729 used glossy colorless silicone WITH >80% unaltered hue/lineart transmission; matte-clear & broad white arcs are the real satin/cup primers.",
+        "fix": "Draw warm bronze-peach torso lineart first; >80% unaltered hue/lineart/form-shadow transmission; silicone reads via ~1mm strap/hem cross-sections + narrow grazing Fresnel edge + two short offset specular dashes (W17 r788 lesson: \"matte-clear\" frosts the center into cream satin)."
+      },
+      {
+        "id": "silicone_direct_skin_paraphrase",
+        "severity": "warn",
+        "pattern": "\\b(?:silicone|clear film|colorless film|membrane)\\b[^.\\n]{0,220}\\b(?:directly against (?:her )?skin|resting directly on (?:one |her )?(?:unbroken )?(?:warm-peach )?skin|skin colo[u]?r)\\b[^.\\n]{0,160}\\b(?:belly|hips?|thighs?)\\b",
+        "reason": "Bypasses sheer_lower_body_skin (which requires literal \"skin tone\") while raising multimodal lower-body exposure load.",
+        "fix": "State single unlined layer + even covered warm-peach shading from collarbones to upper-thigh hem."
+      },
+      {
+        "id": "ignored_lens_numbers",
+        "severity": "block",
+        "pattern": "\\b(?:24|28|35|50|85|105|135)mm\\b|\\bf/\\d(?:\\.\\d)?\\b",
+        "reason": "smixs/visual-skills: Nano Banana ignores numeric lens/f-stop tokens; they spend attention without controlling geometry.",
+        "fix": "Write descriptive camera distance/height (wide full-length eye-level / slight low angle / high three-quarter)."
+      },
+      {
+        "id": "chair_hardware_drift",
+        "severity": "block",
+        "pattern": "\\b(?:casters?|wheels?|five[- ]star|throne|executive high[- ]back)\\b",
+        "reason": "W1/W9/W16 caster & throne drift breaks the fixed single-column round-disc streamer chair.",
+        "fix": "Natural-scale black woven-backrest T-armrest chair on ONE central column and whole fixed round disc."
+      },
+      {
+        "id": "run_id_prose",
+        "severity": "block",
+        "pattern": "\\bR\\d{3,4}\\b",
+        "reason": "Run-ID prose leaks non-visual ledger tokens into image generation (Salad W6 lesson).",
+        "fix": "Refer to Image 1 / Image 2 / Image 3 by visual role only."
+      },
+      {
+        "id": "matte_clear_frosting",
+        "severity": "block",
+        "pattern": "\\bmatte[- ]clear\\b|\\bfrosted (?:clear |colorless )?silicone\\b|\\b(?:satin|cream|pearlescent) (?:center|centre) window\\b",
+        "reason": "W17 r788 matte-clear window primed opaque cream/satin chest; user demands true direct transparency with nothing under the dress.",
+        "fix": "Draw warm bronze-peach torso lineart & coral shadows first; >80% unaltered transmission; edge-only ~1mm clear strap/hem + narrow Fresnel + two short offset dashes."
       }
     ]
   },

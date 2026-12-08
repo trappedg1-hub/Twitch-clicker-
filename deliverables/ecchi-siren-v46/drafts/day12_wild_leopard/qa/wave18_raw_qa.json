@@ -1,0 +1,312 @@
+{
+  "count": 4,
+  "pixel_passed": 4,
+  "pixel_blocked": 0,
+  "block_rules": [],
+  "warn_rules": [
+    "chroma_spill_suspect",
+    "raw_orphan_limb",
+    "tight_frame_margins"
+  ],
+  "high_iou_pairs_ge_085": [],
+  "clone_clusters_ge_092": [],
+  "set_diversity_passed": true,
+  "note": "Advisory + pixel facts only; no slot is auto-approved. User Select / 0-5 is sole ground truth.",
+  "reports": [
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run791_wildleopard_d12_w18_v02_stand_sidebend_spiral_chair_back_compact.png",
+      "run_id": 791,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 2,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0601,
+        "canvas_green_spill_frac": 0.0103,
+        "interior_pale_total": 0.0033,
+        "interior_pale_largest": 0.0004,
+        "margins": {
+          "top": 0.0419,
+          "bottom": 0.0222,
+          "left": 0.0814,
+          "right": 0.1132
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.5229,
+        "low_dark_blobs": [
+          {
+            "area_px": 7048,
+            "cx": 0.168,
+            "y1": 0.9589,
+            "w_over_h": 0.9
+          },
+          {
+            "area_px": 6903,
+            "cx": 0.593,
+            "y1": 0.8671,
+            "w_over_h": 2.2
+          },
+          {
+            "area_px": 5172,
+            "cx": 0.847,
+            "y1": 0.9778,
+            "w_over_h": 0.3
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [
+          {
+            "area_px": 1528,
+            "cx": 0.8459,
+            "cy": 0.9006,
+            "x0": 0.8255,
+            "y0": 0.8647,
+            "x1": 0.8738,
+            "y1": 0.932
+          }
+        ],
+        "seat_height_outer_islands": [
+          {
+            "area_px": 1892,
+            "cx": 0.1661,
+            "cy": 0.8813,
+            "x0": 0.1226,
+            "y0": 0.8481,
+            "x1": 0.2052,
+            "y1": 0.9177
+          }
+        ]
+      },
+      "issues": [
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=4.2%, bottom=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "raw_orphan_limb",
+          "severity": "warn",
+          "message": "1 outer-lower skin island(s) below y=0.93: [{'area_px': 1528, 'cx': 0.8459, 'cy': 0.9006, 'x0': 0.8255, 'y0': 0.8647, 'x1': 0.8738, 'y1': 0.932}]",
+          "fix": "Inspect full plate + lower crop for an extra hand/leg/foot (r237 / r768 / r779)."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run791_wildleopard_d12_w18_v02_stand_sidebend_spiral_chair_back_compact_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run792_wildleopard_d12_w18_v03_stand_hip_spiral_tail_frame_compact.png",
+      "run_id": 792,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 2,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.1154,
+        "canvas_green_spill_frac": 0.024,
+        "interior_pale_total": 0.001,
+        "interior_pale_largest": 0.0003,
+        "margins": {
+          "top": 0.0277,
+          "bottom": 0.0206,
+          "left": 0.0955,
+          "right": 0.0932
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.6172,
+        "low_dark_blobs": [
+          {
+            "area_px": 15543,
+            "cx": 0.402,
+            "y1": 0.9589,
+            "w_over_h": 1.93
+          },
+          {
+            "area_px": 6866,
+            "cx": 0.749,
+            "y1": 0.9794,
+            "w_over_h": 0.63
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "chroma_spill_suspect",
+          "severity": "warn",
+          "message": "Green cast on 11.5% of dark foreground (normal 3-6%).",
+          "fix": "Check chair mesh/cushion & platform blacks on QC strip."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.8%, bottom=2.1% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run792_wildleopard_d12_w18_v03_stand_hip_spiral_tail_frame_compact_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run797_wildleopard_d12_w18_v08_stand_profile_bow_chair_back_compact.png",
+      "run_id": 797,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.0496,
+        "canvas_green_spill_frac": 0.007,
+        "interior_pale_total": 0.0019,
+        "interior_pale_largest": 0.0002,
+        "margins": {
+          "top": 0.0894,
+          "bottom": 0.068,
+          "left": 0.184,
+          "right": 0.2406
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.5762,
+        "low_dark_blobs": [
+          {
+            "area_px": 10753,
+            "cx": 0.537,
+            "y1": 0.8972,
+            "w_over_h": 1.92
+          },
+          {
+            "area_px": 5330,
+            "cx": 0.284,
+            "y1": 0.932,
+            "w_over_h": 0.63
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: bottom=6.8% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run797_wildleopard_d12_w18_v08_stand_profile_bow_chair_back_compact_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run798_wildleopard_d12_w18_v09_stand_runway_cross_chair_right_compact.png",
+      "run_id": 798,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": true,
+      "block_count": 0,
+      "warn_count": 2,
+      "metrics": {
+        "border_soft_green": 1.0,
+        "dark_green_spill_frac": 0.1253,
+        "canvas_green_spill_frac": 0.0212,
+        "interior_pale_total": 0.0022,
+        "interior_pale_largest": 0.0002,
+        "margins": {
+          "top": 0.0316,
+          "bottom": 0.0222,
+          "left": 0.2358,
+          "right": 0.1816
+        },
+        "bottom_touch_px": 0,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 0,
+        "upper_iou_vs_s0": 0.6615,
+        "low_dark_blobs": [
+          {
+            "area_px": 13485,
+            "cx": 0.596,
+            "y1": 0.9778,
+            "w_over_h": 0.93
+          },
+          {
+            "area_px": 5745,
+            "cx": 0.371,
+            "y1": 0.932,
+            "w_over_h": 0.47
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "chroma_spill_suspect",
+          "severity": "warn",
+          "message": "Green cast on 12.5% of dark foreground (normal 3-6%).",
+          "fix": "Check chair mesh/cushion & platform blacks on QC strip."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=3.2%, bottom=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run798_wildleopard_d12_w18_v09_stand_runway_cross_chair_right_compact_qc.jpg"
+    }
+  ],
+  "transport_summary": "10 calls in five 2-wide pairs: 4 saved, 5 input_declined, 1 output_blocked (R799), 0 transport_error; 0 retries.",
+  "user_verdict_ru": "Вообще не горячо получилось. Отличается, нет прозрачности и какие то ракурсы слабые.",
+  "user_verdict_action": "Entire W18 rejected for s1; raw-QA pixel PASS did NOT predict perceived heat/transparency/camera."
+}
