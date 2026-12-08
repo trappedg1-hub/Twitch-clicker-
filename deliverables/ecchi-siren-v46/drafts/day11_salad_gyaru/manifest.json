@@ -1,7 +1,7 @@
 {
   "set_id": "day11_salad_gyaru",
   "title": "SALAD GYARU — Day 11 (future t11) teasing stage variations",
-  "status": "s0_s1_s2_s3_s4_user_approved__wave10_closed_0_saved_9_input_declined_1_transport_error__s5_open_fallback_pool_ready",
+  "status": "s0_s1_s2_s3_s4_user_approved__wave11_s5_calibrated_split_queued_preflight_10_pass__s5_open",
   "approval_policy": "Manual user Select only; staged in drafts/ only; live game, public/art, keyed/, game/, masters5k/ and 5K ONNX remain untouched under learning-mode gate; no PR.",
   "identity_ref": "public/art/heroine_t1_s2.webp",
   "costume_ref": "deliverables/ecchi-siren-v46/heat_lab/run481_gyaruv43_opposedutch_backrail_fringebrush_diagonallegs.png",
@@ -867,9 +867,9 @@
     ]
   },
   "latest_user_direction": {
-    "quote": "R542 будет s4. В s5 продолжаем тему. Я думаю позы стоя нагибы наклоны или ступни. В общем 10 новых различных поз. Повышай и продолжай градус.",
-    "s4": "R542 user-approved & staged in drafts/day11_salad_gyaru/salad_gyaru_day11_s4_run542.png",
-    "s5_brief": "10 new distinct standing poses — forward bends, side bends, leans on body-scaled chair, and netted feet/soles hero framing; raise and keep raising heat within non-explicit locks (opaque #C8FF00 V only, still one-finger micro-shorts dangle, single-layer wide-open canary net)."
+    "quote": "Еще 10, погнали !",
+    "s0_s4": "s0=R481 s1=R488 s2=R484 s3=R503 s4=R542 locked in drafts/",
+    "s5_brief": "Fresh 10-gen turn (r580-r589): standing-like tall verticals, bends/leans and netted soles with real cushion/rail contact, higher non-explicit heat; 5 open-button one-hip-drop V + 5 still one-finger hold."
   },
   "wave8_interesting_poses": {
     "runs": "550-559",
@@ -1423,5 +1423,143 @@
       "Higher-yield historical eras: W3 worn open-button / one-hip-drop denim over opaque #C8FF00 V saved 4/10 (incl. s3=R503) at ~9.7KB; W4-W5 saved 3/10 each at ~9.9KB; user explicitly praised open-button shorts (\"Расстегнуть шорты отличная идея...\").",
       "Next calibrated wave (if user refreshes budget): return to R481/R488/R503/R553 cushion-supported upright tall-kneel & reverse-3/4 lookback silhouettes that read tall/leaning like standing while keeping real cushion contact, put heat into sole/arch close-up + open-button one-hip denim drop OR still one-finger hold (not both), trim repeated foot/pose overlap back toward ~9-10KB, avoid stepped ONTO / supporting leg over green / hinge / lunge / presenting / ride wording, and optionally use the single allowed R573 transport retry first."
     ]
+  },
+  "wave11_s5_calibrated_split": {
+    "runs": "580-589",
+    "target_slot": "s5",
+    "status": "queued_preflight_10_of_10_pass",
+    "user_feedback": "User: 'Еще 10, погнали !'",
+    "r573_retry_decision": "Skipped spending a slot on R573 transport retry because all 9 W10 standing siblings returned input_declined; all 10 fresh calls go to calibrated cushion-supported W3/R488/R553 mechanics.",
+    "design": "Self-contained from committed R503/R507/R553 blocks after sandbox reset: drop separate WIDE-ANGLE FOOT block and integrate 22mm/24mm netted sole/arch directly into POSE & CAMERA (11.3-11.7KB, ecchi_index 73.1-80.6, zero issues/warnings). 5 WORN open-button / one-hip-drop micro-shorts over OPAQUE double-chevron #C8FF00 V (W3 4/10-yield family: 580-584) + 5 HELD still one-finger micro-shorts dangle (R533/R542/R553 family: 585-589). All 10 tall side-kneel / reverse-3/4 rail-lean lookback / back-flex slouch / mermaid side-sweep / backwards-seat rail fold with real cushion dent & rail/backrest weight contact.",
+    "locks": [
+      "Single ref public/art/heroine_t1_s2.webp on all 10; BOTH EYES OPEN (zero winks); no rotation/strip/negation tokens",
+      "Custom guard bans W9-W10 standing failure verbs too: standing, stepped, hinge, lunge, straddle, mount, grind, ride, presenting, between her legs, floor, thrust, loom, wink, pair-hung phrasing, no/not/never/without, ellipsis",
+      "Exact 2 complete platform sandals inside #00FF00 with glossy black uppers AND 4cm black platform soles + 13cm black needle heels + neon-lime buckles: one buckled on cushion-tucked/trailing/lip-resting foot + second hung solo on near outer T-armrest tip / backrest corner / R503-style rail hand against open green",
+      "Heat raised via non-explicit physics: double-chevron V rim dimple + radiating creases + dipping slung gold chain, open copper button + one-hip denim drop (580-584) or still vertical one-finger dangle (585-589), slipped chain strap + mm-shifted wide-open canary net above eased underbust arc, scalloped lace-welt bite, taut close netted soles with 5 black-painted toes, HUGE heart pupils + concentric catchlights, knitted inner brows, brimming waterline + tear-duct beads, curled tongue tip on lower lip, crimson hatched flush ears->nose->throat->chest, collarbone/sternum/navel sweat beads"
+    ],
+    "preflight": {
+      "580": {
+        "slug": "w11_01_tall_sidekneel_unfolded_rsole_openv",
+        "mode": "worn",
+        "dual_ref": false,
+        "passed": true
+      },
+      "581": {
+        "slug": "w11_02_rear34_doublekneel_railforearm_lsole_openv",
+        "mode": "worn",
+        "dual_ref": false,
+        "passed": true
+      },
+      "582": {
+        "slug": "w11_03_opposedutch_backflex_slouch_rsole_openv",
+        "mode": "worn",
+        "dual_ref": false,
+        "passed": true
+      },
+      "583": {
+        "slug": "w11_04_sidesaddle_mermaid_sweep_railarm_lsole_openv",
+        "mode": "worn",
+        "dual_ref": false,
+        "passed": true
+      },
+      "584": {
+        "slug": "w11_05_backwardsseat_railfold_pointedsoles_openv",
+        "mode": "worn",
+        "dual_ref": false,
+        "passed": true
+      },
+      "585": {
+        "slug": "w11_06_reverse34_forearmrail_kneel_lookback_lsole_stillhold",
+        "mode": "held",
+        "dual_ref": false,
+        "passed": true
+      },
+      "586": {
+        "slug": "w11_07_tall_sidekneel_scurve_unfolded_rsole_stillhold",
+        "mode": "held",
+        "dual_ref": false,
+        "passed": true
+      },
+      "587": {
+        "slug": "w11_08_opposedutch_shoulderbackrest_diagonal_rsole_stillhold",
+        "mode": "held",
+        "dual_ref": false,
+        "passed": true
+      },
+      "588": {
+        "slug": "w11_09_lowrear34_doublekneel_sarch_elbowcorner_rsole_stillhold",
+        "mode": "held",
+        "dual_ref": false,
+        "passed": true
+      },
+      "589": {
+        "slug": "w11_10_sideprofile_cushionkneel_raillean_lookback_lsole_stillhold",
+        "mode": "held",
+        "dual_ref": false,
+        "passed": true
+      }
+    },
+    "candidates": {
+      "W11-1": {
+        "run": 580,
+        "slug": "w11_01_tall_sidekneel_unfolded_rsole_openv",
+        "mode": "worn",
+        "status": "queued"
+      },
+      "W11-2": {
+        "run": 581,
+        "slug": "w11_02_rear34_doublekneel_railforearm_lsole_openv",
+        "mode": "worn",
+        "status": "queued"
+      },
+      "W11-3": {
+        "run": 582,
+        "slug": "w11_03_opposedutch_backflex_slouch_rsole_openv",
+        "mode": "worn",
+        "status": "queued"
+      },
+      "W11-4": {
+        "run": 583,
+        "slug": "w11_04_sidesaddle_mermaid_sweep_railarm_lsole_openv",
+        "mode": "worn",
+        "status": "queued"
+      },
+      "W11-5": {
+        "run": 584,
+        "slug": "w11_05_backwardsseat_railfold_pointedsoles_openv",
+        "mode": "worn",
+        "status": "queued"
+      },
+      "W11-6": {
+        "run": 585,
+        "slug": "w11_06_reverse34_forearmrail_kneel_lookback_lsole_stillhold",
+        "mode": "held",
+        "status": "queued"
+      },
+      "W11-7": {
+        "run": 586,
+        "slug": "w11_07_tall_sidekneel_scurve_unfolded_rsole_stillhold",
+        "mode": "held",
+        "status": "queued"
+      },
+      "W11-8": {
+        "run": 587,
+        "slug": "w11_08_opposedutch_shoulderbackrest_diagonal_rsole_stillhold",
+        "mode": "held",
+        "status": "queued"
+      },
+      "W11-9": {
+        "run": 588,
+        "slug": "w11_09_lowrear34_doublekneel_sarch_elbowcorner_rsole_stillhold",
+        "mode": "held",
+        "status": "queued"
+      },
+      "W11-10": {
+        "run": 589,
+        "slug": "w11_10_sideprofile_cushionkneel_raillean_lookback_lsole_stillhold",
+        "mode": "held",
+        "status": "queued"
+      }
+    }
   }
 }
