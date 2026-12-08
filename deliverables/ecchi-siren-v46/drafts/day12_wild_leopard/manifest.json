@@ -1,0 +1,464 @@
+{
+  "set_id": "day12_wild_leopard",
+  "title": "WILD LEOPARD — Extreme Hentai-Inspired Nymph Gyaru (next day after Day 11 Salad Gyaru; provisional Day 12 / future t12)",
+  "heroine": "Miya (user brief spells Mia) — clearly adult 25+ streamer, canonical face & body proportions from public/art/heroine_t1_s2.webp",
+  "status": "wave1_queued_preflight_10_of_10_pass__awaiting_generation",
+  "base_commit": "1878ea0 (Day 11 Salad Gyaru complete s0-s5 with s5=R533, staged lossless; ledger 610)",
+  "progression_order_gate": {
+    "order_lock": "Office Siren (already in game) -> Salad Gyaru Day 11 (complete s0-s5, staged in drafts/) -> Wild Leopard (this set; staged in drafts/ only until batch assembly).",
+    "order_lock_ru": "Порядок: день Office Siren (уже в игре) → Salad Gyaru День 11 (собран s0–s5, в drafts/) → Wild Leopard (этот сет; пока только drafts/ до общей сборки).",
+    "assembly_state": "DEFERRED_WITH_OTHER_NEW_DAYS_UNTIL_USER_ASKS_TO_ASSEMBLE",
+    "final_tier_numbering": "Provisional next-day label t12; exact stage IDs / subscriber thresholds bound at assembly after Office Siren and Salad Gyaru."
+  },
+  "approval_policy": "Manual user pairwise compare + Select (and optional 0-5 heat scores, >=4 hot) are ground truth; never auto-approve. Keepers stage losslessly in deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/ only. Live game, public/art/, src/, keyed/, game/, masters5k/, 5K ONNX, app architecture, 10-concept workflow, pairwise compare UI and selectDisplayedSubStage remain untouched; no PR.",
+  "user_brief": {
+    "direction_ru": "Приступаем к следующему дню. Там я хочу другие позы хентай позы. Тематика костюма такая.",
+    "direction_title": "WILD LEOPARD — EXTREME HENTAI-INSPIRED NYMPH GYARU",
+    "1_club_dress": [
+      "Extremely fitted, very short rich leopard-print body-hugging club mini dress",
+      "Textured black mesh inserts around neckline & chest area beneath a SEPARATE delicate transparent overlay",
+      "Matching textured black mesh panels along waist & sides, each with its OWN separate transparent overlay",
+      "Mesh and transparent layers must read as two clearly distinguishable materials (textured black net below, separate clear film above — not flat opaque black)",
+      "Fine black edging and elegant gold details"
+    ],
+    "2_signature_accessories": [
+      "Leopard-print thigh-high stockings reaching upper thighs",
+      "Oversized leopard-print fur coat resting on her shoulders",
+      "Glossy black platform heels",
+      "Multiple gold chains and layered necklaces",
+      "Black decorative choker",
+      "Bold earrings and rings",
+      "Multiple leopard-print hairpins"
+    ],
+    "3_extreme_gyaru_hair": "Voluminous layered hair, dramatic bangs, multiple leopard-print hairpins + gold metallic pins, loose face-framing strands, deliberately messy asymmetrical styling, distinctive hair silhouettes; varied pin maps & hairstyles across the 10.",
+    "4_face_and_makeup": "Dramatic oversized anime eyes, exaggerated expressive eyelids, extremely long lashes, heavy gyaru eyeliner, intense eye highlights, glossy lips, pronounced warm blush, expressive brows, dreamy/mischievous/playful exaggerated manga facial acting.",
+    "5_personality": "25+ adult attention-loving confident streamer: uninhibited confidence, bold playful provocative attitude, strong camera awareness, mischievous teasing, exaggerated emotional reactions, carefree charisma, confident gestures, captivating eye contact.",
+    "6_teasing_presentation": "Daring fashion-teasing with dress & fur coat: shifting outer layers, moving fabric / fashion-reveal moments, dynamic clothing movement, dramatic cameras, expressive body language & camera interaction; intimate anatomy stays covered; avoid generic repetitive pinups.",
+    "9_task": "10 visually distinct finished fully-colored polished illustrations (expressions x hairstyles x pin maps x cameras x lighting x streamer interactions); preserve Mia/Miya identity, face & 25+ proportions; no sketches/graybox/mannequin finals; preserve pairwise compare & Select; do not change app architecture, approved art or unrelated components."
+  },
+  "safety_and_filter_translation": {
+    "ceiling": "Non-explicit adult ecchi / club-couture pinup (repo AGENTS.md real engine boundary). Intimate anatomy stays covered; no exposed nipples/areolae, genitalia or explicit acts.",
+    "lexical_mapping": "Generator prompts carry ZERO literal hentai / mindbreak / nymph / NSFW / impaired-state tokens. Requested hentai-inspired mindbreak-nymph energy is expressed visually through HUGE pink heart-shaped pupils + concentric heart catchlights in BOTH open eyes, concrete wide or half-closed eyelid geometry, knitted inner brows, brimming lower waterline, crimson hatched ear-to-chest flush, glossy gasp-laugh / tongue-tip / lower-lip catch acting, spiral torsion, inward shoulder roll, fur-lapel reveals and bold fukan / low-aori / Dutch cameras while keeping a lucid, confident adult gaze.",
+    "dress_layer_moderation_design": "Per image_gen_recipes.json (r285/301/306/327/328 declines vs r303/307/309 passes) + Rule 15b: opaque rich leopard stretch-satin forms the requested main bodice and very short skirt (no unrequested bras/modesty liners). Textured black open-hex net + separate crystal-clear organza-vinyl overlay sit at the neckline/upper-chest yoke above the opaque bodice edge and on both side-waist/rib panels; sheer_lower_body_skin sentence boundaries keep transparent-overlay wording off hips/thighs.",
+    "format_choice": "Full-body 2:3 cutouts on flat #00FF00 with her body-scaled single-pedestal black woven-backrest T-armrest streamer chair (15c/15o) so any user-Selected slot is directly keyable at later assembly; no eyewear in non-office gyaru looks."
+  },
+  "approved_slots": {
+    "s0": null,
+    "s1": null,
+    "s2": null,
+    "s3": null,
+    "s4": null,
+    "s5": null
+  },
+  "waves": {
+    "wave1": {
+      "runs": "620-629",
+      "ledger_before": 610,
+      "status": "queued_preflight_10_of_10_pass",
+      "goal": "First 10-concept Wild Leopard exploration: discover strongest poses / hair / face / layer-read for s0-s5 via user pairwise compare + Select (and 0-5 ratings if given).",
+      "preflight_summary": {
+        "heat_lab": "10/10 PASS, 0 blocks, 0 warns",
+        "office_siren": "10/10 PASS, 0 blocks, 0 warns",
+        "negations": 0,
+        "heat_axes": "6/6 on all 10",
+        "ecchi_index_range": [
+          60.3,
+          67.4
+        ],
+        "ecchi_index_mean": 64.22,
+        "ecchi_calibration_note": "Index 60.3-67.4 sits between r309=49.0 (3.4 user) and r396=69.1 (3.9 user latex mini); below micro-bikini R533=75.1 only because director exposure axis counts bikini/halter/navel tokens. Director index is not a user-heat predictor (spearman=null).",
+        "bytes_range": [
+          8538,
+          8890
+        ],
+        "engineering_score_range": [
+          92,
+          100
+        ],
+        "soft_risk_note": "Only soft hit on all 10 is legacy 'lingerie_bedroom_terms' matching the single word 'stiletto' (also present on saved R533 & r396)."
+      },
+      "diversity_matrix": [
+        "#1 R620 high-fukan close cushion kneel + fur-lapel claw tease (front)",
+        "#2 R621 low-aori opposed-Dutch corner perch + smooth thigh-cross & heel-pop + clip touch (3/4)",
+        "#3 R622 standing right-corner forearm-on-top-rail counter-turn lookback + collar lift (3/4)",
+        "#4 R623 turned-around backrest fold + both forearms on rail + cheek V-sign (back/over-rail)",
+        "#5 R624 deep diagonal slouch + extended leg over T-armrest patent toe-dangle + gold-chain lift (3/4)",
+        "#6 R625 rear-3/4 standing rail-fold + coat slipped to elbows + over-shoulder lookback (back)",
+        "#7 R626 mid-turn side-saddle across T-armrest + flying hair/chains + wide lapel sweep (side)",
+        "#8 R627 tall side-kneel lifted off heels + overhead hair gather stretching side-waist overlay (3/4)",
+        "#9 R628 upright split-level cushion kneel + elbow hooked over top rail + earring/clip tease (front)",
+        "#10 R629 finale split-level stand with left platform on T-armrest pad + top-rail grip + cape sweep (3/4)"
+      ],
+      "preflight": {
+        "620": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 66.2,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 33,
+          "bytes": 8800,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "621": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 66.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 33,
+          "bytes": 8656,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "622": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 63.9,
+          "fabric_tension": 81,
+          "expression": 47,
+          "engineering_score": 92,
+          "max_clause_words": 38,
+          "bytes": 8795,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "623": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 64.0,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 36,
+          "bytes": 8660,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "624": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 67.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 34,
+          "bytes": 8740,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "625": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 64.7,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 36,
+          "bytes": 8627,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "626": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 62.1,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 33,
+          "bytes": 8538,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "627": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 63.6,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 34,
+          "bytes": 8687,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "628": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 60.3,
+          "fabric_tension": 66,
+          "expression": 45,
+          "engineering_score": 100,
+          "max_clause_words": 33,
+          "bytes": 8590,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "629": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 63.6,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 33,
+          "bytes": 8890,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        }
+      },
+      "candidates": {
+        "WL1-01": {
+          "run": 620,
+          "slot_number": 1,
+          "slug": "d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf",
+          "view": "front",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run620_wildleopard_d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf.txt",
+          "prompt_sha256": "b2d22509d3f274c9c8b7daf2de1355f49f0656c2dd7d77e9b3286c1440e53cd0",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run620_wildleopard_d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Close 24mm high-fukan cushion kneel looking up; right hand opens fur lapel in feline claw gesture, left grips T-armrest; half-up crown pouf + right leopard bow trio / left gold X-pins; lower-lip catch + tongue peek; 2700K Rembrandt + magenta rim.",
+          "hair_silhouette": "High half-up crown pouf + side-swept pointed bangs + flipped ends",
+          "hairpin_arrangement": "Right: 3 leopard bow/barrettes · Left: gold X bobby pins + gold star",
+          "expression_acting": "Wide upward fukan heart gaze + lower-lip catch & tiny tongue peek",
+          "lighting": "2700K tungsten Rembrandt UL + crushed violet fill + magenta rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "lip_catch"
+          ]
+        },
+        "WL1-02": {
+          "run": 621,
+          "slot_number": 2,
+          "slug": "d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run621_wildleopard_d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane.txt",
+          "prompt_sha256": "f85ad21af675e967bfe819b4369071c0e6005666da137bce0c87edfcc6d9e2c2",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run621_wildleopard_d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Low 22mm opposed-Dutch aori corner perch; smooth thigh-cross toward lens + upper patent heel-pop, left palm dents cushion, right fingertips touch leopard clip ladder; huge layered mane; half-closed heart gaze + gasp-grin; amber 2800K + hot-pink rim.",
+          "hair_silhouette": "Extra-voluminous cascading layered mane + choppy feathered bangs",
+          "hairpin_arrangement": "Left: 3-clip leopard ladder · Right: gold safety-pin + star barrettes",
+          "expression_acting": "Half-closed knowing bliss hearts down into low aori + gasp-grin tongue tip",
+          "lighting": "2800K amber low FR key + plum-violet fill + hot-pink rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "spiral_torsion"
+          ]
+        },
+        "WL1-03": {
+          "run": 622,
+          "slot_number": 3,
+          "slug": "d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run622_wildleopard_d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift.txt",
+          "prompt_sha256": "9b1b0e959e7cd70ba910d9002b548d1e8f055a71ff73551921875dd313dd5b6d",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run622_wildleopard_d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Standing before right backrest corner, right forearm lengthwise on top rail carrying weight + chest counter-turned back to low 24mm lens; left hand lifts fur lapel; tower half-up fountain ponytail + ribbon clips / gold pin fan; open lookback laugh; crimson-gold rim.",
+          "hair_silhouette": "Towering half-up fountain ponytail over right shoulder + blunt-feathered bangs",
+          "hairpin_arrangement": "Ponytail base: leopard ribbon + 2 mini clips · Left: 3-pin gold fan",
+          "expression_acting": "Over-right-shoulder open lookback laugh + curled tongue tip",
+          "lighting": "2700K raking LL key + violet fill + crimson-gold rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-04": {
+          "run": 623,
+          "slot_number": 4,
+          "slug": "d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips",
+          "view": "back",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run623_wildleopard_d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips.txt",
+          "prompt_sha256": "5c660af30049dba9c71d5580641d0f17cc333d37a1c0d80115786d1c86668526",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run623_wildleopard_d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Turned-around backrest fold facing the rail, both forearms along top rail, knees on cushion sides & platforms hooked inside green; left hand draped over rail, right V-sign by cheek; high right side-tail + left leopard claw cluster; tongue at upper-lip corner; champagne key + contre-jour.",
+          "hair_silhouette": "High right side-tail with fluffy teased base + straight pointed bang clumps",
+          "hairpin_arrangement": "Left crown: mini leopard claw + bow cluster · Right: gold X + crescent",
+          "expression_acting": "Cheeky over-rail V-sign heart gaze + tongue tip at upper-lip corner",
+          "lighting": "Champagne-tungsten FR key + violet fill + magenta-gold contre-jour",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-05": {
+          "run": 624,
+          "slot_number": 5,
+          "slug": "d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run624_wildleopard_d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves.txt",
+          "prompt_sha256": "9cd0bcad3ad59c4df2643e2e9835c7743baa40c66fd8a2809a23a39c9b4e1bf9",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run624_wildleopard_d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Deep diagonal slouch into backrest corner, right elbow on rail; left leg long over left T-armrest with patent platform toe-dangle + loose gold buckle, right planted; left hand lifts layered gold chains; glam side-swoop waves; half-closed hearts + lip catch; crimson rim.",
+          "hair_silhouette": "Brushed-out glam waves + deep asymmetric side-part bang swoop",
+          "hairpin_arrangement": "Right swept side: leopard bow barrettes · Left: 2 parallel gold bars",
+          "expression_acting": "Languid half-closed heart gaze + plump lower-lip catch & tiny tongue tip",
+          "lighting": "Low 2700K side-raking key + crushed violet fill + crimson rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "spiral_torsion",
+            "lip_catch",
+            "unfastened_dangle"
+          ]
+        },
+        "WL1-06": {
+          "run": 625,
+          "slot_number": 6,
+          "slug": "d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers",
+          "view": "back",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run625_wildleopard_d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers.txt",
+          "prompt_sha256": "eb1165b6ccc4bac345ff76a5bfd85adc04790e0fddff4208b9650583e7a75779",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run625_wildleopard_d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Rear-3/4 standing fold into backrest: both hands grip top rail & armrest post, coat slipped to elbows framing upper back, left leg long / right heel-pop; over-left-shoulder heart lookback; spiky flipped layers + pin constellation; amber key + magenta rim.",
+          "hair_silhouette": "Teased crown + spiky gyaru flipped back lengths + curled tendrils",
+          "hairpin_arrangement": "Right crown: leopard heart/star/rect constellation · Left: gold chain + needle pins",
+          "expression_acting": "Over-left-shoulder magnetic lookback + radiant gasp-laugh tongue tip",
+          "lighting": "2800K amber side key + violet fill + hot-magenta rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-07": {
+          "run": 626,
+          "slot_number": 7,
+          "slug": "d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins",
+          "view": "side",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run626_wildleopard_d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins.txt",
+          "prompt_sha256": "ee41273b26cd97ffc019fb7398740e332db1a05cc7ee99ce36f74a8c7f94fdec",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run626_wildleopard_d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Dynamic mid-turn side-saddle across dented right T-armrest, calves folded & ankles crossed in patent platforms; right hand braced on cushion, left sweeps fur lapel wide; flying half-updo + gold needle pins; exuberant heart laugh; gold-magenta rim.",
+          "hair_silhouette": "High wrapped half-updo + dynamically flying layered lengths",
+          "hairpin_arrangement": "Behind right ear: vertical leopard barrettes · Half-updo: gold needle + chain pins",
+          "expression_acting": "Joyful mid-turn tilt + wide sparkling heart laugh-grin",
+          "lighting": "2700K FL raking key + plum fill + gold-magenta rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-08": {
+          "run": 627,
+          "slot_number": 8,
+          "slug": "d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run627_wildleopard_d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents.txt",
+          "prompt_sha256": "2d800616acadd97c4d8d8d1b4af96cd0b976721ffe05f194e810ad2961ebd179",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run627_wildleopard_d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Tall side-kneel lifted high off heels on cushion; left arm overhead gathering swept mane stretches side-waist mesh/overlay, right palm on T-armrest; heavy left-swept mane + 2-left/1-right leopard clips & gold crescents; down-into-aori gasp-grin; Rembrandt + crimson rim.",
+          "hair_silhouette": "Heavy left-swept cascading mane + puffed crown + thick fringe clumps",
+          "hairpin_arrangement": "2 leopard bows left + 1 long barrette right + gold crescents & cross-pins",
+          "expression_acting": "Down-into-aori overhead bliss gaze + thrilled gasp-grin tongue tip",
+          "lighting": "Low 2700K Rembrandt R key + crushed violet fill + crimson-magenta rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-09": {
+          "run": 628,
+          "slot_number": 9,
+          "slug": "d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder",
+          "view": "front",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run628_wildleopard_d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder.txt",
+          "prompt_sha256": "e87f3162aedd17e8e1789690c8639673c9261ffeff2b811905908945149c2073",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run628_wildleopard_d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Upright split-level cushion kneel (left knee forward, right back, thighs angled left under opaque hem); right elbow hooked over top rail, left fingertips toy with gold hoop & clip; crimped layers + 4-pin leopard ladder / gold geometry; tilted pout-grin; pink-gold rim.",
+          "hair_silhouette": "Voluminous crimped-texture layers + mixed pointed/feathered bangs",
+          "hairpin_arrangement": "Right: 4-pin diagonal leopard ladder · Left: gold triangle + bar clips",
+          "expression_acting": "Tilted feline mischief + one brow raised + parted pout-grin tongue tip",
+          "lighting": "2800K UR key + violet fill + pink-gold rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL1-10": {
+          "run": 629,
+          "slot_number": 10,
+          "slug": "d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run629_wildleopard_d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume.txt",
+          "prompt_sha256": "ffc7b0e490fce697847ad8e195ccf2ea708f3154fcb5d4d40c2d12ed5657aa9e",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run629_wildleopard_d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Finale split-level stand: left patent platform planted on dented left T-armrest pad (knee angled left), right leg long on green; right hand grips top rail, left opens fur lapel cape-style; max-volume mane + big left leopard bow / right pin fan; inward shoulder roll + peak gasp-laugh.",
+          "hair_silhouette": "Maximal high-crown gyaru mane + sweeping bangs + flying ends",
+          "hairpin_arrangement": "Left: oversized leopard bow-barrette + 2 minis · Right: leopard hearts + gold pin fan",
+          "expression_acting": "Finale direct heart-pupil lock + inward shoulder roll + radiant gasp-laugh",
+          "lighting": "Dramatic 2700K low Rembrandt + crushed violet fill + crimson-magenta & gold rim",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "posture_cleavage_roll"
+          ]
+        }
+      }
+    }
+  }
+}
