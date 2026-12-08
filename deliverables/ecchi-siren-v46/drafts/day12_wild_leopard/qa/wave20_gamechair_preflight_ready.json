@@ -1,0 +1,340 @@
+{
+  "wave": 20,
+  "profile": "heat_lab",
+  "offer_options": true,
+  "ref_stack": "single read-only canon ref public/art/heroine_t1_s2.webp (Miya identity + proportions + her exact compact low-back game chair); s0=R729 pixels offline",
+  "user_direction": "No pipeline bicycle: chair may move/recline/lean as game-window prop; restore proven W11/W14 t1_s2 recipe & s0=R729 warm clear optics; 10 runs with 2-option pick.",
+  "all_passed": true,
+  "rows": [
+    {
+      "run_id": 803,
+      "unit": "g01",
+      "slug": "armrest_perch_high_chain",
+      "view": "high_front_right_34",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run803_wildleopard_d12_w20_g01_armrest_perch_high_chain_gamechair.txt",
+      "prompt_sha256": "5f06545f58d1710d8e5c0e34a328f971a750063bbc84fa76dcc8f0b9ee120b1b",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9118,
+      "ecchi_index": 67.8,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.247,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0182,
+        "nearest_declined_run_jaccard": 718,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 803
+      }
+    },
+    {
+      "run_id": 804,
+      "unit": "g02",
+      "slug": "lie_diagonal_across_gamechair",
+      "view": "high_front_left_diag",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run804_wildleopard_d12_w20_g02_lie_diagonal_across_gamechair_gamechair.txt",
+      "prompt_sha256": "8f9101861914346ef81f9bbab541ec03d332a31eac0a471601bfda4102dfeda7",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9097,
+      "ecchi_index": 68.5,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2332,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0082,
+        "nearest_declined_run_jaccard": 701,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 804
+      }
+    },
+    {
+      "run_id": 805,
+      "unit": "g03",
+      "slug": "stand_lean_low_backrest_low34",
+      "view": "low_front_left_34",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run805_wildleopard_d12_w20_g03_stand_lean_low_backrest_low34_gamechair.txt",
+      "prompt_sha256": "ef0659f6e15741833bdf669e00490cc5c069e0c10bbe725b6eb6523fb6098da0",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9042,
+      "ecchi_index": 63.4,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1892,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0116,
+        "nearest_declined_run_jaccard": 796,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 805
+      }
+    },
+    {
+      "run_id": 806,
+      "unit": "g04",
+      "slug": "leg_over_loop_armrest_close",
+      "view": "front_right_close_high",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run806_wildleopard_d12_w20_g04_leg_over_loop_armrest_close_gamechair.txt",
+      "prompt_sha256": "e8702c945133ce1ff8ce286c52eb280a4ce43adbe2c48fe2d73980805f832ce4",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9106,
+      "ecchi_index": 65.2,
+      "heat_axes": 5,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2552,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0103,
+        "nearest_declined_run_jaccard": 715,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 806
+      }
+    },
+    {
+      "run_id": 807,
+      "unit": "g05",
+      "slug": "lean_over_low_backrest_lookback",
+      "view": "side_front_lookback_low",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run807_wildleopard_d12_w20_g05_lean_over_low_backrest_lookback_gamechair.txt",
+      "prompt_sha256": "f903b583c2653a29409ae97357448294e2a496b8eefb180c6e4ec95934a8be8b",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9060,
+      "ecchi_index": 69.0,
+      "heat_axes": 5,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2039,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0171,
+        "nearest_declined_run_jaccard": 755,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 807
+      }
+    },
+    {
+      "run_id": 808,
+      "unit": "g06",
+      "slug": "side_saddle_cushion_spiral",
+      "view": "high_front_right_34",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run808_wildleopard_d12_w20_g06_side_saddle_cushion_spiral_gamechair.txt",
+      "prompt_sha256": "0949d8b404a573d051532180ab2126607b8483548c311d597c0f8456b179b085",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9007,
+      "ecchi_index": 63.4,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2248,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0041,
+        "nearest_declined_run_jaccard": 701,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 808
+      }
+    },
+    {
+      "run_id": 809,
+      "unit": "g07",
+      "slug": "stand_paired_palms_loop_armrests",
+      "view": "low_front_34",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run809_wildleopard_d12_w20_g07_stand_paired_palms_loop_armrests_gamechair.txt",
+      "prompt_sha256": "b0f73ee8dcec3fa34e888c33d013d6407dab8e4109d8ebf0cfd9b4278d39227d",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9013,
+      "ecchi_index": 65.2,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.227,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.006,
+        "nearest_declined_run_jaccard": 790,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 809
+      }
+    },
+    {
+      "run_id": 810,
+      "unit": "g08",
+      "slug": "cushion_edge_elegant_legcross",
+      "view": "high_front_left_34",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run810_wildleopard_d12_w20_g08_cushion_edge_elegant_legcross_gamechair.txt",
+      "prompt_sha256": "c38b51957860662e8cea73ec20e34186d11083ac3a94953709ff2af334526121",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9099,
+      "ecchi_index": 62.9,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1802,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.007,
+        "nearest_declined_run_jaccard": 747,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 810
+      }
+    },
+    {
+      "run_id": 811,
+      "unit": "g09",
+      "slug": "walkpast_trailing_loop_armrest",
+      "view": "low_front_catwalk",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run811_wildleopard_d12_w20_g09_walkpast_trailing_loop_armrest_gamechair.txt",
+      "prompt_sha256": "7cf651df0a8accbf58bbac286dc4432cca15f83e7f3cb90c2466904bb9da40d5",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9041,
+      "ecchi_index": 66.0,
+      "heat_axes": 5,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2179,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0056,
+        "nearest_declined_run_jaccard": 794,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 811
+      }
+    },
+    {
+      "run_id": 812,
+      "unit": "g10",
+      "slug": "backlounge_asymmetric_long_leg",
+      "view": "high_front_right_asym",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run812_wildleopard_d12_w20_g10_backlounge_asymmetric_long_leg_gamechair.txt",
+      "prompt_sha256": "cc300b1abb4feb0f356c22fc92015b752db1f901156be7cdb3b7c735623e4853",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": true,
+      "bytes": 9163,
+      "ecchi_index": 65.5,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [
+        "silicone_optic_gloss_priming"
+      ],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1971,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0103,
+        "nearest_declined_run_jaccard": 733,
+        "passed": true,
+        "declined_pool_size": 54,
+        "excluded_self_run": 812
+      }
+    }
+  ]
+}

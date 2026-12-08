@@ -1,8 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "send_order": [
-    1,
-    2
+    1
   ],
   "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); send ONLY [identity_head_native520, mannequin_stand_<pose>].",
   "sources": {
@@ -19,6 +18,16 @@
     }
   },
   "references": [
+    {
+      "image_index": 1,
+      "role": "canon_identity_proportions_and_game_chair_readonly",
+      "path": "public/art/heroine_t1_s2.webp",
+      "derived_from": null,
+      "modified": false,
+      "sha256": "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f",
+      "carries": "Miya canonical face, proportions, airbrushed anime finish + her exact compact low-back black padded game chair with curved loop armrests",
+      "note": "Proven W11/W14 donor behind s0=R729, R750, R759; sent read-only per user W20 direction (no mannequins, no pipeline bicycle)."
+    },
     {
       "image_index": 1,
       "role": "identity_only",
@@ -55,15 +64,6 @@
       ]
     },
     {
-      "image_index": 2,
-      "role": "pose_camera_chair_geometry",
-      "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
-      "generator": "scripts/build_pose_mannequin.py --standing",
-      "carries": "standing/arched/side-bent/runway/lunge joint geometry, two free hands, arched high-heel support plane, camera distance & complete single-column fixed-disc chair placement",
-      "appearance_authority": false,
-      "send_as_pixel_ref": true
-    },
-    {
       "image_index": null,
       "role": "offline_ground_truth_costume_anchor",
       "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
@@ -73,5 +73,6 @@
       "carries": "offline visual ground truth for Wild Leopard costume/palette QC; text lock in leopard_compact.py carries costume construction",
       "pose_authority": false
     }
-  ]
+  ],
+  "w20_user_direction": "W20: back to proven single read-only canon ref public/art/heroine_t1_s2.webp (carries Miya face/proportions + her exact compact low-back loop-armrest game chair). Mannequins dropped; s0=R729 pixels stay offline; chair may pivot/recline/lean as game-window prop."
 }
