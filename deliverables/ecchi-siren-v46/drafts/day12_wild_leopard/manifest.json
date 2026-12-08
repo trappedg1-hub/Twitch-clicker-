@@ -2,7 +2,7 @@
   "set_id": "day12_wild_leopard",
   "title": "WILD LEOPARD — Extreme Hentai-Inspired Nymph Gyaru (next day after Day 11 Salad Gyaru; provisional Day 12 / future t12)",
   "heroine": "Miya (user brief spells Mia) — clearly adult 25+ streamer, canonical face & body proportions from public/art/heroine_t1_s2.webp",
-  "status": "wave1_queued_preflight_10_of_10_pass__awaiting_generation",
+  "status": "wave1_closed_10_saved_pool__wave2_s0_queued_preflight_10_of_10_pass",
   "base_commit": "1878ea0 (Day 11 Salad Gyaru complete s0-s5 with s5=R533, staged lossless; ledger 610)",
   "progression_order_gate": {
     "order_lock": "Office Siren (already in game) -> Salad Gyaru Day 11 (complete s0-s5, staged in drafts/) -> Wild Leopard (this set; staged in drafts/ only until batch assembly).",
@@ -54,7 +54,7 @@
     "wave1": {
       "runs": "620-629",
       "ledger_before": 610,
-      "status": "queued_preflight_10_of_10_pass",
+      "status": "closed_10_saved_0_declined__pool_only__costume_superseded_by_user_w2_refinement",
       "goal": "First 10-concept Wild Leopard exploration: discover strongest poses / hair / face / layer-read for s0-s5 via user pairwise compare + Select (and 0-5 ratings if given).",
       "preflight_summary": {
         "heat_lab": "10/10 PASS, 0 blocks, 0 warns",
@@ -257,7 +257,7 @@
           "slot_number": 1,
           "slug": "d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf",
           "view": "front",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run620_wildleopard_d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf.txt",
           "prompt_sha256": "b2d22509d3f274c9c8b7daf2de1355f49f0656c2dd7d77e9b3286c1440e53cd0",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run620_wildleopard_d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf.png",
@@ -271,14 +271,27 @@
           "editorial_levers": [
             "rembrandt_negative_fill",
             "lip_catch"
-          ]
+          ],
+          "chat_order": 1,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run620_wildleopard_d12_w01_highfukan_cushionkneel_furlapel_clawtease_halfup_pouf.png",
+          "image_sha256": "6391efd7fe6b63f03d721f3e61f40205c50ee27f18ce0b2aba47e96b0ccfdb23",
+          "bytes_raw": 2125356,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.542,
+          "visual_note_15r": "Strong upward fukan blush & kneel; came out barefoot (heels missing), long heavy coat, big mesh yoke.",
+          "note": "run 620 (Wild Leopard wave1 #1, chat #1): SAVED 1st call, 0 retries (848x1264, 2125356B, green 0.975, white 0.000); Strong upward fukan blush & kneel; came out barefoot (heels missing), long heavy coat, big mesh yoke. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-02": {
           "run": 621,
           "slot_number": 2,
           "slug": "d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane",
           "view": "three_quarter",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run621_wildleopard_d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane.txt",
           "prompt_sha256": "f85ad21af675e967bfe819b4369071c0e6005666da137bce0c87edfcc6d9e2c2",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run621_wildleopard_d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane.png",
@@ -292,14 +305,27 @@
           "editorial_levers": [
             "rembrandt_negative_fill",
             "spiral_torsion"
-          ]
+          ],
+          "chat_order": 2,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run621_wildleopard_d12_w01_lowaori_cornerperch_crossedleg_heelpop_pintouch_mane.png",
+          "image_sha256": "4f65bcbbe4a1646ebdd721cf16b845e66c39f73bc589f553c3ca47753121a389",
+          "bytes_raw": 2071026,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.99,
+          "white_border": 0.0,
+          "subject_fraction": 0.517,
+          "visual_note_15r": "Good low-aori cross & pin touch; 5-star caster base instead of single pedestal, long coat, big yoke.",
+          "note": "run 621 (Wild Leopard wave1 #2, chat #2): SAVED 1st call, 0 retries (848x1264, 2071026B, green 0.990, white 0.000); Good low-aori cross & pin touch; 5-star caster base instead of single pedestal, long coat, big yoke. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-03": {
           "run": 622,
           "slot_number": 3,
           "slug": "d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift",
           "view": "three_quarter",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run622_wildleopard_d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift.txt",
           "prompt_sha256": "9b1b0e959e7cd70ba910d9002b548d1e8f055a71ff73551921875dd313dd5b6d",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run622_wildleopard_d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift.png",
@@ -312,14 +338,27 @@
           "lighting": "2700K raking LL key + violet fill + crimson-gold rim",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 3,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run622_wildleopard_d12_w01_stand_rightcorner_forearmrail_lookback_fountainpony_collarlift.png",
+          "image_sha256": "a71c2f690f5e9138ee3a7e8e576c52b0a585c5a75c2d7db979d345b7b1403d82",
+          "bytes_raw": 2043104,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.972,
+          "white_border": 0.0,
+          "subject_fraction": 0.555,
+          "visual_note_15r": "Good counter-turn laugh; calf-length coat + satin + large mesh yoke read bulky.",
+          "note": "run 622 (Wild Leopard wave1 #3, chat #3): SAVED 1st call, 0 retries (848x1264, 2043104B, green 0.972, white 0.000); Good counter-turn laugh; calf-length coat + satin + large mesh yoke read bulky. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-04": {
           "run": 623,
           "slot_number": 4,
           "slug": "d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips",
           "view": "back",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run623_wildleopard_d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips.txt",
           "prompt_sha256": "5c660af30049dba9c71d5580641d0f17cc333d37a1c0d80115786d1c86668526",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run623_wildleopard_d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips.png",
@@ -332,14 +371,27 @@
           "lighting": "Champagne-tungsten FR key + violet fill + magenta-gold contre-jour",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 4,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run623_wildleopard_d12_w01_reverse_backrestfold_overrail_vsign_sidetail_clawclips.png",
+          "image_sha256": "685d86dc81d065d178cd77436fda6fbc405d48196db3de5e26fbd10d218156e8",
+          "bytes_raw": 2099447,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.541,
+          "visual_note_15r": "Good V-sign lookback & single pedestal; large mesh halter yoke + long coat.",
+          "note": "run 623 (Wild Leopard wave1 #4, chat #4): SAVED 1st call, 0 retries (848x1264, 2099447B, green 1.000, white 0.000); Good V-sign lookback & single pedestal; large mesh halter yoke + long coat. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-05": {
           "run": 624,
           "slot_number": 5,
           "slug": "d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves",
           "view": "three_quarter",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run624_wildleopard_d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves.txt",
           "prompt_sha256": "9cd0bcad3ad59c4df2643e2e9835c7743baa40c66fd8a2809a23a39c9b4e1bf9",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run624_wildleopard_d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves.png",
@@ -355,14 +407,27 @@
             "spiral_torsion",
             "lip_catch",
             "unfastened_dangle"
-          ]
+          ],
+          "chat_order": 5,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run624_wildleopard_d12_w01_deepslouch_armrest_leg_shoedangle_chainlift_glamwaves.png",
+          "image_sha256": "29149c7b8b09cd2f210a55a41adca849900edbc0cb283b157f1bb2b0337a16f9",
+          "bytes_raw": 2079455,
+          "width": 848,
+          "height": 1264,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.547,
+          "visual_note_15r": "Good slouch energy; floor-pooling coat + heavy mesh yoke; toe-dangle reads dark pump.",
+          "note": "run 624 (Wild Leopard wave1 #5, chat #5): SAVED 1st call, 0 retries (848x1264, 2079455B, green 1.000, white 0.000); Good slouch energy; floor-pooling coat + heavy mesh yoke; toe-dangle reads dark pump. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-06": {
           "run": 625,
           "slot_number": 6,
           "slug": "d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers",
           "view": "back",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run625_wildleopard_d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers.txt",
           "prompt_sha256": "eb1165b6ccc4bac345ff76a5bfd85adc04790e0fddff4208b9650583e7a75779",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run625_wildleopard_d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers.png",
@@ -375,14 +440,27 @@
           "lighting": "2800K amber side key + violet fill + hot-magenta rim",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 6,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run625_wildleopard_d12_w01_rear34_stand_foldintorail_lookback_coatslip_flippedlayers.png",
+          "image_sha256": "4b781b18e982c04e7ec51c81385d9f037a7dbc7dce088286aae4add13a2ab500",
+          "bytes_raw": 2194471,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.905,
+          "white_border": 0.0,
+          "subject_fraction": 0.572,
+          "visual_note_15r": "Very strong rear-3/4 blush/lookback; caster base + long coat + large yoke.",
+          "note": "run 625 (Wild Leopard wave1 #6, chat #6): SAVED 1st call, 0 retries (848x1264, 2194471B, green 0.905, white 0.000); Very strong rear-3/4 blush/lookback; caster base + long coat + large yoke. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-07": {
           "run": 626,
           "slot_number": 7,
           "slug": "d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins",
           "view": "side",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run626_wildleopard_d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins.txt",
           "prompt_sha256": "ee41273b26cd97ffc019fb7398740e332db1a05cc7ee99ce36f74a8c7f94fdec",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run626_wildleopard_d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins.png",
@@ -395,14 +473,27 @@
           "lighting": "2700K FL raking key + plum fill + gold-magenta rim",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 7,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run626_wildleopard_d12_w01_midturn_sidesaddle_armrest_lapelsweep_halfupdo_needlepins.png",
+          "image_sha256": "b39984b9f91dbd6d1fafc6f47ba1174278a887ea6a5a113a2542dad3c91b4afc",
+          "bytes_raw": 2177020,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.601,
+          "visual_note_15r": "Strong joyful face & side-saddle; long coat + large yoke + black pumps.",
+          "note": "run 626 (Wild Leopard wave1 #7, chat #7): SAVED 1st call, 0 retries (848x1264, 2177020B, green 0.975, white 0.000); Strong joyful face & side-saddle; long coat + large yoke + black pumps. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-08": {
           "run": 627,
           "slot_number": 8,
           "slug": "d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents",
           "view": "three_quarter",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run627_wildleopard_d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents.txt",
           "prompt_sha256": "2d800616acadd97c4d8d8d1b4af96cd0b976721ffe05f194e810ad2961ebd179",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run627_wildleopard_d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents.png",
@@ -415,14 +506,27 @@
           "lighting": "Low 2700K Rembrandt R key + crushed violet fill + crimson-magenta rim",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 8,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run627_wildleopard_d12_w01_tall_sidekneel_overheadhair_waiststretch_leftsweep_crescents.png",
+          "image_sha256": "e72acf7afa54b747306f89f090dd41b154825512818e7902ff311f8b2a8181ff",
+          "bytes_raw": 2127605,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.976,
+          "white_border": 0.0,
+          "subject_fraction": 0.577,
+          "visual_note_15r": "Very strong overhead blush/gasp-grin; long coat + big yoke + black pumps.",
+          "note": "run 627 (Wild Leopard wave1 #8, chat #8): SAVED 1st call, 0 retries (848x1264, 2127605B, green 0.976, white 0.000); Very strong overhead blush/gasp-grin; long coat + big yoke + black pumps. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-09": {
           "run": 628,
           "slot_number": 9,
           "slug": "d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder",
           "view": "front",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run628_wildleopard_d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder.txt",
           "prompt_sha256": "e87f3162aedd17e8e1789690c8639673c9261ffeff2b811905908945149c2073",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run628_wildleopard_d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder.png",
@@ -435,14 +539,27 @@
           "lighting": "2800K UR key + violet fill + pink-gold rim",
           "editorial_levers": [
             "rembrandt_negative_fill"
-          ]
+          ],
+          "chat_order": 9,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run628_wildleopard_d12_w01_upright_splitkneel_railhook_earringtease_crimped_pinladder.png",
+          "image_sha256": "361ffe808ecc6ff5fbea30081f973f38d1390b6984e90c664ebdfac7c6ff8c86",
+          "bytes_raw": 2157978,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.986,
+          "white_border": 0.0,
+          "subject_fraction": 0.597,
+          "visual_note_15r": "Good tilted pout-grin & rail hook; satin + long coat + large yoke.",
+          "note": "run 628 (Wild Leopard wave1 #9, chat #9): SAVED 1st call, 0 retries (848x1264, 2157978B, green 0.986, white 0.000); Good tilted pout-grin & rail hook; satin + long coat + large yoke. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
         },
         "WL1-10": {
           "run": 629,
           "slot_number": 10,
           "slug": "d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume",
           "view": "three_quarter",
-          "status": "queued",
+          "status": "saved_unselected_pool",
           "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run629_wildleopard_d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume.txt",
           "prompt_sha256": "ffc7b0e490fce697847ad8e195ccf2ea708f3154fcb5d4d40c2d12ed5657aa9e",
           "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run629_wildleopard_d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume.png",
@@ -456,9 +573,467 @@
           "editorial_levers": [
             "rembrandt_negative_fill",
             "posture_cleavage_roll"
+          ],
+          "chat_order": 10,
+          "outcome": "saved",
+          "retries": 0,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run629_wildleopard_d12_w01_finale_stand_armrest_platformup_toprail_capesweep_maxvolume.png",
+          "image_sha256": "6da82a6f2d268eb04a043d3c259ef06e52bf9f6aec7ac86fa487ac6cf5dfa6fb",
+          "bytes_raw": 2279923,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.944,
+          "white_border": 0.0,
+          "subject_fraction": 0.617,
+          "visual_note_15r": "Strong inward-shoulder gasp-laugh; coat shorter here, still satin + big yoke + lace welts.",
+          "note": "run 629 (Wild Leopard wave1 #10, chat #10): SAVED 1st call, 0 retries (848x1264, 2279923B, green 0.944, white 0.000); Strong inward-shoulder gasp-laugh; coat shorter here, still satin + big yoke + lace welts. User: overall good, clothing looks too bulky -> W2 refines whole-dress silicone, plain-band stockings, mini fur, twin ponytails, clear leopard peep-toe heels over stockings, small leopard V only underneath, thigh paw tattoo toward s0. Kept unselected in pool; no auto-approval."
+        }
+      },
+      "pre_commit": "c08a07e",
+      "outcome_counts": {
+        "saved": 10,
+        "input_declined": 0,
+        "output_blocked": 0,
+        "transport_error": 0
+      },
+      "retries": 0,
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_36.jpg",
+      "pool_sheet": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/wave1_pool_r620_r629.jpg",
+      "ledger": {
+        "before": 620,
+        "after": 620,
+        "added_this_run": 0
+      },
+      "user_verdict": {
+        "quote": "Это все хорошо, теперь уточняю по костюму. Платье силиконовое (буквально все платье не части его) с принтом леопарда. Чулки без ряшей на ляшках. Шубка более мини. Прическа пусть будет 2 хвоста. А туфли шпильки прозрачные тоже с леопардовым принтом и с открытыми пальчиками (но в чулках). Под платьем - ничего. Только V (узкие не большие, тоже леопардовые). Тату лапка на бедре. Гоним s0. Сейчас одежда слишком «громадной» выглядит. 10 генераций поехали",
+        "kept": "Overall heat direction, exaggerated heart-pupil manga acting, blush, bold poses & 10-concept compare flow approved to continue.",
+        "changed_for_wave2": [
+          "ENTIRE dress is sleek liquid-gloss silicone with leopard print throughout (not satin with clear parts only); slim trim instead of bulky fishnet-tank look.",
+          "Stockings have narrow smooth plain elastic tops (no lace / ruffles / scallops).",
+          "Fur coat becomes a MINI cropped bolero/shrug ending high at lower ribs.",
+          "Hairstyle becomes TWO high gyaru ponytails across all 10 (varied curl/volume/bangs/pin maps, adult 25+).",
+          "Shoes become transparent leopard-print peep-toe stilettos worn over leopard stockings (stockinged toes visible).",
+          "Under dress: directly on skin with ONLY a small narrow leopard-print V-string bottom (no added bra/liner).",
+          "Small paw-print tattoo on outer left upper thigh above stocking band.",
+          "Target slot: s0; fix W1 missing-shoe (R620) & caster-base (R621/R625) drift with explicit worn clear heels + single cylindrical pedestal."
+        ],
+        "numeric_scores_given": false,
+        "slot_selected_from_w1": null
+      }
+    },
+    "wave2": {
+      "runs": "630-639",
+      "target_stage": "s0",
+      "ledger_before": 620,
+      "status": "queued_preflight_10_of_10_pass",
+      "goal": "User-refined sleek silicone Wild Leopard look: 10 distinct s0 candidates (pose x twin-tail silhouette x pin map x expression x camera x light) for manual compare / Select (and optional 0-5 ratings).",
+      "preflight_summary": {
+        "heat_lab": "10/10 PASS, 0 blocks, 0 warns",
+        "office_siren": "10/10 PASS, 0 blocks, 0 warns",
+        "negations": 0,
+        "heat_axes": "6/6 on all 10",
+        "ecchi_index_range": [
+          67.5,
+          73.8
+        ],
+        "ecchi_index_mean": 70.62,
+        "engineering_score": "100 on all 10 (max clause 35-36 words)",
+        "bytes_range": [
+          9311,
+          9694
+        ],
+        "custom_guards": "Required silicone-whole-dress / V-string / paw tattoo / TWO high ponytails / peep-toe / plain bands / mini bolero / single cylindrical pedestal; forbidden lace/scallop/ruffle/stretch-satin/chunky/oversized/caster/wheel/bra/panties/nothing-under/skin-tone/see-through/wet/damp/youth/explicit/impaired tokens across FULL prompt.",
+        "soft_risk_note": "Only soft hit is legacy 'lingerie_bedroom_terms' matching 'stiletto' (same as W1, saved R533 & r396=3.9)."
+      },
+      "preflight": {
+        "630": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 73.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9346,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "631": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 71.8,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9315,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "632": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 70.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9503,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "633": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 73.8,
+          "fabric_tension": 66,
+          "expression": 73,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9372,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "634": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 70.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 36,
+          "bytes": 9418,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "635": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 70.1,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 36,
+          "bytes": 9331,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "636": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 69.4,
+          "fabric_tension": 66,
+          "expression": 60,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9311,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "637": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 67.5,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9446,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "638": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 69.3,
+          "fabric_tension": 66,
+          "expression": 71,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9521,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        },
+        "639": {
+          "heat_lab_passed": true,
+          "office_siren_passed": true,
+          "blocks_or_warns": 0,
+          "negations": 0,
+          "heat_axis_count": 6,
+          "ecchi_index": 70.1,
+          "fabric_tension": 66,
+          "expression": 47,
+          "engineering_score": 100,
+          "max_clause_words": 35,
+          "bytes": 9694,
+          "soft_risk_hits": [
+            "lingerie_bedroom_terms"
+          ]
+        }
+      },
+      "candidates": {
+        "WL2-01": {
+          "run": 630,
+          "slot_number": 1,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_highfukan_cushionkneel_minibolero_claw_curledtwins",
+          "view": "front",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run630_wildleopard_d12_w02_s0_highfukan_cushionkneel_minibolero_claw_curledtwins.txt",
+          "prompt_sha256": "3c6d91e1df142958da24cacad47d48f2d9f7700919e4ab694cf54b85fbf4abe7",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run630_wildleopard_d12_w02_s0_highfukan_cushionkneel_minibolero_claw_curledtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Close 24mm high-fukan cushion kneel looking up; right claw-curve on mini-bolero lapel, left grips T-armrest; spiral-curled twin ponytails + leopard bows / gold X & heart pins; lower-lip catch + tongue peek; 2700K Rembrandt + magenta rim.",
+          "twin_tail_variant": "Bouncy spiral-curled high twin ponytails + side-swept pointed bangs",
+          "hairpin_arrangement": "Leopard bow ties at BOTH bases · R: gold X-pins · L: 2 mini leopard hearts",
+          "expression_acting": "Wide upward fukan heart gaze + lower-lip catch & tiny tongue peek",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "lip_catch"
+          ]
+        },
+        "WL2-02": {
+          "run": 631,
+          "slot_number": 2,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_lowaori_cornerperch_kneecross_peeptoe_heelpop_wavetwins",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run631_wildleopard_d12_w02_s0_lowaori_cornerperch_kneecross_peeptoe_heelpop_wavetwins.txt",
+          "prompt_sha256": "ccee9790bcf98235f6c0bb9d3f2ba0575ae0c3613273e329be3aa32814e6a045",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run631_wildleopard_d12_w02_s0_lowaori_cornerperch_kneecross_peeptoe_heelpop_wavetwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Low 22mm opposed-Dutch aori corner perch; smooth knee-cross toward lens + upper clear peep-toe heel-pop showing stockinged toes, left palm dents cushion, right touches twin-tail barrette; long wavy twin ponytails; half-closed hearts + gasp-grin; amber + hot-pink rim.",
+          "twin_tail_variant": "Extra-long glossy wavy high twin ponytails spilling forward + feathered split bangs",
+          "hairpin_arrangement": "Leopard ribbon wraps BOTH · L: 3-pin gold star fan · R: 2 leopard barrettes",
+          "expression_acting": "Half-closed knowing bliss hearts down into low aori + gasp-grin tongue tip",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "spiral_torsion"
+          ]
+        },
+        "WL2-03": {
+          "run": 632,
+          "slot_number": 3,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_stand_forearmrail_counterturn_collarlift_spikytwins",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run632_wildleopard_d12_w02_s0_stand_forearmrail_counterturn_collarlift_spikytwins.txt",
+          "prompt_sha256": "bd842edcac12355636a76f57cd50ede53d72014182f704f93e8a188b049835bb",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run632_wildleopard_d12_w02_s0_stand_forearmrail_counterturn_collarlift_spikytwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Standing before right backrest corner, right forearm lengthwise on top rail carrying weight + chest counter-turned to low 24mm lens; left lifts mini-bolero collar; spiky fountain twin ponytails + bow-scrunchies / gold needles; open lookback laugh; crimson-gold rim.",
+          "twin_tail_variant": "Spiky flipped fountain high twin ponytails + blunt-feathered gyaru bangs",
+          "hairpin_arrangement": "Leopard bow-scrunchies BOTH · R: 2 crossed gold needles · L: mini leopard snaps",
+          "expression_acting": "Over-right-shoulder open lookback laugh + curled tongue tip",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-04": {
+          "run": 633,
+          "slot_number": 4,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_reverse_backrestfold_overrail_vsign_crimpedtwins",
+          "view": "back",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run633_wildleopard_d12_w02_s0_reverse_backrestfold_overrail_vsign_crimpedtwins.txt",
+          "prompt_sha256": "7f092d362c9bf2fed74d7196e3c385e00d04cf42d454b5a589467c6f66b792c0",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run633_wildleopard_d12_w02_s0_reverse_backrestfold_overrail_vsign_crimpedtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Turned-around backrest fold facing rail, knees close together angled left on cushion & BOTH clear peep-toe heels worn behind inside green; both forearms on top rail, left draped, right V-sign by cheek; wide crimped twin ponytails; upper-lip tongue tip; champagne key + contre-jour.",
+          "twin_tail_variant": "Airy crimped-texture high twin ponytails fanning wide + choppy pointed bangs",
+          "hairpin_arrangement": "Leopard bow-clips BOTH · R: gold crescents · L: gold triangle + leopard mini-bars",
+          "expression_acting": "Cheeky over-rail V-sign heart gaze + tongue tip at upper-lip corner",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-05": {
+          "run": 634,
+          "slot_number": 5,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_deepslouch_armrest_clearheel_toedangle_chainlift_ringlettwins",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run634_wildleopard_d12_w02_s0_deepslouch_armrest_clearheel_toedangle_chainlift_ringlettwins.txt",
+          "prompt_sha256": "68213445854447e4c7e6eb01bdfe2e6b109cc42967c72cb685d1de54248d7a29",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run634_wildleopard_d12_w02_s0_deepslouch_armrest_clearheel_toedangle_chainlift_ringlettwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Deep diagonal slouch into backrest corner, right elbow on rail; left leg long over left T-armrest with clear leopard peep-toe stiletto dangling from stockinged toes + loose gold buckle, right clear heel planted; left lifts fine chains; ringlet twin ponytails; half-closed hearts + lip catch; crimson rim.",
+          "twin_tail_variant": "Glossy ringlet-curled high twin ponytails + deep side-swoop bang (one brow exposed)",
+          "hairpin_arrangement": "Leopard grosgrain bows BOTH · L: gold chain-pins · R: 2 mini leopard rectangles",
+          "expression_acting": "Languid half-closed heart gaze + plump lower-lip catch & tiny tongue tip",
+          "editorial_levers": [
+            "spiral_torsion",
+            "lip_catch",
+            "unfastened_dangle"
+          ]
+        },
+        "WL2-06": {
+          "run": 635,
+          "slot_number": 6,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_rear34_railfold_lookback_minibolero_backzip_wavetwins",
+          "view": "back",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run635_wildleopard_d12_w02_s0_rear34_railfold_lookback_minibolero_backzip_wavetwins.txt",
+          "prompt_sha256": "6ef250bfae98f74a1b87bd4a6f4756c268d0991058c2d064a982aab216fc76e9",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run635_wildleopard_d12_w02_s0_rear34_railfold_lookback_minibolero_backzip_wavetwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Rear-3/4 standing fold into backrest: both hands grip top rail & armrest post, mini bolero at elbows framing upper back & gold back-zip, left leg long / right clear peep-toe heel-pop; over-left-shoulder heart lookback; long wavy twin ponytails + gold ladder / heart-star pins; amber + magenta rim.",
+          "twin_tail_variant": "Sleek-rooted high twin ponytails bursting into long messy gyaru waves down back",
+          "hairpin_arrangement": "Leopard ribbon ties BOTH · L: 4-pin gold ladder · R: leopard heart & star clips",
+          "expression_acting": "Over-left-shoulder magnetic lookback + radiant gasp-laugh tongue tip",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-07": {
+          "run": 636,
+          "slot_number": 7,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_midturn_sidesaddle_armrest_lapelflick_wrappedtwins",
+          "view": "side",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run636_wildleopard_d12_w02_s0_midturn_sidesaddle_armrest_lapelflick_wrappedtwins.txt",
+          "prompt_sha256": "6164c990d613b287baceba536649fab092cec1c7b0a91f56fd11e253f6294591",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run636_wildleopard_d12_w02_s0_midturn_sidesaddle_armrest_lapelflick_wrappedtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Dynamic mid-turn side-saddle across dented right T-armrest, calves folded & ankles crossed in crystal-clear peep-toe stilettos against green; right braced on cushion, left flicks mini-bolero lapel; hair-wrapped flying twin ponytails + gold needles; exuberant heart laugh; gold-magenta rim.",
+          "twin_tail_variant": "Hair-wrapped high twin ponytails with flying teased tips + curved pointed bangs",
+          "hairpin_arrangement": "Mini leopard bows on hair-wrapped bases · R: 2 gold ornamental needles · L: gold stars",
+          "expression_acting": "Joyful mid-turn tilt + wide sparkling heart laugh-grin",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-08": {
+          "run": 637,
+          "slot_number": 8,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_tallsidekneel_overhead_twintail_lift_waiststretch_puffedtwins",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run637_wildleopard_d12_w02_s0_tallsidekneel_overhead_twintail_lift_waiststretch_puffedtwins.txt",
+          "prompt_sha256": "8ae1ee21e4c3d57864d46679d05d1f2d4ebf29b9791879f3d165e97f7baa864e",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run637_wildleopard_d12_w02_s0_tallsidekneel_overhead_twintail_lift_waiststretch_puffedtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Tall side-kneel lifted high off heels on cushion, BOTH clear peep-toe heels worn behind inside green; left arm overhead lifts left twin ponytail by its bow, stretching silicone waist, right palm on T-armrest; puffed ringlet-wave twin ponytails + gold crescents; down-into-aori gasp-grin; Rembrandt + crimson rim.",
+          "twin_tail_variant": "Ultra-puffed crown + cascading ringlet-and-wave high twin ponytails + thick fringe clumps",
+          "hairpin_arrangement": "Leopard bow barrettes BOTH · L: gold crescents · R: gold cross-pins + long leopard bar",
+          "expression_acting": "Down-into-aori overhead twin-tail lift gaze + thrilled gasp-grin",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-09": {
+          "run": 638,
+          "slot_number": 9,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_upright_splitkneel_railhook_earringtease_asymtwins",
+          "view": "front",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run638_wildleopard_d12_w02_s0_upright_splitkneel_railhook_earringtease_asymtwins.txt",
+          "prompt_sha256": "458c6114b011cd0f21f105fc61ecf8b29d163b0f836ed238a87f2622caa7ae64",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run638_wildleopard_d12_w02_s0_upright_splitkneel_railhook_earringtease_asymtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Upright split-level cushion kneel (left knee forward, right back, thighs angled left under short silicone hem), BOTH clear peep-toe heels worn inside green; right elbow hooked over top rail, left toys with gold hoop & clip; asymmetric-height crimped-flip twin ponytails; tilted pout-grin; pink-gold rim.",
+          "twin_tail_variant": "Asymmetric-height high twin ponytails (left higher), crimped-flip ends + mixed bangs",
+          "hairpin_arrangement": "Leopard snap bows BOTH · L: gold triangle & bar fan · R: 3-pin diagonal leopard ladder",
+          "expression_acting": "Tilted feline mischief + one brow raised + parted pout-grin tongue tip",
+          "editorial_levers": [
+            "rembrandt_negative_fill"
+          ]
+        },
+        "WL2-10": {
+          "run": 639,
+          "slot_number": 10,
+          "target_stage": "s0",
+          "slug": "d12_w02_s0_finale_armrest_clearheel_up_toprail_minibolero_maxtwins",
+          "view": "three_quarter",
+          "status": "queued",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run639_wildleopard_d12_w02_s0_finale_armrest_clearheel_up_toprail_minibolero_maxtwins.txt",
+          "prompt_sha256": "6dc28857c63a5378d67c8e866013b4ac86584353355ae8e79c69cc86b36850c1",
+          "target_raw": "deliverables/ecchi-siren-v46/heat_lab/run639_wildleopard_d12_w02_s0_finale_armrest_clearheel_up_toprail_minibolero_maxtwins.png",
+          "reference": "public/art/heroine_t1_s2.webp (single ref; identity/face/palette/chair)",
+          "blocks": 9,
+          "pose_and_camera": "Finale split-level stand: LEFT crystal-clear leopard peep-toe stiletto planted on dented left T-armrest pad (knee angled left), right leg long in clear heel on green; right grips top rail, left opens mini-bolero lapel; maximal curled twin ponytails + statement bows; inward shoulder roll + peak gasp-laugh.",
+          "twin_tail_variant": "Maximal-volume stage high twin ponytails with big curls & flipped ends + sweeping bangs",
+          "hairpin_arrangement": "Statement leopard bow-bars BOTH · R: gold stars & long needles · L: mini leopard hearts",
+          "expression_acting": "Finale direct heart-pupil lock + inward shoulder roll + radiant gasp-laugh",
+          "editorial_levers": [
+            "rembrandt_negative_fill",
+            "posture_cleavage_roll"
           ]
         }
       }
     }
+  },
+  "latest_user_direction": {
+    "quote": "Это все хорошо, теперь уточняю по костюму. Платье силиконовое (буквально все платье не части его) с принтом леопарда. Чулки без ряшей на ляшках. Шубка более мини. Прическа пусть будет 2 хвоста. А туфли шпильки прозрачные тоже с леопардовым принтом и с открытыми пальчиками (но в чулках). Под платьем - ничего. Только V (узкие не большие, тоже леопардовые). Тату лапка на бедре. Гоним s0. Сейчас одежда слишком «громадной» выглядит. 10 генераций поехали",
+    "target_slot": "s0",
+    "wave": "wave2 (R630-R639)",
+    "order_lock": "Office Siren (live) -> Salad Gyaru Day 11 (complete, staged) -> Wild Leopard (drafts only, assembly deferred)"
+  },
+  "costume_lock_v2_user_refined": {
+    "source_quote": "Это все хорошо, теперь уточняю по костюму. Платье силиконовое (буквально все платье не части его) с принтом леопарда. Чулки без ряшей на ляшках. Шубка более мини. Прическа пусть будет 2 хвоста. А туфли шпильки прозрачные тоже с леопардовым принтом и с открытыми пальчиками (но в чулках). Под платьем - ничего. Только V (узкие не большие, тоже леопардовые). Тату лапка на бедре. Гоним s0. Сейчас одежда слишком «громадной» выглядит. 10 генераций поехали",
+    "target_stage_now": "s0",
+    "anti_bulk_goal": "Clothes looked too bulky in W1 -> lightweight second-skin silicone dress + mini cropped fur + sleek plain-band stockings + clear peep-toe stilettos.",
+    "dress": "ENTIRE mini dress (straps, bodice, waist AND skirt) = ONE ultra-thin second-skin liquid-gloss translucent honey-clear silicone layer with golden-ochre/caramel/espresso leopard rosettes suspended inside the silicone throughout; long glassy white specular ribbons + refractive rolled edges + fan tension creases; dense rosette placement over bust & pelvis + smooth non-explicit anime shaping keep intimate anatomy covered. Black micro-net beneath SEPARATE clear silicone film is kept only as NARROW delicate trim at deep-V neckline and two slim crescent side-waist accents (fine black piping, tiny gold O-ring & bar-tacks), never a bulky fishnet tank.",
+    "under_dress": "Unlined silicone dress rests directly over her figure with ONLY a tiny narrow leopard-print V-string bottom underneath (slim string sides along hip creases + small narrow leopard V front, firm elastic rim). No added bra, liner, shorts or modesty panels.",
+    "stockings": "Fine warm caramel-nylon mist leopard-print thigh-highs up to NARROW SMOOTH PLAIN elastic top bands (straight clean edges, gentle elastic indentation; ZERO lace / scallops / ruffles / frills).",
+    "paw_tattoo": "Small crisp black paw-print tattoo (four tiny toe pads + one rounded main pad) on outer LEFT upper thigh just above the smooth stocking band.",
+    "fur_coat": "MINI cropped plush leopard-print faux-fur bolero ending high at lower ribs just beneath the bust (small soft shawl collar, short lightweight pelts), resting open on shoulders / slipped lightly to upper arm.",
+    "shoes": "BOTH feet wear crystal-clear transparent lucite peep-toe stiletto heels: slim 12cm needle heels, low 2cm clear platforms, leopard-print insoles + tiny rosettes suspended inside clear heels, open peep-toe fronts & clear vamp straps revealing leopard-nylon-covered toes inside, clear ankle straps with tiny gold buckles; BOTH complete heels WORN on feet inside green in every pose.",
+    "hair": "TWO high teased adult-gyaru ponytails (left & right) in all 10 with leopard ties at BOTH bases + varied curl/wave/crimp/flip silhouettes, dramatic bangs, loose face-framing strands & asymmetric leopard + gold metallic pin maps; clearly adult 25+ club-gyaru face & makeup.",
+    "jewelry_and_face": "Fine layered gold chains & delicate necklaces, slim black velvet choker with small gold O-ring & heart charm, bold gold door-knocker hoops, dainty stacked gold rings, black gold-studded gyaru nails, eyewear off face.",
+    "chair_fix_from_w1": "Body-scaled black woven-backrest T-armrest chair on ONE single central black cylindrical pedestal column extending straight down toward lower green on a slim fixed round hub (avoid W1 R621/R625 5-star caster drift); #00FF00 >=6% sides/top, >=5% bottom."
   }
 }
