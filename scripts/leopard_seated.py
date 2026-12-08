@@ -163,7 +163,11 @@ SEATED_SPECS: list[SeatedSpec] = [
     ),
 ]
 
-ACTIVE_SPECS = SEATED_SPECS
+# R805/R806 saved (offer_options user picks); R807 output_blocked (0 retries).
+# R808/R809 stopped pre-send by Arena's 3-option-selections/response cap; R808+ W20b superseded by
+# W20c `scripts/leopard_canon.py` (`R808–R817`) after user flagged battle-model art/outfit drift.
+WAVE20B_SENT_SPECS: list[SeatedSpec] = [s for s in SEATED_SPECS if s.run_id in (805, 806, 807)]
+ACTIVE_SPECS = WAVE20B_SENT_SPECS
 STAGE_BY_RUN = {s.run_id: s.stage for s in SEATED_SPECS}
 
 

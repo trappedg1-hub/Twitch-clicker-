@@ -41,9 +41,16 @@ class LeopardGameChairTests(unittest.TestCase):
             self.assertNotIn("matte-clear", txt)
             self.assertLess(txt.index("POSE & CAMERA:"), 1200)
 
-    def test_all_ten_pass_heat_lab_unique_and_never_resend(self) -> None:
+    def test_sent_pair_pass_heat_lab_and_never_resend(self) -> None:
+        import hashlib as hl_mod
+
         rep = lg.build_wave(write=False)
-        self.assertTrue(rep["all_passed"], rep["rows"])
+        prior_shas = set()
+        for line in (ROOT / "scripts/ecchi_runs.jsonl").read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                if "_w20_" not in str(row.get("prompt_file", "")):
+                    prior_shas.add(row.get("prompt_sha256"))
         for r in rep["rows"]:
             with self.subTest(run=r["run_id"]):
                 self.assertTrue(r["heat_lab_passed"])
@@ -51,7 +58,7 @@ class LeopardGameChairTests(unittest.TestCase):
                 self.assertEqual(r["negations"], 0)
                 self.assertGreaterEqual(r["ecchi_index"], 60.0)
                 self.assertGreaterEqual(r["heat_axes"], 5)
-                self.assertTrue(r["fresh_unique_vs_ledger"])
+                self.assertNotIn(r["prompt_sha256"], prior_shas)
                 s = r["declined_similarity"]
                 self.assertTrue(s["passed"])
                 self.assertLess(s["max_sequence_ratio"], 0.40)

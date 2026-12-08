@@ -7098,6 +7098,399 @@
       },
       "numeric_scores_given": false,
       "slot_selected": null
+    },
+    "wave20": {
+      "runs_planned": [
+        803,
+        804,
+        805,
+        806,
+        807,
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        817
+      ],
+      "subwaves": {
+        "20a": [
+          803,
+          804
+        ],
+        "20a_superseded_pre_send": [
+          805,
+          806,
+          807,
+          808,
+          809,
+          810,
+          811,
+          812
+        ],
+        "20b": [
+          805,
+          806,
+          807
+        ],
+        "20b_superseded_pre_send": [
+          808,
+          809,
+          810,
+          811,
+          812,
+          813,
+          814
+        ],
+        "20c": [
+          808,
+          809,
+          810,
+          811,
+          812,
+          813,
+          814,
+          815,
+          816,
+          817
+        ]
+      },
+      "runs_attempted": [
+        803,
+        804,
+        805,
+        806,
+        807
+      ],
+      "unsent_queue": [
+        808,
+        809,
+        810,
+        811,
+        812,
+        813,
+        814,
+        815,
+        816,
+        817
+      ],
+      "retryable_output_blocked": [
+        804,
+        807
+      ],
+      "target_stages": {
+        "s1": [
+          805,
+          806,
+          808,
+          809
+        ],
+        "s2": [
+          807,
+          810,
+          811
+        ],
+        "s3": [
+          812,
+          813
+        ],
+        "s4": [
+          814,
+          815
+        ],
+        "s5": [
+          816,
+          817
+        ]
+      },
+      "status": "in_progress_3_saved_2_output_blocked_0_input_declined_10_unsent__w20c_canon_model_s0_booties",
+      "send_protocol": "20a/20b: offer_options:true battle (<=3/response, <=10 imgs/turn) -> user flagged non-canon art hand & outfit drift; 20c: default single-call 848x1264 canon model (offer_options:false), 2 runs/stage selectable vs s0.",
+      "outcome_counts": {
+        "saved": 3,
+        "input_declined": 0,
+        "output_blocked": 2,
+        "transport_error": 0
+      },
+      "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20_raw_qa.json",
+      "preflight_ready_files": {
+        "20a": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20_gamechair_preflight_ready.json",
+        "20b": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20b_seated_preflight_ready.json",
+        "20c": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20c_canon_preflight_ready.json"
+      },
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_55.jpg",
+      "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_s1_wave20_vs_s0.jpg",
+      "ledger": {
+        "before_at_wave_start": 787,
+        "before_this_execution": 792,
+        "after": 792,
+        "attempted_rows": 5,
+        "appended_this_execution": 0
+      },
+      "candidates": {
+        "WL20A-R803": {
+          "run": 803,
+          "subwave": "20a",
+          "slug": "armrest_perch_high_chain",
+          "target_stage": "s1(rejected_non_game)",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run803_wildleopard_d12_w20_g01_armrest_perch_high_chain_gamechair.txt",
+          "prompt_sha256": "5f06545f58d1710d8e5c0e34a328f971a750063bbc84fa76dcc8f0b9ee120b1b",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9118,
+          "ecchi_index": 67.8,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_user_rejected_non_game",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run803_wildleopard_d12_w20_g01_armrest_perch_high_chain_gamechair.png",
+          "image_sha256": "aa5d776a26941555a5482b71eb3866c6dca17718a70471e0b2d9564d227a4742",
+          "bytes_raw": 7510000,
+          "width": 1664,
+          "height": 2496,
+          "green_border": 0.993,
+          "white_border": 0.0,
+          "subject_fraction": 0.413,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0102,
+              "canvas_green_spill_frac": 0.0032,
+              "interior_pale_total": 0.0008,
+              "interior_pale_largest": 0.0002,
+              "margins": {
+                "top": 0.0325,
+                "bottom": 0.0533,
+                "left": 0.0919,
+                "right": 0.1016
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.7571,
+              "low_dark_blobs": [
+                {
+                  "area_px": 140879,
+                  "cx": 0.483,
+                  "y1": 0.9467,
+                  "w_over_h": 1.78
+                }
+              ]
+            }
+          },
+          "visual_note": "USER-PICKED from W20a 2-option battle; raw_qa PASS; USER REJECTED as non-game (\"Все равно генерация не игровая\"), key_ready:false. Honest drifts (15r): distant 3/4 catalog full-chair shot (s=0.413 vs s0 0.617), towering mesh backrest above crown, lavender-purple ponytail tips, heart pupils lost, cool pink-taupe film with dark V-fold at lower hem (violates under-dress = nothing), bolero grew wrist-length sleeves, tight t3.2% margin.",
+          "note": "run 803 (Wild Leopard W20a s1(rejected_non_game) armrest_perch_high_chain, offer_options:true user pick): SAVED, 0 retries (1664x2496, 7510000B; strict g=0.993 w=0.000 s=0.413; raw_qa=PASS, IoU_s0=0.7571); USER-PICKED from W20a 2-option battle; raw_qa PASS; USER REJECTED as non-game (\"Все равно генерация не игровая\"), key_ready:false. Honest drifts (15r): distant 3/4 catalog full-chair shot (s=0.413 vs s0 0.617), towering mesh backrest above crown, lavender-purple ponytail tips, heart pupils lost, cool pink-taupe film with dark V-fold at lower hem (violates under-dress = nothing), bolero grew wrist-length sleeves, tight t3.2% margin."
+        },
+        "WL20A-R804": {
+          "run": 804,
+          "subwave": "20a",
+          "slug": "lie_diagonal_across_gamechair",
+          "target_stage": "s1(rejected_non_game)",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run804_wildleopard_d12_w20_g02_lie_diagonal_across_gamechair_gamechair.txt",
+          "prompt_sha256": "8f9101861914346ef81f9bbab541ec03d332a31eac0a471601bfda4102dfeda7",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "output_blocked",
+          "bytes_prompt": 9097,
+          "ecchi_index": 68.5,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "output_blocked",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 804 (Wild Leopard W20a s1(rejected_non_game) lie_diagonal_across_gamechair): OUTPUT_BLOCKED — model(s) returned no image on 1st call; 0 retries; NOT in input_declined never-resend pool."
+        },
+        "WL20B-R805": {
+          "run": 805,
+          "subwave": "20b",
+          "slug": "seated_oneknee_up_oneleg_long",
+          "target_stage": "s1",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run805_wildleopard_d12_w20b_s1a_seated_oneknee_up_oneleg_long_seated.txt",
+          "prompt_sha256": "21c167baa550f0aeeec81710f5f4519d04798393f90ec82086aad1feb49f0e91",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9597,
+          "ecchi_index": 65.5,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run805_wildleopard_d12_w20b_s1a_seated_oneknee_up_oneleg_long_seated.png",
+          "image_sha256": "2d233aeaa856b358254050220cb303a69cc95d3155e738ae9fd2b2f0e4ae24d6",
+          "bytes_raw": 4441795,
+          "width": 1664,
+          "height": 2496,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.402,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins",
+              "low_outer_hand_check"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0111,
+              "canvas_green_spill_frac": 0.0034,
+              "interior_pale_total": 0.0002,
+              "interior_pale_largest": 0.0,
+              "margins": {
+                "top": 0.0709,
+                "bottom": 0.022,
+                "left": 0.0535,
+                "right": 0.0541
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.7309,
+              "low_dark_blobs": [
+                {
+                  "area_px": 87795,
+                  "cx": 0.488,
+                  "y1": 0.9243,
+                  "w_over_h": 1.65
+                },
+                {
+                  "area_px": 41959,
+                  "cx": 0.796,
+                  "y1": 0.9776,
+                  "w_over_h": 0.53
+                }
+              ]
+            }
+          },
+          "visual_note": "W20b s1a USER-PICKED from 2-option battle; raw_qa PASS (warns tight_frame_margins b2.2%/l5.3%/r5.4%, low_outer_hand_check). Wins: frontal seated streamer in her own woven-backrest T-armrest chair, short plush fur sleeve caps behind upper arms, visible pink heart pupils + open tongue-tip laugh, NO V-brief/V-fold, both peep-toes with crimson tips, whole 1-column disc. Drifts (15r): pose settled into thigh-over-thigh cross instead of one-knee-up + one-long-leg; silver-pearl film over chest/midriff instead of >80% warm peach; violet-magenta lower curl tips; gold bangles landed on wrist while ankle chain is faint; battle-model illustrator hand differs from canon s0 (user flagged style/outfit drift).",
+          "note": "run 805 (Wild Leopard W20b s1 seated_oneknee_up_oneleg_long, offer_options:true user pick): SAVED, 0 retries (1664x2496, 4441795B; strict g=1.000 w=0.000 s=0.402; raw_qa=PASS, IoU_s0=0.7309); W20b s1a USER-PICKED from 2-option battle; raw_qa PASS (warns tight_frame_margins b2.2%/l5.3%/r5.4%, low_outer_hand_check). Wins: frontal seated streamer in her own woven-backrest T-armrest chair, short plush fur sleeve caps behind upper arms, visible pink heart pupils + open tongue-tip laugh, NO V-brief/V-fold, both peep-toes with crimson tips, whole 1-column disc. Drifts (15r): pose settled into thigh-over-thigh cross instead of one-knee-up + one-long-leg; silver-pearl film over chest/midriff instead of >80% warm peach; violet-magenta lower curl tips; gold bangles landed on wrist while ankle chain is faint; battle-model illustrator hand differs from canon s0 (user flagged style/outfit drift)."
+        },
+        "WL20B-R806": {
+          "run": 806,
+          "subwave": "20b",
+          "slug": "seated_sidesit_spiral_ankles",
+          "target_stage": "s1",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run806_wildleopard_d12_w20b_s1b_seated_sidesit_spiral_ankles_seated.txt",
+          "prompt_sha256": "7f9ad95654d533937abf20f90fe012bd1f78550ee303cc8b69a559e9287f5c7e",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9529,
+          "ecchi_index": 63.4,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run806_wildleopard_d12_w20b_s1b_seated_sidesit_spiral_ankles_seated.png",
+          "image_sha256": "bb152c4c1e1e098b23129b097624df8cdaf558c30cf03c273cdb181b8e10302e",
+          "bytes_raw": 4629441,
+          "width": 1664,
+          "height": 2496,
+          "green_border": 1.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.425,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins",
+              "raw_orphan_limb"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0134,
+              "canvas_green_spill_frac": 0.0037,
+              "interior_pale_total": 0.0051,
+              "interior_pale_largest": 0.0006,
+              "margins": {
+                "top": 0.0485,
+                "bottom": 0.02,
+                "left": 0.0817,
+                "right": 0.0907
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.8002,
+              "low_dark_blobs": [
+                {
+                  "area_px": 94911,
+                  "cx": 0.496,
+                  "y1": 0.9483,
+                  "w_over_h": 1.29
+                },
+                {
+                  "area_px": 57172,
+                  "cx": 0.739,
+                  "y1": 0.98,
+                  "w_over_h": 0.88
+                }
+              ]
+            }
+          },
+          "visual_note": "W20b s1b USER-PICKED from 2-option battle; raw_qa PASS (warns tight_frame_margins t4.9%/b2.0%, raw_orphan_limb heuristic; eye-check sees both arms & five-finger hands attached with faint green fringe at outer hand). Wins: frontal seated streamer composition, near JET-BLACK wavy twin-tails, pink heart pupils under half-lids, dense blush, tongue-tip smile, short fur sleeve puffs off chest, warm-peach belly + waist chain, plain dark hosiery bands + outer-left paw, solid-black peep-toes with crimson toes, whole 1-column disc, no separate underwear. Drifts (15r): curved film cut arc on viewer-left hip + pearly chest sheen; open-heel strap stilettos instead of s0 closed-heel peep-toe platform booties; finer leopard rosettes; giant door-knocker hoops; legs lower than s0 M-knees (IoU_s0=0.8002 watch); battle-model art hand differs from canon (user flagged).",
+          "note": "run 806 (Wild Leopard W20b s1 seated_sidesit_spiral_ankles, offer_options:true user pick): SAVED, 0 retries (1664x2496, 4629441B; strict g=1.000 w=0.000 s=0.425; raw_qa=PASS, IoU_s0=0.8002); W20b s1b USER-PICKED from 2-option battle; raw_qa PASS (warns tight_frame_margins t4.9%/b2.0%, raw_orphan_limb heuristic; eye-check sees both arms & five-finger hands attached with faint green fringe at outer hand). Wins: frontal seated streamer composition, near JET-BLACK wavy twin-tails, pink heart pupils under half-lids, dense blush, tongue-tip smile, short fur sleeve puffs off chest, warm-peach belly + waist chain, plain dark hosiery bands + outer-left paw, solid-black peep-toes with crimson toes, whole 1-column disc, no separate underwear. Drifts (15r): curved film cut arc on viewer-left hip + pearly chest sheen; open-heel strap stilettos instead of s0 closed-heel peep-toe platform booties; finer leopard rosettes; giant door-knocker hoops; legs lower than s0 M-knees (IoU_s0=0.8002 watch); battle-model art hand differs from canon (user flagged)."
+        },
+        "WL20B-R807": {
+          "run": 807,
+          "subwave": "20b",
+          "slug": "seated_knees_apart_cushion_brace",
+          "target_stage": "s2",
+          "send_mode": "offer_options_true_2model_user_pick",
+          "offer_options": true,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run807_wildleopard_d12_w20b_s2a_seated_knees_apart_cushion_brace_seated.txt",
+          "prompt_sha256": "793c8cb437255c59de2405522000547915ac14bdb22ceb18ef9fd8fb07b3cd5d",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "output_blocked",
+          "bytes_prompt": 9528,
+          "ecchi_index": 67.8,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "output_blocked",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 807 (Wild Leopard W20b s2 seated_knees_apart_cushion_brace): OUTPUT_BLOCKED — model(s) returned no image on 1st call; 0 retries; NOT in input_declined never-resend pool."
+        }
+      },
+      "numeric_scores_given": false,
+      "slot_selected": null
     }
   },
   "latest_user_direction": {
