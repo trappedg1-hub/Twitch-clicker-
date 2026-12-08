@@ -167,7 +167,11 @@ CANON_SPECS: list[CanonSpec] = [
     ),
 ]
 
-ACTIVE_SPECS = CANON_SPECS
+# R808 & R810 input_declined (never-resend); R809 saved (canon hand + s0 booties restored; raw-QA BLOCK
+# on t1_s2 M-knees clone IoU .8934 / edge crops / opaque beige film). Unsent R811-R817 v1 superseded by
+# `scripts/leopard_canon_v2.py` (`R811–R820`, W20d) restoring R729 clear-membrane optics + W14 anti-attractor.
+WAVE20C_SENT_SPECS: list[CanonSpec] = [s for s in CANON_SPECS if s.run_id in (808, 809, 810)]
+ACTIVE_SPECS = WAVE20C_SENT_SPECS
 STAGE_BY_RUN = {s.run_id: s.stage for s in CANON_SPECS}
 
 

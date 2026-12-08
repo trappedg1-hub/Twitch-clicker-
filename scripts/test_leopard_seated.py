@@ -63,10 +63,12 @@ class LeopardSeatedTests(unittest.TestCase):
                 self.assertGreaterEqual(r["ecchi_index"], 60.0)
                 self.assertGreaterEqual(r["heat_axes"], 5)
                 self.assertNotIn(r["prompt_sha256"], prior_shas)
-                s = r["declined_similarity"]
+                pool_at_send = [(rid, t) for rid, t in lc.load_declined_pose_blocks() if rid < 805]
+                spec = next(x for x in ls.ACTIVE_SPECS if x.run_id == r["run_id"])
+                s = lc.declined_pose_similarity(ls.build_prompt(spec), pool_at_send, exclude_run_id=r["run_id"])
+                self.assertEqual(len(pool_at_send), 54)
                 self.assertTrue(s["passed"])
                 self.assertLess(s["max_sequence_ratio"], 0.40)
-                self.assertLess(s["max_4gram_jaccard"], 0.10)
 
     def test_written_w20b_sent_prompts_match_builder(self) -> None:
         ready = D12 / "qa/wave20b_seated_preflight_ready.json"

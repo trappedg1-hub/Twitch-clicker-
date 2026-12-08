@@ -1,0 +1,385 @@
+{
+  "wave": "20d",
+  "profile": "heat_lab",
+  "offer_options": false,
+  "send_mode": "default single-call model (848x1264 canon hand as s0=R729 / R750 / R759 / R809); two runs per stage selectable vs s0",
+  "run_ids": [
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820
+  ],
+  "stage_plan": {
+    "s1": [
+      811,
+      812
+    ],
+    "s2": [
+      813,
+      814
+    ],
+    "s3": [
+      815,
+      816
+    ],
+    "s4": [
+      817,
+      818
+    ],
+    "s5": [
+      819,
+      820
+    ]
+  },
+  "ref_stack": "single read-only canon ref public/art/heroine_t1_s2.webp; full-body s0=R729 pixels offline",
+  "fixes_vs_r809": "R729 wrinkle-free clear-membrane optics restored; leopard knit over all 5 peep-toe toes; W14 anti-attractor 74-78% framing & >=9%/8% vivid #00FF00 margins; calm outward/diagonal leg phrasing after R808/R810 input_declined.",
+  "all_passed": true,
+  "rows": [
+    {
+      "run_id": 811,
+      "target_stage": "s1",
+      "variant": "a",
+      "heat_step": 1,
+      "slug": "v2_sideangle_lowknees_anklecross_chain",
+      "view": "front_right_close",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run811_wildleopard_d12_w20d_s1a_v2_sideangle_lowknees_anklecross_chain.txt",
+      "prompt_sha256": "d229f4deae2ab6d7def270d867289dfde899e0414da76eb40aa3c3dbe428925f",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9728,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2441,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.1743,
+        "nearest_declined_run_jaccard": 808,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 811
+      }
+    },
+    {
+      "run_id": 812,
+      "target_stage": "s1",
+      "variant": "b",
+      "heat_step": 1,
+      "slug": "v2_diagonal_longlegs_twintail_gather",
+      "view": "high_front_left_18",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run812_wildleopard_d12_w20d_s1b_v2_diagonal_longlegs_twintail_gather.txt",
+      "prompt_sha256": "36ab33aa7fc82f743570fff39c307d91833c86319def85453e2adbf159e0759e",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9756,
+      "ecchi_index": 69.5,
+      "heat_axes": 6,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2507,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0981,
+        "nearest_declined_run_jaccard": 808,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 812
+      }
+    },
+    {
+      "run_id": 813,
+      "target_stage": "s2",
+      "variant": "a",
+      "heat_step": 2,
+      "slug": "v2_frontedge_high_thigh_cross",
+      "view": "high_front_left_18",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run813_wildleopard_d12_w20d_s2a_v2_frontedge_high_thigh_cross.txt",
+      "prompt_sha256": "0c08930ec3655ccbfdd07755c64591dcb2270b4f15168a1898212e391efb1d55",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9888,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2159,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.1164,
+        "nearest_declined_run_jaccard": 810,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 813
+      }
+    },
+    {
+      "run_id": 814,
+      "target_stage": "s2",
+      "variant": "b",
+      "heat_step": 2,
+      "slug": "v2_spiral_longleft_rightheel_pop",
+      "view": "front_left_close",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run814_wildleopard_d12_w20d_s2b_v2_spiral_longleft_rightheel_pop.txt",
+      "prompt_sha256": "21936750a829db71afa7dfc1db86a7bf6c412ba3e281f134ec329d435d4e0795",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9764,
+      "ecchi_index": 68.7,
+      "heat_axes": 5,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.212,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.083,
+        "nearest_declined_run_jaccard": 810,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 814
+      }
+    },
+    {
+      "run_id": 815,
+      "target_stage": "s3",
+      "variant": "a",
+      "heat_step": 3,
+      "slug": "v2_armrest_prop_diagonal_lounge",
+      "view": "high_front_right_18",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run815_wildleopard_d12_w20d_s3a_v2_armrest_prop_diagonal_lounge.txt",
+      "prompt_sha256": "a8dc084861339e757bb15cfe979e26117c5d838cba176915c39e434eda538ad1",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9880,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1544,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0799,
+        "nearest_declined_run_jaccard": 808,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 815
+      }
+    },
+    {
+      "run_id": 816,
+      "target_stage": "s3",
+      "variant": "b",
+      "heat_step": 3,
+      "slug": "v2_backarch_outward_cushion_corners",
+      "view": "high_front_18",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run816_wildleopard_d12_w20d_s3b_v2_backarch_outward_cushion_corners.txt",
+      "prompt_sha256": "93023d1c1fa8a86ab705733fca16d66e49e9a918fa5839bfb3e643254eedec86",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9765,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2469,
+        "nearest_declined_run_seq": 810,
+        "max_4gram_jaccard": 0.1803,
+        "nearest_declined_run_jaccard": 810,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 816
+      }
+    },
+    {
+      "run_id": 817,
+      "target_stage": "s4",
+      "variant": "a",
+      "heat_step": 4,
+      "slug": "v2_sidelounge_rightcalf_over_rim",
+      "view": "front_right_close_high",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run817_wildleopard_d12_w20d_s4a_v2_sidelounge_rightcalf_over_rim.txt",
+      "prompt_sha256": "29697ae8b755c663d21ae326c07ec4433af3f5359423a6956a91f9a6b029857d",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9968,
+      "ecchi_index": 71.7,
+      "heat_axes": 5,
+      "engineering_score": 92,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2074,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0646,
+        "nearest_declined_run_jaccard": 810,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 817
+      }
+    },
+    {
+      "run_id": 818,
+      "target_stage": "s4",
+      "variant": "b",
+      "heat_step": 4,
+      "slug": "v2_highcross_forward_heartgaze",
+      "view": "high_front_right_close",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run818_wildleopard_d12_w20d_s4b_v2_highcross_forward_heartgaze.txt",
+      "prompt_sha256": "084c3651ed6ce48dc4951bc9c022dccd49b81bb753fc85b4f8cc320559da5c68",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 9813,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2125,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0982,
+        "nearest_declined_run_jaccard": 808,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 818
+      }
+    },
+    {
+      "run_id": 819,
+      "target_stage": "s5",
+      "variant": "a",
+      "heat_step": 5,
+      "slug": "v2_peak_diag_twist_long_foreground",
+      "view": "high_front_right_finale",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run819_wildleopard_d12_w20d_s5a_v2_peak_diag_twist_long_foreground.txt",
+      "prompt_sha256": "0f07e15ded8d0d0fa70daf281e8a941e73fd1ac35b9f2661e75dbc54bc1b4ec8",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 10067,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1611,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.1088,
+        "nearest_declined_run_jaccard": 810,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 819
+      }
+    },
+    {
+      "run_id": 820,
+      "target_stage": "s5",
+      "variant": "b",
+      "heat_step": 5,
+      "slug": "v2_peak_backlounge_opposite_diagonals",
+      "view": "high_front_finale",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run820_wildleopard_d12_w20d_s5b_v2_peak_backlounge_opposite_diagonals.txt",
+      "prompt_sha256": "342b1588d1fef7a703dbdef5484f070499aac0a9645bb602be988c8cca08a468",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 10102,
+      "ecchi_index": 68.7,
+      "heat_axes": 5,
+      "engineering_score": 100,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1662,
+        "nearest_declined_run_seq": 781,
+        "max_4gram_jaccard": 0.0891,
+        "nearest_declined_run_jaccard": 808,
+        "passed": true,
+        "declined_pool_size": 56,
+        "excluded_self_run": 820
+      }
+    }
+  ]
+}

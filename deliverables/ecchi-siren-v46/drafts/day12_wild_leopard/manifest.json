@@ -7115,7 +7115,10 @@
         814,
         815,
         816,
-        817
+        817,
+        818,
+        819,
+        820
       ],
       "subwaves": {
         "20a": [
@@ -7149,7 +7152,9 @@
         "20c": [
           808,
           809,
-          810,
+          810
+        ],
+        "20c_superseded_pre_send": [
           811,
           812,
           813,
@@ -7157,6 +7162,18 @@
           815,
           816,
           817
+        ],
+        "20d": [
+          811,
+          812,
+          813,
+          814,
+          815,
+          816,
+          817,
+          818,
+          819,
+          820
         ]
       },
       "runs_attempted": [
@@ -7164,19 +7181,22 @@
         804,
         805,
         806,
-        807
-      ],
-      "unsent_queue": [
+        807,
         808,
         809,
-        810,
+        810
+      ],
+      "unsent_queue": [
         811,
         812,
         813,
         814,
         815,
         816,
-        817
+        817,
+        818,
+        819,
+        820
       ],
       "retryable_output_blocked": [
         804,
@@ -7187,31 +7207,34 @@
           805,
           806,
           808,
-          809
+          809,
+          811,
+          812
         ],
         "s2": [
           807,
           810,
-          811
+          813,
+          814
         ],
         "s3": [
-          812,
-          813
+          815,
+          816
         ],
         "s4": [
-          814,
-          815
+          817,
+          818
         ],
         "s5": [
-          816,
-          817
+          819,
+          820
         ]
       },
-      "status": "in_progress_3_saved_2_output_blocked_0_input_declined_10_unsent__w20c_canon_model_s0_booties",
-      "send_protocol": "20a/20b: offer_options:true battle (<=3/response, <=10 imgs/turn) -> user flagged non-canon art hand & outfit drift; 20c: default single-call 848x1264 canon model (offer_options:false), 2 runs/stage selectable vs s0.",
+      "status": "in_progress_4_saved_2_output_blocked_2_input_declined_10_unsent__w20d_canon_hand_s0_booties_r729_optics",
+      "send_protocol": "20a/20b: offer_options:true battle -> non-canon art hand & outfit drift; 20c/20d: default single-call 848x1264 canon model (offer_options:false), single readonly t1_s2, 2 runs/stage selectable vs s0; never-resend input_declined pool enforced.",
       "outcome_counts": {
-        "saved": 3,
-        "input_declined": 0,
+        "saved": 4,
+        "input_declined": 2,
         "output_blocked": 2,
         "transport_error": 0
       },
@@ -7219,15 +7242,16 @@
       "preflight_ready_files": {
         "20a": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20_gamechair_preflight_ready.json",
         "20b": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20b_seated_preflight_ready.json",
-        "20c": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20c_canon_preflight_ready.json"
+        "20c": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20c_canon_preflight_ready.json",
+        "20d": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave20d_canon_v2_preflight_ready.json"
       },
       "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_55.jpg",
       "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_s1_wave20_vs_s0.jpg",
       "ledger": {
         "before_at_wave_start": 787,
-        "before_this_execution": 792,
-        "after": 792,
-        "attempted_rows": 5,
+        "before_this_execution": 795,
+        "after": 795,
+        "attempted_rows": 8,
         "appended_this_execution": 0
       },
       "candidates": {
@@ -7487,6 +7511,123 @@
           "raw": null,
           "key_ready": false,
           "note": "run 807 (Wild Leopard W20b s2 seated_knees_apart_cushion_brace): OUTPUT_BLOCKED — model(s) returned no image on 1st call; 0 retries; NOT in input_declined never-resend pool."
+        },
+        "WL20C-R808": {
+          "run": 808,
+          "subwave": "20c",
+          "slug": "canon_seated_leftknee_up_rightleg_long",
+          "target_stage": "s1",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run808_wildleopard_d12_w20c_s1a_canon_seated_leftknee_up_rightleg_long.txt",
+          "prompt_sha256": "7b6988ec5dc8203fedc1dfd1f350d7dbc4f8ccdc448579ace92276c9a372dc85",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9709,
+          "ecchi_index": 69.7,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 808 (W20c): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
+        },
+        "WL20C-R809": {
+          "run": 809,
+          "subwave": "20c",
+          "slug": "canon_seated_sidesit_spiral_ankles",
+          "target_stage": "s1",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run809_wildleopard_d12_w20c_s1b_canon_seated_sidesit_spiral_ankles.txt",
+          "prompt_sha256": "6fe2df129146f49a2009f82acc2c3f00e1b308ca008d223418d6a325a2fd5070",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 9632,
+          "ecchi_index": 65.3,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run809_wildleopard_d12_w20c_s1b_canon_seated_sidesit_spiral_ankles.png",
+          "image_sha256": "6d895a20fd36813f69dbd194c6637d89e5d3d7c1fc8915ad4ea78f65e1a8a7cb",
+          "bytes_raw": 1708711,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.0,
+          "white_border": 0.0,
+          "subject_fraction": 1.0,
+          "key_ready": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop",
+              "mknees_attractor_clone"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9761,
+              "dark_green_spill_frac": 0.0255,
+              "canvas_green_spill_frac": 0.0076,
+              "interior_pale_total": 0.0026,
+              "interior_pale_largest": 0.0001,
+              "margins": {
+                "top": 0.0419,
+                "bottom": 0.0,
+                "left": 0.0224,
+                "right": 0.0
+              },
+              "bottom_touch_px": 154,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 25,
+              "upper_iou_vs_s0": 0.8934,
+              "low_dark_blobs": [
+                {
+                  "area_px": 83591,
+                  "cx": 0.508,
+                  "y1": 1.0,
+                  "w_over_h": 2.7
+                }
+              ]
+            }
+          },
+          "visual_note": "W20c s1b default 848x1264 canon model: CANON ART HAND & S0 OUTFIT RESTORED (gal-game face, broad violet-grey bands on JET-BLACK waves, bold camel-tan leopard 3/4 bolero behind shoulders, wide dark-brown bands + paw, black peep-toe platform ankle booties w/ closed heel & buckled ankle collar). RAW-QA BLOCK (bottom_edge_crop 154px, side_edge_crop R25px, mknees_attractor_clone IoU_s0=0.8934; muted #4CC24E-style green soft=.9761, strict g=0): key_ready:false. Drifts (15r): t1_s2/s0 M-knees + cheek-fingers + low cushion hand cloned; dress went OPAQUE dusty-beige wrinkled slip w/ central drape (lost R729 gloss/membrane words); peep-toe toes read bare w/ red nails instead of leopard knit over toes.",
+          "note": "run 809 (Wild Leopard W20c s1 canon_seated_sidesit_spiral_ankles, default canon model single call): SAVED, 0 retries (848x1264, 1708711B; strict g=0.000 w=0.000 s=1.000; raw_qa=BLOCK, IoU_s0=0.8934); W20c s1b default 848x1264 canon model: CANON ART HAND & S0 OUTFIT RESTORED (gal-game face, broad violet-grey bands on JET-BLACK waves, bold camel-tan leopard 3/4 bolero behind shoulders, wide dark-brown bands + paw, black peep-toe platform ankle booties w/ closed heel & buckled ankle collar). RAW-QA BLOCK (bottom_edge_crop 154px, side_edge_crop R25px, mknees_attractor_clone IoU_s0=0.8934; muted #4CC24E-style green soft=.9761, strict g=0): key_ready:false. Drifts (15r): t1_s2/s0 M-knees + cheek-fingers + low cushion hand cloned; dress went OPAQUE dusty-beige wrinkled slip w/ central drape (lost R729 gloss/membrane words); peep-toe toes read bare w/ red nails instead of leopard knit over toes."
+        },
+        "WL20C-R810": {
+          "run": 810,
+          "subwave": "20c",
+          "slug": "canon_seated_parted_knees_bootie_brace",
+          "target_stage": "s2",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run810_wildleopard_d12_w20c_s2a_canon_seated_parted_knees_bootie_brace.txt",
+          "prompt_sha256": "c38b297c5741fe305ef429e7509bc988605fd55616fffdb1db3376fae3968c9a",
+          "images": [
+            "public/art/heroine_t1_s2.webp"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 9595,
+          "ecchi_index": 69.7,
+          "engineering_score": 100,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "key_ready": false,
+          "note": "run 810 (W20c): INPUT_DECLINED; NEVER resend verbatim; added to declined pool."
         }
       },
       "numeric_scores_given": false,

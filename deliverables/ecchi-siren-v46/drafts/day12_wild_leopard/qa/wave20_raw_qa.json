@@ -1,8 +1,12 @@
 {
-  "count": 3,
+  "count": 4,
   "pixel_passed": 3,
-  "pixel_blocked": 0,
-  "block_rules": [],
+  "pixel_blocked": 1,
+  "block_rules": [
+    "bottom_edge_crop",
+    "mknees_attractor_clone",
+    "side_edge_crop"
+  ],
   "warn_rules": [
     "low_outer_hand_check",
     "raw_orphan_limb",
@@ -224,6 +228,80 @@
         }
       ],
       "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run806_w20b_qc.jpg"
+    },
+    {
+      "image": "deliverables/ecchi-siren-v46/heat_lab/run809_wildleopard_d12_w20c_s1b_canon_seated_sidesit_spiral_ankles.png",
+      "run_id": 809,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 3,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9761,
+        "dark_green_spill_frac": 0.0255,
+        "canvas_green_spill_frac": 0.0076,
+        "interior_pale_total": 0.0026,
+        "interior_pale_largest": 0.0001,
+        "margins": {
+          "top": 0.0419,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0
+        },
+        "bottom_touch_px": 154,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 25,
+        "upper_iou_vs_s0": 0.8934,
+        "low_dark_blobs": [
+          {
+            "area_px": 83591,
+            "cx": 0.508,
+            "y1": 1.0,
+            "w_over_h": 2.7
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "154 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=25px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=4.2%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "mknees_attractor_clone",
+          "severity": "block",
+          "message": "Upper-silhouette IoU vs s0 = 0.893 (>= 0.885); seated M-knees attractor band is 0.886-0.926.",
+          "fix": "Use derived identity crop + costume-only s0 role + standing whole-disc mannequin with POSE & CAMERA first."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run809_w20c_qc.jpg"
     }
   ]
 }
