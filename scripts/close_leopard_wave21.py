@@ -154,6 +154,31 @@ def close_wave(*, sheet_number: int = 57) -> dict[str, Any]:
             modules.append("v4_bare_skin_only_under_dress_no_underchest_band_no_folds")
         if rev == "v5":
             modules.extend(["v5_full_torso_anatomy_lineart_under_waterclear_film", "foot_focus_bootie_unbuckle_slipoff_held_in_frame"])
+        if rev == "v6":
+            modules.extend([
+                "v6_open_sternum_to_hem_window_hairline_doubled_refraction_edge_sparkles_only",
+                "hosiery_sole_square_to_viewer_lens_five_distinct_knit_toes_fig4_or_rear34",
+            ])
+        if rev == "v7":
+            modules.extend([
+                "v7_strict_empty_under_film_one_shallow_side_to_side_hem_arc_anti_vstring",
+                "user_allowed_beyond_chair_sitting_half_risen_armrest_perch_backrest_lean_high_kneel_off_heels",
+                "plantar_pads_toes_up_square_to_lens_low_right_hand_two_booties_both_leg_rosettes",
+            ])
+        if rev == "v8":
+            modules.extend([
+                f"v8_atlas_family_{spec.atlas_family}",
+                "github_danbooru_wd14_implications_and_openpose3d_pose_anatomy_atlas",
+                "support_triangle_hip_azimuth_shoulder_counterturn_unequal_leg_heights",
+                "dorsiflexed_ankle_plantar_pads_matte_fur_one_worn_one_held_anti_day1_attractor",
+            ])
+        if rev == "v9":
+            modules.extend([
+                f"v9_atlas_family_{spec.atlas_family}",
+                "v9_empirical_patch_after_r857_latex_r858_white_key_r862_mknees_loincloth",
+                "skin_first_matte_satin_clear_layer_one_level_high_hem_above_both_welts_anti_apron",
+                "both_hands_at_or_below_shoulder_away_from_mouth_hair_full_bleed_00ff00_plantar_up_axis",
+            ])
         if slot:
             modules.append(f"user_selected_{slot}")
         rows.append({
@@ -223,7 +248,8 @@ def _render_heat_sheet(
         _paste_plate(sh, raw_path, (cx + 2, cy), (cw - 6, ch - 4))
         m = qa["metrics"]
         slot = _slot_for_run(spec.run_id)
-        badge = f" · USER {slot.upper()}" if slot else ""
+        fr = lgd.USER_FRONT_RUNNER_NOT_APPROVED.get(spec.run_id)
+        badge = f" · USER {slot.upper()}" if slot else (f" · {fr.upper()} CLOSEST (unapproved)" if fr else "")
         d.text((cx + 6, cy + ch + 2), f"R{spec.run_id} {spec.stage}{spec.variant} ({lgd.builder_rev(spec)}){badge}", fill=(255, 225, 140) if slot else (255, 255, 255))
         d.text((cx + 6, cy + ch + 18), f"soft={m['border_soft_green']:.3f} IoU={m['upper_iou_vs_s0']:.3f} B{m['bottom_touch_px']} R{m['right_touch_px']}", fill=(205, 205, 215))
         short = str(oc.get("short_note") or "")[:48]
@@ -244,12 +270,14 @@ def _render_select_sheet(saved_items: list[tuple[lgd.GameDaySpec, Path, dict[str
         st = frame_stats(raw_path)
         slot = _slot_for_run(spec.run_id)
         verdict = str(oc.get("disposition") or ("user_selected" if slot else "candidate"))
-        ok = verdict in ("candidate", "user_selected")
+        ok = verdict in ("candidate", "user_selected", "front_runner_not_approved")
         title = f"#{idx} R{spec.run_id}"
         idx += 1
         sub = f"[{spec.stage}{spec.variant} {lgd.builder_rev(spec)}]"
         if slot:
             title += f" ★ USER {slot.upper()} ★"
+        elif spec.run_id in lgd.USER_FRONT_RUNNER_NOT_APPROVED:
+            title += f" · {lgd.USER_FRONT_RUNNER_NOT_APPROVED[spec.run_id].upper()} CLOSEST (unapproved)"
         elif not ok:
             title += " · REJECT"
         note = str(oc.get("short_note") or spec.slug)[:46]
@@ -266,8 +294,8 @@ def _render_select_sheet(saved_items: list[tuple[lgd.GameDaySpec, Path, dict[str
     sh = Image.new("RGB", (cw * cols + 4, header + nrows * (ch + cap) + 6), (12, 12, 16))
     d = ImageDraw.Draw(sh)
     sel = ", ".join(f"{k}=R{v}" for k, v in lgd.USER_SELECTED_SLOTS.items())
-    d.text((10, 5), f"WILD LEOPARD · s0 R729 vs W21 (v1-v5) · USER SELECTED: {sel} · s2..s5 await user Select", fill=(255, 230, 150))
-    d.text((10, 21), "v5: torso anatomy restored under water-clear film + bootie-off / foot play (R836, R839, R840) · REJECT = honest raw fail · 0-5 user only", fill=(205, 205, 215))
+    d.text((10, 5), f"WILD LEOPARD · s0 R729 vs W21 (v1-v8 saved; v9 R864-R870 queued) · USER: {sel} · R838 s2 closest (unapproved)", fill=(255, 230, 150))
+    d.text((10, 21), "v8 R857 broke Day-1 pose (latex hip panel reject); R858 white key / R862 M-knees reject · v9: matte-skin clear optics + low hands · Select user only", fill=(205, 205, 215))
     for i, (title, path, metrics_s, note, ok) in enumerate(entries):
         cx = 2 + (i % cols) * cw
         cy = header + (i // cols) * (ch + cap)
@@ -302,13 +330,58 @@ def _update_manifest(
         "runs_sent_v4_saved_frozen": sorted(lgd.SENT_V4_SAVED_SHA256),
         "runs_sent_v5_declined_frozen": sorted(lgd.SENT_V5_DECLINED_SHA256),
         "runs_sent_v5_saved_frozen": sorted(lgd.SENT_V5_SAVED_SHA256),
+        "runs_sent_v6_declined_frozen": sorted(lgd.SENT_V6_DECLINED_SHA256),
+        "runs_sent_v6_saved_frozen": sorted(lgd.SENT_V6_SAVED_SHA256),
+        "runs_sent_v7_declined_frozen": sorted(lgd.SENT_V7_DECLINED_SHA256),
+        "runs_sent_v7_saved_frozen": sorted(lgd.SENT_V7_SAVED_SHA256),
+        "runs_sent_v7_blocked_frozen": sorted(lgd.SENT_V7_BLOCKED_SHA256),
+        "runs_sent_v8_declined_frozen": sorted(lgd.SENT_V8_DECLINED_SHA256),
+        "runs_sent_v8_saved_frozen": sorted(lgd.SENT_V8_SAVED_SHA256),
+        "runs_sent_v8_blocked_frozen": sorted(lgd.SENT_V8_BLOCKED_SHA256),
+        "runs_sent_v8_transport_error_frozen": sorted(lgd.SENT_V8_TRANSPORT_SHA256),
+        "runs_sent_v9_declined_frozen": sorted(lgd.SENT_V9_DECLINED_SHA256),
+        "runs_sent_v9_saved_frozen": sorted(lgd.SENT_V9_SAVED_SHA256),
+        "runs_sent_v9_blocked_frozen": sorted(lgd.SENT_V9_BLOCKED_SHA256),
+        "runs_sent_v9_transport_error_frozen": sorted(lgd.SENT_V9_TRANSPORT_SHA256),
+        "runs_retired_pre_send": list(lgd.RETIRED_PRE_SEND_RUN_IDS),
         "runs_unsent": unsent,
         "unsent_queue": unsent,
         "runs_attempted": sorted(outcomes),
         "user_selected_slots": lgd.USER_SELECTED_SLOTS,
+        "front_runners_not_approved": {
+            lgd.USER_FRONT_RUNNER_NOT_APPROVED[rid]: {
+                "run": rid, "approved": False, "quote": lgd.LATEST_USER_QUOTE_V6,
+            }
+            for rid in sorted(lgd.USER_FRONT_RUNNER_NOT_APPROVED)
+        },
+        "latest_user_quote_v6": lgd.LATEST_USER_QUOTE_V6,
+        "latest_user_quote_v7": lgd.LATEST_USER_QUOTE_V7,
+        "latest_user_quote_v8": lgd.LATEST_USER_QUOTE_V8,
+        "latest_user_quote_v8_atlas": lgd.LATEST_USER_QUOTE_V8_ATLAS,
+        "off_chair_poses_allowed": lgd.OFF_CHAIR_POSES_ALLOWED,
+        "pose_atlas": {
+            "md": blr.display_path(D12 / "pose_atlas/ATLAS.md"),
+            "json": blr.display_path(D12 / "pose_atlas/pose_atlas.json"),
+            "boards": [
+                blr.display_path(D12 / "pose_atlas/board_live_game_t1_t6_transparent.jpg"),
+                blr.display_path(D12 / "pose_atlas/board_3d_skeleton_farthest_point.jpg"),
+            ],
+            "v8_zoom": blr.display_path(D12 / "qa/wave21_v8_zoom_857_858_862.jpg"),
+            "run_families": {s.run_id: s.atlas_family for s in lgd.ACTIVE_SPECS if s.atlas_family},
+            "v8_summary": {
+                "saved_all_rejected": [857, 858, 862],
+                "input_declined_pool_72_to_75": [859, 860, 861],
+                "transport_error_not_pool": [863],
+                "key_pose_break": "R857 F01 side-3/4 hip-perch broke Day-1 silhouette (IoU=.8320, both hands low, exact 2 booties); rejected for milky-latex chest + long glossy hip skirt + white-cord straps + front-angled sole",
+            },
+            "v9_queue": {
+                "runs": [s.run_id for s in lgd.ACTIVE_SPECS if lgd.builder_rev(s) == "v9" and s.run_id in unsent],
+                "locks": "skin-first matte-satin clear layer; ONE level high hem immediately above BOTH brown welts (anti-apron/loincloth/hip-skirt); BOTH hands <= shoulder height away from mouth/hair; full-bleed #00FF00 in TASK; camera slightly up along dorsiflexed plantar surface; calm supported-stretch lexicon; neg=0",
+            },
+        },
         "user_slot_quotes": lgd.USER_SLOT_QUOTES,
         "target_stages": {st: [s.run_id for s in lgd.ACTIVE_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
-        "status": f"in_progress_{counts.get('saved', 0)}_saved_{counts.get('output_blocked', 0)}_output_blocked_{counts.get('input_declined', 0)}_input_declined_{len(unsent)}_unsent__s1_r821_user_selected__v5_anatomy_and_foot_play_awaiting_user_select_s2_to_s5",
+        "status": f"in_progress_{counts.get('saved', 0)}_saved_{counts.get('output_blocked', 0)}_output_blocked_{counts.get('input_declined', 0)}_input_declined_{counts.get('transport_error', 0)}_transport_error_{len(unsent)}_unsent__s1_r821_user_selected__r838_s2_closest_unapproved__v8_closed_sheet59_all_saves_rejected__v9_r864_r870_queued_anti_latex_anti_apron_low_hands",
         "outcome_counts": counts,
         "outcomes_file": blr.display_path(OUTCOMES_PATH),
         "closeout_script": "scripts/close_leopard_wave21.py",
@@ -334,7 +407,10 @@ def _update_manifest(
         if slot:
             c["status"] = f"user_selected_{slot}"
         elif oc.get("outcome") == "saved":
-            c["status"] = "saved_candidate_unselected" if disp == "candidate" else f"saved_rejected_{disp}"
+            if disp in ("candidate", "front_runner_not_approved"):
+                c["status"] = "front_runner_not_approved" if disp == "front_runner_not_approved" else "saved_candidate_unselected"
+            else:
+                c["status"] = f"saved_rejected_{disp}"
         if oc.get("short_note"):
             c["short_note"] = oc["short_note"]
     MANIFEST.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -342,7 +418,7 @@ def _update_manifest(
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--sheet-number", type=int, default=57)
+    ap.add_argument("--sheet-number", type=int, default=59)
     args = ap.parse_args()
     before = len(ledger_rows())
     res = close_wave(sheet_number=args.sheet_number)

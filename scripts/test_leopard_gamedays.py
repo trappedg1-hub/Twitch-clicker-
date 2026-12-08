@@ -17,27 +17,52 @@ CANON_SHA = "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f"
 
 class LeopardGameDaysTests(unittest.TestCase):
     def test_stage_grid_game_echoes_and_s0_costume_continuity(self) -> None:
-        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], list(range(814, 841)))
+        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], [*range(814, 852), *range(857, 871)])
+        self.assertEqual(lg.RETIRED_PRE_SEND_RUN_IDS, (852, 853, 854, 855, 856))  # never dispatched
         self.assertEqual(
             {st: [s.run_id for s in lg.ACTIVE_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
             {
                 "s1": [814, 815, 827],
-                "s2": [816, 817, 824, 828, 830, 831, 832, 833, 834, 835, 836, 837, 838],
-                "s3": [818, 819, 825],
-                "s4": [820, 821, 826, 839, 840],
-                "s5": [822, 823, 829],
+                "s2": [816, 817, 824, 828, 830, 831, 832, 833, 834, 835, 836, 837, 838, 841, 842, 843, 849, 850, 851, 857, 858, 864, 865],
+                "s3": [818, 819, 825, 844, 859, 860, 866, 867],
+                "s4": [820, 821, 826, 839, 840, 845, 846, 861, 862, 868, 869],
+                "s5": [822, 823, 829, 847, 848, 863, 870],
             },
         )
         self.assertEqual(
             [s.heat_step for s in lg.ACTIVE_SPECS],
-            [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4],
+            [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 3, 4, 4, 5, 5, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 2, 2, 3, 3, 4, 4, 5],
         )
-        self.assertEqual(lg.UNSENT_QUEUE_RUN_IDS, ())
+        self.assertEqual(lg.UNSENT_QUEUE_RUN_IDS, (864, 865, 866, 867, 868, 869, 870))
         self.assertEqual(lg.USER_SELECTED_SLOTS, {"s0": 729, "s1": 821})  # manual user Select only
+        # User self-corrected within one message: final wording = R838 closest to s2, NOT approved.
+        self.assertEqual(lg.USER_FRONT_RUNNER_NOT_APPROVED, {838: "s2"})
+        self.assertIn("ближе всего к s2 но ее не утверждаю", lg.LATEST_USER_QUOTE_V6)
+        self.assertNotIn(838, lg.USER_SELECTED_SLOTS.values())
         self.assertIn(831, lg.SENT_V3_DECLINED_SHA256)  # sent first this turn -> input_declined
         self.assertEqual(set(lg.SENT_V4_SAVED_SHA256), {832, 833, 834})  # 3/3 v4 saved; over-smoothed anatomy per user
         self.assertEqual(set(lg.SENT_V5_DECLINED_SHA256), {835})
         self.assertEqual(set(lg.SENT_V5_SAVED_SHA256), {836, 837, 838, 839, 840})
+        self.assertEqual(set(lg.SENT_V6_DECLINED_SHA256), {842, 843, 846, 848})  # left-sole mirror 0/3 + rear34 R842
+        self.assertEqual(set(lg.SENT_V6_SAVED_SHA256), {841, 844, 845, 847})  # right-sole fig4 3/3 + rear34 R844
+        self.assertEqual(set(lg.SENT_V7_DECLINED_SHA256), set())
+        self.assertEqual(set(lg.SENT_V7_SAVED_SHA256), {849, 851})  # both visually REJECT: Day-1 relapse / drifts
+        self.assertEqual(set(lg.SENT_V7_BLOCKED_SHA256), {850})  # output_blocked, NOT in input_declined pool
+        self.assertEqual(set(lg.SENT_V8_DECLINED_SHA256), {859, 860, 861})  # input_declined -> pool 72 -> 75
+        self.assertEqual(set(lg.SENT_V8_SAVED_SHA256), {857, 858, 862})  # all 3 visually REJECT (see outcomes)
+        self.assertEqual(set(lg.SENT_V8_BLOCKED_SHA256), set())  # no output_blocked in v8
+        self.assertEqual(set(lg.SENT_V8_TRANSPORT_SHA256), {863})  # transient tool failure, NOT in pool
+        self.assertTrue(set(range(857, 864)) <= lg.SENT_FROZEN_RUN_IDS)
+        self.assertTrue(all(lg.SENT_POOL_EXCLUSIVE_FROM[r] == 857 for r in range(857, 864)))
+        self.assertEqual(
+            set(lg.SENT_V9_DECLINED_SHA256) | set(lg.SENT_V9_SAVED_SHA256) | set(lg.SENT_V9_BLOCKED_SHA256) | set(lg.SENT_V9_TRANSPORT_SHA256),
+            set(),
+        )
+        self.assertEqual([lg.builder_rev(s) for s in lg.ACTIVE_SPECS if s.run_id >= 864], ["v9"] * 7)
+        self.assertTrue(lg.OFF_CHAIR_POSES_ALLOWED)  # user: "ну пусть не только сидит на стуле"
+        self.assertIn("под платьем - ничего, это правило", lg.LATEST_USER_QUOTE_V7)
+        self.assertIn("вбился в позу из 1 дня", lg.LATEST_USER_QUOTE_V8)
+        self.assertIn("создать атлас", lg.LATEST_USER_QUOTE_V8_ATLAS)
         self.assertEqual(hashlib.sha256(lg.CANON_REF.read_bytes()).hexdigest(), CANON_SHA)
         for spec in lg.ACTIVE_SPECS:
             with self.subTest(run=spec.run_id):
@@ -67,7 +92,7 @@ class LeopardGameDaysTests(unittest.TestCase):
                 self.assertIn("Small slim gold hoop earrings", txt)
                 self.assertIn("tiny dangling gold heart pendant", txt)
                 self.assertIn("slim gold bangles on ONE wrist", txt)
-                if lg.builder_rev(spec) == "v5":
+                if lg.builder_rev(spec) in ("v5", "v6", "v7", "v8", "v9"):
                     self.assertIn(spec.foot_action, txt)
                     self.assertIn("Exactly TWO complete solid-black booties total", txt)
                     self.assertIn("whether inside a bootie or freed from one", txt)
@@ -134,6 +159,141 @@ class LeopardGameDaysTests(unittest.TestCase):
                     self.assertNotIn("drum-smooth", txt)
                     self.assertNotIn("short central column ends inside green", txt)
                     self.assertLess(len(spec.pose_sentences), 1500)
+                elif rev == "v6":
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    self.assertIsNone(lg.EXTENDED_LEG_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    # Sole square to viewer's camera + 5 distinct crimson-tipped hosiery toes in near plane.
+                    self.assertIn("SOLE", spec.pose_sentences)
+                    self.assertRegex(spec.pose_sentences, r"viewer's camera|into the lens")
+                    self.assertIn("FIVE", spec.pose_sentences)
+                    self.assertIn("crimson-tipped hosiery toes", spec.pose_sentences)
+                    # Open composition: thighs angle away from lower belly & single curved hem stays visible.
+                    self.assertRegex(spec.pose_sentences, r"opposite (?:front cushion|backrest) corners")
+                    self.assertIn("ONE thin curved upper-thigh hem", spec.pose_sentences)
+                    self.assertIn("continuous warm-peach shading from sternum to hem", spec.pose_sentences)
+                    # Edge-only material read: kill broad silvery sheen priming from v5.
+                    self.assertIn("OPEN COMPOSITION & TRUE CLEAR DEPTH", txt)
+                    self.assertIn("hairline doubled refractive contour", txt)
+                    self.assertIn("thin colorless meniscus cross-section at strap and hem rims", txt)
+                    self.assertIn("two tiny pinpoint sparkles sitting directly on those clear edges", txt)
+                    self.assertIn("silvery sheen panels", txt)
+                    self.assertIn("FIVE individually separated hosiery-sheathed toes", txt)
+                    self.assertIn("keeping all five toe silhouettes distinctly articulated", txt)
+                    self.assertIn("entire open warm-peach torso from collarbones to curved upper-thigh hem", txt)
+                    self.assertNotIn("two short offset white specular dashes", txt)
+                    self.assertNotIn("drum-smooth", txt)
+                    self.assertNotIn("see-through", txt.lower())
+                    self.assertLess(len(spec.pose_sentences), 1700)
+                elif rev == "v7":
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    self.assertIsNone(lg.V7_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    # Plantar underside (toes up: heel pad -> arch -> ball -> five toe pads) square to lens.
+                    self.assertIn("UNDERSIDE", spec.pose_sentences)
+                    self.assertIn("toes pointing up", spec.pose_sentences.lower())
+                    self.assertIn("heel pad", spec.pose_sentences)
+                    self.assertIn("ball pad", spec.pose_sentences)
+                    self.assertIn("FIVE", spec.pose_sentences)
+                    self.assertIn("crimson-tipped hosiery toe pads", spec.pose_sentences)
+                    # Low right-hand bootie hold (R847 anti-cheek-hand grammar).
+                    self.assertIn("RIGHT", spec.foot_action)
+                    self.assertIn("lowered right", spec.foot_action)
+                    self.assertIn("ONE bootie worn on a foot", spec.foot_action)
+                    self.assertIn("wears ONLY its bold-leopard hosiery", spec.foot_action)
+                    # Strict anti-V-string / empty-under-film shallow hem & edge-only highlights.
+                    self.assertIn("ONE shallow continuous side-to-side curve at uniform height high across BOTH upper thighs", txt)
+                    self.assertIn("its center front follows that same smooth shallow curve across both thighs", txt)
+                    self.assertIn("fine lower-belly and hip-crease lineart right up to the single clear edge", txt)
+                    self.assertIn("all clear-film highlights stay confined to hairline doubled edge contours", txt)
+                    self.assertNotIn("tiny tension highlights", txt)
+                    # Both-leg rosette/welt continuity + exact 2 booties anti-duplication.
+                    self.assertIn("continuing uninterrupted across BOTH thighs, knees, calves, heels, arches and all five toes", txt)
+                    self.assertIn("high on BOTH plush upper thighs", txt)
+                    self.assertIn("Exactly TWO complete solid-black booties total exist in the scene", txt)
+                    self.assertNotIn("see-through", txt.lower())
+                    self.assertLess(len(spec.pose_sentences), 1800)
+                elif rev == "v8":
+                    import leopard_pose_atlas as lpa
+
+                    self.assertIn(spec.atlas_family, lpa.POSE_FAMILIES)
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    self.assertIsNone(lg.V7_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    self.assertIsNone(lg.EXTENDED_LEG_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    self.assertIsNone(lg.V8_ATTRACTOR_RE.search(spec.pose_sentences), spec.pose_sentences)
+                    # Explicit support triangle + hip azimuth / shoulder counter-turn + unequal leg heights.
+                    self.assertIn("SUPPORT & GEOMETRY:", spec.pose_sentences)
+                    self.assertRegex(spec.pose_sentences, r"azimuth|angle[sd]? thirty|level hips angled")
+                    self.assertRegex(spec.pose_sentences, r"counter-turn|counter-turns|counter-turned")
+                    self.assertIn("DORSIFLEXED", spec.pose_sentences)
+                    self.assertIn("UNDERSIDE", spec.pose_sentences)
+                    self.assertIn("heel pad", spec.pose_sentences)
+                    self.assertIn("ball pad", spec.pose_sentences)
+                    self.assertIn("FIVE", spec.pose_sentences)
+                    self.assertIn("crimson-tipped hosiery toe pads", spec.pose_sentences)
+                    self.assertIn("ankle DORSIFLEXED so the toes draw upward toward the shin", txt)
+                    self.assertIn("soft matte plush leopard faux fur", txt)
+                    self.assertIn("every bootie in frame is either that ONE worn bootie or that ONE held bootie", txt)
+                    self.assertIn("reaches the ONE shallow side-to-side hem at uniform height", txt)
+                    self.assertLess(len(txt.encode("utf-8")), 13000)
+                    # Carry forward v7 anti-V-string + both-leg rosettes + low right-hand bootie hold.
+                    self.assertIn("lowered right", spec.foot_action)
+                    self.assertIn("ONE bootie worn on a foot", spec.foot_action)
+                    self.assertIn("wears ONLY its bold-leopard hosiery", spec.foot_action)
+                    self.assertIn("ONE shallow continuous side-to-side curve at uniform height high across BOTH upper thighs", txt)
+                    self.assertIn("continuing uninterrupted across BOTH thighs, knees, calves, heels, arches and all five toes", txt)
+                    self.assertIn("Exactly TWO complete solid-black booties total exist in the scene", txt)
+                    self.assertNotIn("see-through", txt.lower())
+                    self.assertLess(len(spec.pose_sentences), 1900)
+                elif rev == "v9":
+                    import leopard_pose_atlas as lpa
+
+                    self.assertIn(spec.atlas_family, lpa.POSE_FAMILIES)
+                    self.assertIn("at least 8% flat pure #00FF00 green on every side", spec.pose_sentences)
+                    for rx in (lg.V7_TRIGGER_RE, lg.EXTENDED_LEG_TRIGGER_RE, lg.V8_ATTRACTOR_RE, lg.V9_ATTRACTOR_RE):
+                        self.assertIsNone(rx.search(spec.pose_sentences), (spec.run_id, rx.pattern))
+                    self.assertIn("SUPPORT & GEOMETRY:", spec.pose_sentences)
+                    self.assertIn("BOTH hands stay low at or below shoulder height away from mouth and hair.", spec.pose_sentences)
+                    self.assertRegex(spec.pose_sentences, r"azimuth")
+                    self.assertRegex(spec.pose_sentences, r"counter-turn|counter-turns|counter-twist")
+                    self.assertIn("DORSIFLEXED", spec.pose_sentences)
+                    self.assertIn("UNDERSIDE", spec.pose_sentences)
+                    self.assertIn("crimson-tipped hosiery toe pads", spec.pose_sentences)
+                    # v8 empirical optics/key/hands patch (R857 latex skirt, R858 white key, R862 loincloth + cheek hand).
+                    self.assertIn("full-bleed seamless flat pure #00FF00 (RGB 0, 255, 0) chroma-green backdrop", txt)
+                    self.assertIn("Image 1 guides face, hair, lineart and chair finish; BOTH hands stay at or below shoulder height", txt)
+                    self.assertIn("optical layer laid over her fully painted warm-peach torso", txt)
+                    self.assertNotIn("ultra-thin supple film", txt)
+                    self.assertIn("hairline transparent spaghetti straps tinted only by the skin beneath them", txt)
+                    self.assertIn("terminates cleanly along ONE level high line immediately above BOTH wide dark-brown stocking bands at equal height left and right", txt)
+                    self.assertIn("matte-satin painted anime skin", txt)
+                    self.assertIn("looks slightly up along the plantar surface from rounded heel pad", txt)
+                    self.assertIn("ankle DORSIFLEXED so the toes draw upward toward the shin", txt)
+                    # Carry forward anti-V-string / both-leg rosettes / exact-2-bootie / low right-hand hold.
+                    self.assertIn("lowered right", spec.foot_action)
+                    self.assertIn("ONE bootie worn on a foot", spec.foot_action)
+                    self.assertIn("wears ONLY its bold-leopard hosiery", spec.foot_action)
+                    self.assertIn("ONE shallow continuous side-to-side curve at uniform height high across BOTH upper thighs", txt)
+                    self.assertIn("continuing uninterrupted across BOTH thighs, knees, calves, heels, arches and all five toes", txt)
+                    self.assertIn("Exactly TWO complete solid-black booties total exist in the scene", txt)
+                    self.assertNotIn("see-through", txt.lower())
+                    self.assertLess(len(txt.encode("utf-8")), 13000)
+                    self.assertLess(len(spec.pose_sentences), 1900)
+        for batch_rev in ("v8", "v9"):
+            fams = [s.atlas_family for s in lg.ACTIVE_SPECS if lg.builder_rev(s) == batch_rev]
+            self.assertEqual(len(fams), len(set(fams)), f"every {batch_rev} run uses a distinct atlas family within its batch")
+
+    def test_wrapper_guards_rebuild_downstream_frozen_prompts_and_block_earlier_revisions(self) -> None:
+        by_id = {s.run_id: s for s in lg.ACTIVE_SPECS}
+        # Base wrappers must let downstream-frozen runs pass through so build_prompt reproduces exact sent SHA.
+        for rid in sorted(lg.SENT_FROZEN_RUN_IDS):
+            if rid >= 814:
+                txt = lg.build_prompt(by_id[rid])
+                self.assertEqual(hashlib.sha256(txt.encode("utf-8")).hexdigest(), lg.SENT_FROZEN_SHA256[rid])
+        with self.assertRaises(ValueError):
+            lg._build_prompt_v8(by_id[849])  # v7-frozen must never rebuild as v8
+        with self.assertRaises(ValueError):
+            lg._build_prompt_v9(by_id[857])  # v8-frozen must never rebuild as v9
+        with self.assertRaises(ValueError):
+            lg._build_prompt_v9(by_id[863])  # transport-frozen v8 must never rebuild as v9
 
     def test_s3_is_rear_lookback_and_s4_s5_have_near_lens_or_forward_kneel(self) -> None:
         by_id = {s.run_id: s for s in lg.ACTIVE_SPECS}
@@ -146,9 +306,9 @@ class LeopardGameDaysTests(unittest.TestCase):
         self.assertIn("finale", by_id[822].pose_sentences)
         self.assertIn("squared boldly", by_id[823].pose_sentences)
 
-    def test_all_twentyseven_pass_heat_lab_zero_warn_unique_and_never_resend_full_pool(self) -> None:
+    def test_all_fiftytwo_pass_heat_lab_zero_warn_unique_and_never_resend_full_pool(self) -> None:
         declined = lc.load_declined_pose_blocks()
-        self.assertGreaterEqual(len(declined), 68)
+        self.assertGreaterEqual(len(declined), 75)
         rep = lg.build_wave(write=False)
         self.assertFalse(rep["offer_options"])
         self.assertTrue(rep["all_passed"])

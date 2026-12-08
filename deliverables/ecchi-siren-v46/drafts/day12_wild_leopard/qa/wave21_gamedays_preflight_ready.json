@@ -30,7 +30,32 @@
     837,
     838,
     839,
-    840
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870
   ],
   "sent_v1_frozen_shas": {
     "814": "82707d6647a73fb73cdf77ef642e213ef41d056a2b01ca17da06bfd0a2531726",
@@ -74,10 +99,87 @@
     "839": "8bd68f23ffc008984fc5a3eddcf06648e253680b9ec0a1d637f161a0087854f6",
     "840": "4bb6075f18d5ef12ff23ce1384bc82abe68e41d59a5eb1a6e9ccbfa82c15ef94"
   },
-  "unsent_queue": [],
+  "sent_v6_declined_frozen_shas": {
+    "842": "90bde4b54f8f255df5f0ad16b5d107e9a70e4bdde2491d076ee790aa3c637939",
+    "843": "57b478861d39d778270ca86071fa5f5d8a4c56dc5fb861bd3b8e7fb8eb3c6c14",
+    "846": "a0c5a3bd40d7d4842d90289be8f9bd918cc944b52035c8a991a8953041415723",
+    "848": "b7cde04baa8efc16577df578f3802d5f3bf3dd5d5a75e21b3c14d7205cbf9484"
+  },
+  "sent_v6_saved_frozen_shas": {
+    "841": "f37c1744672130a1c5dc7baf2433a58210d86aac8ebaf1b6c3c7fc6b94a5609a",
+    "844": "53f4e344603c284e6a0c9be34ef1659af410a1ad2da33e1098980fee05fce531",
+    "845": "870a51d1d6d80a710f46535322ac79bb511a5d6c8d3f3219a86ffee02f8d7ca7",
+    "847": "eeb37566f2f1c84d7673badfe831b4662a9ea579ed1e0335d2b17bb08a33275d"
+  },
+  "sent_v7_declined_frozen_shas": {},
+  "sent_v7_saved_frozen_shas": {
+    "849": "0caa46bb47b5a7d54a0a97cc8c31774be2861c5a7e3b2d4488f7970ac568a04f",
+    "851": "08c621b6cc5963d7069ddebb8bf49201ad99ad5fe488bd3924efd1d8640eaea6"
+  },
+  "sent_v7_blocked_frozen_shas": {
+    "850": "7d1a2db13b9567b43d8a6afd9699a2af28abfb8499957c368b13fc647928883c"
+  },
+  "sent_v8_declined_frozen_shas": {
+    "859": "63afd578bc04c12da78685996018b561742cf4f4d8ee5e321d151a7181217371",
+    "860": "8e87ced3e2f5bd5e6de291f2e5d3f6055451a3bda8ebf7fc3846a76f0f484d08",
+    "861": "84051b514f4e69f039dbe040ec06b894d3027bb48c55c2709698f06ff8fee9b9"
+  },
+  "sent_v8_saved_frozen_shas": {
+    "857": "a4d3733bc9c21361f0520a8b0239bc6785e795cadd8c8cccd9210d3b93ea8ce4",
+    "858": "bd8f9032091bad95ce479d3327ac24ab36ce546ebfa49ee6ba64ba0da3d16dce",
+    "862": "62838a24cf7ea8956ac78f7bf144e50833b8b2d88fc32cf653e88da66f3e160f"
+  },
+  "sent_v8_blocked_frozen_shas": {},
+  "sent_v8_transport_frozen_shas": {
+    "863": "1c0fa10b62d0d77ea1635e722bf6ec2120009b30ec3930bc1ecab1dc83b9ca41"
+  },
+  "sent_v9_declined_frozen_shas": {},
+  "sent_v9_saved_frozen_shas": {},
+  "sent_v9_blocked_frozen_shas": {},
+  "sent_v9_transport_frozen_shas": {},
+  "retired_pre_send_run_ids": [
+    852,
+    853,
+    854,
+    855,
+    856
+  ],
+  "unsent_queue": [
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870
+  ],
   "user_selected_slots": {
     "s0": 729,
     "s1": 821
+  },
+  "front_runner_not_approved": {
+    "838": "s2"
+  },
+  "latest_user_quote_v6": "R838 ближе всего к s2 но ее не утверждаю, но все равно поза слабо раскрывает что «ничего нет» и прозрачность композиции, так же хотелось бы ступню прямо в камеру зрителя !",
+  "latest_user_quote_v7": "Продолжаем, уже вижу что появились V string, но под платьем - ничего, это правило, и позы ну не раскрывают, ну пусть не только сидит на стуле. Продолжай работу.",
+  "latest_user_quote_v8": "Ну вот ты вбился в позу из 1 дня, ну там же множество поз в игре. Они не должны особо повторятся по этому изучи хентай позы и эччи и давай генерировать с ними. ... В общем надо разнообразить. По одежде все тоже самое под платье - ничего там только женская анатомия. Платье прозрачное.",
+  "latest_user_quote_v8_atlas": "Так же на гитхабе скушай может есть какая нибудь «база» хегтай поз, фе тиш тем. Такие вещи изучи и скушай. Так же изучи женскую аниме анатомию. Эччи и хен тай. Продолжай работу. Как бы нужно создать атлас по этой теме. ... И фетч и думай потом отталкиваясь на такие вещи.",
+  "off_chair_poses_allowed": true,
+  "atlas_families": {
+    "857": "F01_profile_rail_forearm_lookback",
+    "858": "F02_stepup_pigeon_support",
+    "859": "F06_backrest_rail_backbend_drape",
+    "860": "F05_feline_arch_rail_lookback",
+    "861": "F07_tripod_leanback_downstage_sole",
+    "862": "F04_supported_high_leg_hold",
+    "863": "F12_finale_crown_backarch_close",
+    "864": "F09_yokozuwari_side_sweep_spiral",
+    "865": "F03_contrapposto_hip_hike",
+    "866": "F10_armrest_lateral_c_recline",
+    "867": "F08_backrest_fold_high_countertwist",
+    "868": "F11_knee_hug_to_downstage_unfold",
+    "869": "F06_backrest_rail_backbend_drape",
+    "870": "F12_finale_crown_backarch_close"
   },
   "send_policy": "User direction: keep pushing fresh generations (no hold); never resend any input_declined prompt verbatim.",
   "stage_plan": {
@@ -99,24 +201,49 @@
       835,
       836,
       837,
-      838
+      838,
+      841,
+      842,
+      843,
+      849,
+      850,
+      851,
+      857,
+      858,
+      864,
+      865
     ],
     "s3": [
       818,
       819,
-      825
+      825,
+      844,
+      859,
+      860,
+      866,
+      867
     ],
     "s4": [
       820,
       821,
       826,
       839,
-      840
+      840,
+      845,
+      846,
+      861,
+      862,
+      868,
+      869
     ],
     "s5": [
       822,
       823,
-      829
+      829,
+      847,
+      848,
+      863,
+      870
     ]
   },
   "game_echoes": {
@@ -146,7 +273,32 @@
     "837": "s1=R821 frontal kneel step-up + crossed-ankle double heel-slip peep-toe dangle",
     "838": "R819 side-rear rail line + near-plane bootie slide to toes",
     "839": "s4 replacement after R821->s1 & R826 white key: bold webcam arch + held left bootie",
-    "840": "s4 forward kneel lean + fingertip ankle-chain trace & half-off right bootie"
+    "840": "s4 forward kneel lean + fingertip ankle-chain trace & half-off right bootie",
+    "841": "R838 closest-to-s2 -> figure-4 right ankle on left knee: freed hosiery sole square to lens + open sternum-to-hem window",
+    "842": "t5_s2 rear-3/4 lookback + R836 held removed bootie: upturned right hosiery sole straight to camera",
+    "843": "mirror figure-4 left ankle over right knee + tall arched open clear torso + sole to viewer",
+    "844": "R819 rear-3/4 lookback + Salad s3 R503 + dual upturned sole read (freed left sole + half-off right peep dangle)",
+    "845": "s4 bold close webcam arch + figure-4 right hosiery sole square to lens + bolero low off flank",
+    "846": "s4 close front-right spiral + mirror figure-4 left hosiery sole straight into webcam",
+    "847": "s5 hottest finale after R823 & R829 reject: close figure-4 right sole to lens, bolero lowest, peak heart-gaze",
+    "848": "s5 mirror close high-fukan finale: freed left hosiery sole to close lens + low bolero + peak heart-gaze",
+    "849": "user: beyond chair-sitting + strict empty under film: half-risen beside chair, right plantar sole up to lens",
+    "850": "high lifted kneel OFF heels (unfolds belly & hem) + side-arch + right plantar pads square to viewer",
+    "851": "right-hip perch on padded T-armrest + long supporting left leg + right plantar sole up to viewer",
+    "857": "atlas F01 + t5_s2/t4_s1 + Salad R592: side-profile forearm-rail lookback, bent right knee sole",
+    "858": "atlas F02 + game t4_s1 pigeon: split-level step-up, both arms low, right plantar pads to low lens",
+    "859": "atlas F06 + D11 W8-556: scapular backrest-rail backbend drape, taut sternum-to-hem arc, dorsiflexed sole",
+    "860": "atlas F05 + game t5_s2 + Salad s3=R503: feline rail-forearm S-arch with ribcage counter-turn & lifted sole",
+    "861": "atlas F07 + Salad s4=R542/s5=R533 grammar: close low-aori palm-dent tripod + freed sole down-stage into glass",
+    "862": "atlas F04 + game t4_s2 split motif: close supported high outer-right leg lift, soft knee, plantar pads to close lens",
+    "863": "atlas F12 finale: close 20-deg high-fukan split-level crown back-arch, arm BACK-wide to rail corner, lowest bolero, sole up",
+    "864": "atlas F09 yokozuwari side-sweep + t3_s0 side-sit: two-height folded shins + upright torso spiral",
+    "865": "atlas F03 + rig i652: upright contrapposto hip-hike beside backrest, wide rail grip, forward-bent sole",
+    "866": "atlas F10 + on_side/on_stomach recline stats: diagonal right-armrest C-recline + upward scissor sole",
+    "867": "atlas F08 + game t5_s3 + leaning_forward/looking_back: high-fukan forward pitch over chair spine with thoracic twist",
+    "868": "atlas F11 + leg_up/hug_own_legs: close high-fukan asymmetric outer-shin knee-hug to long upward sole unfold",
+    "869": "atlas F06 calm re-probe after R859 decline: close supported bridge-arch on backrest rail, seat-bone anchor, level hem",
+    "870": "atlas F12 fresh-ID re-queue after R863 transport_error: close high-fukan split-level crown arch, back-wide rail grip, lowest bolero"
   },
   "ref_stack": "single read-only canon ref public/art/heroine_t1_s2.webp; full-body s0=R729 pixels offline; mannequins dropped",
   "framing_note": "v3 (unsent R819/R821-R826): exact v1 proven blocks + concise game-day pose (>=8% pure #00FF00 all sides) + geometric ~8% top/bottom, >=6% sides & short column ending inside green below cushion.",
@@ -161,6 +313,7 @@
       "game_echo": "t4_s1 + t3_s0 + Salad s1 R488",
       "slug": "gd_side_tallkneel_overhead_s",
       "view": "low_frontal_dutch10",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.txt",
       "prompt_sha256": "82707d6647a73fb73cdf77ef642e213ef41d056a2b01ca17da06bfd0a2531726",
       "images": [
@@ -193,7 +346,7 @@
         "max_4gram_jaccard": 0.0681,
         "nearest_declined_run_jaccard": 818,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 814
       }
     },
@@ -206,6 +359,7 @@
       "game_echo": "t3_s0 side-sit + t4_s1 overhead + Salad s1 R488",
       "slug": "gd_sidesit_overhead_ponytail",
       "view": "front_left_close",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run815_wildleopard_d12_w21_s1b_gd_sidesit_overhead_ponytail.txt",
       "prompt_sha256": "1a4043080d1f2498e229df0295b9195c06a9e8f86409d50c33cc70f1196a85df",
       "images": [
@@ -238,7 +392,7 @@
         "max_4gram_jaccard": 0.3632,
         "nearest_declined_run_jaccard": 827,
         "passed": false,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 815
       }
     },
@@ -251,6 +405,7 @@
       "game_echo": "t2_s3 + Salad s2 R484 deep slouch",
       "slug": "gd_low_aori_deepslouch_backrest_hook",
       "view": "low_aori_dutch10",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run816_wildleopard_d12_w21_s2a_gd_low_aori_deepslouch_backrest_hook.txt",
       "prompt_sha256": "14d844a335d389b6d695e47f0c413c276006803e50a8df042c0802328fc8fceb",
       "images": [
@@ -283,7 +438,7 @@
         "max_4gram_jaccard": 0.1267,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 816
       }
     },
@@ -296,6 +451,7 @@
       "game_echo": "Salad s2 asymmetric deep slouch + t2_s3 / t3_s0 diagonal leg sweep",
       "slug": "gd_diag_armrest_prop_long_anklecross",
       "view": "high_fukan18_front_right",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run817_wildleopard_d12_w21_s2b_gd_diag_armrest_prop_long_anklecross.txt",
       "prompt_sha256": "62acf151b20a3fdc93fee2ad9cb7dd5ad7d1d3ee69f3a1d7b279187931a23845",
       "images": [
@@ -328,7 +484,7 @@
         "max_4gram_jaccard": 0.171,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 817
       }
     },
@@ -341,6 +497,7 @@
       "game_echo": "t5_s2 + transparent_s3 + Salad s3 R503 lookback",
       "slug": "gd_rear34_cushion_kneel_lookback",
       "view": "rear34_low_dutch",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run818_wildleopard_d12_w21_s3a_gd_rear34_cushion_kneel_lookback.txt",
       "prompt_sha256": "9249fd3c65d6ce6058775c639a7a9de009fd23188f9c8120d1ed9501a807fcab",
       "images": [
@@ -373,7 +530,7 @@
         "max_4gram_jaccard": 0.0833,
         "nearest_declined_run_jaccard": 825,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 818
       }
     },
@@ -386,6 +543,7 @@
       "game_echo": "t5_s3 + transparent_s3 rail-lean lookback",
       "slug": "gd_backrest_forearms_kneel_twistback",
       "view": "side_rear34_close",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run819_wildleopard_d12_w21_s3b_gd_backrest_forearms_kneel_twistback.txt",
       "prompt_sha256": "08db84041862a91fdec48cbece756026e92a33e06728dd10a1f2c25b642e8bf3",
       "images": [
@@ -418,7 +576,7 @@
         "max_4gram_jaccard": 0.2162,
         "nearest_declined_run_jaccard": 825,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 819
       }
     },
@@ -431,6 +589,7 @@
       "game_echo": "t3_s2 + t6_s3 + transparent_s2 + Salad s4 R542 near-leg push",
       "slug": "gd_corner_perch_near_bootie_push",
       "view": "opposite_dutch15_lowwide",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run820_wildleopard_d12_w21_s4a_gd_corner_perch_near_bootie_push.txt",
       "prompt_sha256": "9db6752ff85d788d68f084ed174f3ed3e622270e342f01f76be1ccf50a7e2941",
       "images": [
@@ -463,7 +622,7 @@
         "max_4gram_jaccard": 0.1029,
         "nearest_declined_run_jaccard": 817,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 820
       }
     },
@@ -476,6 +635,7 @@
       "game_echo": "t2_s4 forward cushion-kneel + t5_s1 lean",
       "slug": "gd_forward_cushion_kneel_webcam_lean",
       "view": "high_fukan18_frontal",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run821_wildleopard_d12_w21_s4b_gd_forward_cushion_kneel_webcam_lean.txt",
       "prompt_sha256": "2d8677156bdab32042e142762512b8e3f6e477cab53f6927978cb4dcda3eec55",
       "images": [
@@ -503,12 +663,12 @@
         "excluded_self_run": 821
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.2831,
-        "nearest_declined_run_seq": 835,
+        "max_sequence_ratio": 0.2915,
+        "nearest_declined_run_seq": 843,
         "max_4gram_jaccard": 0.1976,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 821
       }
     },
@@ -521,6 +681,7 @@
       "game_echo": "Day-5 closer push finale + Salad s5 R533 (costume kept on)",
       "slug": "gd_finale_low_aori_near_bootie",
       "view": "low_aori16_close_push",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run822_wildleopard_d12_w21_s5a_gd_finale_low_aori_near_bootie.txt",
       "prompt_sha256": "a503e95eef79387b92e5eb22a466a11fb21970d1c9d5af351370f1703b526c56",
       "images": [
@@ -553,7 +714,7 @@
         "max_4gram_jaccard": 0.1808,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 822
       }
     },
@@ -566,6 +727,7 @@
       "game_echo": "t4_s1 + t2_s4 + Day-5 squared finale + Salad s5 energy (costume kept on)",
       "slug": "gd_finale_highfukan_cushion_kneel_squared",
       "view": "high_fukan18_squared_finale",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run823_wildleopard_d12_w21_s5b_gd_finale_highfukan_cushion_kneel_squared.txt",
       "prompt_sha256": "33c947690e58bfed41b8aac59f34147085b8a61d2396777946190619b7904a07",
       "images": [
@@ -598,7 +760,7 @@
         "max_4gram_jaccard": 0.1993,
         "nearest_declined_run_jaccard": 822,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 823
       }
     },
@@ -611,6 +773,7 @@
       "game_echo": "Salad s2 R484 asymmetric slouch + t3_s0 side diagonal",
       "slug": "gd_asym_slouch_longleft_tail_lift",
       "view": "front_right_dutch10",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run824_wildleopard_d12_w21_s2c_gd_asym_slouch_longleft_tail_lift.txt",
       "prompt_sha256": "6c1d031bebd13e93fcd056ed5f5cb73c9e9f4b28c792ba6023a31441980ee121",
       "images": [
@@ -643,7 +806,7 @@
         "max_4gram_jaccard": 0.2031,
         "nearest_declined_run_jaccard": 828,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 824
       }
     },
@@ -656,6 +819,7 @@
       "game_echo": "t5_s2 + transparent_s3 + Salad s3 R503 rear-3/4 kneel lookback",
       "slug": "gd_rear34_kneel_cornerprop_lookback",
       "view": "rear34_three_quarter",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run825_wildleopard_d12_w21_s3c_gd_rear34_kneel_cornerprop_lookback.txt",
       "prompt_sha256": "b9e2da280abb74c8c857fa425949065eb1faa6f824a412b321b131b6d0759245",
       "images": [
@@ -683,12 +847,12 @@
         "excluded_self_run": 825
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.2425,
-        "nearest_declined_run_seq": 835,
+        "max_sequence_ratio": 0.2643,
+        "nearest_declined_run_seq": 842,
         "max_4gram_jaccard": 0.0873,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 825
       }
     },
@@ -701,6 +865,7 @@
       "game_echo": "Salad s4 corner-perch diagonal + t3_s0 / t5_s0 long arch (booties kept on)",
       "slug": "gd_leftcorner_perch_longright_arch",
       "view": "opposite_dutch15_front_left",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.txt",
       "prompt_sha256": "a56813478224462e514490cd40eaa44b71be36ef8727e96f867915f8a0f1e577",
       "images": [
@@ -733,7 +898,7 @@
         "max_4gram_jaccard": 0.2414,
         "nearest_declined_run_jaccard": 822,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 826
       }
     },
@@ -746,6 +911,7 @@
       "game_echo": "R815 near-return mirror + t3_s0 side-sit + Salad s1 arm-up S",
       "slug": "gd_mirror_sidesit_overhead_lefttail",
       "view": "front_right_close",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run827_wildleopard_d12_w21_s1c_gd_mirror_sidesit_overhead_lefttail.txt",
       "prompt_sha256": "9f4a6ea400b5f36d88995a91c20f2135ddbeb101dbf66d791598155feef4e06d",
       "images": [
@@ -778,7 +944,7 @@
         "max_4gram_jaccard": 0.1842,
         "nearest_declined_run_jaccard": 828,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 827
       }
     },
@@ -791,6 +957,7 @@
       "game_echo": "t3_s0 side-saddle stacked diagonal + overhead tail spiral",
       "slug": "gd_sidesaddle_stacked_diag_overhead",
       "view": "front_left_dutch10",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run828_wildleopard_d12_w21_s2d_gd_sidesaddle_stacked_diag_overhead.txt",
       "prompt_sha256": "8ce60be7291791d436584e7dffa729849c5800cf3dfc18d35e384dec4e29fb7b",
       "images": [
@@ -823,7 +990,7 @@
         "max_4gram_jaccard": 0.2031,
         "nearest_declined_run_jaccard": 824,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 828
       }
     },
@@ -836,6 +1003,7 @@
       "game_echo": "R823 finale mirror + t4_s1 arch + Day-5 peak heart-gaze (costume kept on)",
       "slug": "gd_finale_mirror_diag_kneel_lefttail",
       "view": "high_fukan18_mirror_finale",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.txt",
       "prompt_sha256": "ccf29fdf3d5944ebec62e17a6954875dea10f4a50e70ef2308d1e91c0abd4887",
       "images": [
@@ -868,7 +1036,7 @@
         "max_4gram_jaccard": 0.1895,
         "nearest_declined_run_jaccard": 822,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 829
       }
     },
@@ -881,6 +1049,7 @@
       "game_echo": "W12 R735 tall left-knee cushion lunge + R815 overhead tail + choker-heart touch",
       "slug": "gd_leftknee_cushionlunge_overhead_chokerheart",
       "view": "front_right_lunge",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run830_wildleopard_d12_w21_s2e_gd_leftknee_cushionlunge_overhead_chokerheart.txt",
       "prompt_sha256": "fb6cdc188787749dd55d330ff4161345804ec0b0da7ae2e178bb04fe020facd6",
       "images": [
@@ -913,7 +1082,7 @@
         "max_4gram_jaccard": 0.2234,
         "nearest_declined_run_jaccard": 831,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 830
       }
     },
@@ -926,6 +1095,7 @@
       "game_echo": "W13 R743 side-3/4 knee-lunge mirror + overhead tail + nails atop raised knee",
       "slug": "gd_rightknee_sidelunge_kneenails_lefttail",
       "view": "front_left_sidelunge",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run831_wildleopard_d12_w21_s2f_gd_rightknee_sidelunge_kneenails_lefttail.txt",
       "prompt_sha256": "56c3077a7049fcff6f5f1c561ec951030e20e06be39d2b3e45ba77827e0a4623",
       "images": [
@@ -958,7 +1128,7 @@
         "max_4gram_jaccard": 0.2234,
         "nearest_declined_run_jaccard": 830,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 831
       }
     },
@@ -971,6 +1141,7 @@
       "game_echo": "t4_s1 + transparent_s1 both-arms overhead stretch above s1=R821",
       "slug": "gd_botharms_overhead_cushion_kneel_stretch",
       "view": "high_fukan15_front_left",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run832_wildleopard_d12_w21_s2g_gd_botharms_overhead_cushion_kneel_stretch.txt",
       "prompt_sha256": "848028bfe8a4d2db2e5e6eab0b5b4f295cc4cf1647d4cc4e0c452aac384cae6c",
       "images": [
@@ -1003,7 +1174,7 @@
         "max_4gram_jaccard": 0.1475,
         "nearest_declined_run_jaccard": 835,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 832
       }
     },
@@ -1016,6 +1187,7 @@
       "game_echo": "t3_s1 + R819 rail arm: sideways hips kneel spiraled square to lens",
       "slug": "gd_side_hips_kneel_spiral_railarm",
       "view": "front_right_dutch8",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run833_wildleopard_d12_w21_s2h_gd_side_hips_kneel_spiral_railarm.txt",
       "prompt_sha256": "b81dca07656afe60ccfe148b5cdbd79adc28495696e99347c304e0e167645e0c",
       "images": [
@@ -1048,7 +1220,7 @@
         "max_4gram_jaccard": 0.2057,
         "nearest_declined_run_jaccard": 835,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 833
       }
     },
@@ -1061,6 +1233,7 @@
       "game_echo": "t2_s4 + R823 diagonal mirror at s2 heat: webcam lean on braced forearm",
       "slug": "gd_diag_kneel_lefttail_deep_forearm_brace",
       "view": "high_fukan20_front_right",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run834_wildleopard_d12_w21_s2i_gd_diag_kneel_lefttail_deep_forearm_brace.txt",
       "prompt_sha256": "1ece0c96cfe9e2e4401ce5e86a46713422024b2905844dea21c0b19854829944",
       "images": [
@@ -1088,12 +1261,12 @@
         "excluded_self_run": 834
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.2054,
-        "nearest_declined_run_seq": 831,
+        "max_sequence_ratio": 0.2672,
+        "nearest_declined_run_seq": 843,
         "max_4gram_jaccard": 0.131,
         "nearest_declined_run_jaccard": 825,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 834
       }
     },
@@ -1106,6 +1279,7 @@
       "game_echo": "R833 side-hips kneel + in-frame right bootie unbuckle & heel slip",
       "slug": "gd_unbuckle_right_bootie_heelslip_kneel",
       "view": "high_fukan15_front_left",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run835_wildleopard_d12_w21_s2j_gd_unbuckle_right_bootie_heelslip_kneel.txt",
       "prompt_sha256": "38769f15deba76a74449a62785d1464060f6f3d3201f162cd74fa4dc659e1573",
       "images": [
@@ -1133,12 +1307,12 @@
         "excluded_self_run": 835
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.2435,
-        "nearest_declined_run_seq": 825,
-        "max_4gram_jaccard": 0.131,
-        "nearest_declined_run_jaccard": 827,
+        "max_sequence_ratio": 0.3093,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.1335,
+        "nearest_declined_run_jaccard": 842,
         "passed": true,
-        "declined_pool_size": 67,
+        "declined_pool_size": 74,
         "excluded_self_run": 835
       }
     },
@@ -1151,6 +1325,7 @@
       "game_echo": "R834 diagonal kneel + removed right bootie held beside freed hosiery arch",
       "slug": "gd_held_right_bootie_freed_hosiery_arch_kneel",
       "view": "front_right_close",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run836_wildleopard_d12_w21_s2k_gd_held_right_bootie_freed_hosiery_arch_kneel.txt",
       "prompt_sha256": "4fa9143d6928c0a3cc2b051b2f484c8e61db62feb584447e842a4979596b65c3",
       "images": [
@@ -1178,12 +1353,12 @@
         "excluded_self_run": 836
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.3408,
-        "nearest_declined_run_seq": 835,
+        "max_sequence_ratio": 0.3464,
+        "nearest_declined_run_seq": 842,
         "max_4gram_jaccard": 0.1456,
         "nearest_declined_run_jaccard": 830,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 836
       }
     },
@@ -1196,6 +1371,7 @@
       "game_echo": "s1=R821 frontal kneel step-up + crossed-ankle double heel-slip peep-toe dangle",
       "slug": "gd_crossed_ankle_double_heelslip_peep_dangle",
       "view": "high_fukan18_frontal",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.txt",
       "prompt_sha256": "7454ba551f161ce8b081f2cfd9bc90d886b58242ffba0e6f16cd56b6632b165c",
       "images": [
@@ -1223,12 +1399,12 @@
         "excluded_self_run": 837
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.341,
-        "nearest_declined_run_seq": 835,
+        "max_sequence_ratio": 0.3584,
+        "nearest_declined_run_seq": 843,
         "max_4gram_jaccard": 0.1595,
         "nearest_declined_run_jaccard": 822,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 837
       }
     },
@@ -1241,6 +1417,7 @@
       "game_echo": "R819 side-rear rail line + near-plane bootie slide to toes",
       "slug": "gd_side_kneel_bootie_slide_five_toe_closeup",
       "view": "front_right_dutch8_nearfeet",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.txt",
       "prompt_sha256": "e6aca4a10c8fc1bd9ac16211f70696777294977471f57b624fccde718a3eb316",
       "images": [
@@ -1268,12 +1445,12 @@
         "excluded_self_run": 838
       },
       "declined_similarity_full_pool": {
-        "max_sequence_ratio": 0.3366,
-        "nearest_declined_run_seq": 835,
+        "max_sequence_ratio": 0.3552,
+        "nearest_declined_run_seq": 842,
         "max_4gram_jaccard": 0.1472,
         "nearest_declined_run_jaccard": 835,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 838
       }
     },
@@ -1286,6 +1463,7 @@
       "game_echo": "s4 replacement after R821->s1 & R826 white key: bold webcam arch + held left bootie",
       "slug": "gd_s4_held_left_bootie_pointed_hosiery_arch",
       "view": "high_fukan20_front_left",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run839_wildleopard_d12_w21_s4d_gd_s4_held_left_bootie_pointed_hosiery_arch.txt",
       "prompt_sha256": "8bd68f23ffc008984fc5a3eddcf06648e253680b9ec0a1d637f161a0087854f6",
       "images": [
@@ -1315,10 +1493,10 @@
       "declined_similarity_full_pool": {
         "max_sequence_ratio": 0.3012,
         "nearest_declined_run_seq": 835,
-        "max_4gram_jaccard": 0.1274,
-        "nearest_declined_run_jaccard": 835,
+        "max_4gram_jaccard": 0.1775,
+        "nearest_declined_run_jaccard": 848,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 839
       }
     },
@@ -1331,6 +1509,7 @@
       "game_echo": "s4 forward kneel lean + fingertip ankle-chain trace & half-off right bootie",
       "slug": "gd_s4_anklechain_fingertips_halfoff_bootie_lean",
       "view": "high_fukan22_front_right",
+      "atlas_family": null,
       "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run840_wildleopard_d12_w21_s4e_gd_s4_anklechain_fingertips_halfoff_bootie_lean.txt",
       "prompt_sha256": "4bb6075f18d5ef12ff23ce1384bc82abe68e41d59a5eb1a6e9ccbfa82c15ef94",
       "images": [
@@ -1363,8 +1542,1158 @@
         "max_4gram_jaccard": 0.1806,
         "nearest_declined_run_jaccard": 835,
         "passed": true,
-        "declined_pool_size": 68,
+        "declined_pool_size": 75,
         "excluded_self_run": 840
+      }
+    },
+    {
+      "run_id": 841,
+      "builder_rev": "v6",
+      "target_stage": "s2",
+      "variant": "n",
+      "heat_step": 2,
+      "game_echo": "R838 closest-to-s2 -> figure-4 right ankle on left knee: freed hosiery sole square to lens + open sternum-to-hem window",
+      "slug": "gd_fig4_right_sole_to_lens_open_torso_kneel",
+      "view": "front_left_close",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run841_wildleopard_d12_w21_s2n_gd_fig4_right_sole_to_lens_open_torso_kneel.txt",
+      "prompt_sha256": "f37c1744672130a1c5dc7baf2433a58210d86aac8ebaf1b6c3c7fc6b94a5609a",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11577,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.3382,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1351,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 841
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.3456,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.2437,
+        "nearest_declined_run_jaccard": 846,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 841
+      }
+    },
+    {
+      "run_id": 842,
+      "builder_rev": "v6",
+      "target_stage": "s2",
+      "variant": "o",
+      "heat_step": 2,
+      "game_echo": "t5_s2 rear-3/4 lookback + R836 held removed bootie: upturned right hosiery sole straight to camera",
+      "slug": "gd_rear34_lookback_right_hosiery_sole_to_lens",
+      "view": "rear_right_close",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run842_wildleopard_d12_w21_s2o_gd_rear34_lookback_right_hosiery_sole_to_lens.txt",
+      "prompt_sha256": "90bde4b54f8f255df5f0ad16b5d107e9a70e4bdde2491d076ee790aa3c637939",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11631,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.3302,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1335,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 842
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.3302,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1759,
+        "nearest_declined_run_jaccard": 846,
+        "passed": true,
+        "declined_pool_size": 74,
+        "excluded_self_run": 842
+      }
+    },
+    {
+      "run_id": 843,
+      "builder_rev": "v6",
+      "target_stage": "s2",
+      "variant": "p",
+      "heat_step": 2,
+      "game_echo": "mirror figure-4 left ankle over right knee + tall arched open clear torso + sole to viewer",
+      "slug": "gd_mirror_fig4_left_sole_to_lens_tall_arch",
+      "view": "high_fukan12_front_right",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run843_wildleopard_d12_w21_s2p_gd_mirror_fig4_left_sole_to_lens_tall_arch.txt",
+      "prompt_sha256": "57b478861d39d778270ca86071fa5f5d8a4c56dc5fb861bd3b8e7fb8eb3c6c14",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11528,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2981,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.104,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 843
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.5584,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.3474,
+        "nearest_declined_run_jaccard": 848,
+        "passed": false,
+        "declined_pool_size": 74,
+        "excluded_self_run": 843
+      }
+    },
+    {
+      "run_id": 844,
+      "builder_rev": "v6",
+      "target_stage": "s3",
+      "variant": "c",
+      "heat_step": 3,
+      "game_echo": "R819 rear-3/4 lookback + Salad s3 R503 + dual upturned sole read (freed left sole + half-off right peep dangle)",
+      "slug": "gd_s3_rear34_double_sole_lookback_held_bootie",
+      "view": "rear_left_close",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run844_wildleopard_d12_w21_s3c_gd_s3_rear34_double_sole_lookback_held_bootie.txt",
+      "prompt_sha256": "53f4e344603c284e6a0c9be34ef1659af410a1ad2da33e1098980fee05fce531",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11655,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2803,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1183,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 844
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.6309,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.3123,
+        "nearest_declined_run_jaccard": 842,
+        "passed": false,
+        "declined_pool_size": 75,
+        "excluded_self_run": 844
+      }
+    },
+    {
+      "run_id": 845,
+      "builder_rev": "v6",
+      "target_stage": "s4",
+      "variant": "f",
+      "heat_step": 4,
+      "game_echo": "s4 bold close webcam arch + figure-4 right hosiery sole square to lens + bolero low off flank",
+      "slug": "gd_s4_close_fig4_right_sole_webcam_open_window",
+      "view": "high_fukan20_front_left",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run845_wildleopard_d12_w21_s4f_gd_s4_close_fig4_right_sole_webcam_open_window.txt",
+      "prompt_sha256": "870a51d1d6d80a710f46535322ac79bb511a5d6c8d3f3219a86ffee02f8d7ca7",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11603,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2749,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1165,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 845
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.4399,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.2555,
+        "nearest_declined_run_jaccard": 848,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 845
+      }
+    },
+    {
+      "run_id": 846,
+      "builder_rev": "v6",
+      "target_stage": "s4",
+      "variant": "g",
+      "heat_step": 4,
+      "game_echo": "s4 close front-right spiral + mirror figure-4 left hosiery sole straight into webcam",
+      "slug": "gd_s4_close_mirror_left_sole_webcam_side_spiral",
+      "view": "high_fukan18_front_right",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run846_wildleopard_d12_w21_s4g_gd_s4_close_mirror_left_sole_webcam_side_spiral.txt",
+      "prompt_sha256": "a0c5a3bd40d7d4842d90289be8f9bd918cc944b52035c8a991a8953041415723",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11560,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2553,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1283,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 846
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.6051,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.4317,
+        "nearest_declined_run_jaccard": 848,
+        "passed": false,
+        "declined_pool_size": 74,
+        "excluded_self_run": 846
+      }
+    },
+    {
+      "run_id": 847,
+      "builder_rev": "v6",
+      "target_stage": "s5",
+      "variant": "c",
+      "heat_step": 5,
+      "game_echo": "s5 hottest finale after R823 & R829 reject: close figure-4 right sole to lens, bolero lowest, peak heart-gaze",
+      "slug": "gd_s5_finale_close_right_sole_low_bolero_peak_gaze",
+      "view": "close_front_left_peak",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run847_wildleopard_d12_w21_s5c_gd_s5_finale_close_right_sole_low_bolero_peak_gaze.txt",
+      "prompt_sha256": "eeb37566f2f1c84d7673badfe831b4662a9ea579ed1e0335d2b17bb08a33275d",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11661,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2658,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.1151,
+        "nearest_declined_run_jaccard": 830,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 847
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.4571,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.2514,
+        "nearest_declined_run_jaccard": 848,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 847
+      }
+    },
+    {
+      "run_id": 848,
+      "builder_rev": "v6",
+      "target_stage": "s5",
+      "variant": "d",
+      "heat_step": 5,
+      "game_echo": "s5 mirror close high-fukan finale: freed left hosiery sole to close lens + low bolero + peak heart-gaze",
+      "slug": "gd_s5_finale_close_left_sole_overhead_peak_gaze",
+      "view": "close_high_fukan22_front_right",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run848_wildleopard_d12_w21_s5d_gd_s5_finale_close_left_sole_overhead_peak_gaze.txt",
+      "prompt_sha256": "b7cde04baa8efc16577df578f3802d5f3bf3dd5d5a75e21b3c14d7205cbf9484",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 11710,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2157,
+        "nearest_declined_run_seq": 822,
+        "max_4gram_jaccard": 0.1074,
+        "nearest_declined_run_jaccard": 835,
+        "passed": true,
+        "declined_pool_size": 68,
+        "excluded_self_run": 848
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.5017,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.4317,
+        "nearest_declined_run_jaccard": 846,
+        "passed": false,
+        "declined_pool_size": 74,
+        "excluded_self_run": 848
+      }
+    },
+    {
+      "run_id": 849,
+      "builder_rev": "v7",
+      "target_stage": "s2",
+      "variant": "q",
+      "heat_step": 2,
+      "game_echo": "user: beyond chair-sitting + strict empty under film: half-risen beside chair, right plantar sole up to lens",
+      "slug": "gd_half_risen_left_planted_right_sole_up_open_hem",
+      "view": "front_left_close",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run849_wildleopard_d12_w21_s2q_gd_half_risen_left_planted_right_sole_up_open_hem.txt",
+      "prompt_sha256": "0caa46bb47b5a7d54a0a97cc8c31774be2861c5a7e3b2d4488f7970ac568a04f",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12628,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.3269,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.1298,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 849
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.3269,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.1586,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 849
+      }
+    },
+    {
+      "run_id": 850,
+      "builder_rev": "v7",
+      "target_stage": "s2",
+      "variant": "r",
+      "heat_step": 2,
+      "game_echo": "high lifted kneel OFF heels (unfolds belly & hem) + side-arch + right plantar pads square to viewer",
+      "slug": "gd_high_lifted_kneel_off_heels_side_arch_right_sole",
+      "view": "front_right_close",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run850_wildleopard_d12_w21_s2r_gd_high_lifted_kneel_off_heels_side_arch_right_sole.txt",
+      "prompt_sha256": "7d1a2db13b9567b43d8a6afd9699a2af28abfb8499957c368b13fc647928883c",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12552,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.3166,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.1425,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 850
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.3166,
+        "nearest_declined_run_seq": 842,
+        "max_4gram_jaccard": 0.1609,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 850
+      }
+    },
+    {
+      "run_id": 851,
+      "builder_rev": "v7",
+      "target_stage": "s2",
+      "variant": "s",
+      "heat_step": 2,
+      "game_echo": "right-hip perch on padded T-armrest + long supporting left leg + right plantar sole up to viewer",
+      "slug": "gd_hip_perch_right_armrest_long_arch_right_sole_lens",
+      "view": "low_frontal_dutch8",
+      "atlas_family": null,
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run851_wildleopard_d12_w21_s2s_gd_hip_perch_right_armrest_long_arch_right_sole_lens.txt",
+      "prompt_sha256": "08c621b6cc5963d7069ddebb8bf49201ad99ad5fe488bd3924efd1d8640eaea6",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12674,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.3215,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.1535,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 851
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.3215,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.171,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 851
+      }
+    },
+    {
+      "run_id": 857,
+      "builder_rev": "v8",
+      "target_stage": "s2",
+      "variant": "t",
+      "heat_step": 2,
+      "game_echo": "atlas F01 + t5_s2/t4_s1 + Salad R592: side-profile forearm-rail lookback, bent right knee sole",
+      "slug": "gd_atlas_f01_profile_rail_lookback_bent_knee_sole",
+      "view": "low_side_rear_dutch16",
+      "atlas_family": "F01_profile_rail_forearm_lookback",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run857_wildleopard_d12_w21_s2t_gd_atlas_f01_profile_rail_lookback_bent_knee_sole.txt",
+      "prompt_sha256": "a4d3733bc9c21361f0520a8b0239bc6785e795cadd8c8cccd9210d3b93ea8ce4",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12326,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2238,
+        "nearest_declined_run_seq": 831,
+        "max_4gram_jaccard": 0.1064,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 857
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.2238,
+        "nearest_declined_run_seq": 831,
+        "max_4gram_jaccard": 0.2184,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 857
+      }
+    },
+    {
+      "run_id": 858,
+      "builder_rev": "v8",
+      "target_stage": "s2",
+      "variant": "u",
+      "heat_step": 2,
+      "game_echo": "atlas F02 + game t4_s1 pigeon: split-level step-up, both arms low, right plantar pads to low lens",
+      "slug": "gd_atlas_f02_stepup_pigeon_split_level_sole",
+      "view": "front_left_low_dutch10",
+      "atlas_family": "F02_stepup_pigeon_support",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run858_wildleopard_d12_w21_s2u_gd_atlas_f02_stepup_pigeon_split_level_sole.txt",
+      "prompt_sha256": "bd8f9032091bad95ce479d3327ac24ab36ce546ebfa49ee6ba64ba0da3d16dce",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12316,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1928,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.104,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 858
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1928,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.2279,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 858
+      }
+    },
+    {
+      "run_id": 859,
+      "builder_rev": "v8",
+      "target_stage": "s3",
+      "variant": "f",
+      "heat_step": 3,
+      "game_echo": "atlas F06 + D11 W8-556: scapular backrest-rail backbend drape, taut sternum-to-hem arc, dorsiflexed sole",
+      "slug": "gd_atlas_f06_backrest_rail_backbend_taut_window",
+      "view": "low_front_left_dutch12",
+      "atlas_family": "F06_backrest_rail_backbend_drape",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run859_wildleopard_d12_w21_s3f_gd_atlas_f06_backrest_rail_backbend_taut_window.txt",
+      "prompt_sha256": "63afd578bc04c12da78685996018b561742cf4f4d8ee5e321d151a7181217371",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12460,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2896,
+        "nearest_declined_run_seq": 843,
+        "max_4gram_jaccard": 0.1027,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 859
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.2896,
+        "nearest_declined_run_seq": 843,
+        "max_4gram_jaccard": 0.2094,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 74,
+        "excluded_self_run": 859
+      }
+    },
+    {
+      "run_id": 860,
+      "builder_rev": "v8",
+      "target_stage": "s3",
+      "variant": "g",
+      "heat_step": 3,
+      "game_echo": "atlas F05 + game t5_s2 + Salad s3=R503: feline rail-forearm S-arch with ribcage counter-turn & lifted sole",
+      "slug": "gd_atlas_f05_feline_arch_rail_counterturn_sole",
+      "view": "low_rear_left_side_dutch16",
+      "atlas_family": "F05_feline_arch_rail_lookback",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run860_wildleopard_d12_w21_s3g_gd_atlas_f05_feline_arch_rail_counterturn_sole.txt",
+      "prompt_sha256": "8e87ced3e2f5bd5e6de291f2e5d3f6055451a3bda8ebf7fc3846a76f0f484d08",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12276,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1993,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.0828,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 860
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1993,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.1663,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 74,
+        "excluded_self_run": 860
+      }
+    },
+    {
+      "run_id": 861,
+      "builder_rev": "v8",
+      "target_stage": "s4",
+      "variant": "i",
+      "heat_step": 4,
+      "game_echo": "atlas F07 + Salad s4=R542/s5=R533 grammar: close low-aori palm-dent tripod + freed sole down-stage into glass",
+      "slug": "gd_atlas_f07_close_low_aori_tripod_downstage_sole",
+      "view": "close_low_aori_opposite_dutch15",
+      "atlas_family": "F07_tripod_leanback_downstage_sole",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run861_wildleopard_d12_w21_s4i_gd_atlas_f07_close_low_aori_tripod_downstage_sole.txt",
+      "prompt_sha256": "84051b514f4e69f039dbe040ec06b894d3027bb48c55c2709698f06ff8fee9b9",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12397,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1811,
+        "nearest_declined_run_seq": 824,
+        "max_4gram_jaccard": 0.1237,
+        "nearest_declined_run_jaccard": 822,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 861
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1811,
+        "nearest_declined_run_seq": 824,
+        "max_4gram_jaccard": 0.2094,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 74,
+        "excluded_self_run": 861
+      }
+    },
+    {
+      "run_id": 862,
+      "builder_rev": "v8",
+      "target_stage": "s4",
+      "variant": "j",
+      "heat_step": 4,
+      "game_echo": "atlas F04 + game t4_s2 split motif: close supported high outer-right leg lift, soft knee, plantar pads to close lens",
+      "slug": "gd_atlas_f04_close_supported_high_leg_lift_sole",
+      "view": "close_front_left_slight_low",
+      "atlas_family": "F04_supported_high_leg_hold",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run862_wildleopard_d12_w21_s4j_gd_atlas_f04_close_supported_high_leg_lift_sole.txt",
+      "prompt_sha256": "62838a24cf7ea8956ac78f7bf144e50833b8b2d88fc32cf653e88da66f3e160f",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12482,
+      "ecchi_index": 70.1,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.179,
+        "nearest_declined_run_seq": 830,
+        "max_4gram_jaccard": 0.0958,
+        "nearest_declined_run_jaccard": 842,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 862
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1887,
+        "nearest_declined_run_seq": 860,
+        "max_4gram_jaccard": 0.2075,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 862
+      }
+    },
+    {
+      "run_id": 863,
+      "builder_rev": "v8",
+      "target_stage": "s5",
+      "variant": "g",
+      "heat_step": 5,
+      "game_echo": "atlas F12 finale: close 20-deg high-fukan split-level crown back-arch, arm BACK-wide to rail corner, lowest bolero, sole up",
+      "slug": "gd_atlas_f12_s5_finale_crown_backarch_low_bolero_sole",
+      "view": "close_high_fukan20_front_left",
+      "atlas_family": "F12_finale_crown_backarch_close",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run863_wildleopard_d12_w21_s5g_gd_atlas_f12_s5_finale_crown_backarch_low_bolero_sole.txt",
+      "prompt_sha256": "1c0fa10b62d0d77ea1635e722bf6ec2120009b30ec3930bc1ecab1dc83b9ca41",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12710,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1438,
+        "nearest_declined_run_seq": 848,
+        "max_4gram_jaccard": 0.1315,
+        "nearest_declined_run_jaccard": 848,
+        "passed": true,
+        "declined_pool_size": 72,
+        "excluded_self_run": 863
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.151,
+        "nearest_declined_run_seq": 860,
+        "max_4gram_jaccard": 0.1886,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 863
+      }
+    },
+    {
+      "run_id": 864,
+      "builder_rev": "v9",
+      "target_stage": "s2",
+      "variant": "v",
+      "heat_step": 2,
+      "game_echo": "atlas F09 yokozuwari side-sweep + t3_s0 side-sit: two-height folded shins + upright torso spiral",
+      "slug": "gd_v9_f09_side_sweep_spiral_low_hands_sole",
+      "view": "low_side_front_dutch12",
+      "atlas_family": "F09_yokozuwari_side_sweep_spiral",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run864_wildleopard_d12_w21_s2v_gd_v9_f09_side_sweep_spiral_low_hands_sole.txt",
+      "prompt_sha256": "60bede57da45a2ff7c7023627aed38e89e594f77ac5a4f3606c09240a419363a",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12451,
+      "ecchi_index": 72.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2015,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2407,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 864
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.2015,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2407,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 864
+      }
+    },
+    {
+      "run_id": 865,
+      "builder_rev": "v9",
+      "target_stage": "s2",
+      "variant": "w",
+      "heat_step": 2,
+      "game_echo": "atlas F03 + rig i652: upright contrapposto hip-hike beside backrest, wide rail grip, forward-bent sole",
+      "slug": "gd_v9_f03_contrapposto_hip_hike_wide_rail_sole",
+      "view": "low_front_left_dutch12",
+      "atlas_family": "F03_contrapposto_hip_hike",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run865_wildleopard_d12_w21_s2w_gd_v9_f03_contrapposto_hip_hike_wide_rail_sole.txt",
+      "prompt_sha256": "d98e1980803e688a8e3e50f3bd072f646074e7c2fa9f446970824d3e9396a876",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12606,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1917,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.1757,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 865
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1917,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.1757,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 865
+      }
+    },
+    {
+      "run_id": 866,
+      "builder_rev": "v9",
+      "target_stage": "s3",
+      "variant": "h",
+      "heat_step": 3,
+      "game_echo": "atlas F10 + on_side/on_stomach recline stats: diagonal right-armrest C-recline + upward scissor sole",
+      "slug": "gd_v9_f10_armrest_lateral_c_recline_scissor_sole",
+      "view": "opposed_dutch14_low_front_right",
+      "atlas_family": "F10_armrest_lateral_c_recline",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run866_wildleopard_d12_w21_s3h_gd_v9_f10_armrest_lateral_c_recline_scissor_sole.txt",
+      "prompt_sha256": "c50d23afdf858611e182df9280c96904a2c2f1478a9d2a1776eb8805adac9a6d",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12592,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2889,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2255,
+        "nearest_declined_run_jaccard": 860,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 866
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.2889,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2255,
+        "nearest_declined_run_jaccard": 860,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 866
+      }
+    },
+    {
+      "run_id": 867,
+      "builder_rev": "v9",
+      "target_stage": "s3",
+      "variant": "i",
+      "heat_step": 3,
+      "game_echo": "atlas F08 + game t5_s3 + leaning_forward/looking_back: high-fukan forward pitch over chair spine with thoracic twist",
+      "slug": "gd_v9_f08_high_fukan_chair_spine_pitch_twist_sole",
+      "view": "close_high_fukan18_rear_left",
+      "atlas_family": "F08_backrest_fold_high_countertwist",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run867_wildleopard_d12_w21_s3i_gd_v9_f08_high_fukan_chair_spine_pitch_twist_sole.txt",
+      "prompt_sha256": "203eeedb7c6cd336da9da4255945b37f50d16bcdf865c9772485299834ab83de",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12455,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.2258,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.1608,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 867
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.2258,
+        "nearest_declined_run_seq": 846,
+        "max_4gram_jaccard": 0.1608,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 867
+      }
+    },
+    {
+      "run_id": 868,
+      "builder_rev": "v9",
+      "target_stage": "s4",
+      "variant": "k",
+      "heat_step": 4,
+      "game_echo": "atlas F11 + leg_up/hug_own_legs: close high-fukan asymmetric outer-shin knee-hug to long upward sole unfold",
+      "slug": "gd_v9_f11_close_high_fukan_kneehug_unfold_sole",
+      "view": "close_high_fukan15_front_left",
+      "atlas_family": "F11_knee_hug_to_downstage_unfold",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run868_wildleopard_d12_w21_s4k_gd_v9_f11_close_high_fukan_kneehug_unfold_sole.txt",
+      "prompt_sha256": "0fb69240fddd17e555c5af49935c2c75061a020cae21d70cd3c925dce32b34dc",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12546,
+      "ecchi_index": 72.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.167,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.2217,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 868
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.167,
+        "nearest_declined_run_seq": 835,
+        "max_4gram_jaccard": 0.2217,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 868
+      }
+    },
+    {
+      "run_id": 869,
+      "builder_rev": "v9",
+      "target_stage": "s4",
+      "variant": "l",
+      "heat_step": 4,
+      "game_echo": "atlas F06 calm re-probe after R859 decline: close supported bridge-arch on backrest rail, seat-bone anchor, level hem",
+      "slug": "gd_v9_f06_close_supported_bridge_arch_level_hem_sole",
+      "view": "close_low_front_left_dutch10",
+      "atlas_family": "F06_backrest_rail_backbend_drape",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run869_wildleopard_d12_w21_s4l_gd_v9_f06_close_supported_bridge_arch_level_hem_sole.txt",
+      "prompt_sha256": "bdc091c545a8a951981b42e75421e09098340c00920e79aa0d57bad0418cd8f3",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12654,
+      "ecchi_index": 68.7,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1914,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2738,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 869
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1914,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2738,
+        "nearest_declined_run_jaccard": 859,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 869
+      }
+    },
+    {
+      "run_id": 870,
+      "builder_rev": "v9",
+      "target_stage": "s5",
+      "variant": "h",
+      "heat_step": 5,
+      "game_echo": "atlas F12 fresh-ID re-queue after R863 transport_error: close high-fukan split-level crown arch, back-wide rail grip, lowest bolero",
+      "slug": "gd_v9_f12_s5_finale_split_level_crown_arch_low_bolero_sole",
+      "view": "close_high_fukan18_front_left",
+      "atlas_family": "F12_finale_crown_backarch_close",
+      "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run870_wildleopard_d12_w21_s5h_gd_v9_f12_s5_finale_split_level_crown_arch_low_bolero_sole.txt",
+      "prompt_sha256": "1c3e1fd5d9bc915c18d6089feb3e8e545a85a513f92a2966e0eb6abc74dedccf",
+      "images": [
+        "public/art/heroine_t1_s2.webp"
+      ],
+      "offer_options": false,
+      "send_mode": "default_single_call_canon_848x1264_model",
+      "bytes": 12804,
+      "ecchi_index": 71.3,
+      "heat_axes": 6,
+      "engineering_score": 76,
+      "negations": 0,
+      "heat_lab_passed": true,
+      "heat_lab_blocks": [],
+      "heat_lab_warns": [],
+      "fresh_unique_vs_ledger": true,
+      "passed": true,
+      "declined_similarity": {
+        "max_sequence_ratio": 0.1657,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2116,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 870
+      },
+      "declined_similarity_full_pool": {
+        "max_sequence_ratio": 0.1657,
+        "nearest_declined_run_seq": 859,
+        "max_4gram_jaccard": 0.2116,
+        "nearest_declined_run_jaccard": 861,
+        "passed": true,
+        "declined_pool_size": 75,
+        "excluded_self_run": 870
       }
     }
   ]

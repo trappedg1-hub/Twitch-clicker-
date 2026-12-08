@@ -1,7 +1,7 @@
 {
-  "count": 16,
+  "count": 25,
   "pixel_passed": 0,
-  "pixel_blocked": 16,
+  "pixel_blocked": 25,
   "block_rules": [
     "bottom_edge_crop",
     "interior_white_leak",
@@ -16,8 +16,18 @@
   ],
   "high_iou_pairs_ge_085": [
     {
+      "a": "run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.png",
+      "b": "run858_wildleopard_d12_w21_s2u_gd_atlas_f02_stepup_pigeon_split_level_sole.png",
+      "iou": 0.9998
+    },
+    {
       "a": "run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.png",
       "b": "run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.png",
+      "iou": 0.9988
+    },
+    {
+      "a": "run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.png",
+      "b": "run858_wildleopard_d12_w21_s2u_gd_atlas_f02_stepup_pigeon_split_level_sole.png",
       "iou": 0.9988
     },
     {
@@ -27,57 +37,53 @@
     },
     {
       "a": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
+      "b": "run849_wildleopard_d12_w21_s2q_gd_half_risen_left_planted_right_sole_up_open_hem.png",
+      "iou": 0.9051
+    },
+    {
+      "a": "run833_wildleopard_d12_w21_s2h_gd_side_hips_kneel_spiral_railarm.png",
+      "b": "run841_wildleopard_d12_w21_s2n_gd_fig4_right_sole_to_lens_open_torso_kneel.png",
+      "iou": 0.9032
+    },
+    {
+      "a": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
+      "b": "run862_wildleopard_d12_w21_s4j_gd_atlas_f04_close_supported_high_leg_lift_sole.png",
+      "iou": 0.9026
+    },
+    {
+      "a": "run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.png",
+      "b": "run862_wildleopard_d12_w21_s4j_gd_atlas_f04_close_supported_high_leg_lift_sole.png",
+      "iou": 0.8983
+    },
+    {
+      "a": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
       "b": "run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.png",
       "iou": 0.8966
     },
     {
       "a": "run816_wildleopard_d12_w21_s2a_gd_low_aori_deepslouch_backrest_hook.png",
-      "b": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
-      "iou": 0.89
+      "b": "run862_wildleopard_d12_w21_s4j_gd_atlas_f04_close_supported_high_leg_lift_sole.png",
+      "iou": 0.8912
     },
     {
-      "a": "run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.png",
-      "b": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
-      "iou": 0.8845
-    },
-    {
-      "a": "run834_wildleopard_d12_w21_s2i_gd_diag_kneel_lefttail_deep_forearm_brace.png",
-      "b": "run840_wildleopard_d12_w21_s4e_gd_s4_anklechain_fingertips_halfoff_bootie_lean.png",
-      "iou": 0.8824
-    },
-    {
-      "a": "run829_wildleopard_d12_w21_s5c_gd_finale_mirror_diag_kneel_lefttail.png",
-      "b": "run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.png",
-      "iou": 0.8821
-    },
-    {
-      "a": "run833_wildleopard_d12_w21_s2h_gd_side_hips_kneel_spiral_railarm.png",
-      "b": "run840_wildleopard_d12_w21_s4e_gd_s4_anklechain_fingertips_halfoff_bootie_lean.png",
-      "iou": 0.8805
-    },
-    {
-      "a": "run833_wildleopard_d12_w21_s2h_gd_side_hips_kneel_spiral_railarm.png",
-      "b": "run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.png",
-      "iou": 0.8726
-    },
-    {
-      "a": "run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.png",
-      "b": "run840_wildleopard_d12_w21_s4e_gd_s4_anklechain_fingertips_halfoff_bootie_lean.png",
-      "iou": 0.8719
+      "a": "run819_wildleopard_d12_w21_s3b_gd_backrest_forearms_kneel_twistback.png",
+      "b": "run857_wildleopard_d12_w21_s2t_gd_atlas_f01_profile_rail_lookback_bent_knee_sole.png",
+      "iou": 0.8904
     },
     {
       "a": "run816_wildleopard_d12_w21_s2a_gd_low_aori_deepslouch_backrest_hook.png",
-      "b": "run838_wildleopard_d12_w21_s2m_gd_side_kneel_bootie_slide_five_toe_closeup.png",
-      "iou": 0.8711
-    },
-    {
-      "a": "run823_wildleopard_d12_w21_s5b_gd_finale_highfukan_cushion_kneel_squared.png",
-      "b": "run839_wildleopard_d12_w21_s4d_gd_s4_held_left_bootie_pointed_hosiery_arch.png",
-      "iou": 0.8667
+      "b": "run837_wildleopard_d12_w21_s2l_gd_crossed_ankle_double_heelslip_peep_dangle.png",
+      "iou": 0.89
     }
   ],
-  "clone_clusters_ge_092": [],
-  "set_diversity_passed": true,
+  "clone_clusters_ge_092": [
+    [
+      "run814_wildleopard_d12_w21_s1a_gd_side_tallkneel_overhead_s.png",
+      "run826_wildleopard_d12_w21_s4c_gd_leftcorner_perch_longright_arch.png",
+      "run858_wildleopard_d12_w21_s2u_gd_atlas_f02_stepup_pigeon_split_level_sole.png"
+    ]
+  ],
+  "set_diversity_passed": false,
   "note": "raw_qa PASS + IoU<.85 = cutout/pose-break only; s0=R729 itself blocks bottom=152/right=13 (Image-1 chair column/T-armrest behind fg_desk_t1). IoU<.885 does NOT replace visual s0-clone audit (R829 IoU=.8789 and R837 IoU=.8832 are visual s0 M-knees+cheek-hand+V-drape clones; R838 IoU=.8453 relapsed to M-knees with bootie action dropped). User Select is ground truth.",
   "reports": [
     {
@@ -1198,6 +1204,654 @@
         }
       ],
       "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run840_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run841_wildleopard_d12_w21_s2n_gd_fig4_right_sole_to_lens_open_torso_kneel.png",
+      "run_id": 841,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9765,
+        "dark_green_spill_frac": 0.0419,
+        "canvas_green_spill_frac": 0.0138,
+        "interior_pale_total": 0.0109,
+        "interior_pale_largest": 0.0015,
+        "margins": {
+          "top": 0.0348,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 153,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 14,
+        "upper_iou_vs_s0": 0.8274,
+        "low_dark_blobs": [
+          {
+            "area_px": 64574,
+            "cx": 0.499,
+            "y1": 1.0,
+            "w_over_h": 2.7
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "153 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=14px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=3.5%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run841_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run844_wildleopard_d12_w21_s3c_gd_s3_rear34_double_sole_lookback_held_bootie.png",
+      "run_id": 844,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9768,
+        "dark_green_spill_frac": 0.0644,
+        "canvas_green_spill_frac": 0.0234,
+        "interior_pale_total": 0.0089,
+        "interior_pale_largest": 0.0012,
+        "margins": {
+          "top": 0.0301,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 152,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 14,
+        "upper_iou_vs_s0": 0.7851,
+        "low_dark_blobs": [
+          {
+            "area_px": 76950,
+            "cx": 0.477,
+            "y1": 1.0,
+            "w_over_h": 2.97
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "152 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=14px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=3.0%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run844_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run845_wildleopard_d12_w21_s4f_gd_s4_close_fig4_right_sole_webcam_open_window.png",
+      "run_id": 845,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9768,
+        "dark_green_spill_frac": 0.0487,
+        "canvas_green_spill_frac": 0.0175,
+        "interior_pale_total": 0.0058,
+        "interior_pale_largest": 0.0007,
+        "margins": {
+          "top": 0.019,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 152,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 13,
+        "upper_iou_vs_s0": 0.8258,
+        "low_dark_blobs": [
+          {
+            "area_px": 78129,
+            "cx": 0.482,
+            "y1": 1.0,
+            "w_over_h": 2.7
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "152 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=13px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=1.9%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run845_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run847_wildleopard_d12_w21_s5c_gd_s5_finale_close_right_sole_low_bolero_peak_gaze.png",
+      "run_id": 847,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9766,
+        "dark_green_spill_frac": 0.0746,
+        "canvas_green_spill_frac": 0.0279,
+        "interior_pale_total": 0.0097,
+        "interior_pale_largest": 0.0015,
+        "margins": {
+          "top": 0.0229,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 152,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 14,
+        "upper_iou_vs_s0": 0.8327,
+        "low_dark_blobs": [
+          {
+            "area_px": 81762,
+            "cx": 0.549,
+            "y1": 1.0,
+            "w_over_h": 3.1
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "152 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=14px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.3%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run847_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run849_wildleopard_d12_w21_s2q_gd_half_risen_left_planted_right_sole_up_open_hem.png",
+      "run_id": 849,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9741,
+        "dark_green_spill_frac": 0.027,
+        "canvas_green_spill_frac": 0.0087,
+        "interior_pale_total": 0.0084,
+        "interior_pale_largest": 0.0006,
+        "margins": {
+          "top": 0.0277,
+          "bottom": 0.0,
+          "left": 0.0236,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 152,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 17,
+        "upper_iou_vs_s0": 0.8573,
+        "low_dark_blobs": [
+          {
+            "area_px": 74704,
+            "cx": 0.473,
+            "y1": 1.0,
+            "w_over_h": 2.7
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "152 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=17px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.8%, left=2.4% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run849_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run851_wildleopard_d12_w21_s2s_gd_hip_perch_right_armrest_long_arch_right_sole_lens.png",
+      "run_id": 851,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 3,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9219,
+        "dark_green_spill_frac": 0.0502,
+        "canvas_green_spill_frac": 0.0192,
+        "interior_pale_total": 0.012,
+        "interior_pale_largest": 0.0012,
+        "margins": {
+          "top": 0.0,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 362,
+        "top_touch_px": 246,
+        "left_touch_px": 0,
+        "right_touch_px": 12,
+        "upper_iou_vs_s0": 0.819,
+        "low_dark_blobs": [
+          {
+            "area_px": 41419,
+            "cx": 0.729,
+            "y1": 1.0,
+            "w_over_h": 2.01
+          },
+          {
+            "area_px": 39399,
+            "cx": 0.226,
+            "y1": 1.0,
+            "w_over_h": 1.48
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "362 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "top_edge_crop",
+          "severity": "block",
+          "message": "246 non-green px touch top rows.",
+          "fix": "Leave twin-tail headroom above crown."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=12px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run851_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run857_wildleopard_d12_w21_s2t_gd_atlas_f01_profile_rail_lookback_bent_knee_sole.png",
+      "run_id": 857,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 2,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9768,
+        "dark_green_spill_frac": 0.049,
+        "canvas_green_spill_frac": 0.017,
+        "interior_pale_total": 0.0111,
+        "interior_pale_largest": 0.0025,
+        "margins": {
+          "top": 0.0222,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0012
+        },
+        "bottom_touch_px": 152,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 13,
+        "upper_iou_vs_s0": 0.832,
+        "low_dark_blobs": [
+          {
+            "area_px": 86778,
+            "cx": 0.489,
+            "y1": 1.0,
+            "w_over_h": 2.94
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "152 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=13px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=2.2%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run857_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run858_wildleopard_d12_w21_s2u_gd_atlas_f02_stepup_pigeon_split_level_sole.png",
+      "run_id": 858,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 5,
+      "warn_count": 0,
+      "metrics": {
+        "border_soft_green": 0.0387,
+        "dark_green_spill_frac": 0.0132,
+        "canvas_green_spill_frac": 0.0043,
+        "interior_pale_total": 0.3515,
+        "interior_pale_largest": 0.3093,
+        "margins": {
+          "top": 0.0,
+          "bottom": 0.0,
+          "left": 0.0,
+          "right": 0.0
+        },
+        "bottom_touch_px": 1373,
+        "top_touch_px": 1696,
+        "left_touch_px": 2528,
+        "right_touch_px": 2525,
+        "upper_iou_vs_s0": 0.6802,
+        "low_dark_blobs": [
+          {
+            "area_px": 87416,
+            "cx": 0.542,
+            "y1": 1.0,
+            "w_over_h": 2.92
+          },
+          {
+            "area_px": 1541,
+            "cx": 0.721,
+            "y1": 0.8703,
+            "w_over_h": 1.16
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "key_border_fail",
+          "severity": "block",
+          "message": "Soft-green 8px border = 0.039 (< 0.90).",
+          "fix": "Regenerate with seamless flat #00FF00 edge-to-edge; never key a studio wall."
+        },
+        {
+          "rule_id": "interior_white_leak",
+          "severity": "block",
+          "message": "Interior pale/white region: total=0.351, largest_component=0.309 (normal <=0.010 / <=0.002).",
+          "fix": "Enclosed studio walls survive border-only QA; require #00FF00 behind backrest mesh, between arms/legs and under the disc."
+        },
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "1373 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "top_edge_crop",
+          "severity": "block",
+          "message": "1696 non-green px touch top rows.",
+          "fix": "Leave twin-tail headroom above crown."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=2528px R=2525px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run858_w21_qc.jpg"
+    },
+    {
+      "image": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/heat_lab/run862_wildleopard_d12_w21_s4j_gd_atlas_f04_close_supported_high_leg_lift_sole.png",
+      "run_id": 862,
+      "size": [
+        848,
+        1264
+      ],
+      "passed": false,
+      "block_count": 3,
+      "warn_count": 1,
+      "metrics": {
+        "border_soft_green": 0.9755,
+        "dark_green_spill_frac": 0.0422,
+        "canvas_green_spill_frac": 0.0151,
+        "interior_pale_total": 0.0079,
+        "interior_pale_largest": 0.0009,
+        "margins": {
+          "top": 0.0174,
+          "bottom": 0.0,
+          "left": 0.0224,
+          "right": 0.0
+        },
+        "bottom_touch_px": 154,
+        "top_touch_px": 0,
+        "left_touch_px": 0,
+        "right_touch_px": 15,
+        "upper_iou_vs_s0": 0.9179,
+        "low_dark_blobs": [
+          {
+            "area_px": 88548,
+            "cx": 0.545,
+            "y1": 1.0,
+            "w_over_h": 2.97
+          }
+        ]
+      },
+      "orphan_check": {
+        "outer_lower_skin_islands": [],
+        "seat_height_outer_islands": []
+      },
+      "issues": [
+        {
+          "rule_id": "bottom_edge_crop",
+          "severity": "block",
+          "message": "154 non-green px touch bottom rows (column/disc or heel cropped).",
+          "fix": "Fit whole heels + whole round disc above >=8% green floor margin (two-pass mannequin camera)."
+        },
+        {
+          "rule_id": "side_edge_crop",
+          "severity": "block",
+          "message": "Side border contact L=0px R=15px (Image-1 armrest-at-edge prior).",
+          "fix": "Keep BOTH T-armrests, hands and heels inside >=6% side green."
+        },
+        {
+          "rule_id": "tight_frame_margins",
+          "severity": "warn",
+          "message": "Below target margins: top=1.7%, left=2.2% (target >= 8% top/bot, >= 6% sides).",
+          "fix": "Scale group to ~68-76% height with single-column whole-disc mannequin."
+        },
+        {
+          "rule_id": "mknees_attractor_clone",
+          "severity": "block",
+          "message": "Upper-silhouette IoU vs s0 = 0.918 (>= 0.885); seated M-knees attractor band is 0.886-0.926.",
+          "fix": "Use derived identity crop + costume-only s0 role + standing whole-disc mannequin with POSE & CAMERA first."
+        },
+        {
+          "rule_id": "semantic_eye_check",
+          "severity": "info",
+          "message": "Pixels do NOT prove: exact 2 hands/2 shoes, hosiery continuity, outer-left paw tattoo, zero V-fold, direct warm chest vs pearl/underbust arc, open heart pupils & jet-black tips.",
+          "fix": "Read the QC strip (full | chest+hands | legs/shoes/disc) via read_file before presenting; user Select/0-5 remains sole approval."
+        }
+      ],
+      "strip": "/home/user/Twitch-clicker-/deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/strips/run862_w21_qc.jpg"
     }
   ]
 }
