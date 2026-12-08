@@ -6156,6 +6156,257 @@
       },
       "numeric_scores_given": false,
       "slot_selected": null
+    },
+    "wave17_probe": {
+      "runs_sent": [
+        780,
+        781,
+        786,
+        788
+      ],
+      "unsent_queue_2ref": [
+        782,
+        783,
+        784,
+        785,
+        787,
+        789
+      ],
+      "target_stage": "s1",
+      "status": "probe_closed_2_saved_2_input_declined_0_output_blocked_0_transport_error__r788_first_2ref_standing_fullbody__awaiting_user_select_or_next_series",
+      "send_protocol": "offer_options:false; 1-wide (780) -> raw-QA -> ref fix -> 2-wide (781+788) -> raw-QA -> 1-wide (786); stop at 4 calls (cap 10).",
+      "outcome_counts": {
+        "saved": 2,
+        "input_declined": 2,
+        "output_blocked": 0,
+        "transport_error": 0
+      },
+      "r780_falsification": "Full-body s0=R729 as Image 2 overrode standing mannequin (IoU_s0=0.9996, bt=152, R=15, V-drape) despite role prose -> fullbody_character_ref_sent hard block; s0 copy kept offline w/ SHA lock.",
+      "r788_breakthrough_and_gaps": "FIRST 2-ref [head520 + standing mannequin] save: TRUE STANDING near-profile bow with lightly crossed ankles following Image 2 (right hand at back of crown, left hand low at front waist chain, five dark-nailed fingers visible, exactly 2 arms/hands & 2 legs/feet). soft_green=1.000, ALL edge contacts 0 (bt=0, L/R=0/0), upper_iou_vs_s0=0.5846 (M-knees fully broken), margins t9.3% b7.0% l18.6% r24.1%, dark green spill 3.8%, raw-QA PASS (only tight bottom 7.0% < 8% warn). Wins: NO V-brief / NO V-fold under hem, readable single navel + waist chain + layered necklaces + O-ring heart choker + hoops/bracelets, twin gyaru ponytails w/ leopard bows + gold star/triangle pins + JET-BLACK tips, both eyes open heart pupils + blush + parted lips, continuous leopard thigh-highs w/ plain dark bands + crisp outer-left paw, BOTH whole peep-toe stilettos, whole natural-scale charcoal woven-back T-armrest chair w/ EMPTY cushion + ONE column + WHOLE flat disc, NO casters & NO green chair spill. Honest remaining defects: (1) green void is muted mid-green (~#4CC24E, strict qa_sheets g=0.000) -> needs chroma remap/re-key to #00FF00 before game use; (2) chest reads satin/pearlescent cream rather than R729 warm direct-skin clear film; (3) leopard print leaked onto shoe vamps above peep-toe windows (heels/platforms/straps/buckles black); (4) fur reads long on right forearm.",
+      "never_resend_added": [
+        781,
+        786
+      ],
+      "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave17_probe_raw_qa.json",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_52.jpg",
+      "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_s1_wave17_probe_vs_s0.jpg",
+      "ledger": {
+        "before": 770,
+        "after": 774,
+        "probe_rows": 4,
+        "appended_this_execution": 0
+      },
+      "candidates": {
+        "WL17-U01": {
+          "run": 780,
+          "unit": "u01",
+          "pose": "stand_contrapposto_left_bow",
+          "target_stage": "s1",
+          "send_mode": "serial_1wide_3ref_diagnostic",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run780_wildleopard_d12_w17_u01_stand_contrapposto_left_bow_compact.txt",
+          "prompt_sha256": "2d7061bea89f2ca08981c2c7cb7dfa07945f5d70e96fc6f7932e8398feb2a8d0",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_contrapposto_left_bow.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3514,
+          "ecchi_index": 52.0,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "chat_order": 1,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run780_wildleopard_d12_w17_u01_stand_contrapposto_left_bow_compact.png",
+          "image_sha256": "0b25491a97bd12ade06b88d4af4b75a486681328cd8126f3ea11496c8bc666a0",
+          "bytes_raw": 2226761,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.975,
+          "white_border": 0.0,
+          "subject_fraction": 0.618,
+          "key_ready": false,
+          "mknees_broken": false,
+          "upright_on_heels": false,
+          "whole_heels_and_disc": false,
+          "no_v_under_hem_observed": false,
+          "raw_qa": {
+            "passed": false,
+            "blocks": [
+              "bottom_edge_crop",
+              "side_edge_crop",
+              "mknees_attractor_clone"
+            ],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 0.9767,
+              "dark_green_spill_frac": 0.0473,
+              "canvas_green_spill_frac": 0.0176,
+              "interior_pale_total": 0.0064,
+              "interior_pale_largest": 0.001,
+              "margins": {
+                "top": 0.0206,
+                "bottom": 0.0,
+                "left": 0.0236,
+                "right": 0.0012
+              },
+              "bottom_touch_px": 152,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 15,
+              "upper_iou_vs_s0": 0.9996,
+              "low_dark_blobs": [
+                {
+                  "area_px": 78675,
+                  "cx": 0.507,
+                  "y1": 1.0,
+                  "w_over_h": 2.7
+                }
+              ]
+            }
+          },
+          "visual_note": "3-ref diagnostic [head520 + full-body s0 R729 + mannequin]. Border g.975 w0 s.618, clean identity, 2 arms/5-finger lower hand, full hosiery + left paw, warm deep-V + navel + chains; RAW-QA BLOCK: full-body R729 Image 2 overrode Image 3 mannequin into near-exact R729 M-knees + cheek hand + low cushion hand + central V-drape fold (upper_iou_vs_s0=0.9996, bottom_touch=152, right_touch=15). Proved full-body character refs must stay OFFLINE -> fullbody_character_ref_sent block + 2-ref stack.",
+          "note": "run 780 (Wild Leopard W17 s1 u01 stand_contrapposto_left_bow, serial_1wide_3ref_diagnostic, chat #1): SAVED 1st call, 0 retries (2226761B; soft_green=0.977 strict_border_g=0.975; raw_qa=BLOCK blocks=['bottom_edge_crop', 'side_edge_crop', 'mknees_attractor_clone'], IoU_s0=0.9996); 3-ref diagnostic [head520 + full-body s0 R729 + mannequin]. Border g.975 w0 s.618, clean identity, 2 arms/5-finger lower hand, full hosiery + left paw, warm deep-V + navel + chains; RAW-QA BLOCK: full-body R729 Image 2 overrode Image 3 mannequin into near-exact R729 M-knees + cheek hand + low cushion hand + central V-drape fold (upper_iou_vs_s0=0.9996, bottom_touch=152, right_touch=15). Proved full-body character refs must stay OFFLINE -> fullbody_character_ref_sent block + 2-ref stack."
+        },
+        "WL17-U02": {
+          "run": 781,
+          "unit": "u02",
+          "pose": "stand_runway_cross_chair_right",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_2ref",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run781_wildleopard_d12_w17_u02_stand_runway_cross_chair_right_compact.txt",
+          "prompt_sha256": "7c53b60ba4c19e08213f54a38d400afcd55898aecee96ce0be43ce84230c8ce3",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_runway_cross_chair_right.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3493,
+          "ecchi_index": 57.1,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 781 (Wild Leopard W17 s1 u02 stand_runway_cross_chair_right, parallel_2wide_2ref): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to declined pool); 2-ref compact 3493B, wild_leopard_compact & heat_lab PASS, neg=0, eng=100, ecchi=57.1."
+        },
+        "WL17-U09": {
+          "run": 788,
+          "unit": "u09",
+          "pose": "stand_profile_bow_chair_back",
+          "target_stage": "s1",
+          "send_mode": "parallel_2wide_2ref",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run788_wildleopard_d12_w17_u09_stand_profile_bow_chair_back_compact.txt",
+          "prompt_sha256": "98b52a6235358220209a4799744fd622ba08e4239c8e859481d6d7a384ad6420",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_profile_bow_chair_back.png"
+          ],
+          "outcome": "saved",
+          "bytes_prompt": 3493,
+          "ecchi_index": 58.4,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "saved_unselected_pool",
+          "chat_order": 2,
+          "raw": "deliverables/ecchi-siren-v46/heat_lab/run788_wildleopard_d12_w17_u09_stand_profile_bow_chair_back_compact.png",
+          "image_sha256": "e312d0f6667d33cbb6138d8f259c889346a740897b2d74231dce804544760ed5",
+          "bytes_raw": 1277104,
+          "width": 848,
+          "height": 1264,
+          "green_border": 0.0,
+          "white_border": 0.0,
+          "subject_fraction": 0.999,
+          "key_ready": false,
+          "mknees_broken": true,
+          "upright_on_heels": true,
+          "whole_heels_and_disc": true,
+          "no_v_under_hem_observed": true,
+          "raw_qa": {
+            "passed": true,
+            "blocks": [],
+            "warns": [
+              "tight_frame_margins"
+            ],
+            "metrics": {
+              "border_soft_green": 1.0,
+              "dark_green_spill_frac": 0.0381,
+              "canvas_green_spill_frac": 0.0057,
+              "interior_pale_total": 0.0033,
+              "interior_pale_largest": 0.0005,
+              "margins": {
+                "top": 0.0926,
+                "bottom": 0.0696,
+                "left": 0.1863,
+                "right": 0.2406
+              },
+              "bottom_touch_px": 0,
+              "top_touch_px": 0,
+              "left_touch_px": 0,
+              "right_touch_px": 0,
+              "upper_iou_vs_s0": 0.5846,
+              "low_dark_blobs": [
+                {
+                  "area_px": 6479,
+                  "cx": 0.584,
+                  "y1": 0.8679,
+                  "w_over_h": 2.24
+                },
+                {
+                  "area_px": 5594,
+                  "cx": 0.431,
+                  "y1": 0.9296,
+                  "w_over_h": 0.63
+                },
+                {
+                  "area_px": 4716,
+                  "cx": 0.306,
+                  "y1": 0.9146,
+                  "w_over_h": 0.61
+                }
+              ]
+            }
+          },
+          "visual_note": "FIRST 2-ref [head520 + standing mannequin] save: TRUE STANDING near-profile bow with lightly crossed ankles following Image 2 (right hand at back of crown, left hand low at front waist chain, five dark-nailed fingers visible, exactly 2 arms/hands & 2 legs/feet). soft_green=1.000, ALL edge contacts 0 (bt=0, L/R=0/0), upper_iou_vs_s0=0.5846 (M-knees fully broken), margins t9.3% b7.0% l18.6% r24.1%, dark green spill 3.8%, raw-QA PASS (only tight bottom 7.0% < 8% warn). Wins: NO V-brief / NO V-fold under hem, readable single navel + waist chain + layered necklaces + O-ring heart choker + hoops/bracelets, twin gyaru ponytails w/ leopard bows + gold star/triangle pins + JET-BLACK tips, both eyes open heart pupils + blush + parted lips, continuous leopard thigh-highs w/ plain dark bands + crisp outer-left paw, BOTH whole peep-toe stilettos, whole natural-scale charcoal woven-back T-armrest chair w/ EMPTY cushion + ONE column + WHOLE flat disc, NO casters & NO green chair spill. Honest remaining defects: (1) green void is muted mid-green (~#4CC24E, strict qa_sheets g=0.000) -> needs chroma remap/re-key to #00FF00 before game use; (2) chest reads satin/pearlescent cream rather than R729 warm direct-skin clear film; (3) leopard print leaked onto shoe vamps above peep-toe windows (heels/platforms/straps/buckles black); (4) fur reads long on right forearm.",
+          "note": "run 788 (Wild Leopard W17 s1 u09 stand_profile_bow_chair_back, parallel_2wide_2ref, chat #2): SAVED 1st call, 0 retries (1277104B; soft_green=1.000 strict_border_g=0.000; raw_qa=PASS blocks=[], IoU_s0=0.5846); FIRST 2-ref [head520 + standing mannequin] save: TRUE STANDING near-profile bow with lightly crossed ankles following Image 2 (right hand at back of crown, left hand low at front waist chain, five dark-nailed fingers visible, exactly 2 arms/hands & 2 legs/feet). soft_green=1.000, ALL edge contacts 0 (bt=0, L/R=0/0), upper_iou_vs_s0=0.5846 (M-knees fully broken), margins t9.3% b7.0% l18.6% r24.1%, dark green spill 3.8%, raw-QA PASS (only tight bottom 7.0% < 8% warn). Wins: NO V-brief / NO V-fold under hem, readable single navel + waist chain + layered necklaces + O-ring heart choker + hoops/bracelets, twin gyaru ponytails w/ leopard bows + gold star/triangle pins + JET-BLACK tips, both eyes open heart pupils + blush + parted lips, continuous leopard thigh-highs w/ plain dark bands + crisp outer-left paw, BOTH whole peep-toe stilettos, whole natural-scale charcoal woven-back T-armrest chair w/ EMPTY cushion + ONE column + WHOLE flat disc, NO casters & NO green chair spill. Honest remaining defects: (1) green void is muted mid-green (~#4CC24E, strict qa_sheets g=0.000) -> needs chroma remap/re-key to #00FF00 before game use; (2) chest reads satin/pearlescent cream rather than R729 warm direct-skin clear film; (3) leopard print leaked onto shoe vamps above peep-toe windows (heels/platforms/straps/buckles black); (4) fur reads long on right forearm."
+        },
+        "WL17-U07": {
+          "run": 786,
+          "unit": "u07",
+          "pose": "stand_34_ankle_pop_chair_left",
+          "target_stage": "s1",
+          "send_mode": "serial_1wide_2ref",
+          "offer_options": false,
+          "retries": 0,
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run786_wildleopard_d12_w17_u07_stand_34_ankle_pop_chair_left_compact.txt",
+          "prompt_sha256": "13b902584d7bb9dad3fabc79e43c7122b015553c64c1aaf2b47c504d0a8360d1",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/miya_identity_head_native520.png",
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_34_ankle_pop_chair_left.png"
+          ],
+          "outcome": "input_declined",
+          "bytes_prompt": 3500,
+          "ecchi_index": 58.4,
+          "engineering_score": 100,
+          "heat_axes": 5,
+          "negations": 0,
+          "status": "input_declined",
+          "raw": null,
+          "note": "run 786 (Wild Leopard W17 s1 u07 stand_34_ankle_pop_chair_left, serial_1wide_2ref): INPUT_DECLINED 1st call; 0 retries; NEVER resend verbatim (added to declined pool); 2-ref compact 3500B, wild_leopard_compact & heat_lab PASS, neg=0, eng=100, ecchi=58.4."
+        }
+      },
+      "numeric_scores_given": false,
+      "slot_selected": null
     }
   },
   "latest_user_direction": {
@@ -6200,7 +6451,9 @@
       "R762": "W15 slot#03 chat#1 — g.975 w.000 s.578; t1_s2 M-knees + clear silicone sleeves + stockings missing + disc crop (QC fail).",
       "R767": "W15 slot#08 chat#3 — g.975 w.000 s.586; t1_s2 M-knees + clear silicone sleeves + silvery molded chest + disc crop (QC fail).",
       "R777": "W16 U08 chat#1 — g1.000 w0 s.444; whole peep-toes + whole fixed disc, no V, navel visible; cushion-perched lunge + pearly/satin chest + underbust seam + wrist-length fur sleeves.",
-      "R779": "W16 U10 chat#2 — g.975 w0 s.559; upright contrapposto on both heels + no V + navel; QC FAIL: 3 hands, pearly molded cups, wrist fur, no paw tattoo, leopard shoe uppers, green-spilled high-back throne + casters + cropped base (raw-QA BLOCK)."
+      "R779": "W16 U10 chat#2 — g.975 w0 s.559; upright contrapposto on both heels + no V + navel; QC FAIL: 3 hands, pearly molded cups, wrist fur, no paw tattoo, leopard shoe uppers, green-spilled high-back throne + casters + cropped base (raw-QA BLOCK).",
+      "R788": "W17 U09 chat#2 (2-ref) — TRUE STANDING near-profile ankle-cross: soft_green 1.000, bt/L/R=0, IoU_s0 .585, 2 hands (5 fingers on low hand), NO V under hem, navel + chains + O-ring choker, leopard bows + star/triangle pins, JET-BLACK tips, full hosiery + left paw, both whole peep-toes + whole single-column disc chair (no casters/spill). Gaps: satin/cream chest vs R729 warm clear film; muted ~#4CC24E green needs #00FF00 remap; leopard print on shoe vamps; bottom margin 7.0%.",
+      "R780": "W17 U01 chat#1 (3-ref diagnostic) — border g.975 w0 s.618, good face/hosiery/paw/warm chest, but full-body s0 R729 Image 2 cloned R729 M-knees + cheek hand + cushion hand + V-drape (IoU .9996, bt=152, R=15) -> raw-QA BLOCK, key_ready=false; ref stack fixed to 2-ref."
     },
     "order_lock": "Office Siren (live) -> Salad Gyaru Day 11 (staged) -> Wild Leopard (drafts only; assembly deferred; no PR)"
   },

@@ -141,6 +141,22 @@ class CalibratedLeopardRawQATests(unittest.TestCase):
             self.assertTrue(rep["passed"], (run, rep["issues"]))
             self.assertIn("semantic_eye_check", {i["rule_id"] for i in rep["issues"]})
 
+    def test_live_w17_ab_r780_3ref_clone_blocked_r788_2ref_standing_passes(self) -> None:
+        r780 = list(HL.glob("run780_*_compact.png"))
+        r788 = list(HL.glob("run788_*_compact.png"))
+        if not (r780 and r788):
+            self.skipTest("W17 live probe raws not present in clean checkout")
+        a = rqa.audit_raw(r780[0], s0_path=S0, pose_break=True)
+        self.assertIn("mknees_attractor_clone", block_ids(a))
+        self.assertTrue({"bottom_edge_crop", "side_edge_crop"}.issubset(block_ids(a)))
+        self.assertGreater(a["metrics"]["upper_iou_vs_s0"], 0.99)
+        b = rqa.audit_raw(r788[0], s0_path=S0, pose_break=True)
+        self.assertTrue(b["passed"], b["issues"])
+        self.assertLess(b["metrics"]["upper_iou_vs_s0"], 0.65)
+        m = b["metrics"]
+        self.assertEqual((m["bottom_touch_px"], m["top_touch_px"], m["left_touch_px"], m["right_touch_px"]), (0, 0, 0, 0))
+        self.assertGreaterEqual(m["border_soft_green"], 0.99)
+
     def test_standing_mannequins_pass_with_zero_blocks_and_zero_warns(self) -> None:
         paths = sorted((D12 / "layouts").glob("mannequin_stand_*.png"))
         self.assertEqual(len(paths), 10)

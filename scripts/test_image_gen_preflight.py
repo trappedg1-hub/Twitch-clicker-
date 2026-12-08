@@ -275,6 +275,25 @@ class PreflightW16AuditTests(unittest.TestCase):
             rep = pf.evaluate_prompt(txt, stage="fresh", images=[CANON, HEAT28], kb=self.kb)
             self.assertIn(rid, block_ids(rep), (rid, rep["issues"]))
 
+    def test_fullbody_s0_ref_blocked_after_r780_probe(self) -> None:
+        import build_leopard_refs as blr
+        import leopard_compact as lc
+
+        d12 = ROOT / "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard"
+        head = d12 / "refs/miya_identity_head_native520.png"
+        s0_copy = d12 / "refs/wild_leopard_s0_r729_costume_anchor.png"
+        mann = d12 / "layouts/mannequin_stand_runway_cross_chair_right.png"
+        if not (head.exists() and s0_copy.exists() and mann.exists()):
+            self.skipTest("derived W17 refs not built in clean checkout")
+        spec = next(s for s in lc.ACTIVE_SPECS if s.run_id == 782)
+        txt = lc.build_prompt(spec)
+        good = pf.evaluate_prompt(txt, stage="fresh", images=[head, mann], kb=self.kb, profile="wild_leopard_compact")
+        self.assertTrue(good["passed"], good["issues"])
+        bad3 = pf.evaluate_prompt(txt + " Image 3 shows the costume.", stage="fresh", images=[head, s0_copy, mann], kb=self.kb, profile="wild_leopard_compact")
+        self.assertIn("fullbody_character_ref_sent", block_ids(bad3))
+        bad_full = pf.evaluate_prompt(txt, stage="fresh", images=[head, s0_copy], kb=self.kb, profile="wild_leopard_compact")
+        self.assertIn("fullbody_character_ref_sent", block_ids(bad_full))
+
     def test_proper_name_gate_is_case_sensitive_and_skips_imperative_image_roles(self) -> None:
         self.assertEqual(pf.proper_name_pairs("Match Image 3 exactly. Keep Miya's face. Create one cutout."), [])
         self.assertIn("Emma Watson", pf.proper_name_pairs("Style like Emma Watson in an editorial."))

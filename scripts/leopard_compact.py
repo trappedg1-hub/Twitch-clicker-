@@ -143,23 +143,23 @@ def build_prompt(spec: CompactSpec) -> str:
         "a confident 25-year-old adult streamer in bold Japanese gyaru fashion styling."
     )
     pose = (
-        f"POSE & CAMERA PRIORITY: Follow Image 3 exactly for joints, support plane, hand targets and "
+        f"POSE & CAMERA PRIORITY: Follow Image 2 exactly for joints, support plane, hand targets and "
         f"chair placement. Frame a {spec.camera}. {spec.leg_line.capitalize()}. "
         f"{spec.left_hand.capitalize()}. {spec.right_hand.capitalize()}. "
         f"The {chair_side} keeps its cushion empty."
     )
     roles = (
         "REFERENCE ROLES: Image 1 supplies only Miya's facial oval, jawline, eye and lash geometry, "
-        "jet-black hair pigment and anime rendering. Image 2 supplies only the Wild Leopard costume, "
-        "twin-tail styling, jewelry, hosiery, peep-toe design and warm clear-slip palette. "
-        "Image 3 is a neutral artist mannequin: translate its exact body, arm, leg and arched-heel "
-        "geometry into Miya's natural adult proportions and finished full-color key art."
+        "jet-black hair pigment and anime rendering. Image 2 is a neutral artist mannequin carrying "
+        "only body pose, hand targets, arched-heel support and whole-chair geometry. Translate its "
+        "exact joints into Miya's natural adult proportions and Wild Leopard key art below."
     )
     face = (
         f"CHARACTER & EXPRESSION: Keep Miya's soft oval face, small pointed chin and dense jet-black "
-        f"roots, lengths and tips in two high teased gyaru ponytails with leopard ties and leopard-gold pins. "
-        f"Both eyes stay open with lavender-violet irises, huge pink heart pupils and crisp catchlights; "
-        f"ear-to-cheek crimson blush and {spec.expression}. Editorial accent: {spec.accent}."
+        f"roots, lengths and tips. Style two high teased gyaru ponytails with leopard bow ties plus "
+        f"gold star and triangle pins. Both eyes stay open with lavender-violet irises, huge pink "
+        f"heart pupils and crisp catchlights; ear-to-cheek crimson blush and {spec.expression}. "
+        f"Editorial accent: {spec.accent}."
     )
     slip = (
         "CLEAR SLIP CUT: She wears ONE unprinted sleeveless clear colorless silicone mini slip, "
@@ -184,8 +184,8 @@ def build_prompt(spec: CompactSpec) -> str:
         f"PEEP-TOES & JEWELRY: {LIMB_LOCK_CLAUSE} "
         "Exactly two opaque-black peep-toe platform stilettos have slim gold "
         "ankle buckles. Each opening shows five hosiery-covered toes over long legs, slim ankles and "
-        "arched insteps. Gold necklaces, black O-ring heart choker, hoops and rings complete the look, "
-        "with unobstructed eyes."
+        "arched insteps. Layered gold necklaces, black O-ring heart choker, hoops, bracelets and rings "
+        "complete the look, with unobstructed eyes."
     )
     chair_green = (
         "CHAIR & CHROMA VOID: Draw the whole natural-scale charcoal woven-back T-armrest "
@@ -197,7 +197,7 @@ def build_prompt(spec: CompactSpec) -> str:
     finish = (
         "LIGHT & FINISH: Soft warm editorial key, cool-violet shadow fill, crisp anime "
         "lineart and rich neutral blacks on hair, bolero spots, shoes and chair. "
-        "Hold Image 3's wide full-body spacing so both peep-toes and the whole disc "
+        "Hold Image 2's wide full-body spacing so both peep-toes and the whole disc "
         "stay inside green."
     )
     blocks = [
@@ -230,6 +230,13 @@ def _ngrams(text: str, n: int = 4) -> set[str]:
     toks = re.findall(r"[a-z0-9'-]+", text.lower())
     return {" ".join(toks[i : i + n]) for i in range(max(0, len(toks) - n + 1))}
 
+
+# Controlled W17 probe already sent (never resend any of these):
+#   780 saved (3-ref diagnostic: full-body s0=R729 Image 2 copied M-knees, IoU_s0=0.9996 -> raw-QA BLOCK)
+#   781 input_declined (2-ref), 788 saved (2-ref standing breakthrough, raw-QA PASS), 786 input_declined (2-ref).
+# Unsent queue on the 2-ref stack:
+CONSUMED_PROBE_RUNS = (780, 781, 786, 788)
+ACTIVE_SPECS: list[CompactSpec] = [s for s in WAVE17_SPECS if s.run_id not in CONSUMED_PROBE_RUNS]
 
 LIMB_LOCK_CLAUSE = "Exactly two arms, two hands with five fingers each, two legs and two feet."
 
@@ -300,7 +307,7 @@ def declined_pose_similarity(text: str, declined: list[tuple[int, str]] | None =
 
 
 def build_wave(
-    specs: list[CompactSpec] = WAVE17_SPECS,
+    specs: list[CompactSpec] = ACTIVE_SPECS,
     *,
     write: bool = False,
     out_dir: Path = PROMPT_DIR,
@@ -349,6 +356,8 @@ def build_wave(
             "declined_similarity": sim,
         })
     return {
+        "ref_stack": "2-ref: [miya_identity_head_native520.png, mannequin_stand_<pose>.png]; full-body character plates barred by fullbody_character_ref_sent",
+        "consumed_probe_runs": list(CONSUMED_PROBE_RUNS),
         "all_compact_passed": all(r["compact_passed"] for r in rows),
         "all_heat_lab_passed": all(r["heat_lab_passed"] for r in rows),
         "rows": rows,

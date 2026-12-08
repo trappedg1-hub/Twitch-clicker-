@@ -1,5 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
+  "send_order": [
+    1,
+    2
+  ],
+  "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); send ONLY [identity_head_native520, mannequin_stand_<pose>].",
   "sources": {
     "canon_t1_s2": {
       "path": "public/art/heroine_t1_s2.webp",
@@ -51,19 +56,22 @@
     },
     {
       "image_index": 2,
-      "role": "costume_palette_only",
-      "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
-      "sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
-      "carries": "unprinted ~1mm clear mini slip over warm peach chest/waist/navel, behind-upper-arms mini leopard bolero, opaque leopard hosiery with plain bands, outer-left paw tattoo, opaque-black peep-toe platforms with gold buckles, twin-tail gyaru styling, chains/O-ring choker/hoops",
-      "pose_authority": false
-    },
-    {
-      "image_index": 3,
       "role": "pose_camera_chair_geometry",
       "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
       "generator": "scripts/build_pose_mannequin.py --standing",
       "carries": "standing/arched/side-bent/runway/lunge joint geometry, two free hands, arched high-heel support plane, camera distance & complete single-column fixed-disc chair placement",
-      "appearance_authority": false
+      "appearance_authority": false,
+      "send_as_pixel_ref": true
+    },
+    {
+      "image_index": null,
+      "role": "offline_ground_truth_costume_anchor",
+      "path": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/refs/wild_leopard_s0_r729_costume_anchor.png",
+      "sha256": "66d107587463820bcd20a37e75dd0308040b11204fb3673f5316e4590a2f70c0",
+      "send_as_pixel_ref": false,
+      "blocked_by_preflight_rule": "fullbody_character_ref_sent",
+      "carries": "offline visual ground truth for Wild Leopard costume/palette QC; text lock in leopard_compact.py carries costume construction",
+      "pose_authority": false
     }
   ]
 }

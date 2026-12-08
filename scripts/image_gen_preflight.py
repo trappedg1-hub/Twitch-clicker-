@@ -557,6 +557,21 @@ def evaluate_prompt(
         r"\b(?:contrapposto|standing|upright on (?:both |her )?(?:high )?heels|runway|side[- ]bend|low lunge|long lunge)\b",
         pose_txt or free_text, re.I,
     ))
+    def _is_fullbody_character(rp: Path, ent: dict[str, Any]) -> bool:
+        h = (ent.get("size") or [0, 0])[1]
+        if h < 1000 or re.search(r"mannequin_|layout", rp.name, re.I):
+            return False
+        return bool(re.search(r"heroine_t1_s2\.webp$|s0_r729|run729_", rp.name, re.I))
+
+    fullbody_hits = [rp.name for rp, ent in zip(all_refs, ref_reports) if _is_fullbody_character(rp, ent)]
+    has_standing_mannequin = any(re.search(r"mannequin_stand_", rp.name, re.I) for rp in all_refs)
+    pose_break_context = non_seated_ask or has_standing_mannequin or profile == "wild_leopard_compact"
+    if stage == "fresh" and floors.get("forbid_single_canon_fullbody_standing") and pose_break_context and fullbody_hits:
+        block(
+            "fullbody_character_ref_sent",
+            f"Standing/pose-break brief sends full-body character pixel ref(s) {fullbody_hits}; W17 r780 proved full-body s0=R729 as Image 2 copied M-knees + cheek hand + V-drape (IoU=0.9996) despite role prose.",
+            "Send ONLY [derived identity head crop (Image 1), local standing whole-disc mannequin (Image 2)]; keep s0=R729 offline for QC & carry costume construction in text.",
+        )
     single_canon_fullbody = (
         len(all_refs) == 1
         and bool(re.search(r"heroine_t1_s2\.webp$", all_refs[0].name, re.I))
@@ -567,7 +582,7 @@ def evaluate_prompt(
             "Non-seated standing/lunge pose requested with ONLY full-body `heroine_t1_s2.webp` "
             "(black bg, bare raised M-knees/feet, cheek + low cushion hands, right-edge armrest, bottom-cut column)."
         )
-        fix = "Split refs: derived identity head crop (Image 1) + s0 costume anchor (Image 2) + standing whole-disc mannequin (Image 3)."
+        fix = "Split refs: derived identity head crop (Image 1) + local standing whole-disc mannequin (last Image); keep full-body character plates offline."
         if floors.get("forbid_single_canon_fullbody_standing"):
             block("single_fullbody_attractor_ref", msg, fix)
         elif profile == "heat_lab":

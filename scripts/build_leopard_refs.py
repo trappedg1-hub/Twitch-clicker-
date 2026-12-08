@@ -8,14 +8,16 @@ visual prior: M-knees saves hit upper-silhouette IoU 0.886-0.926 vs s0 and 154px
 
 Role split (smixs visual-skills golden-rules + Google `[refs] + [relationship] + [scenario]`
 + InstantID/ControlNet separation of identity from spatial pose):
-  Image 1: `miya_identity_head_native520.png` — native 520x600 crop `(300,40,820,640)` of
+  Image 1 (sent): `miya_identity_head_native520.png` — native 520x600 crop `(300,40,820,640)` of
            `t1_s2` (no resampling; face ~40% of height; above knees y>=710; no armrests/disc).
            Role: facial oval, eyes, lash line, jet-black hair pigment, anime rendering ONLY.
-  Image 2: lossless active `s0 = R729` (`wild_leopard_day12_s0_run729.png`).
-           Role: Wild Leopard costume, twin-tail styling, jewelry, hosiery & peep-toe design
-           + warm direct-skin silicone palette ONLY (posture comes from Image 3).
-  Image 3: `layouts/mannequin_stand_<pose>.png` from `build_pose_mannequin.py --standing`.
+  Image 2 (sent): `layouts/mannequin_stand_<pose>.png` from `build_pose_mannequin.py --standing`.
            Role: exact standing body/hand/heel geometry, camera & whole single-column chair.
+  OFFLINE ONLY (never sent in standing waves): lossless `s0 = R729` copy.
+           W17 probe r780 proved that even with `pose_authority=false` prose, full-body R729 as
+           Image 2 copied its M-knees + cheek hand + low cushion hand + V-drape (IoU_s0=0.9996,
+           bt=152, R=15). R729 itself was originally produced from t1_s2 + text, so costume detail
+           lives in the text lock while full-body character pixels are barred by preflight.
 
 NEVER writes to `public/art/`, `src/`, `{keyed,game,masters5k}/`; outputs stay in `drafts/`.
 """
@@ -112,7 +114,9 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
         s0_copy.write_bytes(S0.read_bytes())
 
     report = {
-        "version": 1,
+        "version": 2,
+        "send_order": [1, 2],
+        "r780_probe_lesson": "Full-body s0=R729 sent as Image 2 overrode Image 3 mannequin (upper_iou_vs_s0=0.9996); send ONLY [identity_head_native520, mannequin_stand_<pose>].",
         "sources": {
             "canon_t1_s2": {"path": str(CANON.relative_to(ROOT)), "sha256": canon_sha, "modified": False},
             "s0_r729": {"path": str(S0.relative_to(ROOT)), "sha256": s0_sha, "user_approved": True, "modified": False},
@@ -132,19 +136,22 @@ def build_refs(*, out_dir: Path = REFS, verify_s0: bool = True) -> dict[str, Any
             },
             {
                 "image_index": 2,
-                "role": "costume_palette_only",
-                "path": display_path(s0_copy),
-                "sha256": s0_sha,
-                "carries": "unprinted ~1mm clear mini slip over warm peach chest/waist/navel, behind-upper-arms mini leopard bolero, opaque leopard hosiery with plain bands, outer-left paw tattoo, opaque-black peep-toe platforms with gold buckles, twin-tail gyaru styling, chains/O-ring choker/hoops",
-                "pose_authority": False,
-            },
-            {
-                "image_index": 3,
                 "role": "pose_camera_chair_geometry",
                 "path_pattern": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/layouts/mannequin_stand_<pose>.png",
                 "generator": "scripts/build_pose_mannequin.py --standing",
                 "carries": "standing/arched/side-bent/runway/lunge joint geometry, two free hands, arched high-heel support plane, camera distance & complete single-column fixed-disc chair placement",
                 "appearance_authority": False,
+                "send_as_pixel_ref": True,
+            },
+            {
+                "image_index": None,
+                "role": "offline_ground_truth_costume_anchor",
+                "path": display_path(s0_copy),
+                "sha256": s0_sha,
+                "send_as_pixel_ref": False,
+                "blocked_by_preflight_rule": "fullbody_character_ref_sent",
+                "carries": "offline visual ground truth for Wild Leopard costume/palette QC; text lock in leopard_compact.py carries costume construction",
+                "pose_authority": False,
             },
         ],
     }
@@ -162,7 +169,6 @@ def refs_for_pose(pose: str, *, out_dir: Path = REFS, layouts_dir: Path = LAYOUT
         bpm.render_standing_pose(pose, layouts_dir)
     return [
         out_dir / "miya_identity_head_native520.png",
-        out_dir / "wild_leopard_s0_r729_costume_anchor.png",
         mannequin,
     ]
 

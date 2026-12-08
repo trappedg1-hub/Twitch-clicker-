@@ -43,16 +43,23 @@ class LeopardRefTests(unittest.TestCase):
         chk = blr.inspect_identity_crop(arr)
         self.assertFalse(chk["no_knee_or_foot_band"])
 
-    def test_refs_for_pose_orders_identity_costume_mannequin(self) -> None:
+    def test_refs_for_pose_sends_only_identity_and_mannequin(self) -> None:
         refs = blr.refs_for_pose("stand_contrapposto_left_bow")
-        self.assertEqual(len(refs), 3)
+        self.assertEqual(len(refs), 2)
         for p in refs:
             self.assertTrue(p.exists(), p)
         self.assertIn("identity", refs[0].name)
-        self.assertIn("costume_anchor", refs[1].name)
-        self.assertTrue(refs[2].name.startswith("mannequin_stand_"))
+        self.assertTrue(refs[1].name.startswith("mannequin_stand_"))
         with self.assertRaises(KeyError):
             blr.refs_for_pose("not_a_pose")
+
+    def test_manifest_keeps_s0_copy_offline_only(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            rep = blr.build_refs(out_dir=Path(td))
+            self.assertEqual(rep["send_order"], [1, 2])
+            s0_entry = next(r for r in rep["references"] if "s0_r729_costume_anchor" in r.get("path", ""))
+            self.assertFalse(s0_entry["send_as_pixel_ref"])
+            self.assertEqual(s0_entry["blocked_by_preflight_rule"], "fullbody_character_ref_sent")
 
     def test_full_chair_disc_is_flat_not_spherical_capsule_ball(self) -> None:
         with tempfile.TemporaryDirectory() as td:
