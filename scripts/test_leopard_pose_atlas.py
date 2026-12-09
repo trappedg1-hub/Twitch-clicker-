@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LeopardPoseAtlasTests(unittest.TestCase):
-    def test_twelve_distinct_families_and_clean_positive_lexicon(self) -> None:
+    def test_twentytwo_distinct_families_and_clean_positive_lexicon(self) -> None:
         rep = lpa.validate_atlas()
-        self.assertEqual(rep["families"], 12)
-        self.assertEqual(rep["distinct_signatures"], 12)
-        self.assertGreaterEqual(len(rep["support_classes"]), 9)
+        self.assertEqual(rep["families"], 22)
+        self.assertEqual(rep["distinct_signatures"], 22)
+        self.assertGreaterEqual(len(rep["support_classes"]), 18)
         supports = [f["signature"][0] for f in lpa.POSE_FAMILIES.values()]
         # upright_one_leg has several variants, but every other support class is used at most twice.
         self.assertLessEqual(supports.count("upright_one_leg"), 3)
@@ -74,10 +74,23 @@ class LeopardPoseAtlasTests(unittest.TestCase):
         self.assertEqual([r for r, o in res.items() if o == "input_declined"], [859, 860, 861])
         self.assertEqual([r for r, o in res.items() if o == "transport_error"], [863])
         self.assertGreaterEqual(len(lpa.V9_POSITIVE_PATCHES), 6)
+        self.assertGreaterEqual(len(lpa.V10_POSITIVE_PATCHES), 6)
         self.assertEqual(lg.USER_SELECTED_SLOTS, {"s0": 729, "s1": 821})
         for s in [*v8, *v9]:
             self.assertIsNone(lg.USER_FRONT_RUNNER_NOT_APPROVED.get(s.run_id))
             self.assertNotIn(s.run_id, lg.USER_SELECTED_SLOTS.values())
+
+    def test_v10_batch_uses_extreme_families_unique_and_keeps_slots_unapproved(self) -> None:
+        v10 = [s for s in lg.ACTIVE_SPECS if lg.builder_rev(s) == "v10"]
+        self.assertEqual([s.run_id for s in v10], list(range(871, 881)))
+        self.assertEqual(len({s.atlas_family for s in v10}), len(v10))
+        self.assertTrue(all(s.atlas_family[:4] in ("F13_", "F14_", "F15_", "F16_", "F17_", "F18_", "F19_", "F20_", "F21_", "F22_") for s in v10))
+        for s in v10:
+            self.assertIn(s.atlas_family, lpa.POSE_FAMILIES)
+            self.assertEqual(lg.refs_for_run(s), [lg.FACE_REF])  # identity-only face crop, not full canon
+            self.assertIsNone(lg.USER_FRONT_RUNNER_NOT_APPROVED.get(s.run_id))
+            self.assertNotIn(s.run_id, lg.USER_SELECTED_SLOTS.values())
+        self.assertEqual(lg.USER_SELECTED_SLOTS, {"s0": 729, "s1": 821})  # user Select only
 
 
 if __name__ == "__main__":

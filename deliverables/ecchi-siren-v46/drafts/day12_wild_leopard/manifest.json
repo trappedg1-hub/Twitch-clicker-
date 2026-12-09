@@ -7963,9 +7963,7 @@
         860,
         861,
         862,
-        863
-      ],
-      "unsent_queue": [
+        863,
         864,
         865,
         866,
@@ -7973,6 +7971,18 @@
         868,
         869,
         870
+      ],
+      "unsent_queue": [
+        871,
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879,
+        880
       ],
       "supersedes_pre_send": {
         "wave20c_unsent": [
@@ -8059,22 +8069,22 @@
           870
         ]
       },
-      "status": "in_progress_25_saved_1_output_blocked_18_input_declined_1_transport_error_7_unsent__s1_r821_user_selected__r838_s2_closest_unapproved__v8_closed_sheet59_all_saves_rejected__v9_r864_r870_queued_anti_latex_anti_apron_low_hands",
+      "status": "in_progress_29_saved_1_output_blocked_21_input_declined_1_transport_error__s1_r821_user_selected__r838_s2_closest_unapproved__v9_closed_sheet60_4_saved_3_input_declined_all_saves_rejected__v10_built_queued_871_880_transparency_first_face_crop_extreme_sheet61_next",
       "send_protocol": "default single-call 848x1264 canon model (offer_options:false), single readonly t1_s2 ref, 2 runs/stage vs s0; input_declined never-resend pool enforced.",
       "outcome_counts": {
-        "saved": 25,
-        "input_declined": 18,
+        "saved": 29,
+        "input_declined": 21,
         "output_blocked": 1,
         "transport_error": 1
       },
       "raw_qa_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave21_raw_qa.json",
       "preflight_ready_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave21_gamedays_preflight_ready.json",
-      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_59.jpg",
+      "sheet": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_60.jpg",
       "select_board": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_wave21_vs_s0.jpg",
       "ledger": {
         "before_at_wave_start": 798,
-        "after": 843,
-        "attempted_rows": 45,
+        "after": 850,
+        "attempted_rows": 52,
         "idempotent_second_run_delta": 0
       },
       "candidates": {
@@ -9109,6 +9119,319 @@
           "run": 863,
           "wave": "21",
           "disposition": "transport_error"
+        },
+        "WL21-R864": {
+          "run": 864,
+          "wave": "21",
+          "disposition": "input_declined"
+        },
+        "WL21-R865": {
+          "run": 865,
+          "wave": "21",
+          "disposition": "reject_frontal_hiphike_clone_hand_at_face_drape_milky_film",
+          "status": "saved_rejected_reject_frontal_hiphike_clone_hand_at_face_drape_milky_film",
+          "short_note": "REJECT: frontal hip-hike clone ≈ Day-1 front sit; hand at cheek; center drape panel; milky satin film"
+        },
+        "WL21-R866": {
+          "run": 866,
+          "wave": "21",
+          "disposition": "input_declined"
+        },
+        "WL21-R867": {
+          "run": 867,
+          "wave": "21",
+          "disposition": "input_declined"
+        },
+        "WL21-R868": {
+          "run": 868,
+          "wave": "21",
+          "disposition": "reject_frontal_kneehug_clone_hand_at_face_drape_milky_film",
+          "status": "saved_rejected_reject_frontal_kneehug_clone_hand_at_face_drape_milky_film",
+          "short_note": "REJECT: frontal knee-hug clone ≈ R865/Day-1; hand at cheek; center drape; soles not to lens"
+        },
+        "WL21-R869": {
+          "run": 869,
+          "wave": "21",
+          "disposition": "reject_geometry_win_but_dead_sole_both_booties_dull_film",
+          "status": "saved_rejected_reject_geometry_win_but_dead_sole_both_booties_dull_film",
+          "short_note": "REJECT (geometry win): true side C-recline & raised bare sole, but muddy sole, bootie accounting unstable, dead-front gaze, satin film"
+        },
+        "WL21-R870": {
+          "run": 870,
+          "wave": "21",
+          "disposition": "reject_frontal_finale_clone_hand_at_hair_drape_milky_film",
+          "status": "saved_rejected_reject_frontal_finale_clone_hand_at_hair_drape_milky_film",
+          "short_note": "REJECT: frontal finale clone; hand at hair; center drape; sole not to lens; milky film"
+        },
+        "WL21-R871": {
+          "run": 871,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f13_rear_kneel_soles_back_low_dutch",
+          "target_stage": "s2",
+          "variant": "t",
+          "heat_step": 2,
+          "game_echo": "t3_s2 rear curl reframed to low rear Dutch kneel",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F13_rear_kneel_soles_back_low_dutch",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run871_wildleopard_d12_w21_s2t_gd_v10_f13_rear_kneel_soles_back_low_dutch.txt",
+          "prompt_sha256": "bbbc2fe18f899d3cfb17f707ad6f6aa0e5abd787a1659eaed81a8f7247f56e63",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12662,
+          "ecchi_index": 70.1,
+          "engineering_score": 76,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R872": {
+          "run": 872,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f14_rear_kneel_soles_back_high_fukan",
+          "target_stage": "s2",
+          "variant": "u",
+          "heat_step": 2,
+          "game_echo": "rear lookback + high-fukan over-shoulder aft",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F14_rear_kneel_soles_back_high_fukan",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run872_wildleopard_d12_w21_s2u_gd_v10_f14_rear_kneel_soles_back_high_fukan.txt",
+          "prompt_sha256": "7e12e449d3e919ea171d5352f72b293b500e72532132361d8cebbdf515c92728",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12690,
+          "ecchi_index": 71.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R873": {
+          "run": 873,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f15_toprail_astride_low_aori",
+          "target_stage": "s3",
+          "variant": "j",
+          "heat_step": 3,
+          "game_echo": "reverse-seat astride: chair back as crest",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F15_toprail_astride_low_aori",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run873_wildleopard_d12_w21_s3j_gd_v10_f15_toprail_astride_low_aori.txt",
+          "prompt_sha256": "defb81c053887981960f2a6c4ac29beee8e3ce3a4ab3f2162f64d78282b3f918",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12931,
+          "ecchi_index": 75.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R874": {
+          "run": 874,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f16_toprail_astride_rear34_lookback",
+          "target_stage": "s3",
+          "variant": "k",
+          "heat_step": 3,
+          "game_echo": "reverse-seat astride hero over-rail lookback",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F16_toprail_astride_rear34_lookback",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run874_wildleopard_d12_w21_s3k_gd_v10_f16_toprail_astride_rear34_lookback.txt",
+          "prompt_sha256": "437747751eddbb6b00ed8d00d6b0d4ca2cfaae1594aec616eb44105ef29097e7",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12839,
+          "ecchi_index": 71.3,
+          "engineering_score": 76,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R875": {
+          "run": 875,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f17_crest_fold_high_crown",
+          "target_stage": "s4",
+          "variant": "m",
+          "heat_step": 4,
+          "game_echo": "bent crest fold — high crown countertwist class",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F17_crest_fold_high_crown",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run875_wildleopard_d12_w21_s4m_gd_v10_f17_crest_fold_high_crown.txt",
+          "prompt_sha256": "4d26c4cbb7366b5d98f8fbd58abd2350ab69e7973708d493899586df013cbe14",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12855,
+          "ecchi_index": 71.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R876": {
+          "run": 876,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f18_crest_fold_side_aori",
+          "target_stage": "s4",
+          "variant": "n",
+          "heat_step": 4,
+          "game_echo": "companion over-crest fold, side aori",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F18_crest_fold_side_aori",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run876_wildleopard_d12_w21_s4n_gd_v10_f18_crest_fold_side_aori.txt",
+          "prompt_sha256": "2270077c99650214d1d3a297da0a2662ced945143877fc85b92e2955a9464235",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12700,
+          "ecchi_index": 71.3,
+          "engineering_score": 76,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R877": {
+          "run": 877,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f19_kneel_profile_side_sole",
+          "target_stage": "s3",
+          "variant": "t",
+          "heat_step": 3,
+          "game_echo": "t3_s0 upright side-90 true profile kneel",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F19_kneel_profile_side_sole",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run877_wildleopard_d12_w21_s3t_gd_v10_f19_kneel_profile_side_sole.txt",
+          "prompt_sha256": "4a02ce519e53df387efc093b26a12fc4bb3f29bbdfb8accabf8448fcbb72adb9",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12738,
+          "ecchi_index": 70.1,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R878": {
+          "run": 878,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f20_rail_bridge_bonded_film_close_low",
+          "target_stage": "s4",
+          "variant": "o",
+          "heat_step": 4,
+          "game_echo": "v9 R869 rail bridge rebuilt under bonded film",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F20_rail_bridge_bonded_film_close_low",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run878_wildleopard_d12_w21_s4o_gd_v10_f20_rail_bridge_bonded_film_close_low.txt",
+          "prompt_sha256": "691d382723b9257bfd703a74fa664e6ae2255b51db3b65cb8454d10d059b28c4",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12988,
+          "ecchi_index": 68.7,
+          "engineering_score": 76,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R879": {
+          "run": 879,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f21_kneehug_bonded_film_close_high",
+          "target_stage": "s5",
+          "variant": "i",
+          "heat_step": 5,
+          "game_echo": "v9 R868 kneehug unfold rebuilt under bonded film",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F21_kneehug_bonded_film_close_high",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run879_wildleopard_d12_w21_s5i_gd_v10_f21_kneehug_bonded_film_close_high.txt",
+          "prompt_sha256": "f17608e559c2fe062607c7c7937c811d35437f7f15af22f794bd9cf64b4afc06",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12904,
+          "ecchi_index": 71.3,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
+        },
+        "WL21-R880": {
+          "run": 880,
+          "wave": "21",
+          "builder_rev": "v10",
+          "slug": "gd_v10_f22_finale_split_bonded_film_high",
+          "target_stage": "s5",
+          "variant": "j",
+          "heat_step": 5,
+          "game_echo": "v9 R870 finale rebuilt under bonded film & languid mood",
+          "send_mode": "default_single_call_canon_848x1264_model",
+          "offer_options": false,
+          "retries": 0,
+          "atlas_family": "F22_finale_split_bonded_film_high",
+          "prompt_file": "deliverables/ecchi-siren-v46/prompts/heat_lab/run880_wildleopard_d12_w21_s5j_gd_v10_f22_finale_split_bonded_film_high.txt",
+          "prompt_sha256": "e51117a1806873c301591ac353863a3a6d710657432d255f967ff4fe80dd020f",
+          "images": [
+            "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+          ],
+          "outcome": "queued",
+          "bytes_prompt": 12985,
+          "ecchi_index": 69.5,
+          "engineering_score": 84,
+          "heat_axes": 6,
+          "negations": 0,
+          "status": "queued_pre_send_v10_transparency_first_face_crop_extreme_poses",
+          "raw": null
         }
       },
       "numeric_scores_given": false,
@@ -9119,15 +9442,7 @@
         833,
         834
       ],
-      "runs_unsent": [
-        864,
-        865,
-        866,
-        867,
-        868,
-        869,
-        870
-      ],
+      "runs_unsent": [],
       "user_selected_slots": {
         "s0": 729,
         "s1": 821
@@ -9138,8 +9453,8 @@
       "outcomes_file": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/wave21_outcomes.json",
       "closeout_script": "scripts/close_leopard_wave21.py",
       "select_sheet": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/select_wave21_vs_s0.jpg",
-      "ledger_total": 843,
-      "never_resend_pool": 75,
+      "ledger_total": 850,
+      "never_resend_pool": 78,
       "runs_sent_v5_declined_frozen": [
         835
       ],
@@ -9241,25 +9556,111 @@
           "key_pose_break": "R857 F01 side-3/4 hip-perch broke Day-1 silhouette (IoU=.8320, both hands low, exact 2 booties); rejected for milky-latex chest + long glossy hip skirt + white-cord straps + front-angled sole"
         },
         "v9_queue": {
-          "runs": [
-            864,
-            865,
-            866,
-            867,
-            868,
-            869,
-            870
-          ],
+          "runs": [],
           "locks": "skin-first matte-satin clear layer; ONE level high hem immediately above BOTH brown welts (anti-apron/loincloth/hip-skirt); BOTH hands <= shoulder height away from mouth/hair; full-bleed #00FF00 in TASK; camera slightly up along dorsiflexed plantar surface; calm supported-stretch lexicon; neg=0"
+        },
+        "v10_families": [
+          "F13_rear_kneel_soles_back_low_dutch",
+          "F14_rear_kneel_soles_back_high_fukan",
+          "F15_toprail_astride_low_aori",
+          "F16_toprail_astride_rear34_lookback",
+          "F17_crest_fold_high_crown",
+          "F18_crest_fold_side_aori",
+          "F19_kneel_profile_side_sole",
+          "F20_rail_bridge_bonded_film_close_low",
+          "F21_kneehug_bonded_film_close_high",
+          "F22_finale_split_bonded_film_high"
+        ],
+        "v10_patches": "V10_POSITIVE_PATCHES (6 locks): extreme classes w/ closed languid legs; face-crop Image 1 + hands <= shoulder; film = zero-hue/zero-white bonded second-skin; no skirt noun (film = ONE level hem); mandatory DORSIFLEXED plantar light-path; face/ref demoted to identity-only",
+        "families_total": 22,
+        "support_classes": 20,
+        "run_families_v10": {
+          "871": "F13_rear_kneel_soles_back_low_dutch",
+          "872": "F14_rear_kneel_soles_back_high_fukan",
+          "873": "F15_toprail_astride_low_aori",
+          "874": "F16_toprail_astride_rear34_lookback",
+          "875": "F17_crest_fold_high_crown",
+          "876": "F18_crest_fold_side_aori",
+          "877": "F19_kneel_profile_side_sole",
+          "878": "F20_rail_bridge_bonded_film_close_low",
+          "879": "F21_kneehug_bonded_film_close_high",
+          "880": "F22_finale_split_bonded_film_high"
+        },
+        "v10_summary": {
+          "queued": [
+            871,
+            872,
+            873,
+            874,
+            875,
+            876,
+            877,
+            878,
+            879,
+            880
+          ],
+          "sent": [],
+          "reason": "user STOP 2026-12-04: v9 saves replayed the Day-1 frontal clone; transparency/anatomy weak; full rerolls only; extreme pose escalation approved",
+          "sheet": "sheet_61 next after send",
+          "face_ref": "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg",
+          "face_ref_sha256_top12": "a27c263ff213",
+          "face_ref_origin": "crop (434,200,583,487) of public/art/heroine_t1_s2.webp, upscaled x4 LANCZOS to 596x1148"
         }
       },
       "runs_sent_v8_transport_error_frozen": [
         863
       ],
-      "runs_sent_v9_declined_frozen": [],
-      "runs_sent_v9_saved_frozen": [],
+      "runs_sent_v9_declined_frozen": [
+        864,
+        866,
+        867
+      ],
+      "runs_sent_v9_saved_frozen": [
+        865,
+        868,
+        869,
+        870
+      ],
       "runs_sent_v9_blocked_frozen": [],
-      "runs_sent_v9_transport_error_frozen": []
+      "runs_sent_v9_transport_error_frozen": [],
+      "target_stages_v10_queued": {
+        "s2": [
+          871,
+          872
+        ],
+        "s3": [
+          873,
+          874,
+          877
+        ],
+        "s4": [
+          875,
+          876,
+          878
+        ],
+        "s5": [
+          879,
+          880
+        ]
+      },
+      "runs_queued_v10": [
+        871,
+        872,
+        873,
+        874,
+        875,
+        876,
+        877,
+        878,
+        879,
+        880
+      ],
+      "runs_sent_v10_declined_frozen": [],
+      "runs_sent_v10_saved_frozen": [],
+      "runs_sent_v10_blocked_frozen": [],
+      "runs_sent_v10_transport_error_frozen": [],
+      "sheet_next_planned": "deliverables/ecchi-siren-v46/heat_lab/heat_lab_sheet_61.jpg",
+      "latest_user_quote_v10": "Ну не знаю она опять просто сидит как в первом дне где тут новые позы ? Да и ножка как то не красиво выглядит не хентай Так, нам надо остановится и подумать... Прозрачность тоже есть но еще слабая, так же анатомия... (a) приоритет = прозрачность/анатомия; (b) только полные роллы, без edit‑пассов; (c) ref = кроп лица из t1_s2; (d) экстремум геометрии опоры."
     }
   },
   "latest_user_direction": {

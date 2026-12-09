@@ -617,6 +617,130 @@ WAVE21_SPECS: list[GameDaySpec] = [
         "LEFT complete closed-heel bootie is the ONE bootie worn on a foot, buckled and planted low inside green beside the short column; her already removed complete RIGHT solid-black closed-heel peep-toe bootie hangs by its ankle collar from her lowered right hand at the outer right T-armrest against open green while her freed right foot wears ONLY its bold-leopard hosiery with dorsiflexed heel pad, concave arch, ball pad and five crimson-tipped toe pads turned squarely up into the close high lens.",
         "F12_finale_crown_backarch_close",
     ),
+    GameDaySpec(
+        871, "s2", "t", 2, "t3_s2 rear curl reframed to low rear Dutch kneel", "gd_v10_f13_rear_kneel_soles_back_low_dutch", "rear_low_dutch_a14",
+        "full-length close fourteen-degree low Dutch rear cushion-kneel on her body-scaled black streamer chair from floor height behind-left, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She kneels on the deeply dented cushion turned away toward her own backrest, her hips settled over her folded heels and her waist spiraled three-quarter back toward the low rear lens; her LEFT palm braces flat on the left backrest top corner at shoulder height while her RIGHT arm angles down outboard with her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "BOTH shins fold straight back beneath her on the cushion with her LEFT complete buckled bootie tucked under her folded calves; her freed RIGHT ankle cocks DORSIFLEXED with toes drawn back toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her freed RIGHT SOLE face the low rear lens. "
+        "Her narrow waist, single navel, lower belly and ONE shallow side-to-side curved hem stay unobstructed under continuous warm-peach shading from sternum to hem along her turned side.",
+        "Turning her flushed face back over her left shoulder into the low rear lens, BOTH eyes WIDE OPEN and sensually half-lidded under long curled lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and softly knitted inner brows above dense hatched crimson blush across ears, throat and collarbones. "
+        "Plump high-gloss lips part in a slow lazy over-shoulder smile with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and tucked under her folded calves; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand angled down outboard; her freed right foot wears ONLY its bold-leopard hosiery turned back toward the low rear lens.",
+        "F13_rear_kneel_soles_back_low_dutch",
+    ),
+    GameDaySpec(
+        872, "s2", "u", 2, "rear lookback + high-fukan over-shoulder aft", "gd_v10_f14_rear_kneel_soles_back_high_fukan", "rear_high_fukan_aft",
+        "full-length close sixteen-degree high-fukan rear cushion-kneel on her body-scaled black streamer chair from above behind her right shoulder, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She kneels tall on the dented cushion with her hips back over her folded heels facing her own backrest while her ribcage and sternum twist forty degrees back up into the high-fukan glass; her LEFT palm fans wide on the left backrest top corner at shoulder-blade height so the woven rail bows under her fingers clear of her chest while her RIGHT arm drops straight down the chair flank, her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against pure green. "
+        "Her LEFT complete buckled bootie lies folded under her shins on the cushion; her freed RIGHT ankle is cocked DORSIFLEXED, toes pulled toward her shin, presenting rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE flat into the high-fukan camera. "
+        "Her clear deep-V strap edges, rib taper, pinched waist, single navel, soft lower belly and ONE shallow side-to-side curved hem stay readable under continuous warm-peach shading from sternum to hem.",
+        "Glancing up over her turned shoulder into the high-fukan lens, BOTH eyes WIDE OPEN under long curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and knitted inner brows above dense hatched crimson blush across cheeks, ears and neck. "
+        "Plump high-gloss lips curl into a slow teasing over-shoulder grin with the plump lower lip softly caught",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and folded under her shins; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand straight down the chair flank; her freed right foot wears ONLY its bold-leopard hosiery turned up into the high-fukan glass.",
+        "F14_rear_kneel_soles_back_high_fukan",
+    ),
+    GameDaySpec(
+        873, "s3", "j", 3, "reverse-seat astride: chair back as crest", "gd_v10_f15_toprail_astride_low_aori", "front_low_aori_astride",
+        "full-length close ten-degree low aori FRONT composition with Miya perched astride the backrest top rail of her body-scaled black streamer chair, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She sits astride the flexing charcoal backrest crest with her knees folded over its front face and her weight settled on the woven rail above the cushion, her long thighs pressed along the backrest front plane; her ribcage lifts and rolls back over the crest toward the low aori lens while her hips stay squared to the rail. "
+        "Her LEFT palm braces on the left backrest top corner at shoulder height while her RIGHT arm drops down the chair right flank, her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Her LEFT complete buckled bootie stays planted on the cushion corner beneath her folded left shin; her freed RIGHT knee bends softly above the cushion with her RIGHT ankle cocked DORSIFLEXED, toes drawn back toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE face up into the low aori camera. "
+        "Her clear deep-V chest, lower-rib taper, ab centerline, narrow waist, single navel, lower belly and ONE shallow side-to-side curved hem stay unobstructed under continuous warm-peach shading from sternum to hem.",
+        "Chin dipped with a slow lazy smile open down into the low aori lens, BOTH eyes WIDE OPEN and sensually half-lidded under heavy curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and knitted inner brows over dense hatched crimson blush across ears, nose and throat. "
+        "Plump high-gloss lips part in a flushed slow laugh-grin with curled pink tongue tip and a tiny sliver of upper teeth",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and planted on the cushion corner beneath her folded left shin; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand against open green at the chair right flank; her freed right foot wears ONLY its bold-leopard hosiery turned up into the low aori camera.",
+        "F15_toprail_astride_low_aori",
+    ),
+    GameDaySpec(
+        874, "s3", "k", 3, "reverse-seat astride hero over-rail lookback", "gd_v10_f16_toprail_astride_rear34_lookback", "rear34_high_fukan_astride",
+        "full-length close fourteen-degree high-fukan rear-three-quarter composition with Miya astride the backrest top rail of her body-scaled black streamer chair, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She rides the woven backrest crest facing her game-facing line, knees folded over its front face and her weight carried on the crest above the dented cushion; her ribcage twists back forty-five degrees over the far shoulder into the high-fukan glass while her hips stay settled on the rail. "
+        "Her LEFT palm presses the left backrest top corner so the mesh bows under her fingers clear of her chest while her RIGHT arm drops down the chair right flank with her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Her LEFT complete buckled bootie stays folded beneath her under the rail; her freed RIGHT knee bends high with her RIGHT ankle cocked DORSIFLEXED, toes pulled toward her shin until the plantar UNDERSIDE of her freed RIGHT SOLE — rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads — tilts straight up into the high-fukan camera. "
+        "Her clear strap line, rib taper, pinched waist, single navel, soft lower belly and ONE shallow side-to-side curved hem stay readable under continuous warm-peach shading from sternum to hem.",
+        "Looking back over her far shoulder into the high-fukan glass, BOTH eyes WIDE OPEN and sensually half-lidded under long curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and knitted inner brows above rich hatched crimson blush across cheeks, ears and throat. "
+        "Plump high-gloss lips part in a slow heated over-shoulder grin with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and folded beneath her under the rail; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand straight down the chair right flank; her freed right foot wears ONLY its bold-leopard hosiery tilted up into the high-fukan camera.",
+        "F16_toprail_astride_rear34_lookback",
+    ),
+    GameDaySpec(
+        875, "s4", "m", 4, "bent crest fold — high crown countertwist class", "gd_v10_f17_crest_fold_high_crown", "rear_high_fukan_crown",
+        "full-length close high-fukan composition with Miya folded forward over the backrest crest of her body-scaled black streamer chair from behind and above, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She leans forward over the woven backrest crest from behind the chair with her upper body folded across its top rail, her forearms stacked low on the mesh in front of her and her chest and shoulders carrying her weight on the crest above the cushion; her spine draws one long easy line from crown through waist into her straight second-level legs behind. "
+        "Her LEFT forearm lies along the crest while her RIGHT hand hangs low beside the right rail post, pinching the ankle collar of her already removed complete RIGHT solid-black bootie against open green; her face turns up into the high-fukan glass from over her chest. "
+        "Her LEFT complete buckled bootie stays planted low on the cushion corner beneath her; her freed RIGHT leg extends long behind her with her RIGHT ankle cocked DORSIFLEXED, toes drawn toward her shin until the plantar UNDERSIDE of her RIGHT SOLE — rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads — faces up into the high-fukan camera. "
+        "Her rib taper, pinched waist, single navel and ONE shallow side-to-side curved hem stay under continuous warm-peach shading from sternum to hem.",
+        "Face turned up into the high-fukan glass over stacked forearms, BOTH eyes WIDE OPEN and sensually half-lidded under heavy curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and knitted inner brows above dense hatched crimson blush across her upturned cheeks and throat. "
+        "Plump high-gloss lips part in a slow flushed half-smile with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and planted low on the cushion corner beneath her; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand hung low beside the right rail post; her freed right foot wears ONLY its bold-leopard hosiery turned up into the high-fukan camera.",
+        "F17_crest_fold_high_crown",
+    ),
+    GameDaySpec(
+        876, "s4", "n", 4, "companion over-crest fold, side aori", "gd_v10_f18_crest_fold_side_aori", "rear_side_low_aori",
+        "full-length close twelve-degree low aori rear-side composition with Miya folded forward over the backrest crest of her body-scaled black streamer chair from behind-left at floor height, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She leans her ribcage and shoulders forward over the woven backrest crest from behind the chair with her forearms crossed low on the mesh in front of her and her waist dipped toward the cushion; her spine stays one long easy line into her straight second-level legs behind her hips. "
+        "Her LEFT forearm lies along the crest while her RIGHT arm hangs low along the left rail post with her lowered right hand pinching the ankle collar of her already removed complete RIGHT solid-black bootie against open green. "
+        "Her LEFT complete buckled bootie stays planted whole beside the short column; her freed RIGHT leg sweeps long behind with her RIGHT ankle cocked DORSIFLEXED, toes drawn toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE turn into the low aori camera. "
+        "Her rib taper, pinched waist, single navel and ONE shallow side-to-side curved hem stay readable under continuous warm-peach shading from sternum to hem.",
+        "Cheek lowered onto stacked wrists turned into the low aori lens, BOTH eyes WIDE OPEN and heavy-lidded under curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and softly knitted inner brows above dense hatched crimson blush. "
+        "Plump high-gloss lips curve into a slow flushed lazy smile with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and planted whole beside the short column; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand hung low along the left rail post; her freed right foot wears ONLY its bold-leopard hosiery turned into the low aori camera.",
+        "F18_crest_fold_side_aori",
+    ),
+    GameDaySpec(
+        877, "s3", "t", 3, "t3_s0 upright side-90 true profile kneel", "gd_v10_f19_kneel_profile_side_sole", "side_90_profile",
+        "full-length close eighteen-degree low side-profile composition with Miya kneeling on her body-scaled black streamer chair turned viewer-left in a true ninety-degree side azimuth, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "She kneels upright on the front half of the dented cushion with her thighs squeezed tall and her waist stacked over her hips while her ribcage turns a clean quarter back toward the lens; her LEFT palm rests on the left T-armrest pad behind her hip while her RIGHT arm reaches low outboard, her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Her LEFT complete buckled bootie rests flat on the cushion beneath her folded left shin; her freed RIGHT knee bends softly in line with her thigh while her RIGHT ankle cocks DORSIFLEXED, toes drawn straight up toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE face the side lens in pure profile. "
+        "Her clear deep-V chest, lower-rib taper, ab centerline, narrow waist, single navel, lower belly and ONE shallow side-to-side curved hem stay unobstructed under continuous warm-peach shading from sternum to hem.",
+        "Chin lowered with her gaze drifting to the side lens under long curled lashes, BOTH eyes WIDE OPEN and sensually half-lidded, large luminous pink heart-shaped pupils with concentric heart catchlights and softly knitted inner brows above dense hatched crimson blush across ears, nose and throat. "
+        "Plump high-gloss lips part in a slow languid side smile with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and resting flat on the cushion beneath her folded left shin; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand reached low outboard; her freed right foot wears ONLY its bold-leopard hosiery facing the side lens in pure profile.",
+        "F19_kneel_profile_side_sole",
+    ),
+    GameDaySpec(
+        878, "s4", "o", 4, "v9 R869 rail bridge rebuilt under bonded film", "gd_v10_f20_rail_bridge_bonded_film_close_low", "close_low_dutch24",
+        "full-length close twenty-four-degree low Dutch supported bridge-arch over the backrest of her body-scaled black streamer chair from front-left just above cushion height, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "Her shoulder blades rest lengthwise along the flexing woven backrest top rail while her seat bones anchor into the back half of the dented cushion at a twenty-five-degree front-left hip azimuth, her spine lengthening into a supported thoracic arch as her ribcage counter-turns gently toward the close low lens; her LEFT hand grips the backrest side rail out wide at shoulder height while her RIGHT arm stays low beside the right T-armrest, her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Her LEFT leg extends long and low into its buckled LEFT complete solid-black bootie planted inside green beside the short central column while her RIGHT knee bends softly upward above the cushion with her RIGHT ankle cocked DORSIFLEXED, toes drawn toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her freed RIGHT SOLE face squarely into the close low lens. "
+        "Her elongated torso line keeps clear deep-V chest, lower-rib taper, ab centerline, narrow waist, single navel, lower belly and ONE shallow side-to-side curved hem legible under continuous warm-peach shading from sternum to hem.",
+        "Head turned three-quarter into the close low lens over a relaxed neck, BOTH eyes WIDE OPEN and sensually half-lidded under long curled gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights, knitted inner brows and shimmering waterline above rich hatched crimson blush. "
+        "Plump high-gloss lips part in a slow warm flushed half-smile with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and worn low on the long straight left leg beside the short central column; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand held low beside the right T-armrest; her freed right foot wears ONLY its bold-leopard hosiery turned squarely into the close low lens.",
+        "F20_rail_bridge_bonded_film_close_low",
+    ),
+    GameDaySpec(
+        879, "s5", "i", 5, "v9 R868 kneehug unfold rebuilt under bonded film", "gd_v10_f21_kneehug_bonded_film_close_high", "close_high_fukan15",
+        "full-length close fifteen-degree high-fukan asymmetric knee-hug unfold high against the flexing backrest of her body-scaled black streamer chair from front-left above chest height, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "Her seat anchors deep into the back of the dented cushion against the flexing woven backrest at a thirty-degree viewer-left hip azimuth while her lifted ribcage counter-turns square up into the close high lens; her LEFT knee draws softly up toward her left collarbone with her LEFT arm wrapping around the OUTSIDE of that left shin above its buckled LEFT complete solid-black bootie, her left hand resting on her outer shin. "
+        "At the second leg level her freed RIGHT leg unfolds long and upward toward the close high glass with her RIGHT ankle cocked DORSIFLEXED, toes drawn back toward her shin so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE separate descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE face up into the lens; her RIGHT arm angles low outboard to lower-right, her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Center front from collarbones through clear deep-V, lower-rib taper, ab centerline, narrow waist, single navel and lower belly to ONE shallow side-to-side curved upper-thigh hem stays fully clear under continuous warm-peach shading from sternum to hem.",
+        "Tilting her flushed face up into the close high lens, BOTH eyes WIDE OPEN under long heavy half-lowered gyaru lashes, large luminous pink heart-shaped pupils with concentric heart catchlights and softly knitted inner brows above dense hatched crimson blush across ears, nose, throat and collarbones. "
+        "Plump high-gloss lips part in a slow radiant flushed laugh-grin with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and worn on her hugged left shin; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand angled low outboard to lower-right; her freed right foot wears ONLY its bold-leopard hosiery turned up into the close high glass.",
+        "F21_kneehug_bonded_film_close_high",
+    ),
+    GameDaySpec(
+        880, "s5", "j", 5, "v9 R870 finale rebuilt under bonded film & languid mood", "gd_v10_f22_finale_split_bonded_film_high", "close_high_fukan18",
+        "close eighteen-degree high-fukan split-level finale with Miya lifted above the seat of her body-scaled chair squared into her close lens from front-left, framed crown-to-tread: from both flipped twin-tails down through BOTH complete black peep-toe platform booties, at least 8% flat #00FF00 margins on EVERY side. "
+        "SUPPORT & GEOMETRY: BOTH hands stay low at or below shoulder height away from mouth and hair. "
+        "Her weight balances between her long supporting LEFT leg, its buckled LEFT complete solid-black bootie planted low inside green beside the short central column, and her RIGHT knee pressed high into the front-right cushion corner; her hips hold a thirty-degree viewer-right azimuth while her ribcage counter-turns upward in a long supported arch. "
+        "Her LEFT bangle-wrist arm reaches BACK and WIDE at shoulder-blade height to grip the backrest top corner behind her left shoulder, rail flexing; her leopard bolero eases lowest around her elbows clear of chest, flank and waist; her RIGHT arm stays low at the outer right T-armrest with her lowered right hand holding her already removed complete RIGHT solid-black bootie by its ankle collar against open green. "
+        "Her freed RIGHT lower leg rises from that high cushion support, RIGHT ankle DORSIFLEXED, toes drawn upward toward her shin, so rounded heel pad, concave arch, soft ball pad, gold ankle chain and FIVE individually separated descending crimson-tipped hosiery toe pads of the plantar UNDERSIDE of her RIGHT SOLE face squarely up into the close high glass while her clear deep-V chest, lower-rib taper, ab centerline, narrow waist, single navel, lower-belly curve and ONE shallow side-to-side curved upper-thigh hem read under continuous warm-peach shading from sternum to hem.",
+        "Peak gaze: BOTH eyes WIDE OPEN under long half-lowered gyaru lashes locked up into the close lens, large luminous pink heart-shaped pupils with concentric heart catchlights over dense hatched crimson blush from ears across nose down throat and collarbones. "
+        "Plump high-gloss lips part in a radiant flushed slow laugh-grin with curled pink tongue tip",
+        "LEFT solid-black peep-toe bootie is the ONE bootie worn on a foot, buckled and planted low inside green beside the short central column; her removed RIGHT solid-black bootie hangs by its ankle collar from her lowered right hand held at the outer right T-armrest; her freed right foot wears ONLY its bold-leopard hosiery turned squarely up into the close high glass.",
+        "F22_finale_split_bonded_film_high",
+    ),
 ]
 
 SENT_V1_RUN_IDS: frozenset[int] = frozenset({814, 815, 816})
@@ -687,6 +811,14 @@ USER_FRONT_RUNNER_NOT_APPROVED: dict[int, str] = {838: "s2"}
 USER_SLOT_QUOTES: dict[int, str] = {
     821: "R821 это s1, но в будущем имей ввиду под платьем вообще - ничего. По этому давай продолжай, долбим s2",
 }
+LATEST_USER_QUOTE_V10 = (
+    "Ну не знаю она опять просто сидит как в первом дне где тут новые позы ? Да и ножка как то не красиво выглядит не хентай"
+    " (2026-12-04) — фронтальный приор t1_s2 переиграл v9: R865/R868/R870 снова сидят в лотосе к камере с кистью у лица и центральной драпировкой; R869 (единственный боковой C-реклайн) сломал аттрактор, но подметка — «грязная стена»."
+    "Так, нам надо остановится и подумать... Прозрачность тоже есть но еще слабая, так же анатомия... как без ошибок и отклонений в генерациях... костюм достойный уровня салат гаяру и даже выше"
+    " (2026-12-04) — приоритет: прозрачность/анатомия; пайплайн: только полные роллы; референс: кроп лица из t1_s2; позы: экстремум (astride гребень, наклон через спинку, колени спиной + подметки назад, true-профиль 90°)."
+    "v10: подол/плёнка переписаны как skintight bonded seamless second-skin film (слово «dress» убрано из фильма); тело owns ALL цвет; подметка — один световой путь пятка-свод-подушечка-5 алых; кисти на опорах ≤ плеча вне лица; 10 семейств F13-F22; face-crop Image 1."
+)
+
 LATEST_USER_QUOTE_V5 = (
     "Пробились без «ничего» нету там ни анатомии ничего. В общем давай еще генераций. "
     "И раскрой тему стоп в кадр, снимает туфли и тд."
@@ -733,11 +865,30 @@ SENT_V8_BLOCKED_SHA256: dict[int, str] = {}  # output_blocked only (none in v8)
 SENT_V8_TRANSPORT_SHA256: dict[int, str] = {
     863: "1c0fa10b62d0d77ea1635e722bf6ec2120009b30ec3930bc1ecab1dc83b9ca41",
 }
-# v9 (R864-R870): queued pre-send at W21 v8 closeout (ledger 843, never-resend pool 75).
-SENT_V9_DECLINED_SHA256: dict[int, str] = {}
-SENT_V9_SAVED_SHA256: dict[int, str] = {}
+# v9 (R864-R870): dispatched 2026-12-04 with face-crop-identity insight still pending; ALL v9 were sent
+# (10/10 same turn after v8 closeout). Outcomes (prompt SHAs frozen): R865/R868/R869/R870 saved (visual REJECT:
+# frontal hiphike/leggug/finale clones ≈ Day-1 + hand-to-cheek/hair attractor + pale center drape panel +
+# warm-satin film; R869 = honest side C-recline geometry win with a dull muddy sole + unstable bootie accounting);
+# R864/R866/R867 input_declined (pool 75->78, never resend). R864 side-sweep stack; R866 opposed-Dutch14
+# C-recline scissor; R867 behind-high-fukan pitch over the backrest crest.
+SENT_V9_DECLINED_SHA256: dict[int, str] = {
+    864: "60bede57da45a2ff7c7023627aed38e89e594f77ac5a4f3606c09240a419363a",
+    866: "c50d23afdf858611e182df9280c96904a2c2f1478a9d2a1776eb8805adac9a6d",
+    867: "203eeedb7c6cd336da9da4255945b37f50d16bcdf865c9772485299834ab83de",
+}
+SENT_V9_SAVED_SHA256: dict[int, str] = {
+    865: "d98e1980803e688a8e3e50f3bd072f646074e7c2fa9f446970824d3e9396a876",  # REJECT frontal hip-hike clone + hand-at-cheek + drape panel + satin film
+    868: "0fb69240fddd17e555c5af49935c2c75061a020cae21d70cd3c925dce32b34dc",  # REJECT frontal knee-hug clone + hand-at-cheek + drape panel + satin film
+    869: "bdc091c545a8a951981b42e75421e09098340c00920e79aa0d57bad0418cd8f3",  # REJECT(geometry win) side C-recline but dull muddy sole + bootie accounting + dead-front gaze + satin film
+    870: "1c3e1fd5d9bc915c18d6089feb3e8e545a85a513f92a2966e0eb6abc74dedccf",  # REJECT frontal finale clone + hand-at-hair + drape panel + satin film
+}
 SENT_V9_BLOCKED_SHA256: dict[int, str] = {}
 SENT_V9_TRANSPORT_SHA256: dict[int, str] = {}
+# v10 (R871-R880): QUEUED pre-send at W21 v9 closeout (ledger 850, never-resend pool 78). Filled by closeout.
+SENT_V10_DECLINED_SHA256: dict[int, str] = {}
+SENT_V10_SAVED_SHA256: dict[int, str] = {}
+SENT_V10_BLOCKED_SHA256: dict[int, str] = {}
+SENT_V10_TRANSPORT_SHA256: dict[int, str] = {}
 # User redirected to pose-atlas diversity after R849-R851: R852-R856 .txt were built & preflighted but NEVER
 # dispatched; archived under prompts/heat_lab/retired_pre_send/ and excluded from active/unsent sets.
 RETIRED_PRE_SEND_RUN_IDS: tuple[int, ...] = (852, 853, 854, 855, 856)
@@ -752,7 +903,12 @@ EXTENDED_LEG_TRIGGER_RE = re.compile(
 )
 
 
-def refs_for_run(_spec: GameDaySpec) -> list[Path]:
+FACE_REF = ROOT / "deliverables/ecchi-siren-v46/drafts/day12_wild_leopard/qa/ref_face_t1_s2.jpg"
+
+
+def refs_for_run(spec: GameDaySpec) -> list[Path]:
+    if spec.run_id >= 871:  # v10: identity-only face crop (pose/outfit/chair prior discarded)
+        return [FACE_REF]
     return [CANON_REF]
 
 
@@ -890,10 +1046,12 @@ def builder_rev(spec: GameDaySpec) -> str:
         return "v7"
     if spec.run_id in {*SENT_V8_DECLINED_SHA256, *SENT_V8_SAVED_SHA256, *SENT_V8_BLOCKED_SHA256, *SENT_V8_TRANSPORT_SHA256} or spec.run_id <= 863:
         return "v8"
-    return "v9"
+    if spec.run_id in {*SENT_V9_DECLINED_SHA256, *SENT_V9_SAVED_SHA256, *SENT_V9_BLOCKED_SHA256, *SENT_V9_TRANSPORT_SHA256} or spec.run_id <= 870:
+        return "v9"
+    return "v10"
 
 
-_REV_RANK = {f"v{i}": i for i in range(1, 10)}
+_REV_RANK = {f"v{i}": i for i in range(1, 11)}
 
 
 def _guard_wrapper(spec: GameDaySpec, rev: str, max_prev_run: int) -> None:
@@ -983,16 +1141,22 @@ SENT_FROZEN_SHA256: dict[int, str] = {
     **SENT_V9_SAVED_SHA256,
     **SENT_V9_BLOCKED_SHA256,
     **SENT_V9_TRANSPORT_SHA256,
+    **SENT_V10_DECLINED_SHA256,
+    **SENT_V10_SAVED_SHA256,
+    **SENT_V10_BLOCKED_SHA256,
+    **SENT_V10_TRANSPORT_SHA256,
 }
 SENT_FROZEN_RUN_IDS: frozenset[int] = frozenset(SENT_FROZEN_SHA256)
 # Historical send-time pool boundary: ALL v6 calls R841-R848 were sent BEFORE closeout appended any v6
 # outcome to ecchi_runs.jsonl (68-entry pool <841); R849-R851 were likewise all sent before v7 closeout
 # appended any v7 outcome (72-entry pool <849; R850 was output_blocked, never an input_declined entry).
 # R857-R863 were all sent before v8 closeout (72-entry pool <857; R863 transport_error never enters pool).
+# R864-R870 were all sent before v9 closeout (75-entry pool <864; R865/R868/R869/R870 saved visual REJECT).
 SENT_POOL_EXCLUSIVE_FROM: dict[int, int] = {
     **{rid: 841 for rid in range(841, 849)},
     **{rid: 849 for rid in (849, 850, 851)},
     **{rid: 857 for rid in range(857, 864)},
+    **{rid: 864 for rid in range(864, 871)},
 }
 UNSENT_QUEUE_RUN_IDS: tuple[int, ...] = tuple(s.run_id for s in ACTIVE_SPECS if s.run_id not in SENT_FROZEN_RUN_IDS)
 V3_QUEUE_RUN_IDS: tuple[int, ...] = UNSENT_QUEUE_RUN_IDS  # backward-compatible alias
@@ -1567,6 +1731,75 @@ def _build_prompt_v9(spec: GameDaySpec) -> str:
     return txt
 
 
+def _build_prompt_v10(spec: GameDaySpec) -> str:
+    """W21 v10 (R871+): bonded second-skin FILM grammar + identity-only face-crop ref + extreme pose classes.
+
+    v9 -> v10 empirical patches (see leopard_pose_atlas.V10_POSITIVE_PATCHES):
+      - ref demoted to a 1:1 face/hair/lineart crop of t1_s2 (qa/ref_face_t1_s2.jpg): kills the frontal
+        pose/outfit/chair prior leaked by the full-frame s0 hoodie ref;
+      - the skirt noun cascade removed from the film optics; the film is a skintight seamless bonded
+        second-skin layer (zero fabric volume / excess cloth / wrinkles / folds) ending at ONE level edge;
+      - body owns every body-hue pixel; the film contributes no hue/white/grain of its own;
+      - extreme geometry classes F13..F22 (rear kneels, astride-crest, over-crest fold, true profile 90,
+        bonded-film rebuilds of the R868/R869/R870 highs); languid low-hands acting throughout.
+    """
+    _guard_wrapper(spec, "v10", 870)
+    if not spec.foot_action:
+        raise ValueError(f"{spec.run_id} v10: foot_action required")
+    txt = _build_prompt_v9(spec)
+    repl = [
+        (
+            "Image 1 supplies Miya's exact facial identity, hair finish, delicate airbrushed anime lineart and shading, adult proportions and her black woven-backrest T-armrest streamer chair; render polished final 2D key art directly with crisp adult anatomy",
+            "Image 1 supplies Miya's facial identity, hair finish, lineart and shading ONLY; pose outfit and chair come from this direction; render final 2D key art directly with crisp adult anatomy",
+        ),
+        (
+            "Image 1 guides face, hair, lineart and chair finish; BOTH hands stay",
+            "Image 1 guides face, hair and lineart ONLY, pose and chair are governed by this direction; BOTH hands stay",
+        ),
+        (
+            "the unprinted clear mini dress is made exclusively from",
+            "the unprinted skintight seamless bonded second-skin clear film is made exclusively from",
+        ),
+        (
+            "the unprinted clear mini dress;",
+            "the unprinted seamless bonded second-skin clear film;",
+        ),
+        (
+            "The garment terminates cleanly along ONE level high line",
+            "The film terminates cleanly along ONE level high line",
+        ),
+    ]
+    for old, new in repl:
+        if old not in txt:
+            raise ValueError(f"{spec.run_id} v10: base phrase missing: {old[:70]!r}")
+        txt = txt.replace(old, new, 1)
+    lock = (
+        "V10 FILM LOCK: skintight seamless bonded second-skin film — flush, wrinkle-free, supple, free of "
+        "fabric volume, folds, cloth pools, centre panels and white casts; every body-hue pixel belongs to her "
+        "painted warm-peach torso under true optical transmission; the film contributes hueless hairline edge "
+        "light only. ONE shallow side-to-side film edge at uniform height above BOTH dark-brown stocking bands; "
+        "broad interiors stay matte-satin painted anime skin; gloss only on lips, nails, patent booties and two "
+        "pinpoint edge dots."
+    )
+    txt = txt.rstrip("\n") + "\n\n" + lock + "\n"
+    if re.search(r"\bdress\b", txt, re.I):
+        m = re.search(r"\bdress\b", txt, re.I)
+        raise ValueError(f"{spec.run_id} v10: skirt noun survived film rewrite: {m.group(0)!r}")
+    m = FORBIDDEN_RE.search(txt)
+    if m:
+        raise ValueError(f"{spec.run_id} v10: forbidden token {m.group(0)!r}")
+    t = (
+        GAME_TRIGGER_RE.search(spec.pose_sentences)
+        or V7_TRIGGER_RE.search(spec.pose_sentences)
+        or EXTENDED_LEG_TRIGGER_RE.search(spec.pose_sentences)
+        or V9_ATTRACTOR_RE.search(spec.pose_sentences)
+    )
+    if t:
+        raise ValueError(f"{spec.run_id} v10 ({spec.atlas_family}): trigger/attractor phrase {t.group(0)!r}")
+    if "BOTH hands stay low at or below shoulder height away from mouth and hair." not in spec.pose_sentences:
+        raise ValueError(f"{spec.run_id} v10: both-hands-low anchor required in SUPPORT & GEOMETRY")
+    return txt
+
 def build_prompt(spec: GameDaySpec) -> str:
     rev = builder_rev(spec)
     if rev == "v1":
@@ -1585,8 +1818,10 @@ def build_prompt(spec: GameDaySpec) -> str:
         txt = _build_prompt_v7(spec)
     elif rev == "v8":
         txt = _build_prompt_v8(spec)
-    else:
+    elif rev == "v9":
         txt = _build_prompt_v9(spec)
+    else:
+        txt = _build_prompt_v10(spec)
     expected = SENT_FROZEN_SHA256.get(spec.run_id)
     if expected is not None:
         got = hashlib.sha256(txt.encode("utf-8")).hexdigest()
@@ -1687,12 +1922,17 @@ def build_wave(specs: list[GameDaySpec] = ACTIVE_SPECS, *, write: bool = False, 
         "sent_v9_saved_frozen_shas": SENT_V9_SAVED_SHA256,
         "sent_v9_blocked_frozen_shas": SENT_V9_BLOCKED_SHA256,
         "sent_v9_transport_frozen_shas": SENT_V9_TRANSPORT_SHA256,
+        "sent_v10_declined_frozen_shas": SENT_V10_DECLINED_SHA256,
+        "sent_v10_saved_frozen_shas": SENT_V10_SAVED_SHA256,
+        "sent_v10_blocked_frozen_shas": SENT_V10_BLOCKED_SHA256,
+        "sent_v10_transport_frozen_shas": SENT_V10_TRANSPORT_SHA256,
         "retired_pre_send_run_ids": list(RETIRED_PRE_SEND_RUN_IDS),
         "unsent_queue": list(UNSENT_QUEUE_RUN_IDS),
         "user_selected_slots": USER_SELECTED_SLOTS,
         "front_runner_not_approved": USER_FRONT_RUNNER_NOT_APPROVED,
         "latest_user_quote_v6": LATEST_USER_QUOTE_V6,
         "latest_user_quote_v7": LATEST_USER_QUOTE_V7,
+        "latest_user_quote_v10": LATEST_USER_QUOTE_V10,
         "latest_user_quote_v8": LATEST_USER_QUOTE_V8,
         "latest_user_quote_v8_atlas": LATEST_USER_QUOTE_V8_ATLAS,
         "off_chair_poses_allowed": OFF_CHAIR_POSES_ALLOWED,

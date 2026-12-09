@@ -356,6 +356,116 @@ POSE_FAMILIES: dict[str, dict[str, Any]] = {
         "positive_cues": ["close twenty-degree high-fukan finale with Miya lifted tall off the seat between her low planted left bootie and her right knee pressed high into the cushion corner", "deep thoracic back-arch turns her lifted ribcage, clear deep-V chest, lower-rib taper, ab centerline, single navel and one shallow curved hem up into the close high lens", "left bangle-wrist arm reaches back and wide to grip the backrest top corner behind her left shoulder while her connected leopard bolero eases lowest around her elbows behind her back", "freed right lower leg rises with ankle dorsiflexed so rounded heel pad, concave arch, ball pad and five crimson-tipped knit toes face squarely into the close high glass"],
         "risk": "Keep left arm reaching BACK-wide to rail (distinct silhouette from s1=R821 overhead hair arm); guard crown/hair top margin (R851 top crop).",
     },
+    "F13_rear_kneel_soles_back_low_dutch": {
+        "ru": "Колени на подушке спиной к камере: колени сложены, корпус развёрнут к спинке, подметки обратно в низкий rear-Dutch объектив, лицо через левое плечо",
+        "signature": ("rear_cushion_kneel_low_lens", "rear_three_quarter_hip_azimuth_backturn", "shins_folded_flat_both_booties_in_frame", "freed_side_ankle_dorsiflexed_plantar_rear_lens", "face_over_left_shoulder_low_hands_crest_brace", "low_dutch_rear_lens_low_front_height"),
+        "tags": ["kneeling", "looking_back", "soles", "feet", "rear_view"],
+        "game_precedent": "t5_s3 rear rail-lean lookback escalated to plantars presented to the LOW rear lens (successor of transparent_s3 rear curl)",
+        "window_plan": "Rear three-quarter plane opens the far-side rib cage and flank; ONE shallow side-to-side curved hem keeps sternum-to-hem continuous in warm peach.",
+        "two_bootie_plan": "LEFT bootie buckled worn under folded left shin; RIGHT bootie removed & held low in the lowered right hand; freed right ankle dorsiflexed with five crimson toe pads to the rear lens.",
+        "anti_attractor": "Rear turn (180-degree reversal of t1_s2 frontal prior) with plantars aimed at the OPPOSITE lens direction; zero overhead arms, hands low on crest.",
+        "positive_cues": ["rear cushion kneel with the plantar soles turned to the low rear Dutch lens", "left palm braces the left backrest top corner at shoulder height while her right arm hangs low holding the removed bootie by its collar", "freed right ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes turn into the low rear lens", "face turned back over her left shoulder straight into the lens"],
+        "risk": "Keep right hand LOW holding the bootie; no overhead reach into hair; guard crown margin against green weave.",
+    },
+    "F14_rear_kneel_soles_back_high_fukan": {
+        "ru": "Колени на подушке спиной к камере с высокого rear-fukan: таз назад на пятках, корпус скручен к верхнему стеклу, подметки вверх в high-fukan",
+        "signature": ("rear_cushion_kneel_top_lens", "rear_shoulder_pitch_twist", "folded_shins_bootie_under", "freed_side_ankle_plantars_up_high_lens", "left_palm_crest_bow_right_side_drop_collar_hold", "high_fukan_rear_above_lens"),
+        "tags": ["kneeling", "from_above", "soles", "looking_back", "rear_view"],
+        "game_precedent": "Kneed rear curl escalated: high-fukan rear reframe of transparent_s3 + t5_s2 lookback (W21 v10 extreme lane)",
+        "window_plan": "High rear pitch opens the strap plane and turned rib cage to the top lens; ONE shallow side-to-side curved hem stays level sternum-to-hem.",
+        "two_bootie_plan": "LEFT bootie buckled worn under folded legs; RIGHT bootie removed & held low at her right side; freed right ankle plantars presented upward into high-fukan glass.",
+        "anti_attractor": "From-above rear composition with plantars aimed top-ward; spine twist only, no frontal square read, zero overhead arms.",
+        "positive_cues": ["tall rear cushion kneel pitched toward the high-fukan glass", "left palm fans wide on the left backrest top corner so the woven rail bows under her fingers clear of her chest", "right arm drops straight down the chair side, right hand holding the removed bootie by its collar against pure green", "freed right ankle cocked dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes tilt upward into the high-fukan camera"],
+        "risk": "Keep twin-tail crown margin vs key; the twist must read through sternum, not neck only.",
+    },
+    "F15_toprail_astride_low_aori": {
+        "ru": "Садится верхом на верхний край спинки кресла, колени свисают перед гребнем, вес на рейке, торс откачен назад к нижнему aori-объективу",
+        "signature": ("backrest_crest_seat_astride", "knees_folded_over_front_crest_face", "hips_on_crest_ribs_rocked_back_aori", "bent_knee_dorsiflexed_plantar_low_aori_lens", "left_palm_crest_corner_right_side_drop_collar_hold", "front_low_aori_front_height"),
+        "tags": ["astride", "from_below", "legs_up", "on_backrest", "low_angle"],
+        "game_precedent": "t4_s4 t1_s2 family escalated: chair BACK used as the seating crest, distinct from every cushion sit & kneel so far",
+        "window_plan": "Low front aori opens the full frontal plane from sternum to the ONE shallow side-to-side curved hem; knees folded over the crest, ribs rocked back toward the lens.",
+        "two_bootie_plan": "LEFT bootie buckled worn low beneath the folded left shin; RIGHT bootie removed & held low outboard; freed right knee softly bent above the cushion, ankle dorsiflexed to the low aori lens.",
+        "anti_attractor": "Seat becomes the backrest crest (no cushion contact, no M-knees grid); chin rocks DOWN over the rail, the opposite sign of Day-1 forward chin.",
+        "positive_cues": ["astride the flexing backrest crest with knees folded over its front face", "weight settled on the woven rail above the dented cushion, ribcage lifted and rolled back toward the low aori lens", "left palm braces the left backrest top corner at shoulder height", "freed right knee bends softly with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes face upward into the low aori camera"],
+        "risk": "Crest must read as a load-bearing woven rail (mesh visibly bowing); keep the pose stable-looking, never perched precariously.",
+    },
+    "F16_toprail_astride_rear34_lookback": {
+        "ru": "Садится верхом на гребень спинки спиной к объективу, таз на рейке, корпус скручен назад через дальнее плечо в high-fukan",
+        "signature": ("backrest_crest_seat_rear34", "hips_on_crest_spine_twist_back", "knees_folded_crest_front_face", "raised_bent_knee_plantar_high_lens", "left_palm_crest_bow_right_side_drop_collar_hold", "rear34_high_fukan_above_lens"),
+        "tags": ["astride", "looking_back", "from_above", "on_backrest", "soles"],
+        "game_precedent": "W14 p01 behind-chair lean family + transparent_s3 twist; hero reverse-seat escalation for finale energy",
+        "window_plan": "Rear three-quarter over the crest opens the turned far plane; ONE shallow side-to-side curved hem stays continuous sternum-to-hem.",
+        "two_bootie_plan": "LEFT bootie buckled worn under the rail; RIGHT bootie removed & held low at her right flank; freed right knee high, ankle dorsiflexed plantars to high-fukan glass.",
+        "anti_attractor": "180-degree class reversal riding the crest; head over the FAR shoulder, zero frontal square read.",
+        "positive_cues": ["astride the backrest crest facing away toward the lens line, knees folded over its front face", "ribcage twists back over the far shoulder into the high-fukan glass while hips stay settled on the rail", "left palm presses the left backrest top corner so the mesh bows under the fingers", "freed right knee bends high with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes tilt straight up into the high-fukan camera"],
+        "risk": "Do not let the cushion fill the lower frame (it would imply a cushion seat); the crest gap reads as the high reverse seat.",
+    },
+    "F17_crest_fold_high_crown": {
+        "ru": "Наклон вперёд через верхний край спинки из-за кресла: предплечья крест-накрест на гребне, лицо к верхнему стеклу, ноги длинной прямой линией позади",
+        "signature": ("rear_crest_fold_over_backrest", "forearms_stacked_on_crest_chest_over_rail", "long_legs_level_straight_line", "extended_leg_plantars_up_high_lens", "face_upturned_over_stacked_arms", "rear_high_fukan_above_lens"),
+        "tags": ["bent_over", "from_above", "soles", "rear_view", "leaning_forward"],
+        "game_precedent": "bent_over tag 54k; D11 W8 551 cross-chair diagonal lean; atlas new class (v10 extreme debut)",
+        "window_plan": "Over-crest fold opens the turned far plane along the spine; ONE shallow side-to-side curved hem reads through the film sternum-to-hem uninterrupted.",
+        "two_bootie_plan": "LEFT bootie buckled worn low beneath; RIGHT bootie removed & held low at the rail post in the right hand; freed right leg long behind with plantars up into high-fukan glass.",
+        "anti_attractor": "Full fold over the crest (legs straight, chest over rail) — opposite silhouette vector from every seated/kneeling prior; face upturned, zero frontal chin.",
+        "positive_cues": ["leaning forward over the woven backrest crest from behind the chair with her forearms crossed low on the mesh", "spine draws one long easy line from crown through waist to her straight second-level legs behind", "face turned up into the high-fukan glass over her stacked forearms", "freed right ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes face upward into the high-fukan camera"],
+        "risk": "Keep the fold COMPACT: elbows crossed low ON the crest (not wide), legs closed in one line, face calm and lazy; never splay the legs.",
+    },
+    "F18_crest_fold_side_aori": {
+        "ru": "Наклон вперёд через гребень спинки с бокового low-aori сзади: щека на запястьях, ноги прямой линией позади, подошвы в низкий объектив",
+        "signature": ("rear_crest_fold_side_low", "shoulders_dipped_arms_on_crest_low", "legs_long_straight_behind", "matched_plantar_side_lens", "face_on_wrists_side_gaze", "rear_side_low_aori_floor_lens"),
+        "tags": ["bent_over", "from_below", "on_side", "soles", "leaning_forward"],
+        "game_precedent": "Companion to F17 (same fold, azimuth swap): tests filter tolerance of the over-crest class without stacking cameras",
+        "window_plan": "Side-low over-crest opens rib flank and wrist shelf; ONE shallow side-to-side curved hem stays level under uninterrupted warm peach.",
+        "two_bootie_plan": "LEFT bootie buckled worn beside the short column; RIGHT bootie removed & held low at the rail post; freed right leg long behind, ankle dorsiflexed to low aori lens.",
+        "anti_attractor": "Side azimuth kills planar monotony; face rests on wrists, zero frontal chin and zero overhead arms.",
+        "positive_cues": ["leaning her ribcage and shoulders forward over the woven backrest crest from behind-left at floor height", "forearms crossed low on the mesh in front of her, waist dipped toward the cushion", "cheek lowered onto stacked wrists turned into the low aori lens", "freed right leg sweeps long behind with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes turn into the camera"],
+        "risk": "Do not let the knees separate (never splay); the fold stays compact and textile-like.",
+    },
+    "F19_kneel_profile_side_sole": {
+        "ru": "Истинный боковой профиль 90°: стоит на коленях на подушке в полный профиль, подметка строго в боковой объектив",
+        "signature": ("true_side_profile_kneel", "upright_stacked_waist_hips", "knees_together_tall_leg_plane_side", "straight_up_toe_line_plantars_side_lens", "left_palm_pad_right_low_collar_hold", "side_90_profile_lens"),
+        "tags": ["kneeling", "from_side", "soles", "side_view", "profile"],
+        "game_precedent": "Game side plate t3_s0 family transposed to upright kneel; a true 90-degree profile was never achieved in W1-W21",
+        "window_plan": "Pure profile opens rib and waist plane in one clean relief; ONE shallow side-to-side curved hem stays level sternum-to-hem.",
+        "two_bootie_plan": "LEFT bootie buckled worn under folded left shin on the cushion; RIGHT bootie removed & held low outboard; freed right ankle cocked straight up, plantar in pure profile.",
+        "anti_attractor": "90-degree azimuth hard stop — no three-quarter leakage; a pure-profile sole can never read as a frontal sit.",
+        "positive_cues": ["upright kneel stacked through hips and waist in a true 90-degree side azimuth", "left palm rests on the left T-armrest pad behind her hip while her right arm reaches low outboard holding the removed bootie", "freed right knee bends softly with the ankle cocked straight up so the heel pad, concave arch, ball pad and five crimson-tipped knit toes face the side lens in pure profile", "ribcage turns a clean quarter back toward the lens over continuous warm peach"],
+        "risk": "True profile is unforgiving on anatomy errors; keep twin-tail layering clear of the face profile.",
+    },
+    "F20_rail_bridge_bonded_film_close_low": {
+        "ru": "Мост на верхней рейке спинки с bonded second-skin плёнкой: лопатки на рейке, длинная опорная нога внизу, правое колено высоко, подметка в close low-Dutch",
+        "signature": ("backrest_top_rail_thoracic_bridge", "twentyfive_degree_front_left_hip_azimuth", "low_straight_support_leg_close_column", "high_bent_knee_plantars_low_dutch_lens", "left_rail_grip_right_low_collar_hold", "close_low_dutch24_lens"),
+        "tags": ["bridge", "arched_back", "from_below", "leg_up", "reclining"],
+        "game_precedent": "v9 F06 rebuilt under bonded second-skin film (R869 proved the geometry escapes Day-1; its read was dull satin)",
+        "window_plan": "Bridge opens the thoracic-arch window under the film; ONE shallow side-to-side curved hem stays level sternum-to-hem.",
+        "two_bootie_plan": "LEFT bootie buckled worn low on the straight leg; RIGHT bootie removed & held low in the right hand; freed right knee high with ankle dorsiflexed to the close low lens.",
+        "anti_attractor": "Level bridge on rail keeps a non-frontal C silhouette; bonded film kills the skirt-volume prior entirely.",
+        "positive_cues": ["shoulder blades resting lengthwise along the flexing woven backrest top rail while her seat bones anchor into the back of the cushion", "spine lengthening into a supported thoracic arch as the ribcage counter-turns toward the close low lens", "left hand grips the backrest side rail out wide at shoulder height", "freed right knee bends upward with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes face the close low lens"],
+        "risk": "R869's muddy sole must not repeat: dorsiflexed toe line, minty key, no brown wall.",
+    },
+    "F21_kneehug_bonded_film_close_high": {
+        "ru": "Коленный обхват + раскрытие с bonded second-skin плёнкой: левый у колен, правая нога раскрывается вперёд-вверх в close high-fukan",
+        "signature": ("hugged_knee_outside_wrap_high", "compact_to_long_asymmetric_S_unfold", "hugged_shin_arm_outside_complete_bootie", "unfolded_near_plane_plantar_high_lens", "left_outer_shin_wrap_right_low_collar_hold", "close_high_fukan15_lens"),
+        "tags": ["knees_to_chest", "leg_up", "from_above", "soles", "folded"],
+        "game_precedent": "v9 F11 rebuilt with bonded film (R868 landed on the Day-1 frontal prior again)",
+        "window_plan": "Outside-shin wrap leaves the torso plane fully open; ONE shallow side-to-side curved hem stays uninterrupted sternum-to-hem.",
+        "two_bootie_plan": "LEFT bootie buckled worn on the hugged left shin; RIGHT bootie removed & held low outboard; freed right leg long-up with plantar pads to high-fukan glass.",
+        "anti_attractor": "Compact-to-long contrast under the film lock; never collapses into a frontal knees-to-chest curl.",
+        "positive_cues": ["left knee draws softly up toward her left collarbone with her left arm wrapping around the outside of that shin above its buckled bootie", "her left hand rests on her outer shin", "her freed right leg unfolds long and upward with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes face up into the close high glass", "center front from collarbones to one shallow curved hem stays completely open"],
+        "risk": "Keep the wrap arm OUTSIDE the shin above the buckle; no arm crossing the center front.",
+    },
+    "F22_finale_split_bonded_film_high": {
+        "ru": "s5 финал split-level с bonded second-skin плёнкой: опорная левая, правое колено в угол подушки, рука назад-широко на рейку, грудной прогиб в close high-fukan",
+        "signature": ("split_level_support_plus_high_knee", "long_thoracic_backarch_counterturn", "planted_left_bootie_high_right_knee_corner", "freed_side_leg_dorsiflexed_plantars_top_lens", "left_reach_back_rail_corner_right_low_collar_hold", "close_high_fukan18_lens"),
+        "tags": ["arched_back", "from_above", "split", "soles", "leg_up"],
+        "game_precedent": "v9 F12/R870 finale rebuilt with bonded film & languid mood; left arm BACK wide to rail (never overhead hair)",
+        "window_plan": "Split-level support lifts the hips off the seat; ONE shallow side-to-side curved hem stays level under uninterrupted warm peach.",
+        "two_bootie_plan": "LEFT bootie buckled worn planted low beside the short column; RIGHT bootie removed & held low at the outer right armrest; freed right leg high, ankle dorsiflexed plantars up to high-fukan glass.",
+        "anti_attractor": "Finale arch with a reach-BACK rail grip; zero hair/overhead arms; bonded film kills the central fold for good.",
+        "positive_cues": ["weight balanced between her long supporting left leg planted low and her right knee pressed high into the front-right corner of the cushion", "ribcage counter-turns upward in a long supported thoracic arch toward the close high lens", "left bangle-wrist arm reaches back and wide at shoulder-blade height to grip the backrest top corner behind her left shoulder", "freed right leg rises from the high cushion support with the ankle dorsiflexed so heel pad, concave arch, ball pad and five crimson-tipped knit toes face squarely up into the close high glass"],
+        "risk": "Hold crown/twin-tail margin at >=8%; the back-arch must not crop the crown.",
+    },
 }
 
 # Empirical moderation & attractor ledger distilled into atlas rules.
@@ -408,6 +518,16 @@ V9_POSITIVE_PATCHES: list[dict[str, str]] = [
 ]
 
 
+V10_POSITIVE_PATCHES: list[dict[str, str]] = [
+    {"failure": "R864/R866/R867 v9 input_declined (lateral side-sole stack; C-scissor recline; behind-high-fukan pitch over crest)", "v10_positive_lock": "Extreme classes rebuilt with CLOSED languid legs: no scissor, no sole-out-past-seat thrust; dorsiflexed plantars stay registered INSIDE frame margins with one support theme per frame; over-crest lean only via stacked forearms crossed ON the crest, never splayed."},
+    {"failure": "R865/R868/R870 frontal clones + hand-at-cheek/hair attractor despite low-hands lock", "v10_positive_lock": "Identity-only FACE-CROP Image 1 (hoodie/chair discarded): no pose/outfit leakage; BOTH hands on named supports at or below shoulder height, never hair/mouth/face/chin; one frontal frame per wave maximum."},
+    {"failure": "Warm satin / opaque reading instead of true optical transmission (R857/R865/R868/R869/R870)", "v10_positive_lock": "The body beneath owns ALL of the color on the torso: the film contributes ZERO body hue, ZERO white, ZERO fabric grain — only a 1-pixel doubled refractive edge contour and two pinpoint sparkles sit on the clear edges; >80% unaltered warm-peach skin with crisp ab/navel lineart stays fully readable through the film."},
+    {"failure": "Skirt-volume prior -> pale central drape panel between thighs (R858/R862/R865/R868/R870)", "v10_positive_lock": "'Seamless bonded second-skin film' replaces the skirt noun in every prompt: zero fabric volume, zero excess cloth, zero wrinkles, skintight from straps to ONE level lower edge immediately above both welt bands; center front is painted skin end-to-end."},
+    {"failure": "R869 dull brown wall sole (no arch/heel/ball read), dead-front gaze", "v10_positive_lock": "Mandatory dorsiflexion + toes-drawn-to-shin for every raised foot; the plantar reads as ONE unbroken light path — rounded heel pad, concave high arch, soft ball pad, five crimson-tipped knit toe pads in descending length."},
+    {"failure": "Image-1 full-frame prior -> M-knees frontal collapse (IoU >= .92 attractor)", "v10_positive_lock": "Ref demoted to face/hair/lineart identity ONLY; every geometry in v10 is non-frontal by construction (rear kneel / over-crest fold / astride crest / true profile / rail bridge / finale arch); the film block no longer uses the skirt noun anywhere."},
+]
+
+
 def validate_atlas() -> dict[str, Any]:
     from leopard_gamedays import GAME_TRIGGER_RE  # lazy: avoids cycle when leopard_gamedays reads POSE_FAMILIES
 
@@ -457,6 +577,7 @@ def atlas_payload() -> dict[str, Any]:
         "empirical_rules": EMPIRICAL_RULES,
         "v8_batch_results": V8_BATCH_RESULTS,
         "v9_positive_patches": V9_POSITIVE_PATCHES,
+        "v10_positive_patches": V10_POSITIVE_PATCHES,
     }
 
 
@@ -533,6 +654,22 @@ def render_markdown(payload: dict[str, Any]) -> str:
     L.append("|---|---|")
     for p in payload["v9_positive_patches"]:
         L.append(f"| {p['failure']} | {p['v9_positive_lock']} |")
+    L.append("### 6.3 Итог v9 (`R864–R870`, `neg=0`) и патчи v10 (`R871–R880`, экстремум + бонд‑плёнка)\n")
+    L.append("| Прогон | Исход | Главное |")
+    L.append("|---|---|---|")
+    L.append("| `R864` | input_declined | боковой two-height свод + подошва сбоку в near-plane low lens — стек сломал фильтр; pool 76 |")
+    L.append("| `R865` | saved / REJECT | фронтальный хип-хайк ≈ День 1; кисть у щеки; центральная драпировка; сатин |")
+    L.append("| `R866` | input_declined | opposed-Dutch C-реклайн + ножницы; pool 77 |")
+    L.append("| `R867` | input_declined | наклон через спинку из behind-high-fukan; pool 78 |")
+    L.append("| `R868` | saved / REJECT | фронтальный kneehug-клон ≈ R865; кисть у щеки; центральная драпировка |")
+    L.append("| `R869` | saved / REJECT | **геометрия победила**: честный side C-реклайн, поднятая голая стопа — но подметка грязным пятном, книгга оцениваются нестабильно, dead-front взгляд, сатиновый фильм |")
+    L.append("| `R870` | saved / REJECT | фронтальный финал-клон; кисть у волос; центральная драпировка |")
+    L.append("\n**Главный вывод v9:** геометрия «опоры низко + ровный подол» **проходит фильтр** (4/7 saved; 3/4 — один фронтальный клон с ногами врозь), но (1) кисть всё равно тянется к лицу из prior `t1_s2`, (2) «плёнка» читается тёплым сатином без лайнарки, (3) приоритет опоры `t1_s2` сильнее геометрических микродвижений. Единственное настоящее смещение класса позы — `R869` (боковой C‑реклайн).\n")
+    L.append("\n**Переход v10 (интервью 2026-12-04):** приоритет — **прозрачность/анатомия**; пайплайн — **только полные роллы** (никаких edit-проходов); референс — **кроп лица** из `t1_s2` (HOODIE/кресло/поза отброшены); позы — **экстремум** (astride гребень спинки / наклон через спинку / колени спиной с подметками назад / true-профиль 90°); плёнка переписана как **skintight bonded seamless second-skin film** (исчезают слова о «платье» и объёме ткани); подметка — один световой путь пятка→свод→подушечка→5 алых; кисти на опорах ≤ плеча, никогда у лица/волос.\n")
+    L.append("| Сбой v8/v9 | Позитивная формулировка v10 |")
+    L.append("|---|---|")
+    for p in payload["v10_positive_patches"]:
+        L.append(f"| {p['failure']} | {p['v10_positive_lock']} |")
     L.append("\n## 7. Чек‑лист глазной приёмки каждого нового сохранённого кадра\n")
     L.extend([
         "1. **Опора и силуэт:** отличается ли тип опоры, знак изгиба спины, азимут таза/плеч и высоты двух ног от `s0=R729`, `s1=R821` и соседних кадров волны — по пикселям, а не по `IoU`.",

@@ -17,23 +17,23 @@ CANON_SHA = "f1d239e17779b2261b754e17be010544c3043485c19f04d0b6dbae881fc15b0f"
 
 class LeopardGameDaysTests(unittest.TestCase):
     def test_stage_grid_game_echoes_and_s0_costume_continuity(self) -> None:
-        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], [*range(814, 852), *range(857, 871)])
+        self.assertEqual([s.run_id for s in lg.ACTIVE_SPECS], [*range(814, 852), *range(857, 881)])
         self.assertEqual(lg.RETIRED_PRE_SEND_RUN_IDS, (852, 853, 854, 855, 856))  # never dispatched
         self.assertEqual(
             {st: [s.run_id for s in lg.ACTIVE_SPECS if s.stage == st] for st in ("s1", "s2", "s3", "s4", "s5")},
             {
                 "s1": [814, 815, 827],
-                "s2": [816, 817, 824, 828, 830, 831, 832, 833, 834, 835, 836, 837, 838, 841, 842, 843, 849, 850, 851, 857, 858, 864, 865],
-                "s3": [818, 819, 825, 844, 859, 860, 866, 867],
-                "s4": [820, 821, 826, 839, 840, 845, 846, 861, 862, 868, 869],
-                "s5": [822, 823, 829, 847, 848, 863, 870],
+                "s2": [816, 817, 824, 828, 830, 831, 832, 833, 834, 835, 836, 837, 838, 841, 842, 843, 849, 850, 851, 857, 858, 864, 865, 871, 872],
+                "s3": [818, 819, 825, 844, 859, 860, 866, 867, 873, 874, 877],
+                "s4": [820, 821, 826, 839, 840, 845, 846, 861, 862, 868, 869, 875, 876, 878],
+                "s5": [822, 823, 829, 847, 848, 863, 870, 879, 880],
             },
         )
         self.assertEqual(
             [s.heat_step for s in lg.ACTIVE_SPECS],
-            [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 3, 4, 4, 5, 5, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 2, 2, 3, 3, 4, 4, 5],
+            [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 2, 3, 4, 1, 2, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 3, 4, 4, 5, 5, 2, 2, 2, 2, 2, 3, 3, 4, 4, 5, 2, 2, 3, 3, 4, 4, 5, 2, 2, 3, 3, 4, 4, 3, 4, 5, 5],
         )
-        self.assertEqual(lg.UNSENT_QUEUE_RUN_IDS, (864, 865, 866, 867, 868, 869, 870))
+        self.assertEqual(lg.UNSENT_QUEUE_RUN_IDS, (871, 872, 873, 874, 875, 876, 877, 878, 879, 880))
         self.assertEqual(lg.USER_SELECTED_SLOTS, {"s0": 729, "s1": 821})  # manual user Select only
         # User self-corrected within one message: final wording = R838 closest to s2, NOT approved.
         self.assertEqual(lg.USER_FRONT_RUNNER_NOT_APPROVED, {838: "s2"})
@@ -54,20 +54,25 @@ class LeopardGameDaysTests(unittest.TestCase):
         self.assertEqual(set(lg.SENT_V8_TRANSPORT_SHA256), {863})  # transient tool failure, NOT in pool
         self.assertTrue(set(range(857, 864)) <= lg.SENT_FROZEN_RUN_IDS)
         self.assertTrue(all(lg.SENT_POOL_EXCLUSIVE_FROM[r] == 857 for r in range(857, 864)))
-        self.assertEqual(
-            set(lg.SENT_V9_DECLINED_SHA256) | set(lg.SENT_V9_SAVED_SHA256) | set(lg.SENT_V9_BLOCKED_SHA256) | set(lg.SENT_V9_TRANSPORT_SHA256),
-            set(),
-        )
-        self.assertEqual([lg.builder_rev(s) for s in lg.ACTIVE_SPECS if s.run_id >= 864], ["v9"] * 7)
+        self.assertEqual(set(lg.SENT_V9_DECLINED_SHA256), {864, 866, 867})  # never resend verbatim
+        self.assertEqual(set(lg.SENT_V9_SAVED_SHA256), {865, 868, 869, 870})  # all visually REJECT (outcomes)
+        self.assertEqual(set(lg.SENT_V9_BLOCKED_SHA256), set())
+        self.assertEqual(set(lg.SENT_V9_TRANSPORT_SHA256), set())
+        self.assertTrue(set(range(864, 871)) <= lg.SENT_FROZEN_RUN_IDS)
+        self.assertTrue(all(lg.SENT_POOL_EXCLUSIVE_FROM[r] == 864 for r in range(864, 871)))
+        self.assertEqual([lg.builder_rev(s) for s in lg.ACTIVE_SPECS if s.run_id >= 864], ["v9"] * 7 + ["v10"] * 10)
         self.assertTrue(lg.OFF_CHAIR_POSES_ALLOWED)  # user: "ну пусть не только сидит на стуле"
         self.assertIn("под платьем - ничего, это правило", lg.LATEST_USER_QUOTE_V7)
         self.assertIn("вбился в позу из 1 дня", lg.LATEST_USER_QUOTE_V8)
+        self.assertIn("Прозрачность тоже есть но еще слабая", lg.LATEST_USER_QUOTE_V10)
+        self.assertIn("экстремум", lg.LATEST_USER_QUOTE_V10)
         self.assertIn("создать атлас", lg.LATEST_USER_QUOTE_V8_ATLAS)
         self.assertEqual(hashlib.sha256(lg.CANON_REF.read_bytes()).hexdigest(), CANON_SHA)
         for spec in lg.ACTIVE_SPECS:
             with self.subTest(run=spec.run_id):
                 self.assertTrue(spec.game_echo)
-                self.assertEqual(lg.refs_for_run(spec), [lg.CANON_REF])
+                expected_refs = [lg.CANON_REF] if spec.run_id < 871 else [lg.FACE_REF]
+                self.assertEqual(lg.refs_for_run(spec), expected_refs)
                 txt = lg.build_prompt(spec)
                 self.assertIsNone(lg.FORBIDDEN_RE.search(txt))
                 self.assertIsNone(lg.GAME_TRIGGER_RE.search(spec.pose_sentences), spec.pose_sentences)
@@ -92,7 +97,7 @@ class LeopardGameDaysTests(unittest.TestCase):
                 self.assertIn("Small slim gold hoop earrings", txt)
                 self.assertIn("tiny dangling gold heart pendant", txt)
                 self.assertIn("slim gold bangles on ONE wrist", txt)
-                if lg.builder_rev(spec) in ("v5", "v6", "v7", "v8", "v9"):
+                if lg.builder_rev(spec) in ("v5", "v6", "v7", "v8", "v9", "v10"):
                     self.assertIn(spec.foot_action, txt)
                     self.assertIn("Exactly TWO complete solid-black booties total", txt)
                     self.assertIn("whether inside a bootie or freed from one", txt)
@@ -109,8 +114,13 @@ class LeopardGameDaysTests(unittest.TestCase):
                 if spec.stage in ("s4", "s5"):
                     self.assertIn("close", spec.pose_sentences.lower())
                 if spec.stage == "s5":
-                    self.assertIn("bolero eases", spec.pose_sentences)
-                    self.assertIn("Peak mature heart-gaze", spec.expression)
+                    if spec.run_id in (863, 870, 880):  # F12 crown-arch finales
+                        self.assertIn("bolero eases", spec.pose_sentences)
+                        self.assertIn("bolero eases lowest around her elbows", spec.pose_sentences)
+                    if lg.builder_rev(spec) == "v10":
+                        self.assertIn("heart-shaped pupils", spec.expression)
+                    else:
+                        self.assertIn("Peak mature heart-gaze", spec.expression)
                 rev = lg.builder_rev(spec)
                 if spec.run_id in lg.SENT_FROZEN_RUN_IDS:
                     self.assertEqual(
@@ -277,7 +287,34 @@ class LeopardGameDaysTests(unittest.TestCase):
                     self.assertNotIn("see-through", txt.lower())
                     self.assertLess(len(txt.encode("utf-8")), 13000)
                     self.assertLess(len(spec.pose_sentences), 1900)
-        for batch_rev in ("v8", "v9"):
+                elif rev == "v10":
+                    import leopard_pose_atlas as lpa
+
+                    self.assertIn(spec.atlas_family, lpa.POSE_FAMILIES)
+                    self.assertIn("at least 8% flat", spec.pose_sentences)
+                    for rx in (lg.V7_TRIGGER_RE, lg.EXTENDED_LEG_TRIGGER_RE, lg.V8_ATTRACTOR_RE, lg.V9_ATTRACTOR_RE):
+                        self.assertIsNone(rx.search(spec.pose_sentences), (spec.run_id, rx.pattern))
+                    self.assertIn("SUPPORT & GEOMETRY:", spec.pose_sentences)
+                    self.assertIn("BOTH hands stay low at or below shoulder height away from mouth and hair.", spec.pose_sentences)
+                    self.assertIn("DORSIFLEXED", spec.pose_sentences)
+                    self.assertIn("UNDERSIDE", spec.pose_sentences)
+                    self.assertIn("crimson-tipped hosiery toe pads", spec.pose_sentences)
+                    # v10 empirical patches: bonded second-skin film grammar + face-crop ref + hands low.
+                    self.assertIn("full-bleed seamless flat pure #00FF00 (RGB 0, 255, 0) chroma-green backdrop", txt)
+                    self.assertIn("Image 1 supplies Miya's facial identity, hair finish, lineart and shading ONLY", txt)
+                    self.assertIn("skintight seamless bonded second-skin clear film", txt)
+                    self.assertIn("V10 FILM LOCK", txt)
+                    self.assertNotRegex(txt, r"\bdress\b")
+                    self.assertIn("ONE shallow continuous side-to-side curve", txt)
+                    self.assertIn("matte-satin painted anime skin", txt)
+                    self.assertIn("Exactly TWO complete solid-black booties total exist in the scene", txt)
+                    self.assertIn("lowered right", spec.foot_action)
+                    self.assertIn("ONE bootie worn on a foot", spec.foot_action)
+                    self.assertIn("wears ONLY its bold-leopard hosiery", spec.foot_action)
+                    self.assertNotIn("see-through", txt.lower())
+                    self.assertLess(len(txt.encode("utf-8")), 13000)
+                    self.assertLess(len(spec.pose_sentences), 1900)
+        for batch_rev in ("v8", "v9", "v10"):
             fams = [s.atlas_family for s in lg.ACTIVE_SPECS if lg.builder_rev(s) == batch_rev]
             self.assertEqual(len(fams), len(set(fams)), f"every {batch_rev} run uses a distinct atlas family within its batch")
 
@@ -294,6 +331,11 @@ class LeopardGameDaysTests(unittest.TestCase):
             lg._build_prompt_v9(by_id[857])  # v8-frozen must never rebuild as v9
         with self.assertRaises(ValueError):
             lg._build_prompt_v9(by_id[863])  # transport-frozen v8 must never rebuild as v9
+        with self.assertRaises(ValueError):
+            lg._build_prompt_v10(by_id[863])  # v8-frozen must never rebuild as v10
+        with self.assertRaises(ValueError):
+            lg._build_prompt_v10(by_id[870])  # v9-frozen must never rebuild as v10
+        self.assertEqual(lg.builder_rev(by_id[871]), "v10")
 
     def test_s3_is_rear_lookback_and_s4_s5_have_near_lens_or_forward_kneel(self) -> None:
         by_id = {s.run_id: s for s in lg.ACTIVE_SPECS}
@@ -308,7 +350,7 @@ class LeopardGameDaysTests(unittest.TestCase):
 
     def test_all_fiftytwo_pass_heat_lab_zero_warn_unique_and_never_resend_full_pool(self) -> None:
         declined = lc.load_declined_pose_blocks()
-        self.assertGreaterEqual(len(declined), 75)
+        self.assertGreaterEqual(len(declined), 78)
         rep = lg.build_wave(write=False)
         self.assertFalse(rep["offer_options"])
         self.assertTrue(rep["all_passed"])
