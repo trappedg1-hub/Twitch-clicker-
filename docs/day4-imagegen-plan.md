@@ -99,3 +99,11 @@
 ## Engine note
 
 `generate_image` always runs a model battle and picks the renderer itself — the engine cannot be chosen by name in the prompt. The prompt therefore states the required render tier ("tier of Grok / ChatGPT image generation") and never claims a specific model produced a frame.
+
+## No reference images (user, 2026-12-09)
+
+Passing `images=[...]` turns the call into an **edit**, which the user rejects. Day 4 poses are now **pure text-to-image**: `images` is omitted entirely.
+
+Likeness is held by the written canon from `docs/character-canon.md` — inside-oval face, short soft jaw, small pointed chin, large round-almond eyes with the **outer corner lowered**, thick dark lash line with a short outer wing, aegyo-sal pad, pale lavender-violet iris with a dark limbal ring, thin low almost-straight brows, small glossy cupid-bow lips, dense pink blush across nose and cheeks with diagonal hatching, black hair with cold grey-violet sheen, dense pointed fringe parted in the centre, two long front locks below the bust, loose wisps at the silhouette. Painted cel-shading, soft gradients, no thick contour, cold pink-violet shadows, never grey.
+
+Set lock for this day (from accepted frames, overrides the old "bun" line for day 4): high black ponytail, same pointed fringe, long front locks.
