@@ -71,3 +71,20 @@
   креслом, совпадение лица с референсом.
 - Не подписывать результат именем конкретной модели: генератор в этой сессии не
   раскрывает проверяемый backend.
+
+## Method (fixed by user, 2026-12-09)
+
+- **3 Select blocks per turn = 3 poses of the day.** No more, no less. Each `generate_image` call uses `offer_options: true`; only a frame picked in Select gets the final `pose-XX.png` name.
+- A direct save (no Select) is never accepted → move to `_not-selected/pose-XX-directN.png` immediately.
+- Before every turn: `git fetch` + `git reset --hard origin/arena/0b098958-twitch-clicker`. The working copy can silently roll back to the base commit and eat both accepted files and the face reference.
+- Commit + push right after any accepted frame.
+- Prompt skeleton, keep all parts every time:
+  1. `Attached image = face reference only, same girl.` + `images=[day1-10-poses/pose-01.png]`
+  2. `Full-body anime game sprite on a transparent alpha background — empty see-through space, nothing painted behind her: no checkerboard, no plate, no room, no floor, no props, no text.` — never drop the transparency clause.
+  3. Day context line (story beat of this stream day).
+  4. Face canon + hair (high black ponytail, pointed fringe, long front locks, violet sheen).
+  5. Figure canon (narrow sloping shoulders, full bust, narrow waist, soft wide hips, full thighs, long elegant proportions).
+  6. Outfit lock with numbers: cream-ivory bandeau top (238, 222, 207), thin stretch, skin-tight, a few sizes too small, **semi-transparent**, nothing underneath, bust volume reads through fabric, nipple not drawn; matte near-black shorts (50, 45, 49), very short, fully opaque, high-waisted; white socks with a red stripe; black nails; no jewellery, no shoes.
+  7. Pose, anchored to the black mesh chair with T-armrests.
+  8. Framing + `No text, no extra limbs.`
+- Do not shorten the prompt for "speed": shortened prompts drift the outfit and lose transparency.
