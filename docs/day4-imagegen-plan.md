@@ -102,7 +102,7 @@
 
 ## No reference images (user, 2026-12-09)
 
-Passing `images=[...]` turns the call into an **edit**, which the user rejects. Day 4 poses are now **pure text-to-image**: `images` is omitted entirely.
+Update (same day, after two full-skip turns): the user allows **exactly one** reference in `images` — the Day 1 face canon `deliverables/future-days/day1-10-poses/pose-01.png`. Never a second image, never a finished Day 4 pose as a base, never an edit of an existing frame. Without that single face reference the likeness drifts and every batch gets skipped.
 
 Likeness is held by the written canon from `docs/character-canon.md` — inside-oval face, short soft jaw, small pointed chin, large round-almond eyes with the **outer corner lowered**, thick dark lash line with a short outer wing, aegyo-sal pad, pale lavender-violet iris with a dark limbal ring, thin low almost-straight brows, small glossy cupid-bow lips, dense pink blush across nose and cheeks with diagonal hatching, black hair with cold grey-violet sheen, dense pointed fringe parted in the centre, two long front locks below the bust, loose wisps at the silhouette. Painted cel-shading, soft gradients, no thick contour, cold pink-violet shadows, never grey.
 
