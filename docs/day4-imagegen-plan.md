@@ -95,3 +95,7 @@
 - **Skip = reject the batch.** If the user selects nothing, the frames were simply wrong: regenerate the same pose from scratch next turn, do not keep, do not "improve" the rejected file.
 - **Direct save ≠ accepted.** A frame that appears without a Select is moved to `_not-selected/` untouched; the user may promote it manually later, the agent never does.
 - One style-lock reference experiment (two images) was rejected as "edit" — back to the single face reference.
+
+## Engine note
+
+`generate_image` always runs a model battle and picks the renderer itself — the engine cannot be chosen by name in the prompt. The prompt therefore states the required render tier ("tier of Grok / ChatGPT image generation") and never claims a specific model produced a frame.
