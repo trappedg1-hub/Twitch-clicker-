@@ -88,3 +88,10 @@
   7. Pose, anchored to the black mesh chair with T-armrests.
   8. Framing + `No text, no extra limbs.`
 - Do not shorten the prompt for "speed": shortened prompts drift the outfit and lose transparency.
+
+## Rules from user, 2026-12-09 (supersede earlier notes)
+
+- **No edits.** Never edit a finished frame or feed a finished pose as a base for another pose — quality drops. Each pose is a fresh generation; `images` carries the face canon only.
+- **Skip = reject the batch.** If the user selects nothing, the frames were simply wrong: regenerate the same pose from scratch next turn, do not keep, do not "improve" the rejected file.
+- **Direct save ≠ accepted.** A frame that appears without a Select is moved to `_not-selected/` untouched; the user may promote it manually later, the agent never does.
+- One style-lock reference experiment (two images) was rejected as "edit" — back to the single face reference.
