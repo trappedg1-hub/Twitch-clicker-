@@ -107,3 +107,14 @@ Update (same day, after two full-skip turns): the user allows **exactly one** re
 Likeness is held by the written canon from `docs/character-canon.md` — inside-oval face, short soft jaw, small pointed chin, large round-almond eyes with the **outer corner lowered**, thick dark lash line with a short outer wing, aegyo-sal pad, pale lavender-violet iris with a dark limbal ring, thin low almost-straight brows, small glossy cupid-bow lips, dense pink blush across nose and cheeks with diagonal hatching, black hair with cold grey-violet sheen, dense pointed fringe parted in the centre, two long front locks below the bust, loose wisps at the silhouette. Painted cel-shading, soft gradients, no thick contour, cold pink-violet shadows, never grey.
 
 Set lock for this day (from accepted frames, overrides the old "bun" line for day 4): high black ponytail, same pointed fringe, long front locks.
+
+## CLOSED — 2026-12-09
+
+The Day 4 yoga set is archived as-is. Accepted frames (01, 02, 03, 06, 07, 08 + `pose-01-clean.png`) stay on disk as a record; poses 04, 05, 09, 10 will not be produced. The canvas-hair/costume work moves to the new heroine.
+
+Two decisions taken with the user on this date:
+
+- **Character reset.** Miya `miya_nyash` is retired as the playable heroine. New lead: 21, CIS, copper-red hair, green eyes, alt-girl styling, adult; arc "shy on air → openly shameless by later days".
+- **No layer decomposition.** See-through / layered rig is out. Every pose ships as a single flat RGBA frame — one image, real alpha, nothing to assemble.
+- **Transparency is the first rule, not a setting.** "Мы не увидим CG, если не будем делать их прозрачно." A frame without a real alpha channel is not deliverable, no exceptions, whatever the generator returns.
+- Backgrounds are painted as separate opaque layers in the game, never baked into a character frame.
