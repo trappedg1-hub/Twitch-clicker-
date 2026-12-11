@@ -118,3 +118,20 @@ Two decisions taken with the user on this date:
 - **No layer decomposition.** See-through / layered rig is out. Every pose ships as a single flat RGBA frame — one image, real alpha, nothing to assemble.
 - **Transparency is the first rule, not a setting.** "Мы не увидим CG, если не будем делать их прозрачно." A frame without a real alpha channel is not deliverable, no exceptions, whatever the generator returns.
 - Backgrounds are painted as separate opaque layers in the game, never baked into a character frame.
+
+## Вырезание решено (2026-12-09)
+
+`scripts/cutout.py` — рабочий вырезатель, заменил `remove_checkerboard.py`.
+Принцип: фон не угадывается, а **моделируется** (две яркости, дробный шаг
+клетки, проверка ахроматичности, несколько уровней размытия). Даёт:
+
+- просветы сетки кресла прозрачными (старый BFS до них не доставал);
+- белый носок и кремовый топ целыми (они не ахроматичны);
+- ровный фон (Grok-кремовый) и чёрный фон (GPT) — отдельная ветка `build_flat_mask`.
+
+Проверено на всех принятых кадрах Дня 4 → `_clean/`: 01, 03, 06, 07 (02 и 08
+остаются невырезанными — фото-фон и белый фон с тенями, это уже не фон, а сцена).
+
+Промпт-правило на будущее: **полупрозрачные ткани в генерации не просить**, а
+делать альфой после вырезания. Обе плотности (тело/ткань) задаются масштабированием
+альфа-слоя костюма.
