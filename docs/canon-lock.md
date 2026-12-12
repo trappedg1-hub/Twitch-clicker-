@@ -1,68 +1,65 @@
-# CANON LOCK — дословный блок для каждой генерации
+# CANON LOCK 2.0 — дословный блок для каждой генерации
 
-Этот текст подставляется в `generate_image` **без изменений** перед блоком костюма и позы.
-Менять в нём нельзя ни слова: любая правка = дрейф лица. Меняются только два последних
-абзаца — `COSTUME` и `POSE`, и `BACKGROUND` при необходимости.
+Подставляется в `generate_image` **без изменений** перед блоком костюма и позы.
+Меняются только `COSTUME`, `POSE` и `FRAMING`. Любая правка стиля = дрейф лица.
 
-Референс-картинка к каждому вызову: `deliverables/concept/canon_ref_sheet.png`
-(голова дня 1 + корпус дня 1). Только эти файлы, никакие другие.
+Референс-картинка к каждому вызову: `deliverables/new-heroine/pose-02.png`
+(принятый эталон лица и подачи, 2026-12-09). Только он.
+
+## Почему предыдущий лок умер
+
+Лок 1.0 описывал **Мию**: чёрные волосы, `bunny`-бантики, лавандовые глаза, пропорции
+1:5.5. Новая героиня — медно-рыжая с белой прядью, зелёными глазами и 8 головами.
+Поэтому старый текст тянул генерации назад, к чужой внешности. Он удалён.
 
 ---
 
 ```
 STYLE LOCK — match the supplied reference plate exactly:
-clean thin dark grey lineart over soft airbrushed cel shading, semi-realistic anime game key art,
-smooth gradients inside every form, no heavy black outlines, no flat vector fills,
-hard linework only in the hair and the lashes, glossy dewy specular highlights on the nose tip,
-lips, collarbones, shoulders and the front of the thighs.
+painted semi-realistic anime key art, premium 2.5D game splash; smooth airbrushed cel shading
+inside every form, thin dark base-tone contour (never black), hard linework only in the hair
+and the lashes, no flat vector fills; glossy dewy speculars on the nose tip, the lower lip,
+the collarbones, the shoulders and the front of the thighs; warm key light from the upper left,
+cool violet-pink rim light on the shadow side.
 
 IDENTITY LOCK — the face must be identical to the reference and must not be reinterpreted:
-soft rounded oval, short smooth jawline, small slightly pointed chin, no hard cheekbone line;
-large rounded almond eyes with the outer corners drooping downward, a thick dark upper lash line
-that widens into a short wing, a thin lower lash line with individually drawn lower lashes and a
-soft puffy under-eye pad; pale lavender-violet irises with a dark rim, a light crescent along the
-bottom and one bright white specular at the upper left; thin nearly straight dark eyebrows set low
-with the inner ends angled down; a nose shown only as a short shadow and a tip highlight;
-small glossy lips with a pronounced cupid's bow, a wet highlight and a sliver of upper teeth;
-a dense pink blush band across both cheeks and the bridge of the nose with fine diagonal hatching.
+soft oval, short smooth jaw, small slightly pointed chin, cheekbones shown by light only;
+large heavy-lidded eyes with the OUTER corners lower than the inner, thick dark upper lash line
+widening into a short wing, thin lower lash line with individual lashes, soft under-eye pad;
+green irises (86, 140, 96) with a dark rim (36, 72, 52), a light crescent along the bottom and
+one bright specular at the upper left; thin nearly straight brows set low, inner ends angled down;
+nose drawn as a short shadow and a tip highlight only; full lower lip, pronounced cupid's bow,
+wet highlight, lips (196, 108, 108); five to seven freckles on the nose bridge, no more;
+dense pink blush across both cheeks and the bridge of the nose; thin silver septum ring.
 
-HAIR LOCK: straight jet-black hair with a cool grey-violet sheen in the highlights only, no silver,
-no grey strands; thick blunt fringe cut just above the eyebrows, split into pointed strand clumps
-with a centre part; two long side locks falling in front of the ears and shoulders past the chest;
-a few loose wisps at the silhouette edge.
+HAIR LOCK: dark copper red (146, 68, 38) with highlights to (196, 108, 60), never orange,
+never chestnut; curtain bangs parted in the centre sweeping to the temples; two low ponytails
+behind the ears to the shoulder blades; two or three loose thin wisps at the face;
+ONE bleached platinum-white strand (238, 232, 226) from the root at her left temple,
+part of the fringe, ragged edge, falling along the cheek. Always visible.
 
-BODY LOCK: head-to-body ratio about one to five and a half, short torso, narrow gently sloping
-shoulders with visible collarbones, full bust, narrow waist, wide soft hips, full soft thighs and
-calves, soft non-athletic plasticity, pink blush on the knees, black nail polish on fingers and
-toes, warm peach porcelain skin with a pink undertone and cold pink-violet shadows, never grey,
-never near-white.
+BODY LOCK: eight heads tall, narrow gently sloping shoulders, full bust, small waist,
+soft wide hips, full soft thighs and calves, long legs, no muscle definition;
+warm peach skin (238, 208, 194) with cold pink-violet shadows (198, 148, 150), never grey;
+black nail polish, one silver accent nail.
 
-CAMERA LOCK: front-facing eye-level view, full seated figure, black office chair,
-whole figure inside the frame with both shoes and the chair base visible, no cropped limbs,
-vertical 2:3 composition.
+SILHOUETTE LOCK: the alpha edge must be crisp — hair, fingers, sock cuffs and boot soles
+fully inside the frame, no part of the body touching the border.
 
 COSTUME: <единственное, что меняется>
 POSE: <единственное, что меняется>
-BACKGROUND: flat vibrant green chroma key — no translucent or mesh surfaces against the key.
+FRAMING: <по §20: вся фигура, 90 % высоты, стол/микрофон в переднем плане>
+BACKGROUND: transparent alpha, nothing painted behind her.
 ```
-
----
 
 ## Правила применения
 
-1. Костюм и поза описываются **после** лока, никогда не вместо него.
-2. Если генератор съехал по лицу — не переписывать лок, а делать `face-lock` пасс:
-   перенос головы с `heroine_t1_s0.webp` на новый корпус + пересвет.
-3. Готовый кадр проходит `scripts/key_plate.py` и гейт `readWebpDims`
-   (`1024×1526`, `VP8X`, `alpha: true`).
-4. Спорный кадр не «дотягивается» промптом больше двух раз — дальше только face-lock.
-
----
-
-## Принятая база (baseline)
-
-- **Лицо принято:** плашка `deliverables/concept/miya_from_day1_v5.png` — заказчик подтвердил
-  лицо как нужное. Кроп головы сохранён в `deliverables/concept/canon_baseline_face.png`.
-- Референс на каждый вызов: `canon_ref_sheet.png` + `canon_baseline_face.png`.
-- Всё, что генерируется дальше, обязано совпадать с этой базой по лицу; отличие допускается
-  только в костюме, позе и фоне.
+1. Костюм и поза — **после** лока, никогда вместо него.
+2. Стиль и лицо не переписываем при промахе: сначала новый кадр на том же локе,
+   потом выбор пользователя. Лок — константа.
+3. Числа пропорций — ориентир, не гейт (§9).
+4. Кадр без настоящей альфы не сдан: либо генератор отдал RGBA, либо `scripts/cutout.py`.
+5. Прозрачная одежда = прозрачная **ткань**, тело под ней видно. Если в кадре
+   «прозрачное» только на словах, а тело закрыто — брак, переснять.
+   Там, где по сцене «ничего нет», ничего и не рисуем: ни белья, ни пластырей,
+   ни замазанных зон. Голое тело = голое тело.
