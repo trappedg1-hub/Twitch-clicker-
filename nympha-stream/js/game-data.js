@@ -1,6 +1,15 @@
 /* Эфиры, реплики, чат. Никаких fetch: всё читается из этого файла. */
 window.GAME_DATA = {
   channelName: 'Нимфа эфира',
+  /* Канон: единый персонаж, единая камера. Кресло и точка посадки не меняются. */
+  canon: { name: 'Алиша', age: 21, origin: 'СНГ', type: 'софт-альт', seatLocked: true },
+  /* Состояния героини и то, как они сдвигаются от эфира к эфиру. */
+  states: ['offline', 'idle', 'readingChat', 'talking', 'shy', 'flirty', 'confident', 'alertReaction', 'goalCelebration', 'footcam'],
+  stage: [
+    { from: 1, to: 4, mood: 'shy', blurb: 'застенчивая: смотрит в кружку, говорит тише' },
+    { from: 5, to: 9, mood: 'flirty', blurb: 'кокетливая: сама держит паузу, играет взглядом' },
+    { from: 10, to: 15, mood: 'confident', blurb: 'уверенная: ведёт эфир, шутит первой' }
+  ],
 
   /* 15 эфиров. live — спрайт, reveal — полный образ, foot — обувной кадр. */
   episodes: [

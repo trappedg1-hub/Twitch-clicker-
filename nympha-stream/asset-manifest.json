@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "game": "Нимфа эфира",
+  "canon": {
+    "name": "Алиша",
+    "age": 21,
+    "type": "soft-alt, СНГ"
+  },
+  "live_canvas": [
+    1024,
+    1280
+  ],
+  "reveal_canvas": [
+    1024,
+    1536
+  ],
+  "assets": [
+    {
+      "episode": 1,
+      "type": "live",
+      "file": "assets/character/live/ep01-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 2,
+      "type": "live",
+      "file": "assets/character/live/ep02-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 3,
+      "type": "live",
+      "file": "assets/character/live/ep03-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 4,
+      "type": "live",
+      "file": "assets/character/live/ep04-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 5,
+      "type": "live",
+      "file": "assets/character/live/ep05-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 6,
+      "type": "live",
+      "file": "assets/character/live/ep06-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 7,
+      "type": "live",
+      "file": "assets/character/live/ep07-idle.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 8,
+      "type": "live",
+      "file": "assets/character/live/ep08-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 9,
+      "type": "live",
+      "file": "assets/character/live/ep09-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 10,
+      "type": "live",
+      "file": "assets/character/live/ep10-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 11,
+      "type": "live",
+      "file": "assets/character/live/ep11-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 12,
+      "type": "live",
+      "file": "assets/character/live/ep12-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 13,
+      "type": "live",
+      "file": "assets/character/live/ep13-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 14,
+      "type": "live",
+      "file": "assets/character/live/ep14-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 15,
+      "type": "live",
+      "file": "assets/character/live/ep15-idle.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 1,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep01.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 2,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep02.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 3,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep03.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 4,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep04.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 5,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep05.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 6,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep06.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 7,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep07.webp",
+      "status": "approved"
+    },
+    {
+      "episode": 8,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep08.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 9,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep09.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 10,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep10.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 11,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep11.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 12,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep12.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 13,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep13.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 14,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep14.webp",
+      "status": "draft"
+    },
+    {
+      "episode": 15,
+      "type": "thumbnail",
+      "file": "assets/thumbnails/ep15.webp",
+      "status": "draft"
+    },
+    {
+      "type": "background",
+      "file": "assets/backgrounds/room-01.webp",
+      "status": "approved"
+    }
+  ]
+}

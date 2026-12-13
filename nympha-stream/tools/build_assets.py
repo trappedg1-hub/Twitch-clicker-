@@ -22,9 +22,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 GAME = ROOT / "nympha-stream"
 SRC = GAME / "assets" / "_src"
-CUT = ROOT / "scripts" / "cutout.py"
+CUT = Path(__file__).resolve().parent / "cut_checker.py"
 
-LIVE = (1024, 1536)
+LIVE = (1024, 1280)
 REVEAL = (1024, 1536)
 FOOT = (1280, 720)
 ROOM = (1920, 1080)
@@ -63,19 +63,27 @@ def save_webp(im: Image.Image, dst: Path, quality: int = 88) -> None:
     im.save(dst, "WEBP", quality=quality, method=6)
 
 
-def build_live(stem: str) -> None:
-    src = SRC / f"{stem}.png"
-    im = fit(cut_alpha(src), LIVE)
-    save_webp(im, GAME / "assets/character/live" / f"{stem}.webp")
-
-    # превью для гардероба и обложки: тот же кадр, кроп по груди, фон комнаты
+def build_thumbnail(ep: str) -> None:
+    """Превью 1280x720 для гардероба и обложки: спрайт на фоне комнаты."""
+    im = Image.open(GAME / "assets/character/live" / f"{ep}-idle.webp").convert("RGBA")
     thumb = im.crop((0, int(LIVE[1] * 0.02), LIVE[0], int(LIVE[1] * 0.72)))
     room = Image.open(GAME / "assets/backgrounds/room-01.webp").convert("RGBA")
     room = room.resize((FOOT[0], FOOT[1]), Image.LANCZOS)
     tr = min(FOOT[0] * 0.9 / thumb.width, FOOT[1] * 0.98 / thumb.height)
     thumb = thumb.resize((int(thumb.width * tr), int(thumb.height * tr)), Image.LANCZOS)
     room.alpha_composite(thumb, (FOOT[0] // 2 - thumb.width // 2, FOOT[1] - thumb.height))
-    save_webp(room.convert("RGB"), GAME / "assets/thumbnails" / f"{stem}.webp", 84)
+    save_webp(room.convert("RGB"), GAME / "assets/thumbnails" / f"{ep}.webp", 84)
+
+
+def build_live_frame(stem: str, variant: str) -> None:
+    """Спрайт 1024x1280, единая точка посадки для всех вариантов."""
+    src = SRC / f"{stem}.png"
+    im = fit(cut_alpha(src), LIVE)
+    ep = stem.split("-")[0]
+    dst = GAME / "assets/character/live" / f"{ep}-{variant}.webp"
+    save_webp(im, dst)
+    if variant == "idle":
+        build_thumbnail(ep)
 
 
 def build_reveal(stem: str) -> None:
@@ -105,9 +113,17 @@ def main() -> None:
             continue
         if only and stem != only:
             continue
+        if stem.endswith("-cut"):
+            continue
         if stem.startswith("ep"):
-            # live есть всегда, reveal/foot — если файл заведён отдельным именем
-            build_live(stem)
+            # ep01.png -> ep01-idle.webp, ep01-talk.png -> ep01-talk.webp
+            parts = stem.split("-")
+            if len(parts) == 1:
+                build_live_frame(stem, "idle")
+            elif parts[1] in ("idle", "talk", "react"):
+                build_live_frame(stem, parts[1])
+            else:
+                build_live_frame(stem, "idle")
             print("live", stem)
         elif stem.startswith("reveal-"):
             build_reveal(stem.replace("reveal-", "ep"))

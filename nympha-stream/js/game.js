@@ -80,9 +80,12 @@
 
   /* ---------------- арт: путь + запасной вариант ---------------- */
 
+  /* Кадры героини: idle / talking / reaction на каждый эфир. */
   function artPath(kind, n) {
     var p = epNo(n);
-    if (kind === 'live') return 'assets/character/live/ep' + p + '.webp';
+    if (kind === 'live') return 'assets/character/live/ep' + p + '-idle.webp';
+    if (kind === 'talk') return 'assets/character/live/ep' + p + '-talk.webp';
+    if (kind === 'react') return 'assets/character/live/ep' + p + '-react.webp';
     if (kind === 'reveal') return 'assets/character/reveal/ep' + p + '.webp';
     if (kind === 'foot') return 'assets/footcam/ep' + p + '.webp';
     if (kind === 'thumb') return 'assets/thumbnails/ep' + p + '.webp';
@@ -108,6 +111,40 @@
     renderWardrobe();
   }
 
+  /* Состояние героини: класс на сцене + нужный кадр (idle/talk/react). */
+  var heroState = 'offline';
+  var heroTimer = null;
+
+  function setHeroState(name, ms) {
+    heroState = name;
+    var cls = el.stage.classList;
+    ['is-reading', 'is-talking', 'is-shy', 'is-flirty', 'is-confident', 'is-react'].forEach(function (c) {
+      cls.remove(c);
+    });
+    var map = {
+      readingChat: 'is-reading', talking: 'is-talking', shy: 'is-shy',
+      flirty: 'is-flirty', confident: 'is-confident', alertReaction: 'is-react',
+      goalCelebration: 'is-react', idle: '', offline: '', footcam: ''
+    };
+    if (map[name]) cls.add(map[name]);
+
+    if (state.live) {
+      var kind = name === 'talking' ? 'talk' : (name === 'alertReaction' || name === 'goalCelebration') ? 'react' : 'live';
+      setImg(el.stageHero, artPath(kind, ep().n), 'Героиня в образе: ' + ep().outfit);
+    }
+    clearTimeout(heroTimer);
+    if (ms) heroTimer = setTimeout(function () { setHeroState(autoState()); }, ms);
+  }
+
+  /* Базовое состояние зависит от этапа: застенчивая -> кокетливая -> уверенная. */
+  function autoState() {
+    var n = ep().n;
+    if (!state.live) return 'offline';
+    if (n <= 4) return 'shy';
+    if (n <= 9) return 'flirty';
+    return 'confident';
+  }
+
   function renderStream() {
     var e = ep();
     el.liveBadge.hidden = !state.live;
@@ -125,9 +162,11 @@
     el.btnFootcam.setAttribute('aria-pressed', String(state.footcamOn));
     el.btnFootcam.disabled = !state.live;
     if (state.live) {
-      setImg(el.stageHero, artPath('live', e.n), 'Героиня в образе: ' + e.outfit);
+      setImg(el.stageHero, artPath(heroState === 'talking' ? 'talk' : 'live', e.n),
+        'Героиня в образе: ' + e.outfit);
+      if (heroState === 'offline') heroState = autoState();
     } else {
-      setImg(el.stageHero, FALLBACK, 'Героиня');
+      setImg(el.stageHero, artPath('live', e.n), 'Героиня');
     }
     setImg(el.stageBg, bgPath(e.bg), 'Комната стримерши, эфир ' + e.n);
     syncFootcam();
@@ -277,6 +316,7 @@
     setTimeout(function () { el.stage.classList.remove('is-bounce'); }, 170);
 
     if (Math.random() < 0.22) chatRandom(D.chatPool.tap);
+    if (Math.random() < 0.3) setHeroState('alertReaction', 500);
     renderStats();
     renderUpgrades();
     save();
@@ -315,6 +355,7 @@
       btn.addEventListener('click', function () {
         closeModal();
         chatLine('her', o.reply);
+        setHeroState('talking', 2600);
         chatRandom(D.chatPool.beat);
         var r = B.beats.rewards;
         addHype(r.hype);
@@ -345,6 +386,7 @@
     for (var i = 0; i < 2; i++) chatRandom(e.chat);
     renderAll();
     renderStats();
+    setHeroState(autoState());
     save();
     tick();
   }
@@ -369,6 +411,7 @@
     setImg(el.revealImg, artPath('reveal', e.n), 'Полный образ эфира ' + e.n + ': ' + e.outfit);
     el.revealCap.textContent = e.outfit;
     el.reveal.hidden = false;
+    setHeroState('goalCelebration', 1500);
     chatLine('sys', 'саб-гол закрыт — ' + e.outfit);
     chatRandom(D.chatPool.sub);
 
@@ -482,7 +525,11 @@
       state.viewers = clamp(state.viewers * 0.999 + drift + state.hype * 0.0004, 5, 100000);
 
       if (tickAcc % 9 === 0) chatRandom(ep().chat);
-      if (tickAcc % 17 === 0) chatLine('her', ep().lines[1 + Math.floor(Math.random() * (ep().lines.length - 1))]);
+      if (tickAcc % 17 === 0) {
+        chatLine('her', ep().lines[1 + Math.floor(Math.random() * (ep().lines.length - 1))]);
+        setHeroState('talking', 3200);
+      }
+      if (tickAcc % 13 === 0) setHeroState('readingChat', 1400);
 
       checkBeats();
       if (state.subs >= ep().goal) { endStream(); return; }
