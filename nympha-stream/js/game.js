@@ -109,6 +109,7 @@
     renderStats();
     renderUpgrades();
     renderWardrobe();
+    renderOutfit();
   }
 
   /* Состояние героини: класс на сцене + нужный кадр (idle/talk/react). */
@@ -183,6 +184,18 @@
     var dots = el.heatDots.children;
     var on = Math.round(clamp(state.heat / 100 * dots.length, 0, dots.length));
     for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < on);
+  }
+
+  /* описание текущего образа: эфир, костюм, поза, как она подаёт */
+  function renderOutfit() {
+    var e = ep();
+    var stage = D.stage.filter(function (s) { return e.n >= s.from && e.n <= s.to; })[0];
+    el.outfitEp.textContent = 'образ ' + epNo(e.n) + ' / 15';
+    el.outfitName.textContent = e.outfit;
+    el.outfitPose.textContent = e.pose;
+    el.outfitMood.textContent = stage ? stage.blurb : '';
+    var lb = B.upgrades.light;
+    el.upgradesMeta.textContent = 'свет ' + state.light + '/' + lb.max;
   }
 
   function renderUpgrades() {
@@ -609,6 +622,8 @@
       sHype: $('s-hype'), sViewers: $('s-viewers'), sSubs: $('s-subs'), sTips: $('s-tips'),
       sConf: $('s-confidence'), sHeat: $('s-heat'), heatDots: $('heat-dots'),
       upgrades: $('upgrades'), wardrobe: $('wardrobe'),
+      outfitEp: $('outfit-ep'), outfitName: $('outfit-name'), outfitPose: $('outfit-pose'),
+      outfitMood: $('outfit-mood'), upgradesMeta: $('upgrades-meta'),
       chatList: $('chat-list'), chatForm: $('chat-form'), chatInput: $('chat-input'),
       chatStatus: $('chat-status'), chatCount: $('chat-count'), chatToggle: $('chat-toggle'),
       chatPanel: $('chat-panel'),

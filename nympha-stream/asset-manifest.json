@@ -4,201 +4,693 @@
   "canon": {
     "name": "Алиша",
     "age": 21,
-    "type": "soft-alt, СНГ"
+    "origin": "СНГ",
+    "type": "soft-alt",
+    "seatLocked": true
   },
-  "live_canvas": [
-    1024,
-    1280
-  ],
-  "reveal_canvas": [
-    1024,
-    1536
-  ],
+  "canvases": {
+    "live": [
+      1024,
+      1280
+    ],
+    "reveal": [
+      1024,
+      1536
+    ],
+    "footcam": [
+      1280,
+      720
+    ],
+    "background": [
+      1920,
+      1080
+    ],
+    "thumbnail": [
+      1280,
+      720
+    ]
+  },
   "assets": [
     {
       "episode": 1,
       "type": "live",
+      "variant": "idle",
       "file": "assets/character/live/ep01-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 42.2,
       "status": "approved"
     },
     {
-      "episode": 2,
-      "type": "live",
-      "file": "assets/character/live/ep02-idle.webp",
+      "episode": 1,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep01.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 1,
+      "type": "foot",
+      "file": "assets/footcam/ep01.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
-    },
-    {
-      "episode": 3,
-      "type": "live",
-      "file": "assets/character/live/ep03-idle.webp",
-      "status": "approved"
-    },
-    {
-      "episode": 4,
-      "type": "live",
-      "file": "assets/character/live/ep04-idle.webp",
-      "status": "approved"
-    },
-    {
-      "episode": 5,
-      "type": "live",
-      "file": "assets/character/live/ep05-idle.webp",
-      "status": "approved"
-    },
-    {
-      "episode": 6,
-      "type": "live",
-      "file": "assets/character/live/ep06-idle.webp",
-      "status": "approved"
-    },
-    {
-      "episode": 7,
-      "type": "live",
-      "file": "assets/character/live/ep07-idle.webp",
-      "status": "approved"
-    },
-    {
-      "episode": 8,
-      "type": "live",
-      "file": "assets/character/live/ep08-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 9,
-      "type": "live",
-      "file": "assets/character/live/ep09-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 10,
-      "type": "live",
-      "file": "assets/character/live/ep10-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 11,
-      "type": "live",
-      "file": "assets/character/live/ep11-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 12,
-      "type": "live",
-      "file": "assets/character/live/ep12-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 13,
-      "type": "live",
-      "file": "assets/character/live/ep13-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 14,
-      "type": "live",
-      "file": "assets/character/live/ep14-idle.webp",
-      "status": "draft"
-    },
-    {
-      "episode": 15,
-      "type": "live",
-      "file": "assets/character/live/ep15-idle.webp",
-      "status": "draft"
     },
     {
       "episode": 1,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep01.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 2,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep02-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 41.6,
+      "status": "approved"
+    },
+    {
+      "episode": 2,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep02.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 2,
+      "type": "foot",
+      "file": "assets/footcam/ep02.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 2,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep02.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 3,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep03-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 34.5,
+      "status": "approved"
+    },
+    {
+      "episode": 3,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep03.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 3,
+      "type": "foot",
+      "file": "assets/footcam/ep03.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 3,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep03.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 4,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep04-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 41.6,
+      "status": "approved"
+    },
+    {
+      "episode": 4,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep04.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 4,
+      "type": "foot",
+      "file": "assets/footcam/ep04.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 4,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep04.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 5,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep05-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 51.1,
+      "status": "approved"
+    },
+    {
+      "episode": 5,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep05.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 5,
+      "type": "foot",
+      "file": "assets/footcam/ep05.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 5,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep05.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 6,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep06-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 42.0,
+      "status": "approved"
+    },
+    {
+      "episode": 6,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep06.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 6,
+      "type": "foot",
+      "file": "assets/footcam/ep06.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 6,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep06.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 7,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep07-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 55.7,
+      "status": "approved"
+    },
+    {
+      "episode": 7,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep07.webp",
+      "size": [
+        1024,
+        1536
+      ],
       "status": "approved"
     },
     {
       "episode": 7,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep07.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 8,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep08-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 46.0,
+      "status": "approved"
+    },
+    {
+      "episode": 8,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep08.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 8,
+      "type": "foot",
+      "file": "assets/footcam/ep08.webp",
+      "size": [
+        1280,
+        720
+      ],
       "status": "approved"
     },
     {
       "episode": 8,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep08.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 9,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep09-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 55.8,
+      "status": "approved"
+    },
+    {
+      "episode": 9,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep09.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 9,
+      "type": "foot",
+      "file": "assets/footcam/ep09.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 9,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep09.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 10,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep10-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 56.3,
+      "status": "approved"
+    },
+    {
+      "episode": 10,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep10.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 10,
+      "type": "foot",
+      "file": "assets/footcam/ep10.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 10,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep10.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 11,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep11-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 55.7,
+      "status": "approved"
+    },
+    {
+      "episode": 11,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep11.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 11,
+      "type": "foot",
+      "file": "assets/footcam/ep11.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 11,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep11.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 12,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep12-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 56.8,
+      "status": "approved"
+    },
+    {
+      "episode": 12,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep12.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 12,
+      "type": "foot",
+      "file": "assets/footcam/ep12.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 12,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep12.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 13,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep13-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 54.8,
+      "status": "approved"
+    },
+    {
+      "episode": 13,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep13.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 13,
+      "type": "foot",
+      "file": "assets/footcam/ep13.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 13,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep13.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 14,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep14-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 56.1,
+      "status": "approved"
+    },
+    {
+      "episode": 14,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep14.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 14,
+      "type": "foot",
+      "file": "assets/footcam/ep14.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 14,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep14.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
+    },
+    {
+      "episode": 15,
+      "type": "live",
+      "variant": "idle",
+      "file": "assets/character/live/ep15-idle.webp",
+      "size": [
+        1024,
+        1280
+      ],
+      "alpha_pct": 56.1,
+      "status": "approved"
+    },
+    {
+      "episode": 15,
+      "type": "reveal",
+      "file": "assets/character/reveal/ep15.webp",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "placeholder"
+    },
+    {
+      "episode": 15,
+      "type": "foot",
+      "file": "assets/footcam/ep15.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "episode": 15,
       "type": "thumbnail",
       "file": "assets/thumbnails/ep15.webp",
-      "status": "draft"
+      "size": [
+        1280,
+        720
+      ],
+      "status": "approved"
     },
     {
       "type": "background",
       "file": "assets/backgrounds/room-01.webp",
+      "size": [
+        1920,
+        1080
+      ],
       "status": "approved"
+    },
+    {
+      "type": "background",
+      "file": "assets/backgrounds/room-02.webp",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "derived"
+    },
+    {
+      "type": "background",
+      "file": "assets/backgrounds/room-03.webp",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "derived"
+    },
+    {
+      "type": "background",
+      "file": "assets/backgrounds/room-04.webp",
+      "size": [
+        1920,
+        1080
+      ],
+      "status": "derived"
     }
+  ],
+  "unresolved": [
+    "talk/react варианты для эфиров 1-15 не сгенерированы: игра использует idle и микроанимацию CSS",
+    "reveal-кадры эфиров кроме 07 — временно один принятый полный рост (полный сет 15 шт. требует 14 генераций)",
+    "foot-cam эфиров кроме 01 — временно один принятый кадр (сет 15 шт. требует 14 генераций)"
   ]
 }

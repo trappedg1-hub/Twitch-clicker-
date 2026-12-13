@@ -88,12 +88,12 @@ def build_live_frame(stem: str, variant: str) -> None:
 
 def build_reveal(stem: str) -> None:
     """Полный рост 1024x1536, обувь не обрезана, единая точка опоры."""
-    src = SRC / f"{stem}.png"
+    src = SRC / ("reveal-" + stem.replace("ep", "") + ".png")
     save_webp(fit(cut_alpha(src), REVEAL), GAME / "assets/character/reveal" / f"{stem}.webp")
 
 
 def build_foot(stem: str) -> None:
-    src = SRC / f"{stem}.png"
+    src = SRC / ("foot-" + stem.replace("ep", "") + ".png")
     save_webp(fit(cut_alpha(src), FOOT), GAME / "assets/footcam" / f"{stem}.webp")
 
 
@@ -127,10 +127,10 @@ def main() -> None:
                 build_live_frame(stem, "idle")
             print("live", stem)
         elif stem.startswith("reveal-"):
-            build_reveal(stem.replace("reveal-", "ep"))
+            build_reveal("ep" + stem.split("-")[1])
             print("reveal", stem)
         elif stem.startswith("foot-"):
-            build_foot(stem.replace("foot-", "ep"))
+            build_foot("ep" + stem.split("-")[1])
             print("foot", stem)
         elif stem.startswith("room-"):
             idx = int(stem.split("-")[1])
