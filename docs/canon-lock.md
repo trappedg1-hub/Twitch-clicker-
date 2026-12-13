@@ -161,3 +161,17 @@ BACKGROUND: transparent alpha, nothing painted behind her.
 
 Бюджет брака: плотная ткань вместо сетки, «майка-бюстье» под плёнкой, ровное
 бежевое пятно вместо тела. Все три уже случались — см. таблицу выше.
+
+## «Под платьем ничего» без потери прозрачности (2026-12-09)
+
+Наблюдение из брака: если промпт говорит «белья нет», генератор **прикрывает
+фигуру** — рисует плотное чёрное платье. Это защитная реакция модели, а не
+случайность: запрет на бельё читается как «прикрой её».
+
+Обход, который работает: не убирать бельё, а **уравнять всё в прозрачности**.
+Формулировка «there is no opaque piece anywhere on her: bodice, straps, skirt and
+hem are all equally see-through, and the small bottom piece is cut from the same
+see-through tulle» оставляет градус принятого кадра и убирает плотный кусок.
+Плюс отдельным предложением — «keep the fabric exactly as transparent as in the
+reference, do not make it thicker, darker or solid»: референс прозрачности
+держит сильнее любого текста.
