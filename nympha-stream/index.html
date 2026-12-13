@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Нимфа эфира</title>
+<meta name="description" content="Браузерный idle-кликер: Just Chatting, героиня, чат, саб-гол и студия.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c07bff"/><stop offset="1" stop-color="#ff6fae"/>
+        </linearGradient></defs>
+        <path d="M16 2.5c1.1 5.2 4.3 8.4 9.5 9.5-5.2 1.1-8.4 4.3-9.5 9.5-1.1-5.2-4.3-8.4-9.5-9.5C11.7 10.9 14.9 7.7 16 2.5Z" fill="url(#lg)"/>
+        <circle cx="24.5" cy="24.5" r="4" fill="#ff6fae" opacity=".85"/>
+      </svg>
+      <span class="brand__name" id="channel-name">Нимфа эфира</span>
+      <span class="badge badge--live" id="live-badge" hidden><i></i>LIVE</span>
+    </div>
+    <div class="topbar__right">
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="false" aria-label="Звук выключен">🔈</button>
+      <button class="icon-btn" id="btn-motion" type="button" aria-pressed="false" aria-label="Уменьшенное движение включено">🌀</button>
+      <button class="icon-btn" id="btn-settings" type="button" aria-label="Настройки игры">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="col-stage" aria-label="Трансляция">
+
+      <div class="video-wrap">
+        <div class="video" id="stage" role="button" tabindex="0"
+             aria-label="Окно трансляции. Нажмите, чтобы поднять хайп">
+          <img class="video__bg" id="stage-bg" src="assets/backgrounds/room-01.webp"
+               alt="Комната стримерши: кровать, полка, кресло у стола" decoding="async">
+          <img class="video__hero" id="stage-hero" src="assets/character/reference/canon.webp"
+               alt="Героиня эфира" decoding="async">
+          <div class="video__glow" aria-hidden="true"></div>
+
+          <div class="hud hud--tl">
+            <span class="hud__chip hud__chip--live" id="hud-live" hidden><i></i>LIVE</span>
+            <span class="hud__chip" id="hud-viewers" aria-live="off">👁 12</span>
+          </div>
+          <div class="hud hud--tr">
+            <span class="hud__chip" id="hud-uptime">00:00</span>
+          </div>
+
+          <div class="footcam" id="footcam" hidden>
+            <img id="footcam-img" alt="Кадр обуви: носки и педикюр" decoding="async">
+            <span class="footcam__tag">foot-cam</span>
+          </div>
+
+          <div class="subgoal" id="subgoal">
+            <div class="subgoal__row">
+              <span class="subgoal__label">Саб-гол</span>
+              <span class="subgoal__num"><b id="subgoal-now">0</b>/<span id="subgoal-goal">40</span></span>
+            </div>
+            <div class="subgoal__track"><div class="subgoal__fill" id="subgoal-fill"></div></div>
+          </div>
+
+          <div class="reveal" id="reveal" hidden>
+            <img id="reveal-img" alt="Полный образ эфира" decoding="async">
+            <div class="reveal__cap" id="reveal-cap"></div>
+          </div>
+
+          <div class="idle-note" id="idle-note">
+            <button class="btn btn--primary" id="btn-start" type="button">Начать эфир</button>
+            <p class="idle-note__hint">Она пока не в кадре. Запусти трансляцию.</p>
+          </div>
+
+          <div class="particles" id="particles" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="under">
+        <div class="under__main">
+          <h1 class="stream-title" id="stream-title">Первый эфир</h1>
+          <p class="stream-meta">
+            <span class="dot"></span> Just Chatting
+            <span class="sep">·</span>
+            <span id="stream-sub">Она ещё не верит, что кто-то придёт</span>
+          </p>
+        </div>
+        <div class="under__actions">
+          <button class="btn" id="btn-footcam" type="button" aria-pressed="false">Foot-cam</button>
+          <button class="btn" id="btn-wardrobe" type="button">Гардероб</button>
+        </div>
+      </div>
+
+      <div class="stats" role="group" aria-label="Показатели эфира">
+        <div class="stat"><span class="stat__k">Хайп</span><b class="stat__v" id="s-hype">0</b></div>
+        <div class="stat"><span class="stat__k">Зрители</span><b class="stat__v" id="s-viewers">12</b></div>
+        <div class="stat"><span class="stat__k">Подписчики</span><b class="stat__v" id="s-subs">0</b></div>
+        <div class="stat"><span class="stat__k">Чаевые</span><b class="stat__v" id="s-tips">0</b></div>
+        <div class="stat"><span class="stat__k">Уверенность</span><b class="stat__v" id="s-confidence">8</b></div>
+        <div class="stat stat--heat"><span class="stat__k">Накал</span><b class="stat__v" id="s-heat">4</b>
+          <span class="heat-dots" id="heat-dots" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="col-side" aria-label="Чат и прокачка">
+      <button class="chat-toggle" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">
+        Чат <span class="chat-toggle__count" id="chat-count">0</span>
+      </button>
+
+      <div class="side-inner" id="chat-panel">
+        <section class="chat" aria-label="Чат трансляции">
+          <header class="chat__head">
+            <span>Чат</span>
+            <span class="chat__live" id="chat-status">офлайн</span>
+          </header>
+          <div class="chat__list" id="chat-list" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <form class="chat__form" id="chat-form">
+            <input class="chat__input" id="chat-input" type="text" maxlength="80"
+                   placeholder="Поддержать эфир словом…" aria-label="Сообщение в чат" autocomplete="off">
+            <button class="btn btn--send" type="submit" aria-label="Отправить">↵</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-label="Прокачка студии">
+          <h2 class="panel__title">Студия</h2>
+          <ul class="upgrades" id="upgrades"></ul>
+        </section>
+
+        <section class="panel" aria-label="Гардероб">
+          <h2 class="panel__title">Гардероб</h2>
+          <div class="wardrobe" id="wardrobe"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="modal-root" id="modal-root" hidden></div>
+
+<div class="start-screen" id="start-screen">
+  <div class="start-screen__bg" aria-hidden="true"></div>
+  <div class="start-card">
+    <p class="start-card__kicker">браузерный idle-кликер</p>
+    <h1 class="start-card__title">Нимфа эфира</h1>
+    <p class="start-card__text">Пятнадцать эфиров Just Chatting. Она учится нравиться камере — и решает сама, что показать дальше.</p>
+    <div class="start-card__actions">
+      <button class="btn btn--primary btn--lg" id="btn-continue" type="button" hidden>Продолжить</button>
+      <button class="btn btn--lg" id="btn-new" type="button">Новый эфир</button>
+    </div>
+    <p class="start-card__foot">Прогресс сохраняется в этом браузере. Никаких аккаунтов и платежей.</p>
+  </div>
+</div>
+
+<script src="js/balance.js"></script>
+<script src="js/game-data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
