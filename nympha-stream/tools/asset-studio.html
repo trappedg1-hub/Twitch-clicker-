@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Studio — Нимфа эфира</title>
+<link rel="stylesheet" href="../css/styles.css">
+<style>
+  body { padding: 16px; }
+  .studio { max-width: 1400px; margin: 0 auto; display: grid; gap: 16px; }
+  .studio__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .studio__grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .field { display: grid; gap: 5px; margin-bottom: 10px; }
+  .field label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .field input, .field select, .field textarea {
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 9px;
+    color: var(--text); padding: 8px 10px; font: inherit; font-size: 13.5px; width: 100%;
+  }
+  .field textarea { min-height: 76px; resize: vertical; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .preview16 {
+    position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: #0f0f16;
+  }
+  .preview16 img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .preview16 img.hero { position: absolute; left: 52%; bottom: -1%; height: 92%; transform: translateX(-50%); }
+  .preview16 .desk { position: absolute; left: 0; right: 0; bottom: 0; height: 13%;
+    background: linear-gradient(180deg, transparent, rgba(20,14,26,.92) 34%, rgba(14,10,18,.98)); }
+  .preview16 .chat { position: absolute; right: 1.5%; top: 4%; width: 22%; height: 78%;
+    background: rgba(10,10,16,.72); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; }
+  .preview16 .hint { position: absolute; left: 2%; top: 2%; font-size: 11px; color: #cfc9e4; opacity: .8; }
+  .checks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; font-size: 13px; }
+  .checks li::before { content: "• "; color: var(--accent); }
+  .ok { color: var(--ok); } .bad { color: #ff6b8a; }
+  .out { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: 9px; padding: 10px; max-height: 260px; overflow: auto; }
+  .contact { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+  .contact figure { margin: 0; }
+  .contact img { width: 100%; aspect-ratio: 4/5; object-fit: contain; background: #14141c; border-radius: 8px; border: 1px solid var(--line); }
+  .contact figcaption { font-size: 11px; color: var(--muted); text-align: center; margin-top: 3px; }
+  .ep-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; }
+  .ep-list button { padding: 6px 0; font-size: 12px; border-radius: 7px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+  .ep-list button.is-on { border-color: var(--accent); background: #2a2140; }
+  .mood { display: flex; gap: 4px; }
+  .mood button { flex: 1; padding: 7px 0; font-size: 12px; border-radius: 8px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
+  .mood button.is-on { border-color: var(--accent-2); background: #33202c; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 960px) { .studio__grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="studio__head">
+    <div>
+      <h1 style="font-size:20px">Asset Studio</h1>
+      <p class="note">Внутренняя страница. В игру не попадает, открывается через <code>?dev=1</code> или прямой ссылкой.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="../index.html?dev=1">← В игру</a>
+      <button class="btn" id="copy-prompt" type="button">Скопировать промпт</button>
+      <button class="btn btn--primary" id="build-manifest" type="button">Собрать манифест</button>
+    </div>
+  </div>
+
+  <div class="studio__grid">
+    <section class="panel">
+      <div class="field">
+        <label for="ep">Эпизод</label>
+        <div class="ep-list" id="ep-list"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="kind">Тип ассета</label>
+          <select id="kind">
+            <option value="live">live (сидя, поясной)</option>
+            <option value="reveal">reveal (полный рост)</option>
+            <option value="foot">foot-cam (16:9)</option>
+            <option value="thumb">превью 1280×720</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="variant">Вариант</label>
+          <select id="variant">
+            <option value="idle">idle</option>
+            <option value="talk">talk</option>
+            <option value="react">react</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Сценическая подача</label>
+        <div class="mood" id="mood">
+          <button type="button" data-mood="shy">застенчивая</button>
+          <button type="button" data-mood="flirty">кокетливая</button>
+          <button type="button" data-mood="confident">уверенная</button>
+        </div>
+      </div>
+      <div class="field"><label for="outfit">Костюм</label><input id="outfit" value="soft grey zip hoodie over opaque black top"></div>
+      <div class="field"><label for="pose">Поза</label><input id="pose" value="seated, forearms resting on the desk edge, hands visible"></div>
+      <div class="field"><label for="expr">Выражение</label><input id="expr" value="shy soft smile, head tilted, eyes up at the camera"></div>
+      <div class="field"><label for="light">Свет</label><input id="light" value="warm evening lamp from the left, soft key light from the monitor"></div>
+      <div class="field"><label for="camera">Камера</label><input id="camera" value="eye level, nearly frontal, medium shot head to waist"></div>
+      <div class="field"><label for="ref">Канонический референс</label>
+        <input id="ref" value="deliverables/new-heroine/anatomy-base-a.png">
+        <label class="note" style="text-transform:none;color:var(--muted)">Один референс. Не редактировать напрямую.</label>
+      </div>
+      <div class="field">
+        <label for="upload">Загрузить свой вариант</label>
+        <input id="upload" type="file" accept="image/png,image/webp">
+      </div>
+      <p class="note">Генерация идёт при подготовке проекта, не в браузере. Страница собирает промпт, проверяет файлы и пишет манифест.</p>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-size:15px;margin-bottom:8px">Превью в реальной композиции 16:9</h2>
+      <div class="preview16" id="preview16">
+        <img class="bg" id="pv-bg" alt="">
+        <img class="hero" id="pv-hero" alt="">
+        <div class="desk"></div>
+        <div class="chat"></div>
+        <div class="hint">HUD · саб-гол · чат</div>
+      </div>
+
+      <h2 style="font-size:15px;margin:16px 0 8px">Промпт</h2>
+      <div class="out" id="prompt-out"></div>
+      <h2 style="font-size:15px;margin:16px 0 8px">Negative prompt</h2>
+      <div class="out" id="negative-out"></div>
+
+      <h2 style="font-size:15px;margin:16px 0 8px">Проверка</h2>
+      <ul class="checks" id="checks"></ul>
+
+      <h2 style="font-size:15px;margin:16px 0 8px">Контакт-лист эпизодов</h2>
+      <div class="contact" id="contact"></div>
+
+      <h2 style="font-size:15px;margin:16px 0 8px">Манифест</h2>
+      <div class="out" id="manifest-out">нажмите «Собрать манифест»</div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var BIN = '../assets/_src/';
+  var CURRENT = 1;
+  var MOOD = 'shy';
+  var manifest = [];
+  var uploaded = null;
+
+  var MOOD_TEXT = {
+    shy: 'shy and uncertain, softer lighting, shoulders slightly drawn in, gaze flicking up from the desk',
+    flirty: 'playful and knowing, warm rim light, one shoulder angled toward the camera, slow eyelid gaze',
+    confident: 'confident and composed, brighter key light, squared shoulders, direct steady eye contact'
+  };
+
+  var NEGATIVE = 'changed character identity, different face, different body proportions, floating pose, standing pose, extreme perspective, low hidden camera, cropped head, cropped hands, accidental nudity, visible intimate anatomy, wardrobe malfunction, transparent clothing revealing anatomy, voyeuristic framing, text, logo, watermark, inconsistent lighting, inconsistent scale, extra limbs, malformed hands';
+
+  function episodes() { return window.GAME_DATA ? window.GAME_DATA.episodes : []; }
+
+  function buildPrompt() {
+    var list = episodes();
+    var e = list[CURRENT - 1] || { n: CURRENT, outfit: '', pose: '', title: '' };
+    var kind = $('kind').value;
+    var base = 'Use the supplied canonical character reference as a strict identity reference. Preserve the established face, hairstyle, green eyes, the single platinum-white strand at her left temple, freckles, septum ring, body proportions and recognizable traits.';
+    if (kind === 'reveal') {
+      return base + ' Full-body standing illustration of the same adult woman, whole figure from head to shoes, no cropping of the footwear, consistent scale and ground point, [' + $('outfit').value + '], pose: ' + $('pose').value + ', expression: ' + $('expr').value + ', lighting: ' + $('light').value + '. Mature polished anime illustration, adult sensual fashion styling, fully opaque clothing, transparent background, no room, no floor, no interface, no readable text, no logo, no watermark.';
+    }
+    if (kind === 'foot') {
+      return 'Close fashion detail shot of the same character\u2019s feet and lower legs, 16:9 horizontal framing, soft room light, ' + $('outfit').value + ', tasteful, no face, no text, no logo, no watermark.';
+    }
+    return base + ' Natural seated Just Chatting webcam frame: eye-level camera, nearly frontal view, medium shot from head to waist, shoulders relaxed, seated in the same gaming chair behind the desk, forearms naturally resting near the desk edge, hands visible, face fully inside frame with small headroom, ' + $('pose').value + ', mood: ' + MOOD_TEXT[MOOD] + ', expression: ' + $('expr').value + ', lighting: ' + $('light').value + ', wearing ' + $('outfit').value + '. Mature polished anime illustration, adult sensual fashion styling, fully opaque clothing, consistent camera and scale with the approved live sprite, transparent background, no room, no interface, no readable text, no logo, no watermark.';
+  }
+
+  function renderPrompt() {
+    $('prompt-out').textContent = buildPrompt();
+    $('negative-out').textContent = NEGATIVE;
+  }
+
+  function fileFor(kind, variant) {
+    var p = ('0' + CURRENT).slice(-2);
+    if (kind === 'live') return BIN + 'ep' + p + (variant === 'idle' ? '' : '-' + variant) + '.png';
+    if (kind === 'reveal') return BIN + 'reveal-' + p + '.png';
+    if (kind === 'foot') return BIN + 'foot-' + p + '.png';
+    return '../assets/thumbnails/ep' + p + '.webp';
+  }
+
+  function checkImage(url) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        resolve({ ok: true, w: img.naturalWidth, h: img.naturalHeight, url: url });
+      };
+      img.onerror = function () { resolve({ ok: false, url: url }); };
+      img.src = url + '?v=' + Date.now();
+    });
+  }
+
+  function renderChecks(info) {
+    var want = $('kind').value === 'foot' ? [1280, 720] : $('kind').value === 'live' ? [1024, 1280] : [1024, 1536];
+    var ul = $('checks');
+    ul.innerHTML = '';
+    var items = [
+      ['файл найден: ' + info.url.split('/').pop(), info.ok],
+      ['размер ' + (info.ok ? info.w + '×' + info.h : '—') + ' (ориентир ' + want[0] + '×' + want[1] + ')', info.ok && Math.abs(info.w / info.h - want[0] / want[1]) < 0.02],
+      ['имя по схеме epNN[-variant]', /ep\d{2}(-(idle|talk|react))?\.png$/.test(info.url)]
+    ];
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.textContent = it[0];
+      li.className = it[1] ? 'ok' : 'bad';
+      ul.appendChild(li);
+    });
+    if (uploaded) {
+      var li2 = document.createElement('li');
+      li2.textContent = 'загружен свой вариант: ' + uploaded.name;
+      li2.className = 'ok';
+      ul.appendChild(li2);
+    }
+  }
+
+  function refreshPreview() {
+    var showHero = uploaded ? uploaded.url : fileFor('live', 'idle');
+    $('pv-hero').src = showHero;
+    $('pv-bg').src = '../assets/backgrounds/room-01.webp';
+    checkImage(showHero).then(function (info) {
+      renderChecks(info);
+      if (!info.ok) $('pv-hero').src = '../assets/character/reference/canon.webp';
+    });
+    renderPrompt();
+  }
+
+  function renderEpisodes() {
+    var box = $('ep-list');
+    box.innerHTML = '';
+    for (var i = 1; i <= 15; i++) (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = ('0' + n).slice(-2);
+      b.className = n === CURRENT ? 'is-on' : '';
+      b.addEventListener('click', function () {
+        CURRENT = n;
+        var e = episodes()[n - 1];
+        if (e) {
+          $('outfit').value = e.outfit;
+          $('expr').value = e.pose;
+        }
+        renderEpisodes();
+        refreshPreview();
+      });
+      box.appendChild(b);
+    })(i);
+  }
+
+  function renderContact() {
+    var box = $('contact');
+    box.innerHTML = '';
+    for (var i = 1; i <= 15; i++) {
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = '../assets/character/live/ep' + ('0' + i).slice(-2) + '-idle.webp';
+      img.alt = 'Эпизод ' + i;
+      var cap = document.createElement('figcaption');
+      cap.textContent = ('0' + i).slice(-2);
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      box.appendChild(fig);
+    }
+  }
+
+  function buildManifest() {
+    var list = episodes();
+    manifest = [];
+    for (var i = 1; i <= 15; i++) {
+      var p = ('0' + i).slice(-2);
+      var e = list[i - 1] || {};
+      ['idle', 'talk', 'react'].forEach(function (v) {
+        manifest.push({
+          episode: i, type: 'live', variant: v,
+          file: 'assets/character/live/ep' + p + '-' + v + '.webp',
+          outfit: e.outfit || '', pose: e.pose || '',
+          size: [1024, 1280], status: 'draft'
+        });
+      });
+      manifest.push({ episode: i, type: 'reveal', file: 'assets/character/reveal/ep' + p + '.webp', outfit: e.outfit || '', size: [1024, 1536], status: 'draft' });
+      manifest.push({ episode: i, type: 'foot', file: 'assets/footcam/ep' + p + '.webp', size: [1280, 720], status: 'draft' });
+      manifest.push({ episode: i, type: 'thumbnail', file: 'assets/thumbnails/ep' + p + '.webp', size: [1280, 720], status: 'draft' });
+    }
+    $('manifest-out').textContent = JSON.stringify({ version: 1, assets: manifest }, null, 2);
+  }
+
+  $('kind').addEventListener('change', refreshPreview);
+  $('variant').addEventListener('change', refreshPreview);
+  ['outfit', 'pose', 'expr', 'light'].forEach(function (id) {
+    $(id).addEventListener('input', renderPrompt);
+  });
+  $('mood').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    MOOD = b.dataset.mood;
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle('is-on', x === b); });
+    renderPrompt();
+  });
+  $('upload').addEventListener('change', function (ev) {
+    var f = ev.target.files[0];
+    if (!f) return;
+    uploaded = { name: f.name, url: URL.createObjectURL(f) };
+    refreshPreview();
+  });
+  $('copy-prompt').addEventListener('click', function () {
+    var text = buildPrompt() + '\n\nNEGATIVE: ' + NEGATIVE;
+    navigator.clipboard.writeText(text).then(function () {
+      $('copy-prompt').textContent = 'Скопировано';
+      setTimeout(function () { $('copy-prompt').textContent = 'Скопировать промпт'; }, 1400);
+    });
+  });
+  $('build-manifest').addEventListener('click', buildManifest);
+
+  renderEpisodes();
+  $('mood').querySelector('[data-mood="shy"]').classList.add('is-on');
+  renderContact();
+  refreshPreview();
+})();
+</script>
+<script src="../js/game-data.js"></script>
+</body>
+</html>

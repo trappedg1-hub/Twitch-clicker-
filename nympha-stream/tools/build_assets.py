@@ -87,6 +87,7 @@ def build_live_frame(stem: str, variant: str) -> None:
 
 
 def build_reveal(stem: str) -> None:
+    """Полный рост 1024x1536, обувь не обрезана, единая точка опоры."""
     src = SRC / f"{stem}.png"
     save_webp(fit(cut_alpha(src), REVEAL), GAME / "assets/character/reveal" / f"{stem}.webp")
 

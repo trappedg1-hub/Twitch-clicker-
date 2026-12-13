@@ -717,6 +717,11 @@
   /* ---------------- стартовый экран ---------------- */
 
   function initStart() {
+    // dev-режим: ?dev=1 открывает Asset Studio, игру не запускает
+    if (/[?&]dev=1/.test(window.location.search)) {
+      window.location.replace('tools/asset-studio.html');
+      return;
+    }
     var saved = load();
     var cont = $('btn-continue');
     if (saved && (saved.ep > 0 || saved.totalSubs > 0 || saved.finished)) cont.hidden = false;
